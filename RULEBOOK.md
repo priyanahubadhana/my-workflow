@@ -9,10 +9,48 @@
 - **The tag** in square brackets in front of each rule (for example F05) is the item's ID in the inventory.
 - **Rule (STE):** the exact rule, written for Claude in Simplified Technical English.
 - **In plain words:** the same rule in simple words, with an example from one of the owner's projects.
-- **In force:** says from when the rule holds. "Now" means today. "From the merge of this rule book" means: the owner decided it earlier, only its timing was open, and the owner's merge of this book is the yes that starts it. Where a tool (a hook, a setting, a skill edit) must still be built, the line says so. A project follows this book from the day it takes the book (rule F03).
+- **In force:** says from when the rule holds. "Now" means today. "From the merge of this rule book" means: the owner decided it earlier, only its timing was open, and the owner's merge of this book is the yes that starts it. Where a tool (a hook, a setting, a skill edit, a skill or a project ticket) must still be built, the line says "not built yet", and the rule is listed under "Work in progress" below. A project follows this book from the day it takes the book (rule F03).
 - **Source:** the short names of `docs/RULEBOOK-INVENTORY.md` (AUD, HO, CM, PH, DEC, NT, VE1, VEL, MW, OWN) and, where the inventory names them, the project goal, the README, the upstream licence files and project memory. The source holds the owner's words, the date and the case against each pick.
 - **"See" lines:** a rule that belongs to two sections is written once, in its first section. The other section has one line that points to it.
 - **Words:** "the owner" is the person who owns the project. "Ticket" is one small piece of work; older sources say "part" or "task", and tickets replace both (rule P03). "The decision home" is the one place where a project keeps its decisions (rule F05). Tool names in a universal rule are examples; each project picks its own tools.
+
+## Work in progress: tested once the book is live
+
+These parts of the book are written but not working yet. They are checked once the book is live. This section holds no new rules; each line points to a rule and says what proves it done.
+
+**Still open, tested after the merge and the plugin install:**
+
+- [I05] Short skill names (`/tdd`) or long ones (`/my-workflow:tdd`). Done when: at the next plugin install, in a signed-in Claude Code, `/tdd` is typed and the result is recorded, and the rule names the chosen form.
+
+**Decided, but a tool still has to be built:**
+
+- [F01] Skills point to this book. Done when: each skill that repeats a book rule carries a pointer line instead of the copy.
+- [G03] One test per feature. Done when: each row of a project's feature register has its test.
+- [G04] Wider deny rules. Done when: the template's deny list holds the other spellings and the tool names of every surface.
+- [G05] The ask list for every surface. Done when: the template's ask list holds both name forms, and Adobe-style tools are on ask, not deny.
+- [P04] Tickets as files. Done when: `/to-tickets` saves to `.scratch/<feature-slug>/issues/` with the proof boxes and the Picture and Source lines.
+- [P05] Our own `/to-spec`. Done when: the plugin's `to-spec` writes the Change in progress box on our template.
+- [P06] The Change in progress box. Done when: the analyze check finds a spec by the box heading.
+- [P11] Seams kept on purpose. Done when: the four skills carry the pointer line and each listed seam has its code comment.
+- [P23] The start-of-work check. Done when: a SessionStart hook in the plugin catches a broken repo state and stays quiet outside git.
+- [P24] The merged build skill. Done when: the design is shown to the owner and the skill is built.
+- [G12] The builder cannot change the reviewer's tests. Done when: the hook blocks such a change in the attack test.
+- [P09] Test seams. Done when: our tdd copy carries the local line.
+- [P13] Test runs by risk. Done when: the Stop hook refuses to end a ticket without green, quoted output.
+- [P17] Sync and server checks. Done when: the Stop hook fails a ticket that changes the sync code without naming it.
+- [N01] Repeated findings become checks. Done when: the Learning Notes lint and count checks run and count down.
+- [P16] The two inspector agent files. Done when: both files carry the effort and tool lines and the reply-instead-of-files line.
+- [K01] How work skills are made name-only. Done when: the mechanism is chosen and set for the work skills.
+- [K02] `/explain`. Done when: the skill is in the plugin and on the work-skills menu.
+- [G11] Flag a changed test body. Done when: the hook flags it in the attack test.
+- [G14] The split skip marker. Done when: two markers exist and approving a guard change no longer skips the tests.
+- [I02] Project guards loaded by the plugin. Done when: the plugin runs a project's `.claude/guards/*.mjs` and a broken one fails loudly.
+- [I03] The attack test takes project cases. Done when: a project's extra cases run in the plugin's attack test.
+- [I04] Hand-edited skills shown at install. Done when: the install step diffs the skills and shows the hand-edited lines.
+- [I06] A setup script per project. Done when: each project's script rebuilds its environment and Claude has proved it.
+- [N02] The Learning Notes table register. Done when: the app does not build when a table is missing from the register.
+- [N03] The real build error in Playwright. Done when: `stdout: 'pipe'` is set and a build error prints its file and line.
+- [N05] Learning Notes rail icons and the Night theme. Done when: the rail uses the Lucide icons and the Night theme ships.
 
 ## Opening: the one book
 
@@ -22,7 +60,7 @@
 
 **In plain words:** Before, three books gave rules, and sometimes they said different things. Now there is one book, so Claude never has to guess which book is right. Example: V3 said "ask before a job over about 30,000 tokens" and a later answer said something else; this book says in one place which one holds and from when (rules A05 and A06).
 
-_In force: now. The pointer lines in the skills are not written yet (no skill is changed with this book). Source: AUD:118 (R1)._
+_In force: now. The pointer lines in the skills are not built yet (no skill is changed with this book). Source: AUD:118 (R1)._
 
 ## S1 Never-ever rules
 
@@ -48,7 +86,7 @@ _In force: the rule, now. The one test per feature: from the merge of this rule 
 
 **In plain words:** The user's notes are the most valuable thing in the app. A lock must hold however the dangerous command is spelled. Example: in the video editor trial, the deny list named a tool the long way, and the cloud session called the same tool by a short name, so the lock did not match. Both names will go on the list.
 
-_In force: the rule, now. The wider deny rules: from the merge of this rule book (the template's lists are not changed yet). Source: AUD:121 (R2 rule 3); VE1 B3; VE1 L3._
+_In force: the rule, now. The wider deny rules: from the merge of this rule book (the template's lists: not built yet). Source: AUD:121 (R2 rule 3); VE1 B3; VE1 L3._
 
 ### [G05] Never spend money or use logins without asking
 
@@ -56,7 +94,7 @@ _In force: the rule, now. The wider deny rules: from the merge of this rule book
 
 **In plain words:** Claude never pays for anything and never signs in anywhere by itself. It asks first. Example: the video editor's rule says "ask before Adobe", but the template had Adobe on the "never" list; the trial moved it to the "ask" list.
 
-_In force: the rule, now. The ask list that matches every surface: from the merge of this rule book (the template's lists are not changed yet). Source: AUD:122 (R2 rule 4); VE1 B4; VE1 L3._
+_In force: the rule, now. The ask list that matches every surface: from the merge of this rule book (the template's lists: not built yet). Source: AUD:122 (R2 rule 4); VE1 B4; VE1 L3._
 
 ### [F13] Never push to main
 
@@ -320,7 +358,7 @@ _In force: from the merge of this rule book (the labels on the Learning Notes ca
 
 **In plain words:** Each ticket is a small text file that lives with the code, so it always travels with the branch. It links to the picture and to the spec instead of copying them, and a finished ticket is kept, marked as done. Example: the first ticket of a tag colour filter is saved as `.scratch/tag-colour-filter/issues/01-tag-field.md`.
 
-_In force: now (decided 14 Dec; the skill edits are not made yet). Source: HO:126; owner, 14 Dec, by voice._
+_In force: now (decided 14 Dec; the skill edits are not built yet). Source: HO:126; owner, 14 Dec, by voice._
 
 ### [P05] /to-spec is our own copy
 
@@ -328,7 +366,7 @@ _In force: now (decided 14 Dec; the skill edits are not made yet). Source: HO:12
 
 **In plain words:** One skill writes the spec, always in the same shape, so every spec looks the same and nothing is forgotten. Example of a user line: "As a learner, I want to tag a page, so that I can find all my Premiere notes."
 
-_In force: now (decided 12 Dec; our copy is not written yet: the plugin's `to-spec` is still Matt's original). Source: AUD:153 (Point 4a)._
+_In force: now (decided 12 Dec; our copy is not built yet: the plugin's `to-spec` is still Matt's original). Source: AUD:153 (Point 4a)._
 
 ### [P06] The spec is a "Change in progress" box
 
@@ -394,7 +432,7 @@ _In force: now. Source: CM:37._
 
 **In plain words:** Some skills say "remove a layer that has only one user". A few layers are kept on purpose, and the list of them is written once, so no skill removes them by mistake. Example: Learning Notes keeps its list in `rules/architecture.md`; `editor/mapping.ts` is on it, so a skill that sees only one user of that file must still leave it in place.
 
-_In force: from the merge of this rule book (the pointer lines in the four skills and the code comments are not written yet). Source: AUD:132 (D9); AUD:222; owner, 14 Dec._
+_In force: from the merge of this rule book (the pointer lines in the four skills and the code comments are not built yet). Source: AUD:132 (D9); AUD:222; owner, 14 Dec._
 
 ### [P14] Bugs: triage, then six root-cause steps
 
@@ -418,7 +456,7 @@ _In force: now (went ahead on 14 Dec under the two-way door rule; the owner can 
 
 **In plain words:** One skill will run the whole build: it picks the next ready ticket, lets a few builders work side by side, and checks each ticket as it finishes. It starts with three builders and adds one only when the numbers show it is safe. It is decided but not designed yet.
 
-_In force: decided; the design starts after the owner's yes on its size (about 70,000 to 90,000 tokens). Until then each project keeps its own builder, manager and reviewer agents (README). Source: AUD:134 (D11); HO:121 item 2; PH._
+_In force: decided; not built yet: the design starts after the owner's yes on its size (about 70,000 to 90,000 tokens). Until then each project keeps its own builder, manager and reviewer agents (README). Source: AUD:134 (D11); HO:121 item 2; PH._
 
 ### [N10] Old advice is dropped or reworded
 
@@ -472,7 +510,7 @@ _In force: the rule, from the merge of this rule book; the hook is not built yet
 
 **In plain words:** A test seam is the spot where a test touches the app. Picking that spot is easy to change later, so you are never asked about it. The lead picks it and writes it down. Example: "Test seam: the tag list."
 
-_In force: from the merge of this rule book (the local line in the tdd skill is not written yet). Source: AUD:158 (4c gap 2 revised); VEL 8._
+_In force: from the merge of this rule book (the local line in the tdd skill is not built yet). Source: AUD:158 (4c gap 2 revised); VEL 8._
 
 ### [P12] Who writes the tests
 
@@ -528,7 +566,7 @@ _In force: from the merge of this rule book. Source: NT 7._
 
 **In plain words:** If the same small mistake keeps coming back, a machine should catch it, not a person reading the code. Example: in Learning Notes, "no database from screens" goes into ESLint, and the counts of raw colour codes, pixel values and left/right-only spacing go into `check:ratchet`; the counts may only go down.
 
-_In force: from the merge of this rule book; the Learning Notes checks are one small ticket after it. Source: AUD:178 (NT lesson 1); HO:126; PH._
+_In force: from the merge of this rule book; the Learning Notes checks are not built yet (one small ticket after it). Source: AUD:178 (NT lesson 1); HO:126; PH._
 
 ## S7 Review and release
 
@@ -554,7 +592,7 @@ _In force: the reviewer on every ticket, the five notes and `/thermos` at releas
 
 **In plain words:** The two deep inspectors think at medium depth, can read and run things but have no edit tools (the shell stays, so the lock is partial), and give their report to the lead, who saves it. Example: before a Learning Notes release, one inspector hunts bugs and security holes and the other judges code quality; neither has the edit tools.
 
-_In force: from the merge of this rule book; the two agent files are changed on their own branch (a settings change), not with this book. Source: AUD:163 (Point 8)._
+_In force: from the merge of this rule book; the change to the two agent files is not built yet (it is made on its own branch, a settings change, not with this book). Source: AUD:163 (Point 8)._
 
 ### [P18] A storage change makes the next release a must-have update
 
@@ -670,7 +708,7 @@ _In force: now. Source: AUD:173._
 
 **Advice skills** (27, not on the menu; they load by themselves when their description fits the work, R3): `benchmark-checklist`, `perfect-docs`, `principle-attack-the-premise`, `principle-boundary-discipline`, `principle-build-the-lever`, `principle-encode-lessons-in-structure`, `principle-exhaust-the-design-space`, `principle-experience-first`, `principle-explain-the-number`, `principle-fix-root-causes`, `principle-foundational-thinking`, `principle-guard-the-context-window`, `principle-laziness-protocol`, `principle-make-operations-idempotent`, `principle-minimize-reader-load`, `principle-model-the-domain`, `principle-never-block-on-the-human`, `principle-prove-it-works`, `principle-redesign-from-first-principles`, `principle-separate-before-serializing-shared-state`, `principle-sequence-verifiable-units`, `principle-subtract-before-you-add`, `principle-test-behavior-not-implementation`, `principle-type-system-discipline`, `technical-writing`, `typescript-best-practices`, `writing-for-agents`.
 
-_In force: from the merge of this rule book (the mechanism for the other work skills is not chosen yet). Source: AUD:126 (R3); AUD:182 (5); AUD:151 (2c); AUD:181 (NT finding 2); HO:122 item 3; VEL 9._
+_In force: from the merge of this rule book (the mechanism for the other work skills is not chosen yet, so that setting is not built yet). Source: AUD:126 (R3); AUD:182 (5); AUD:151 (2c); AUD:181 (NT finding 2); HO:122 item 3; VEL 9._
 
 ### [K02] Our own /explain and verify-app
 
@@ -678,7 +716,7 @@ _In force: from the merge of this rule book (the mechanism for the other work sk
 
 **In plain words:** Two tools are our own. `/explain` teaches you one thing in simple words with pictures. `verify-app` opens the real app and checks that a change works, after Claude Code's own check has run. Example: the video editor renamed its `verify` skill to `verify-app` in the trial; it was 5 path lines.
 
-_In force: `verify-app`, now (each project makes its own). `/explain`: when the skill is built in the plugin (no skill is changed with this book). Source: AUD:170, 171 (Part 3); AUD:190; VE1 "What this branch does" 4 and "What worked" (the rename; the inventory says VE1 B4)._
+_In force: `verify-app`, now (each project makes its own). `/explain`: not built yet; in force when the skill is built in the plugin (no skill is changed with this book). Source: AUD:170, 171 (Part 3); AUD:190; VE1 "What this branch does" 4 and "What worked" (the rename; the inventory says VE1 B4)._
 
 ### [K03] Video editor hand lines that are not carried
 
@@ -775,7 +813,7 @@ _In force: now (went ahead on 14 Dec under the two-way door rule; the owner can 
 
 **In plain words:** One attack test for everybody, and each project hands it its own extra tricks. Example: the video editor's attack test had the old folder `.claude/hooks/` written into it and broke when the guards moved into the plugin.
 
-_In force: now (went ahead on 14 Dec under the two-way door rule; the owner can change it); a project's extra cases are not wired yet. Source: VE1 B6; VE1 L5._
+_In force: now (went ahead on 14 Dec under the two-way door rule; the owner can change it); a project's extra cases are not built yet (not wired). Source: VE1 B6; VE1 L5._
 
 ### [I08] Permission rules stay in each project
 
@@ -821,7 +859,7 @@ _In force: together with the install step (not built yet). Source: VE1 B7; VE1 L
 
 **In plain words:** A cloud session starts on an empty computer. One script must be able to set everything up again. Example: the video editor trial first had to rebuild npm, the Python environment, the models and the system libraries before `npm test` could run.
 
-_In force: now (went ahead on 14 Dec under the two-way door rule; the owner can change it); each project still adds its script. Source: VE1 B9; VE1 L7._
+_In force: now (went ahead on 14 Dec under the two-way door rule; the owner can change it); each project's script is not built yet. Source: VE1 B9; VE1 L7._
 
 ### [I07] Run the attack test before and after the install
 
@@ -853,7 +891,7 @@ _In force: now. Source: AUD:192; VEL 4, 12._
 
 **In plain words:** The app had seven separate lists of its tables, and adding one table meant editing all seven by hand. The fix: one list, and the app will not build if a table is missing from it. Example: adding Boards asks at once "synced: yes or no?".
 
-_In force: decided; it is its own Learning Notes ticket, after this rule book is applied there. Source: AUD:188 (NT finding 4); PH._
+_In force: decided; not built yet: it is its own Learning Notes ticket, after this rule book is applied there. Source: AUD:188 (NT finding 4); PH._
 
 ### [N03] Learning Notes: show the build output in Playwright
 
@@ -861,7 +899,7 @@ _In force: decided; it is its own Learning Notes ticket, after this rule book is
 
 **In plain words:** When the build failed, the test tool showed only "exit 2" and hid the real error. One setting makes the real error visible. Example: a TypeScript error now prints its file and line.
 
-_In force: from the merge of this rule book; a small Learning Notes ticket after it. Source: AUD:176 (NT lesson 6); HO:126._
+_In force: from the merge of this rule book; not built yet (a small Learning Notes ticket after it). Source: AUD:176 (NT lesson 6); HO:126._
 
 ### [N04] Learning Notes: new screens follow V3's look
 
@@ -877,7 +915,7 @@ _In force: the scope line, now (done 10 Dec); the full rewrite of `rules/`, at t
 
 **In plain words:** The icons in the side bar of Learning Notes come from one ready-made icon set, like in your Obsidian design, instead of our own drawings. Example: Library is the slanted books icon; Review is the repeat arrows with a dark badge.
 
-_In force: from the merge of this rule book, with the build (it changes an approved picture; the Night theme waits until this rule book is applied in Learning Notes). Source: AUD:164 (Point 9); PH._
+_In force: from the merge of this rule book, with the build (not built yet; it changes an approved picture; the Night theme waits until this rule book is applied in Learning Notes). Source: AUD:164 (Point 9); PH._
 
 ### [N06] Learning Notes: PC first, iPad as the design target
 

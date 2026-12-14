@@ -31,10 +31,15 @@ const rule = (id, status = 'In force: now.') =>
 const goodBook = [
   '# The one rule book',
   '## How to read this book',
+  '## Work in progress: tested once the book is live',
+  '**Still open, tested after the merge:**',
+  '- [I05] Prefix. Done when: tested.',
+  '**Decided, but a tool still has to be built:**',
+  '- [G01] Guard. Done when: built.',
   '## Opening: the one book',
   rule('F01'),
   '## S1 Never-ever rules',
-  rule('G01'),
+  rule('G01', 'In force: now; the hook is not built yet.'),
   '## S2 Asking the owner',
   rule('A06'),
   '## S9 Skills',
@@ -110,6 +115,43 @@ test('an open row must be marked Open, and only that row', () => {
     'In force: now.',
   )
   assert.match(failuresOf(wrong).join('\n'), /I05: inventory says Open/)
+})
+
+test('an Open rule missing from "Work in progress" fails', () => {
+  const book = goodBook.replace('- [I05] Prefix. Done when: tested.', '')
+  assert.match(
+    failuresOf(book).join('\n'),
+    /I05: is Open and is listed 0 times/,
+  )
+})
+
+test('a not-built rule missing from "Work in progress" fails', () => {
+  const book = goodBook.replace('- [G01] Guard. Done when: built.', '')
+  assert.match(
+    failuresOf(book).join('\n'),
+    /G01: is not built yet and is listed 0 times/,
+  )
+})
+
+test('"Work in progress" listing a rule that is neither fails', () => {
+  const book = goodBook.replace(
+    '- [G01] Guard. Done when: built.',
+    '- [G01] Guard. Done when: built.\n- [A06] No gate. Done when: x.',
+  )
+  assert.match(
+    failuresOf(book).join('\n'),
+    /A06: "Work in progress" line \d+ lists a rule that is neither/,
+  )
+})
+
+test('a rule in the wrong "Work in progress" list fails', () => {
+  const book = goodBook
+    .replace('- [I05] Prefix. Done when: tested.', '')
+    .replace(
+      '- [G01] Guard. Done when: built.',
+      '- [G01] Guard. Done when: built.\n- [I05] Prefix. Done when: tested.',
+    )
+  assert.match(failuresOf(book).join('\n'), /I05: .* is in the wrong list/)
 })
 
 test('a rule without its two layers or its status line fails', () => {

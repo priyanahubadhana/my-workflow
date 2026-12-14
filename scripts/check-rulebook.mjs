@@ -10,6 +10,11 @@
 // A pointer is a line:   - See [F05] (...)
 // A section is a heading: ## S3 Title   (the opening: ## Opening ...)
 //
+// The section "## Work in progress: tested once the book is live" lists, one
+// line each (- [ID] ...), every Open rule under "**Still open" and every rule
+// whose In force line says "not built yet" under "**Decided"; it lists no
+// other ID.
+//
 // Run: node scripts/check-rulebook.mjs [inventory] [rulebook]
 // Exit code 0 when everything holds, 1 when anything fails.
 import { readFileSync } from 'node:fs'
@@ -45,15 +50,28 @@ export function readBook(text) {
   const rules = []
   const pointers = []
   const strays = []
+  const wip = []
   let section = null
   let rule = null
+  let inWip = false
+  let wipList = null
   const lines = text.split('\n')
   lines.forEach((line, index) => {
     const at = index + 1
     const sectionHead = line.match(/^## (S\d+|Opening)\b/)
     if (line.startsWith('## ')) {
       section = sectionHead ? sectionHead[1] : null
+      inWip = line.startsWith('## Work in progress')
+      wipList = null
       rule = null
+      return
+    }
+    if (inWip) {
+      if (line.startsWith('**Still open')) wipList = 'open'
+      else if (line.startsWith('**Decided')) wipList = 'built'
+      const entry = line.match(/^- \[([A-Z]\d\d)\] \S/)
+      if (entry) wip.push({ id: entry[1], list: wipList, at })
+      else if (/\[[A-Z]\d\d\]/.test(line)) strays.push({ at, line })
       return
     }
     const ruleHead = line.match(/^### \[([A-Z]\d\d)\] \S/)
@@ -75,9 +93,12 @@ export function readBook(text) {
     if (line.startsWith('**Rule (STE):** ')) rule.ste += 1
     if (line.startsWith('**In plain words:** ')) rule.plain += 1
     const status = line.match(/^_(In force|Open): .*Source: .+_$/)
-    if (status) rule.status = status[1]
+    if (status) {
+      rule.status = status[1]
+      rule.notBuilt = /not built yet/.test(line)
+    }
   })
-  return { rules, pointers, strays }
+  return { rules, pointers, strays, wip }
 }
 
 /** Compares the two. Returns the list of failures (empty when all holds). */
@@ -133,6 +154,31 @@ export function check(inventory, book) {
       failures.push(
         `${pointer.id}: pointer on line ${pointer.at} is not in the inventory`,
       )
+  const wip = book.wip ?? []
+  for (const rule of book.rules) {
+    const want =
+      rule.status === 'Open' ? 'open' : rule.notBuilt ? 'built' : null
+    const listed = wip.filter((entry) => entry.id === rule.id)
+    if (want && listed.length !== 1)
+      failures.push(
+        `${rule.id}: is ${want === 'open' ? 'Open' : 'not built yet'} and is listed ${listed.length} times in "Work in progress", must be 1`,
+      )
+    for (const entry of listed) {
+      if (!want)
+        failures.push(
+          `${rule.id}: "Work in progress" line ${entry.at} lists a rule that is neither Open nor not built yet`,
+        )
+      else if (entry.list !== want)
+        failures.push(
+          `${rule.id}: "Work in progress" line ${entry.at} is in the wrong list (must be under "${want === 'open' ? 'Still open' : 'Decided'}")`,
+        )
+    }
+  }
+  for (const entry of wip)
+    if (!book.rules.some((rule) => rule.id === entry.id))
+      failures.push(
+        `${entry.id}: "Work in progress" line ${entry.at} names no rule of the book`,
+      )
   for (const stray of book.strays)
     failures.push(
       `line ${stray.at}: an [ID] tag outside a rule heading or a pointer line`,
@@ -161,13 +207,16 @@ function main() {
   for (const rule of book.rules)
     perSection.set(rule.section, (perSection.get(rule.section) ?? 0) + 1)
   console.log(
+    `Work in progress lines: ${book.wip.length} (open ${book.wip.filter((entry) => entry.list === 'open').length}, not built yet ${book.wip.filter((entry) => entry.list === 'built').length})`,
+  )
+  console.log(
     'Rules per section: ' +
       [...perSection].map(([name, count]) => `${name} ${count}`).join(', '),
   )
   if (inventory.length === 0) failures.push('the inventory has no rows')
   if (failures.length === 0) {
     console.log(
-      'PASS: every inventory ID is a rule exactly once, in its first section; pointers only where the inventory lists a second section.',
+      'PASS: every inventory ID is a rule exactly once, in its first section; pointers only where the inventory lists a second section; "Work in progress" lists every Open and every not-built rule, and nothing else.',
     )
     return
   }
