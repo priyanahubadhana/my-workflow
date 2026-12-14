@@ -63,5 +63,13 @@ A plugin cannot carry permission rules (Anthropic's plugin docs), so the deny an
 
 - The one rule book itself (Learning Notes handoff, Pending item 7), the small yeses (item 3) and the D11 design (item 2).
 - Writing the ported guards (items 1 to 5 of `docs/VIDEO-EDITOR-LEARNINGS.md`) into the one rule book.
-- Licence notices for the skills that come from Matt Pocock, pstack and Spec Kit, and a licence for this repository.
 - The owner's "Lock main" ruleset on this repository.
+
+## Licence and credits
+
+This repository is MIT-licensed: see [`LICENSE`](LICENSE) (owner's choice, 14 Dec 2026). Almost every skill comes from others, also under MIT. Each upstream licence file sits, unchanged, beside the skills it covers:
+
+- **Matt Pocock**, [`mattpocock/skills`](https://github.com/mattpocock/skills): 40 skills (`code-review` renamed `mp-code-review`). Licence: [`skills/_licenses/matt-pocock/LICENSE`](skills/_licenses/matt-pocock/LICENSE).
+- **pstack** by Lauren Tan, ported to Claude Code by Michael Denyer, [`michael-denyer/pstack-claude`](https://github.com/michael-denyer/pstack-claude): 42 skills (`architect`, `how`, `why`, `unslop`, the `principle-*` skills and others), with Cursor's `deslop` and the thermos reviews. Licences and where each skill came from: [`skills/_licenses/pstack/`](skills/_licenses/pstack/); the thermos licence also sits in [`agents/`](agents/LICENSE-thermos).
+- **Spec Kit** by GitHub, [`github/spec-kit`](https://github.com/github/spec-kit): the 9 `speckit-*` skills. Licence: [`skills/_licenses/spec-kit/LICENSE`](skills/_licenses/spec-kit/LICENSE).
+- **HumanLayer** (Dex Horthy's `show-me`), [`humanlayer/skills`](https://github.com/humanlayer/skills): the visuals menu inside `pr`. Licence: [`skills/pr/LICENSE-humanlayer`](skills/pr/LICENSE-humanlayer); credit: [`skills/pr/CREDITS.md`](skills/pr/CREDITS.md).
