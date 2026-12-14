@@ -8,5 +8,6 @@
     "url": "https://github.com/priyanahubadhana"
   },
   "repository": "https://github.com/priyanahubadhana/my-workflow",
+  "license": "MIT",
   "keywords": ["workflow", "rule-book", "tdd", "review"]
 }
