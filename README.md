@@ -61,8 +61,8 @@ A plugin cannot carry permission rules (Anthropic's plugin docs), so the deny an
 
 ## Open before 1.0
 
-- The one rule book itself (Learning Notes handoff, Pending item 7), the small yeses (item 3) and the D11 design (item 2).
-- Writing the ported guards (items 1 to 5 of `docs/VIDEO-EDITOR-LEARNINGS.md`) into the one rule book.
+- The owner's yes to the one rule book: [`RULEBOOK.md`](RULEBOOK.md), written from `docs/RULEBOOK-INVENTORY.md` (102 rules; `node scripts/check-rulebook.mjs` checks that each inventory ID is a rule exactly once). It holds the ported guards (rules G01, G07 to G10).
+- The small yeses (Learning Notes handoff, Pending item 3) and the D11 design (item 2).
 - The owner's "Lock main" ruleset on this repository.
 
 ## Licence and credits
