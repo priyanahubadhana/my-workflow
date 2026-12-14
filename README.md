@@ -10,8 +10,8 @@ The one universal rule book and skill set, packaged as a Claude Code plugin that
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `skills/`          | 91 skills: Matt Pocock's, pstack's, Spec Kit's and our own. Each runs as `/my-workflow:<name>`.                                                                                                            |
 | `agents/`          | The two thermo-nuclear reviewers (used by `/my-workflow:thermos`).                                                                                                                                         |
-| `hooks/hooks.json` | The guards, wired to every session that loads the plugin, as Learning Notes wires them today.                                                                                                              |
-| `scripts/`         | The guard scripts: test guard, push guard, secret scan and their shared `lib.mjs`.                                                                                                                         |
+| `hooks/hooks.json` | The guards, wired to every session that loads the plugin, as Learning Notes wires them today, and the decision check (before a question or proposal to the owner).                                         |
+| `scripts/`         | The guard scripts: test guard, push guard, secret scan, the decision check and their shared `lib.mjs`. Tests: `node --test scripts/*.test.mjs`.                                                            |
 | `templates/`       | `project-settings.json`, the starting `.claude/settings.json` for a project: it installs this plugin and carries the deny and ask rules; `CLAUDE-lines.md`, the lines every project's `CLAUDE.md` carries. |
 | `.claude-plugin/`  | `plugin.json` (the plugin) and `marketplace.json` (our own catalog with this one plugin).                                                                                                                  |
 
