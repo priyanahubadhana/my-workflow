@@ -1,0 +1,12 @@
+{
+  "name": "my-workflow",
+  "displayName": "My Workflow",
+  "version": "0.1.0",
+  "description": "Draft of the one universal rule book: skills, helper agents and guard hooks for every project.",
+  "author": {
+    "name": "priyanahubadhana",
+    "url": "https://github.com/priyanahubadhana"
+  },
+  "repository": "https://github.com/priyanahubadhana/my-workflow",
+  "keywords": ["workflow", "rule-book", "tdd", "review"]
+}

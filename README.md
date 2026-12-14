@@ -1,5 +1,54 @@
 # my-workflow
 
-The one universal rule book and skill set, packaged as a Claude Code plugin that every project installs.
+The one universal rule book and skill set, packaged as a Claude Code plugin that every project installs: Learning Notes, the video editor, the Skill Lab and the Obsidian project.
 
-This first commit only starts the repository. The plugin's first draft arrives through a pull request.
+**Status: version 0.1.0, a draft.** It is the newest skill set from Learning Notes (branch `claude/handoff-split-s05-s12-fquvve`, commit `21ac4c2`, with the `verify-app` fix), packaged as a plugin. It is not built from the video editor's 10 Dec copy, which fell behind (video editor `docs/WORKFLOW-LESSONS-SORTED.md`, lesson A). The video editor's own improvements are listed in `docs/VIDEO-EDITOR-LEARNINGS.md` and wait for the owner's yes. The one rule book becomes version 1.0. Rule changes happen only in this repository.
+
+## What is inside
+
+| Folder             | What it holds                                                                                                                            |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `skills/`          | 91 skills: Matt Pocock's, pstack's, Spec Kit's and our own. Each runs as `/my-workflow:<name>`.                                          |
+| `agents/`          | The two thermo-nuclear reviewers (used by `/my-workflow:thermos`).                                                                       |
+| `hooks/hooks.json` | The guards, wired to every session that loads the plugin, as Learning Notes wires them today.                                            |
+| `scripts/`         | The guard scripts: test guard, push guard, secret scan and their shared `lib.mjs`.                                                       |
+| `templates/`       | `project-settings.json`, the starting `.claude/settings.json` for a project: it installs this plugin and carries the deny and ask rules. |
+| `.claude-plugin/`  | `plugin.json` (the plugin) and `marketplace.json` (our own catalog with this one plugin).                                                |
+
+The builder, phase-manager and reviewer agents are not in this draft. Learning Notes' copies are written for Learning Notes only, and the universal versions come from the D11 design of the merged build skill (Learning Notes handoff, Pending item 2). Until then each project keeps its own.
+
+## Install in a project
+
+1. Copy `templates/project-settings.json` to the project's `.claude/settings.json` (merge by hand if one exists) and commit it. Everyone who opens the project is then offered the plugin at project scope.
+2. Or install it by hand in Claude Code:
+
+   ```text
+   /plugin marketplace add priyanahubadhana/my-workflow
+   /plugin install my-workflow@my-workflow
+   ```
+
+3. For cloud sessions on claude.ai, add the plugin once to the account at claude.ai/customize/plugins.
+4. Switch auto-update on for the `my-workflow` catalog in `/plugin`, because it is off by default for catalogs that are not Anthropic's.
+5. Remove the project's old copies of these skills, agents and hooks from `.claude/`, so nothing runs twice.
+
+## What stays in each project
+
+A plugin cannot carry permission rules (Anthropic's plugin docs), so the deny and ask lists stay in each project's `.claude/settings.json`; the template above gives the starting list. Each project also keeps its own pieces:
+
+- its CLAUDE.md facts and rules;
+- its verification skill, made with `/my-workflow:create-verification-skill` and named `verify-app` (Learning Notes' `verify-app`; the video editor renames its `verify`);
+- its builder, phase-manager and reviewer agents, until the D11 design;
+- Learning Notes: the part cards, the table register and the `/next` command.
+
+## What changed from the Learning Notes copy
+
+- The hooks run from the plugin (`${CLAUDE_PLUGIN_ROOT}/scripts/`) instead of `.claude/hooks/`.
+- The template's allow and ask lists lost the two Learning Notes lines (Playwright and the `learning-notes` MCP server).
+- Prettier formatting with Learning Notes' own settings (`.prettierrc.json`); no wording changed.
+
+## Open before 1.0
+
+- The one rule book itself (Learning Notes handoff, Pending item 7), the small yeses (item 3) and the D11 design (item 2).
+- The owner's answers on `docs/VIDEO-EDITOR-LEARNINGS.md`.
+- Licence notices for the skills that come from Matt Pocock, pstack and Spec Kit, and a licence for this repository.
+- The owner's "Lock main" ruleset on this repository.

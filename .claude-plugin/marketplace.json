@@ -1,0 +1,15 @@
+{
+  "name": "my-workflow",
+  "description": "The owner's own catalog: one plugin, the universal rule book.",
+  "owner": {
+    "name": "priyanahubadhana",
+    "url": "https://github.com/priyanahubadhana"
+  },
+  "plugins": [
+    {
+      "name": "my-workflow",
+      "source": "./",
+      "description": "Draft of the one universal rule book: skills, helper agents and guard hooks."
+    }
+  ]
+}
