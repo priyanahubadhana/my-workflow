@@ -38,4 +38,4 @@ Matt (git-guardrails-claude-code: a hook on Bash), pstack (encode lessons in str
 
 **Lesson 6, workflow (owner's yes, 14 Dec):** the questionnaire page of pull request #2 was made before the decision check hook (pull request #4) and was shown without being checked again, so it asked five settled questions. Root cause: "later, on the owner's yes" was read as "not decided". Fix, in the existing check (no new rule): the decision check hook text and the "Already decided?" template line now say that such an answer is decided, only its timing open, and that a page made earlier is checked again before it is shown.
 
-**Next:** items 1 to 5 are ported into the plugin (scripts, `hooks/hooks.json`, the attack test in GitHub Actions; see `CHANGELOG.md`). Still to do: write them into the one rule book.
+**Next:** items 1 to 5 are ported into the plugin (scripts, `hooks/hooks.json`, the attack test in GitHub Actions; see `CHANGELOG.md`). Item 6 (the guard replay) is ported too. Still to do: write them into the one rule book.

@@ -56,6 +56,10 @@ function pieces(cmd) {
   return out.map((p) => p.trim()).filter(Boolean)
 }
 
+// A test file, a test helper or a test config (the test guard's and the replay's one list).
+export const testPathRe =
+  /(^|[\\/])e2e[\\/]|(^|[\\/])src[\\/]testing[\\/]|\.(spec|test)\.[cm]?[jt]sx?(\b|$)|(playwright|vitest)\.config\.[cm]?[jt]s/
+
 const SHELLS = /^(bash|sh|zsh|dash|ksh|cmd|powershell|pwsh)(\.exe)?$/i
 const PREFIX = /^(sudo|command|exec|nohup|time|env|nice|xargs)$/i
 

@@ -6,14 +6,14 @@ The one universal rule book and skill set, packaged as a Claude Code plugin that
 
 ## What is inside
 
-| Folder             | What it holds                                                                                                                                                                                                                                                                                                             |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `skills/`          | 91 skills: Matt Pocock's, pstack's, Spec Kit's and our own. Each runs as `/my-workflow:<name>`.                                                                                                                                                                                                                           |
-| `agents/`          | The two thermo-nuclear reviewers (used by `/my-workflow:thermos`).                                                                                                                                                                                                                                                        |
-| `hooks/hooks.json` | The guards, wired to every session that loads the plugin (the test guard on Edit, Write, MultiEdit and Bash; the push guard, secret scan and rule guard), and the decision check (before a question or proposal to the owner).                                                                                            |
-| `scripts/`         | The guard scripts: test guard, push guard, rule guard, secret scan, the decision check and their shared `lib.mjs`. Tests: `node --test scripts/*.test.mjs` and `node scripts/sandbox/attack-hooks.mjs` (every attack blocked, every honest command allowed); GitHub Actions runs both and prettier on every pull request. |
-| `templates/`       | `project-settings.json`, the starting `.claude/settings.json` for a project: it installs this plugin and carries the deny and ask rules; `CLAUDE-lines.md`, the lines every project's `CLAUDE.md` carries.                                                                                                                |
-| `.claude-plugin/`  | `plugin.json` (the plugin) and `marketplace.json` (our own catalog with this one plugin).                                                                                                                                                                                                                                 |
+| Folder             | What it holds                                                                                                                                                                                                                                                                                                                                                                                                         |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `skills/`          | 91 skills: Matt Pocock's, pstack's, Spec Kit's and our own. Each runs as `/my-workflow:<name>`.                                                                                                                                                                                                                                                                                                                       |
+| `agents/`          | The two thermo-nuclear reviewers (used by `/my-workflow:thermos`).                                                                                                                                                                                                                                                                                                                                                    |
+| `hooks/hooks.json` | The guards, wired to every session that loads the plugin (the test guard on Edit, Write, MultiEdit and Bash; the push guard, secret scan and rule guard), and the decision check (before a question or proposal to the owner).                                                                                                                                                                                        |
+| `scripts/`         | The guard scripts: test guard, push guard, rule guard, secret scan, the decision check, their shared `lib.mjs`, and `replay-guards.mjs` (replays the file guards over a whole pull request). Tests: `node --test scripts/*.test.mjs` and `node scripts/sandbox/attack-hooks.mjs` (every attack blocked, every honest command allowed); GitHub Actions runs them, the guard replay and prettier on every pull request. |
+| `templates/`       | `project-settings.json`, the starting `.claude/settings.json` for a project: it installs this plugin and carries the deny and ask rules; `CLAUDE-lines.md`, the lines every project's `CLAUDE.md` carries.                                                                                                                                                                                                            |
+| `.claude-plugin/`  | `plugin.json` (the plugin) and `marketplace.json` (our own catalog with this one plugin).                                                                                                                                                                                                                                                                                                                             |
 
 The builder, phase-manager and reviewer agents are not in this draft. Learning Notes' copies are written for Learning Notes only, and the universal versions come from the D11 design of the merged build skill (Learning Notes handoff, Pending item 2). Until then each project keeps its own.
 
@@ -31,6 +31,17 @@ The builder, phase-manager and reviewer agents are not in this draft. Learning N
 4. For cloud sessions on claude.ai, add the plugin once to the account at claude.ai/customize/plugins.
 5. Switch auto-update on for the `my-workflow` catalog in `/plugin`, because it is off by default for catalogs that are not Anthropic's.
 6. Remove the project's old copies of these skills, agents and hooks from `.claude/`, so nothing runs twice.
+7. Replay the guards on every pull request. Hooks are not live in every session (a cloud session, a helper outside Claude Code, a session that did not start at the repository root), so this catches what slipped past them before the merge. Add `.github/workflows/guard-replay.yml` to the project:
+
+   ```yaml
+   name: Guard replay
+   on: pull_request
+   jobs:
+     replay:
+       uses: priyanahubadhana/my-workflow/.github/workflows/replay-guards.yml@main
+   ```
+
+   Then make "replay / replay" a required check in the project's "Lock main" ruleset. It fails when the change deletes, empties or weakens a test, raises a time limit (also through a constant, in that file or another), changes an approved picture, a guard file, the deny list or the `test` script. The ways through are the live guards' own: a `test-guard-reason: <at least 5 words>` comment on the line, or, for the rule guard only, a `push-guard-skip: <approved reason, at least 5 words>` line in the head commit's message. To run it by hand: `node <my-workflow>/scripts/replay-guards.mjs origin/main HEAD` from the project's root.
 
 ## What stays in each project
 

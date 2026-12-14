@@ -1,5 +1,6 @@
 # The plugin's own checks on every pull request: the guard attack test (every attack blocked,
-# every honest command allowed), the node tests and prettier.
+# every honest command allowed), the guard replay over the pull request's whole change, the
+# node tests and prettier.
 name: Guards
 
 on:
@@ -15,12 +16,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 22
       - name: Attack test (every attack blocked, every honest command allowed)
         run: node scripts/sandbox/attack-hooks.mjs
+      - name: Guard replay (the pull request's whole change, through the guards)
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/replay-guards.mjs "$BASE" "$HEAD"
       - name: Node tests
         run: node --test scripts/*.test.mjs
       - name: Prettier
         run: npx --yes prettier@3.8.1 --check .
+
+  # The same replay as a project runs it, through the reusable workflow below.
+  project-replay:
+    if: github.event_name == 'pull_request'
+    uses: ./.github/workflows/replay-guards.yml
+    with:
+      plugin-ref: ${{ github.event.pull_request.head.sha }}

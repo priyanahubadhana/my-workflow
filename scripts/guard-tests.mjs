@@ -9,14 +9,14 @@
 // From the video editor (branch workflow-setup), owner's yes 14 Dec 2026, with two fixes:
 // `fit (` inside a test title is not a focused test (video editor lesson 16), and a time
 // limit raised through a named constant is still a raised time limit (video editor log line 107).
-import { existsSync, readFileSync } from 'node:fs'
-import { input, commands, git, projectRoot } from './lib.mjs'
+import { existsSync, readFileSync, statSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { dirname, join, resolve as resolvePath } from 'node:path'
+import { input, commands, git, projectRoot, testPathRe } from './lib.mjs'
 
 const d = input()
 const t = d.tool_input || {}
 
-const testPathRe =
-  /(^|[\\/])e2e[\\/]|(^|[\\/])src[\\/]testing[\\/]|\.(spec|test)\.[cm]?[jt]sx?(\b|$)|(playwright|vitest)\.config\.[cm]?[jt]s/
 const reasonRe = /test-guard-reason:\s*((?:[^\s*/]+\s+){4}[^\s*/]+)/
 const hasReason = (s) => reasonRe.test(s || '')
 const fail = (msg) => {
@@ -134,7 +134,6 @@ if (d.tool_name === 'Bash') {
 }
 
 const p = String(t.file_path || '').replace(/\\/g, '/')
-if (!testPathRe.test(p)) process.exit(0)
 
 let before = ''
 let after = ''
@@ -164,8 +163,97 @@ const consts = (s) =>
   new Map(
     [...s.matchAll(constRe)].map((m) => [m[1], Number(m[2].replace(/_/g, ''))]),
   )
-const beforeConsts = consts(`${disk}\n${before}`)
-const afterConsts = consts(`${disk}\n${after}`)
+// Constants imported from another file: `import { SLOW_MS } from './limits'`.
+const EXT = ['', '.ts', '.mts', '.cts', '.tsx', '.js', '.mjs', '.cjs', '.jsx']
+const importedConsts = (text) => {
+  const map = new Map()
+  const dir = dirname(resolvePath(String(t.file_path || '.')))
+  const importRe =
+    /import\s*(?:type\s+)?(?:[\w$]+\s*,\s*)?\{([^}]*)\}\s*from\s*['"](\.{1,2}\/[^'"]+)['"]/g
+  for (const m of text.matchAll(importRe)) {
+    const base = join(dir, m[2].replace(/\.[cm]?js$/, ''))
+    const file = [...EXT, '/index.ts', '/index.js']
+      .flatMap((e) => [base + e, join(dir, m[2]) + e])
+      .find((f) => existsSync(f) && statSync(f).isFile())
+    if (!file) continue
+    const there = consts(readFileSync(file, 'utf8'))
+    for (const part of m[1].split(',')) {
+      const [name, alias] = part
+        .trim()
+        .replace(/^type\s+/, '')
+        .split(/\s+as\s+/)
+      if (name && there.has(name))
+        map.set((alias || name).trim(), there.get(name))
+    }
+  }
+  return map
+}
+const withImports = (text) =>
+  new Map([...importedConsts(text), ...consts(text)])
+const timeName = (n) =>
+  /timeout|time_?limit|slow|retr/i.test(n) || /(_MS|[a-z0-9]Ms)$/.test(n)
+
+// A file that is not a test: only a raised time-limit constant that a test uses counts.
+// `export const SLOW_MS = 30_000` in a shared file is still a raised time limit.
+if (!testPathRe.test(p)) {
+  const b = consts(`${disk}\n${before}`)
+  const a = consts(`${disk}\n${after}`)
+  const raised = [...a].filter(
+    ([n, v]) => b.has(n) && v > b.get(n) && timeName(n),
+  )
+  if (!raised.length) process.exit(0)
+  const root = projectRoot(d)
+  const usedByTests = (n) => {
+    try {
+      return execFileSync('git', ['grep', '-l', '-w', '-e', n], {
+        cwd: root,
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+      })
+        .split('\n')
+        .some((f) => f && testPathRe.test(f))
+    } catch {
+      return false
+    }
+  }
+  const lines = after.split('\n')
+  const bad = raised.filter(
+    ([n]) =>
+      usedByTests(n) &&
+      lines.some(
+        (l, i) =>
+          new RegExp(`\\b${n.replace(/\$/g, '\\$')}\\s*=`).test(l) &&
+          !hasReason(l) &&
+          !hasReason(i > 0 ? lines[i - 1] : ''),
+      ),
+  )
+  if (bad.length)
+    fail(
+      `this edit to ${p} raises the time-limit constant ${bad.map(([n, v]) => `${n} (${b.get(n)} -> ${v})`).join(', ')}, which tests use.`,
+    )
+  process.exit(0)
+}
+
+const beforeConsts = withImports(`${disk}\n${before}`)
+// The whole file after the edit, so a changed import line is read too.
+const edits =
+  d.tool_name === 'MultiEdit'
+    ? t.edits || []
+    : d.tool_name === 'Edit'
+      ? [{ old_string: t.old_string, new_string: t.new_string }]
+      : []
+const afterFile =
+  d.tool_name === 'Write'
+    ? String(t.content || '')
+    : edits.reduce(
+        (txt, e) =>
+          txt.replace(String(e.old_string ?? ''), () =>
+            String(e.new_string ?? ''),
+          ),
+        disk,
+      )
+const afterConsts = withImports(`${afterFile}\n${after}`)
+
 const resolve = (s, map) =>
   s.replace(/(?<![\w$.])[A-Za-z_$][\w$]*(?![\w$])/g, (w) =>
     map.has(w) ? String(map.get(w)) : w,
@@ -175,8 +263,6 @@ const limitUse = (n) =>
   new RegExp(
     `(\\b(timeout|testTimeout|hookTimeout|actionTimeout|navigationTimeout|retry|retries)\\s*[:=(]\\s*|\\}\\s*,\\s*)${n.replace(/\$/g, '\\$')}(?![\\w$])`,
   )
-const timeName = (n) =>
-  /timeout|time_?limit|slow|retr/i.test(n) || /(_MS|[a-z0-9]Ms)$/.test(n)
 const raisedConsts = [...afterConsts].filter(
   ([n, v]) =>
     beforeConsts.has(n) &&

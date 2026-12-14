@@ -1,0 +1,44 @@
+# Reusable: replays the my-workflow guards over a project's pull request, so what slipped past
+# them during the work (hooks are not live in every session) is caught before the merge.
+# A project calls it from its own .github/workflows/ file:
+#
+#   name: Guard replay
+#   on: pull_request
+#   jobs:
+#     replay:
+#       uses: priyanahubadhana/my-workflow/.github/workflows/replay-guards.yml@main
+name: Guard replay
+
+on:
+  workflow_call:
+    inputs:
+      plugin-ref:
+        description: The my-workflow branch, tag or commit whose guards run.
+        type: string
+        default: main
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the project
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - name: Check out the my-workflow guards
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: priyanahubadhana/my-workflow
+          ref: ${{ inputs.plugin-ref }}
+          path: .my-workflow
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 22
+      - name: Guard replay (the pull request's whole change, through the guards)
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node .my-workflow/scripts/replay-guards.mjs "$BASE" "$HEAD"
