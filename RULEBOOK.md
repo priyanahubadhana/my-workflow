@@ -615,15 +615,14 @@ _In force: now. Source: AUD:173._
 
 ### [K01] Only the 8 flow skills are locked
 
-**Rule (STE):** (1) The 8 flow-starting skills keep their lock (`disable-model-invocation: true`): `to-spec`, `to-tickets`, `implement`, `implement-spec`, `triage`, `retro`, `grill-with-docs`, `chief-of-staff`. Only the owner starts them, by typing `/name`. At each point Claude recommends the next one in one line ("type /to-tickets now") and the owner types it. (2) A skill that a flow skill, the manager or a helper agent calls has no lock, so Claude can start it itself: `tdd`, `mp-code-review`, `grilling`, `domain-modeling`, `codebase-design`, `research`, `prototype`, `thermos`, `thermo-nuclear-review`, `thermo-nuclear-code-quality-review`, `verify-app`. (3) The plan (the spec and the tickets, made with the owner) names which helper runs at which step; the manager runs them as the plan says. In planning, Claude says in one line which helper it runs. (4) Always open Claude Code at the repo root, so that the custom helper agents exist. (5) Every plugin skill that is not one of the 8 flow skills and not one of the helpers is a work skill and follows the older rule: it runs only by name, or Claude suggests it in one line from the work-skills menu below and waits for a yes. The flag on the 8 flow skills is settled, and the helpers they call have none. How the other work skills are made name-only (`skillOverrides` or the flag) is a settings change that is not chosen yet (it was on the small-yeses list, HO:122 item 3). The owner's "continue" becomes "continue, plus the one command Claude names at each mode start".
+**Rule (STE):** (1) The 8 flow-starting skills keep their lock (`disable-model-invocation: true`): `to-spec`, `to-tickets`, `implement`, `implement-spec`, `triage`, `retro`, `grill-with-docs`, `chief-of-staff`. Only the owner starts them, by typing `/name`. At each point Claude recommends the next one in one line ("type /to-tickets now") and the owner types it. (2) A skill that a flow skill, the manager or a helper agent calls has no lock, so Claude can start it itself: `tdd`, `mp-code-review`, `grilling`, `domain-modeling`, `codebase-design`, `research`, `prototype`, `thermos`, `thermo-nuclear-review`, `thermo-nuclear-code-quality-review`, `verify-app`. (3) The plan (the spec and the tickets, made with the owner) names which helper runs at which step; the manager runs them as the plan says. In planning, Claude says in one line which helper it runs. (4) Always open Claude Code at the repo root, so that the custom helper agents exist. (5) Every other plugin skill follows the older rule (R3). An advice skill (its description says to apply it as guidance, for example the `principle-*` skills and best-practice or writing-style standards) loads by itself and is not on the menu; the advice skills are listed below the menu. A work skill (it does a job when it is called: review, write, rewrite, post, set up) runs only by name, or Claude suggests it in one line from the work-skills menu below and waits for a yes. The flag on the 8 flow skills is settled, and the helpers they call have none. How the other work skills are made name-only (`skillOverrides` or the flag) is a settings change that is not chosen yet (it was on the small-yeses list, HO:122 item 3). The owner's "continue" becomes "continue, plus the one command Claude names at each mode start".
 
 **In plain words:** You press the big buttons yourself (plan, build, look back). Once a big button is pressed, the manager may pick up any tool it needs, the ones the plan already listed. Example: you type `/implement` for the Tags colour filter; `/implement` calls `/tdd` to write the test first and the code review at the end, without getting stuck.
 
-**The work-skills menu** (73 skills: every plugin skill that is not one of the 8 flow skills in (1) and not one of the helpers in (2); each line is the first sentence of the skill's own description):
+**The work-skills menu** (46 skills: every plugin skill that does a job when it is called and is not one of the 8 flow skills in (1) or one of the helpers in (2); each line is the first sentence of the skill's own description):
 
 - `/architect`: Sketch types, signatures, and module structure before code, then stay in the loop while implementation fills in.
 - `/ask-matt`: Ask which skill or flow fits your situation.
-- `/benchmark-checklist`: Vet a perf measurement (limiter, tuning, limits, errors, repeatability, relevance, and whether the work happened) before you report or act on it.
 - `/blast-radius`: Find what a change could break somewhere else before it ships, beyond the diff, and prove the one fact it's safe because of by running real code instead of writing it up.
 - `/bro`: Restate the last message in plain human language, with no jargon.
 - `/claude-handoff`: Hand the current conversation off to a fresh background agent that picks up the work immediately.
@@ -641,30 +640,7 @@ _In force: now. Source: AUD:173._
 - `/loop-me`: Grill me about specs for the workflows I want to build, within this workspace.
 - `/maintain-verification-skill`: Periodic pass that keeps a project's verification skill and feature map honest: parallel source readers per feature, one live session driving every feature, at most one PR of proven corrections.
 - `/migrate-to-shoehorn`: Migrate test files from `as` type assertions to @total-typescript/shoehorn.
-- `/perfect-docs`: The target state for a library's documentation site: quick starts, Learn, Guides and Reference, one home per fact, concepts taught in learning-graph order, every code example checked against the source, every export covered, rigorous cross-links, redirects for every moved URL.
 - `/pr`: Use when writing a PR body.
-- `/principle-attack-the-premise`: Apply when two or more fixes that share one premise have failed the same gate.
-- `/principle-boundary-discipline`: Apply when wiring validation, error handling, or framework adapters.
-- `/principle-build-the-lever`: Apply to any non-trivial work, not just bulk work: edits, migrations, analyses, checks.
-- `/principle-encode-lessons-in-structure`: Apply when you catch yourself writing the same instruction a second time, or notice a recurring correction.
-- `/principle-exhaust-the-design-space`: Apply when facing a novel UI interaction or architectural decision with no precedent in the codebase.
-- `/principle-experience-first`: Apply when product, UX, or feature-scope tradeoffs come up.
-- `/principle-explain-the-number`: Apply before you measure, and before you trust, report, or act on a number you measured: a speedup, a regression, a throughput, a latency, or an eval result.
-- `/principle-fix-root-causes`: Apply when debugging.
-- `/principle-foundational-thinking`: Apply before writing logic: choosing core types and data structures, sequencing scaffold-vs-feature work, asking what concurrent actors share.
-- `/principle-guard-the-context-window`: Apply when context is filling up: large outputs, long files, repeated reads, fan-out planning.
-- `/principle-laziness-protocol`: Apply when refactoring, evaluating diff size, or tempted to add abstractions, layers, or signal threading.
-- `/principle-make-operations-idempotent`: Apply when designing commands, lifecycle steps, or processing loops that run amid crashes, restarts, and retries.
-- `/principle-minimize-reader-load`: Apply when reviewing or shaping code that's hard to trace.
-- `/principle-model-the-domain`: Apply when writing stateful logic, or when code branches a lot or repeats a shape assumption across files.
-- `/principle-never-block-on-the-human`: Apply when tempted to ask 'should I do X?' on reversible work.
-- `/principle-prove-it-works`: Apply after completing a task, before declaring done.
-- `/principle-redesign-from-first-principles`: Apply when integrating a new requirement into an existing design.
-- `/principle-separate-before-serializing-shared-state`: Apply when concurrent actors might write to the same file, branch, key, or state object.
-- `/principle-sequence-verifiable-units`: Apply to multi-step work (sweeps, migrations, runs of similar edits) and to how you stack commits and PRs.
-- `/principle-subtract-before-you-add`: Apply when sequencing an addition, refactor, or rewrite.
-- `/principle-test-behavior-not-implementation`: Apply when you write, change, or keep a test.
-- `/principle-type-system-discipline`: Apply when designing types, reviewing a function signature, or writing code in any statically-typed language.
 - `/reframe`: Teach the expert words for what the operator is building, borrow words from neighboring fields that solved the same problem, then rewrite their description with them.
 - `/scaffold-exercises`: Create exercise directory structures with sections, problems, solutions, and explainers that pass linting.
 - `/setup-matt-pocock-skills`: Configure this repo for the engineering skills: set up its issue tracker, triage label vocabulary, and domain doc layout.
@@ -682,18 +658,17 @@ _In force: now. Source: AUD:173._
 - `/speckit-specify`: Create or update the feature specification from a natural language feature description.
 - `/speckit-tasks`: Generate an actionable, dependency-ordered tasks.md for the feature based on available design artifacts.
 - `/teach`: Teach the user a new skill or concept, within this workspace.
-- `/technical-writing`: Layered technical-writing standard: Diátaxis structure, Google developer style sentences, STE instruction rules, Global English syntax.
 - `/to-questionnaire`: Turn a decision you can't fully answer into a questionnaire for someone else to fill in.
-- `/typescript-best-practices`: TypeScript best practices.
 - `/unslop`: Cut AI tells from any writing.
 - `/wait-what`: Stop. That last message did not land: re-pitch it.
 - `/wayfinder`: Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear.
 - `/why`: Use for 'why does X work this way', 'why we picked Y', design rationale, regressions, postmortems, or data-backed thresholds.
 - `/wizard`: Generate an interactive bash wizard that walks a human through steps only they can perform.
 - `/writing-beats`: Writing, exploit; assemble raw material into a journey of beats, grounding each term before a beat leans on it.
-- `/writing-for-agents`: Writing documents for agents.
 - `/writing-fragments`: Writing, explore: mine raw fragments, no structure yet.
 - `/writing-shape`: Writing, exploit: shape raw material into an article, paragraph by paragraph.
+
+**Advice skills** (27, not on the menu; they load by themselves when their description fits the work, R3): `benchmark-checklist`, `perfect-docs`, `principle-attack-the-premise`, `principle-boundary-discipline`, `principle-build-the-lever`, `principle-encode-lessons-in-structure`, `principle-exhaust-the-design-space`, `principle-experience-first`, `principle-explain-the-number`, `principle-fix-root-causes`, `principle-foundational-thinking`, `principle-guard-the-context-window`, `principle-laziness-protocol`, `principle-make-operations-idempotent`, `principle-minimize-reader-load`, `principle-model-the-domain`, `principle-never-block-on-the-human`, `principle-prove-it-works`, `principle-redesign-from-first-principles`, `principle-separate-before-serializing-shared-state`, `principle-sequence-verifiable-units`, `principle-subtract-before-you-add`, `principle-test-behavior-not-implementation`, `principle-type-system-discipline`, `technical-writing`, `typescript-best-practices`, `writing-for-agents`.
 
 _In force: from the merge of this rule book (the mechanism for the other work skills is not chosen yet). Source: AUD:126 (R3); AUD:182 (5); AUD:151 (2c); AUD:181 (NT finding 2); HO:122 item 3; VEL 9._
 
