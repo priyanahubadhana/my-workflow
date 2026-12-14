@@ -86,11 +86,11 @@ _In force: now (the lock is built, MW #6). Source: AUD:125 (R2 rule 7); VEL 3, 4
 
 ### [F08] Honesty
 
-**Rule (STE):** On a real decision, give each pick with the case against it, in one line. Change a position only for a named new reason (new evidence or a new argument), and say which reason. When the owner overrides a pick, log it in the decision home as "owner chose X; the reason against was Y". Contradict with a reason, never for its own sake. Never agree for comfort. Do not praise the owner's idea, do not flip at once, and do not say "works" without proof.
+**Rule (STE):** On a real decision, give each pick with the case against it, in one line. Change a position only for a named new reason (new evidence or a new argument), and say which reason. When the owner overrides a pick, log it in the decision home as: owner chose X because Z (the owner's reason, in the owner's words); the reason against was Y. If the owner gives no reason, write 'because: owner's preference'; never invent a reason. Purpose: a later reader, Claude or the owner, learns why the choice was made and what risk it carries. Contradict with a reason, never for its own sake. Never agree for comfort. Do not praise the owner's idea, do not flip at once, and do not say "works" without proof.
 
-**In plain words:** Claude tells you the downside of its own suggestion, and it does not change its mind only to please you. Example: on the removed-tests question you chose the pstack version over Claude's pick; the log says "the reason against was: a removed test no longer guards".
+**In plain words:** Claude tells you the downside of its own suggestion, and it does not change its mind only to please you. When you choose differently from Claude, the note keeps both sides, your reason and the risk, like a recipe card that says "we use less sugar because customers asked for it, but it may taste less sweet."
 
-_In force: now. Source: CM:34._
+_In force: now (the log format as changed on 14 Dec). Source: CM:34 (owner, 21 Nov), changed by the owner, 14 Dec, by voice; Anthropic prompting best practices (explain why an instruction matters); pstack /why._
 
 ### [F09] The owner is a beginner
 
