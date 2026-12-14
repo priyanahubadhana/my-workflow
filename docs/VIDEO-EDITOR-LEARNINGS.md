@@ -24,3 +24,18 @@ Each item was checked first against the approved answers (Learning Notes `docs/q
 10. "One question at a time in chat" (grilling). Point 10 replaced it with questionnaire pages.
 11. The pre-push hook that tests only the newest commit in a temporary worktree. In Learning Notes, Point 6's Stop hook and GitHub Actions do this job; the video editor keeps its hook as its own piece.
 12. `docs/DECISIONS.md` in place of `docs/adr/`, the to-spec "Builds on" line, and the `inbox/` rule: project choices of one project each.
+
+## Owner's answer (14 Dec 2026, by voice)
+
+**Yes to items 1 to 5, with Claude's picks** (owner: "I like them, add them"). The audit done before asking found every one already settled by an approved answer; only the owner's yes to carry video editor learning into the rule book was missing:
+
+- Items 1 and 2: R2 rule 1 (never weaken a test; the Bash matcher was decided, only its timing was left to the small-yeses round) and the 14 Dec root fix for lessons C and D (lock at the place that cannot be tricked; text guards stay as an extra layer).
+- Item 3: D22 (A + C, the extra blocks in our own guard) and R2 rule 7. The hard-coded `C:/Users/pc/...` path is a bug and is fixed on the way.
+- Item 4: D22, R2 rules 3, 6 and 7 (all "later, on the owner's yes": decided, timing open) and the 14 Dec lesson C and D root fix. Without the `inbox/` rule (a video editor piece).
+- Item 5: the automatic-checks rule (13 Dec, reworded 14 Dec) and the plugin decision (the plugin repo has its own checks).
+
+Matt (git-guardrails-claude-code: a hook on Bash), pstack (encode lessons in structure) and Anthropic ("make it a hook, a deny rule, or a managed setting") all agree with these answers.
+
+**Lesson 6, workflow (owner's yes, 14 Dec):** the questionnaire page of pull request #2 was made before the decision check hook (pull request #4) and was shown without being checked again, so it asked five settled questions. Root cause: "later, on the owner's yes" was read as "not decided". Fix, in the existing check (no new rule): the decision check hook text and the "Already decided?" template line now say that such an answer is decided, only its timing open, and that a page made earlier is checked again before it is shown.
+
+**Next:** port items 1 to 5 into the plugin (scripts, `hooks/hooks.json`, a GitHub Actions run of the attack test), then write them into the one rule book.
