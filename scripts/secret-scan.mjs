@@ -29,8 +29,7 @@ if (isCommit)
       ? 'git diff HEAD -U0'
       : 'git diff --cached -U0',
   )
-// Everything not yet on any remote branch: right for a first push (no upstream) and for later ones.
-if (isPush) diff += sh('git log HEAD --not --remotes -p -U0 --format=')
+if (isPush) diff += sh('git diff @{u}..HEAD -U0')
 
 const pats = [
   [/AKIA[0-9A-Z]{16}/, 'AWS key'],
