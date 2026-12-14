@@ -6,30 +6,31 @@ The one universal rule book and skill set, packaged as a Claude Code plugin that
 
 ## What is inside
 
-| Folder             | What it holds                                                                                                                            |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `skills/`          | 91 skills: Matt Pocock's, pstack's, Spec Kit's and our own. Each runs as `/my-workflow:<name>`.                                          |
-| `agents/`          | The two thermo-nuclear reviewers (used by `/my-workflow:thermos`).                                                                       |
-| `hooks/hooks.json` | The guards, wired to every session that loads the plugin, as Learning Notes wires them today.                                            |
-| `scripts/`         | The guard scripts: test guard, push guard, secret scan and their shared `lib.mjs`.                                                       |
-| `templates/`       | `project-settings.json`, the starting `.claude/settings.json` for a project: it installs this plugin and carries the deny and ask rules. |
-| `.claude-plugin/`  | `plugin.json` (the plugin) and `marketplace.json` (our own catalog with this one plugin).                                                |
+| Folder             | What it holds                                                                                                                                                                                              |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `skills/`          | 91 skills: Matt Pocock's, pstack's, Spec Kit's and our own. Each runs as `/my-workflow:<name>`.                                                                                                            |
+| `agents/`          | The two thermo-nuclear reviewers (used by `/my-workflow:thermos`).                                                                                                                                         |
+| `hooks/hooks.json` | The guards, wired to every session that loads the plugin, as Learning Notes wires them today.                                                                                                              |
+| `scripts/`         | The guard scripts: test guard, push guard, secret scan and their shared `lib.mjs`.                                                                                                                         |
+| `templates/`       | `project-settings.json`, the starting `.claude/settings.json` for a project: it installs this plugin and carries the deny and ask rules; `CLAUDE-lines.md`, the lines every project's `CLAUDE.md` carries. |
+| `.claude-plugin/`  | `plugin.json` (the plugin) and `marketplace.json` (our own catalog with this one plugin).                                                                                                                  |
 
 The builder, phase-manager and reviewer agents are not in this draft. Learning Notes' copies are written for Learning Notes only, and the universal versions come from the D11 design of the merged build skill (Learning Notes handoff, Pending item 2). Until then each project keeps its own.
 
 ## Install in a project
 
 1. Copy `templates/project-settings.json` to the project's `.claude/settings.json` (merge by hand if one exists) and commit it. Everyone who opens the project is then offered the plugin at project scope.
-2. Or install it by hand in Claude Code:
+2. Copy the lines in `templates/CLAUDE-lines.md` into the project's `CLAUDE.md` and name its decision home.
+3. Or install it by hand in Claude Code:
 
    ```text
    /plugin marketplace add priyanahubadhana/my-workflow
    /plugin install my-workflow@my-workflow
    ```
 
-3. For cloud sessions on claude.ai, add the plugin once to the account at claude.ai/customize/plugins.
-4. Switch auto-update on for the `my-workflow` catalog in `/plugin`, because it is off by default for catalogs that are not Anthropic's.
-5. Remove the project's old copies of these skills, agents and hooks from `.claude/`, so nothing runs twice.
+4. For cloud sessions on claude.ai, add the plugin once to the account at claude.ai/customize/plugins.
+5. Switch auto-update on for the `my-workflow` catalog in `/plugin`, because it is off by default for catalogs that are not Anthropic's.
+6. Remove the project's old copies of these skills, agents and hooks from `.claude/`, so nothing runs twice.
 
 ## What stays in each project
 
