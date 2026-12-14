@@ -1,0 +1,1939 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Video editor guards: five questions</title>
+    <meta
+      name="claude:search"
+      content="A five-question worksheet: should the five guard improvements the video editor made come back into the one rule book (my-workflow)? Each question has the goal retold, the exact question, a first-grader story with an app example, one picture, our way, Matt's way, pstack's way, Anthropic's way and Claude's pick, and a voice answer box. A Copy button gathers the answers."
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#f7f3ea, #14161c);
+        --card: light-dark(#fffdf8, #1d2028);
+        --ink: light-dark(#1f1d1a, #ece8df);
+        --soft: light-dark(#5d584f, #b5b0a6);
+        --line: light-dark(#d9d2c3, #353944);
+        --acc: light-dark(#2f6fe4, #7fa8ff);
+        --accs: light-dark(#e3ecfc, #22304d);
+        --ok: light-dark(#2f7d4f, #7fd1a0);
+        --bad: light-dark(#b8322a, #ff8a80);
+        --good: light-dark(#2f7d4f, #7fd1a0);
+      }
+      :root[data-theme='light'] {
+        color-scheme: light;
+      }
+      :root[data-theme='dark'] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          17px/1.6 'Atkinson Hyperlegible',
+          system-ui,
+          sans-serif;
+        overflow-x: clip;
+      }
+      main {
+        max-width: 920px;
+        margin: 0 auto;
+        padding: 28px 16px 90px;
+      }
+      h1 {
+        font-size: clamp(30px, 5vw, 44px);
+        line-height: 1.08;
+        margin: 0 0 10px;
+      }
+      h2 {
+        font-size: clamp(24px, 4vw, 30px);
+        line-height: 1.2;
+        margin: 4px 0 14px;
+      }
+      h3 {
+        font-size: 16px;
+        margin: 22px 0 8px;
+        color: var(--acc);
+        font-weight: 700;
+      }
+      p {
+        margin: 0 0 10px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+
+      .lead {
+        color: var(--soft);
+        max-width: 64ch;
+      }
+      .steps {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 16px 0 26px;
+      }
+      .steps span {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 6px 12px;
+        font-size: 15px;
+      }
+
+      .q {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 22px;
+        margin: 0 0 26px;
+      }
+      .num {
+        display: inline-block;
+        background: var(--acc);
+        color: #fff;
+        border-radius: 999px;
+        padding: 2px 12px;
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .own {
+        border-left: 4px solid var(--acc);
+        padding: 4px 0 4px 14px;
+      }
+      .ste {
+        font-size: 15px;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px 14px;
+      }
+      .kid {
+        background: var(--accs);
+        border-radius: 14px;
+        padding: 14px 16px;
+        font-size: 18px;
+      }
+      .pic {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 12px;
+        background: var(--bg);
+        overflow-x: auto;
+      }
+      .pic svg {
+        width: 100%;
+        min-width: 640px;
+        height: auto;
+        display: block;
+      }
+      .opts {
+        display: grid;
+        gap: 12px;
+      }
+      .opt {
+        display: block;
+        border: 2px solid var(--line);
+        border-radius: 14px;
+        padding: 14px 16px;
+        cursor: pointer;
+        background: var(--card);
+      }
+      .opt:has(input:checked) {
+        border-color: var(--acc);
+        background: var(--accs);
+      }
+      .opt input {
+        margin-right: 8px;
+        width: 20px;
+        height: 20px;
+        vertical-align: -4px;
+        accent-color: var(--acc);
+      }
+      .who {
+        display: inline-block;
+        font-size: 13px;
+        font-weight: 700;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 1px 9px;
+        margin-left: 6px;
+        color: var(--soft);
+      }
+      .pick {
+        background: var(--ok);
+        color: #fff;
+        border-color: var(--ok);
+      }
+      .opt b {
+        font-size: 18px;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 7em 1fr;
+        gap: 4px 10px;
+        margin-top: 8px;
+        font-size: 15px;
+      }
+      .row dt {
+        color: var(--soft);
+        font-weight: 700;
+      }
+      .row dd {
+        margin: 0;
+      }
+      textarea {
+        width: 100%;
+        min-height: 120px;
+        font:
+          16px/1.5 'Atkinson Hyperlegible',
+          sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        border: 1.5px solid var(--line);
+        border-radius: 12px;
+        padding: 12px;
+      }
+      textarea:focus,
+      .opt:focus-within,
+      button:focus {
+        outline: 3px solid var(--acc);
+        outline-offset: 2px;
+      }
+      @media (max-width: 560px) {
+        .row {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .bar {
+        position: sticky;
+        bottom: 0;
+        background: var(--bg);
+        padding: 12px 0;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+        border-top: 1px solid var(--line);
+      }
+      button {
+        font:
+          700 17px 'Atkinson Hyperlegible',
+          sans-serif;
+        min-height: 44px;
+        padding: 0 22px;
+        border-radius: 999px;
+        border: 0;
+        background: var(--acc);
+        color: #fff;
+        cursor: pointer;
+      }
+      #msg {
+        color: var(--soft);
+        font-size: 15px;
+      }
+      pre {
+        white-space: pre-wrap;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px;
+        font-size: 14px;
+      }
+
+      .note {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 14px 18px;
+        margin: 0 0 22px;
+      }
+      .note li {
+        margin: 4px 0;
+      }
+      code {
+        font-size: 0.92em;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Video editor guards: five questions</h1>
+      <p class="lead">
+        The video editor made five guards stronger. By your rule, nothing comes
+        back into the rule book without your yes, so nothing is copied yet. My
+        pick is ticked on each. Change it if you like, talk in the box (Wispr
+        Flow works there), then press Copy answers and paste into the chat.
+      </p>
+      <div class="steps">
+        <span>1 · what you want</span><span>2 · the exact question</span
+        ><span>3 · the simple story</span><span>4 · the picture</span
+        ><span>5 · pick</span><span>6 · talk</span>
+      </div>
+      <div class="note">
+        <b>Checked first (14 Dec), so you are not asked twice:</b>
+        <ul>
+          <li>
+            Your approved answers: R2 rule 1 (tests are never weakened), Point 6
+            and lesson 2 (CI runs the guards too), D22 (four extra push-guard
+            blocks), rules 6 and 7 (approved pictures and guard files locked),
+            D18, and Point 10 (this page).
+          </li>
+          <li>
+            Already settled, so not asked here: replay the guards at merge, flag
+            a changed test body, and the "take the recommended answer when the
+            owner is away" line (<code>docs/VIDEO-EDITOR-LEARNINGS.md</code>
+            items 6 to 8). Not carried: items 9 to 12.
+          </li>
+          <li>
+            Sources read: pstack (<code>michael-denyer/pstack-claude</code>,
+            babysit, poteto-mode, encode-lessons-in-structure, its CI tests),
+            Matt Pocock (<code>git-guardrails-claude-code</code>,
+            <code>tdd</code>), Anthropic (code.claude.com best-practices
+            "Enforce the rules that can't have exceptions", and permissions).
+          </li>
+          <li>
+            Two facts I found today: the plugin on my-workflow main still has
+            the hard-coded <code>C:/Users/pc/...</code> path (<code
+              >scripts/push-guard-noverify.mjs</code
+            >
+            line 9), and its test guard is wired only to Edit and Write, so a
+            test deleted through Bash is not checked at all
+            (<code>hooks/hooks.json</code>).
+          </li>
+        </ul>
+      </div>
+      <section class="q" id="q1">
+        <span class="num">Question 1 of 5</span>
+        <h2>The test guard: take the video editor's stronger one?</h2>
+        <h3>1 · What you want, in my own words</h3>
+        <p class="own">
+          You want a red test to stay red until the real bug is fixed. No helper
+          may quietly make a test easier so it turns green.
+        </p>
+        <h3>2 · The exact question (STE)</h3>
+        <p class="ste">
+          Decide whether the rule book takes the video editor's test guard
+          (<code>guard-tests.mjs</code>, 263 lines) in place of the current one
+          (130 lines). The new guard also blocks vitest <code>retry</code>,
+          <code>testTimeout</code> and <code>hookTimeout</code>. It reads a Bash
+          command word by word, so it also catches <code>mv</code>,
+          <code>cp</code> over a test, <code>tee</code>, <code>sed -i</code> and
+          <code>dd</code>. My pick adds three fixes: <code>fit (</code> inside a
+          test title is not a focused test (lesson 16); a time limit raised
+          through a named constant still counts as raised (log line 107); and
+          the plugin also connects the guard to Bash, because today it only
+          watches Edit and Write.
+        </p>
+        <h3>3 · The simple story</h3>
+        <p class="kid">
+          A test is a check that says "the tag chip must turn grey". Today it
+          fails: the chip stays blue. A lazy helper could fix the bug, or it
+          could cheat: tell the test to try 3 times, give it more time, or move
+          the test file away so it never runs. The guard is a grown-up who
+          watches and says "no cheating". Our grown-up sees some tricks. The
+          video editor's grown-up sees more of them.<br /><br /><b
+            >A real one from our files:</b
+          >
+          the plugin's guard can stop a test file being deleted through Bash,
+          but nobody connected it to Bash. Today
+          <code>rm tags.spec.ts</code> goes through unchecked.
+        </p>
+        <h3>4 · The picture</h3>
+        <div class="pic">
+          <svg
+            viewBox="0 0 900 170"
+            role="img"
+            aria-label="A failing test, four cheats, and which guard stops each cheat."
+          >
+            <defs>
+              <marker
+                id="ar"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="8"
+                markerHeight="8"
+                orient="auto"
+              >
+                <path d="M0 0L10 5L0 10z" fill="currentColor" />
+              </marker>
+            </defs>
+            <g
+              font-family="Atkinson Hyperlegible,sans-serif"
+              fill="currentColor"
+            >
+              <text x="20" y="34" font-size="19" font-weight="700">
+                The tag chip test fails. Four ways to cheat:
+              </text>
+              <rect
+                x="20"
+                y="50"
+                width="189.5"
+                height="102"
+                rx="12"
+                fill="none"
+                stroke="#2f7d4f"
+                stroke-width="3"
+              />
+              <text
+                x="34"
+                y="80"
+                font-size="17"
+                font-weight="700"
+                fill="currentColor"
+              >
+                add .skip
+              </text>
+              <text x="34" y="104" font-size="15" fill="#2f7d4f">
+                our guard: stops
+              </text>
+              <text x="34" y="128" font-size="15" fill="#2f7d4f">
+                new guard: stops
+              </text>
+              <rect
+                x="243.5"
+                y="50"
+                width="189.5"
+                height="102"
+                rx="12"
+                fill="none"
+                stroke="#b8322a"
+                stroke-width="3"
+              />
+              <text
+                x="257.5"
+                y="80"
+                font-size="17"
+                font-weight="700"
+                fill="currentColor"
+              >
+                retry: 3
+              </text>
+              <text x="257.5" y="104" font-size="15" fill="#b8322a">
+                our guard: misses
+              </text>
+              <text x="257.5" y="128" font-size="15" fill="#b8322a">
+                new guard: stops
+              </text>
+              <rect
+                x="467"
+                y="50"
+                width="189.5"
+                height="102"
+                rx="12"
+                fill="none"
+                stroke="#b8322a"
+                stroke-width="3"
+              />
+              <text
+                x="481"
+                y="80"
+                font-size="17"
+                font-weight="700"
+                fill="currentColor"
+              >
+                mv the test away
+              </text>
+              <text x="481" y="104" font-size="15" fill="#b8322a">
+                our guard: misses
+              </text>
+              <text x="481" y="128" font-size="15" fill="#b8322a">
+                new guard: stops
+              </text>
+              <rect
+                x="690.5"
+                y="50"
+                width="189.5"
+                height="102"
+                rx="12"
+                fill="none"
+                stroke="#b8322a"
+                stroke-width="3"
+              />
+              <text
+                x="704.5"
+                y="80"
+                font-size="17"
+                font-weight="700"
+                fill="currentColor"
+              >
+                rm through Bash
+              </text>
+              <text x="704.5" y="104" font-size="15" fill="#b8322a">
+                plugin: not wired
+              </text>
+              <text x="704.5" y="128" font-size="15" fill="#b8322a">
+                pick: wire it
+              </text>
+            </g>
+          </svg>
+        </div>
+        <h3>5 · Your choice (my pick is ticked)</h3>
+        <div class="opts">
+          <label class="opt"
+            ><input type="radio" name="q1" value="A · Our way now" /><b
+              >A · Keep our 130-line guard</b
+            ><span class="who">Our way</span>
+            <dl class="row">
+              <dt>What it is</dt>
+              <dd>
+                Keep the Learning Notes guard as it is in the plugin. It reads
+                the command as one long text and is wired to Edit and Write
+                only.
+              </dd>
+              <dt>Example</dt>
+              <dd>
+                <code>.skip</code> is stopped; <code>retry: 3</code> and
+                <code>mv tags.spec.ts /tmp</code> pass.
+              </dd>
+              <dt>Worry</dt>
+              <dd>
+                A helper under pressure can still find the gaps, which breaks R2
+                rule 1.
+              </dd>
+            </dl></label
+          ><label class="opt"
+            ><input type="radio" name="q1" value="B · Matt's way" /><b
+              >B · No guard, trust the red-green loop</b
+            ><span class="who">Matt</span>
+            <dl class="row">
+              <dt>What it is</dt>
+              <dd>
+                Matt has no test guard. His <code>tdd</code> skill relies on the
+                loop: write a failing test, make it pass, and never skip the red
+                step.
+              </dd>
+              <dt>Example</dt>
+              <dd>
+                Nothing blocks <code>.skip</code>; the skill only tells the
+                helper not to do it.
+              </dd>
+              <dt>Worry</dt>
+              <dd>
+                A written instruction can be ignored. You set R2 rule 1 exactly
+                because this happened.
+              </dd>
+            </dl></label
+          ><label class="opt"
+            ><input type="radio" name="q1" value="C · pstack's way" /><b
+              >C · Encode the lesson in structure</b
+            ><span class="who">pstack</span>
+            <dl class="row">
+              <dt>What it is</dt>
+              <dd>
+                pstack's principle: when the same correction keeps coming back,
+                turn it into a check or a script, not more words. pstack has no
+                ready test guard of its own.
+              </dd>
+              <dt>Example</dt>
+              <dd>
+                Each cheat that once happened becomes a blocked pattern in the
+                guard.
+              </dd>
+              <dt>Worry</dt>
+              <dd>
+                This is the reason to have a guard. It does not say which guard
+                to use.
+              </dd>
+            </dl></label
+          ><label class="opt"
+            ><input type="radio" name="q1" value="D · Anthropic's way" /><b
+              >D · A rule with no exceptions goes in a hook</b
+            ><span class="who">Anthropic</span>
+            <dl class="row">
+              <dt>What it is</dt>
+              <dd>
+                Anthropic's best-practices page: "If something has to happen
+                every time, make it a hook, a deny rule, or a managed setting."
+                It also says to delete hooks that only hold preferences.
+              </dd>
+              <dt>Example</dt>
+              <dd>
+                "Never weaken a test" has no exceptions, so it belongs in a
+                hook, and the hook must see every way in, including Bash.
+              </dd>
+              <dt>Worry</dt>
+              <dd>Anthropic gives the place, not the patterns.</dd>
+            </dl></label
+          ><label class="opt"
+            ><input
+              type="radio"
+              name="q1"
+              value="E · Claude's pick"
+              checked
+            /><b>E · Take the video editor's guard, plus three fixes</b
+            ><span class="who pick">Claude's pick</span>
+            <dl class="row">
+              <dt>What it is</dt>
+              <dd>
+                Use the 263-line guard as the base. Add the
+                <code>fit (</code> title fix and the named-constant fix, and
+                wire it to Bash in <code>hooks/hooks.json</code>. This is the
+                root-cause fix: it closes the holes instead of adding a new
+                rule.
+              </dd>
+              <dt>Example</dt>
+              <dd>
+                <code>retry: 3</code>, <code>mv</code> and <code>rm</code> on
+                <code>tags.spec.ts</code> are all stopped.
+              </dd>
+              <dt>Worry</dt>
+              <dd>
+                It is twice as long, so a mistake in it can block honest edits.
+                Question 5's attack test is what catches that.
+              </dd>
+            </dl></label
+          >
+        </div>
+        <h3>6 · Say it in your words</h3>
+        <textarea
+          id="t1"
+          placeholder="Talk here with Wispr Flow, or leave empty"
+        ></textarea>
+      </section>
+      <section class="q" id="q2">
+        <span class="num">Question 2 of 5</span>
+        <h2>The shared helper: one careful reader for all guards?</h2>
+        <h3>1 · What you want, in my own words</h3>
+        <p class="own">
+          You want every guard to understand a command the same, correct way, so
+          that one clever spelling can't slip past all of them.
+        </p>
+        <h3>2 · The exact question (STE)</h3>
+        <p class="ste">
+          Decide whether the rule book takes the video editor's shared helper
+          (<code>lib.mjs</code>, 133 lines) in place of today's 9-line one. It
+          splits a command line safely (quotes, <code>;</code>,
+          <code>&amp;&amp;</code>, pipes, <code>bash -c</code>,
+          <code>eval</code>), finds the git subcommand behind git's own options
+          (for example <code>git -C repo push</code>), and turns Windows and
+          POSIX paths into one form. Questions 1, 3 and 4 need it.
+        </p>
+        <h3>3 · The simple story</h3>
+        <p class="kid">
+          Each guard has to read what the helper typed. Today each guard reads
+          in its own way, like three children each reading one sentence and
+          guessing. The helper can write <code>git -C notes push</code>, which
+          still means "push", but a guard looking only for
+          <code>git push</code> doesn't spot it. The shared helper is one good
+          reader that the other guards ask: "what does this command really
+          do?"<br /><br /><b>Our own example:</b>
+          <code>C:\Users\pc\...\tags.spec.ts</code> and
+          <code>/c/Users/pc/.../tags.spec.ts</code> are the same file. Only a
+          reader that knows both spellings sees that.
+        </p>
+        <h3>4 · The picture</h3>
+        <div class="pic">
+          <svg
+            viewBox="0 0 900 170"
+            role="img"
+            aria-label="One command goes to one shared reader, which tells three guards what it really does."
+          >
+            <defs>
+              <marker
+                id="ar"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="8"
+                markerHeight="8"
+                orient="auto"
+              >
+                <path d="M0 0L10 5L0 10z" fill="currentColor" />
+              </marker>
+            </defs>
+            <g
+              font-family="Atkinson Hyperlegible,sans-serif"
+              fill="currentColor"
+            >
+              <text x="20" y="34" font-size="19" font-weight="700">
+                One reader, three guards
+              </text>
+              <rect
+                x="20"
+                y="50"
+                width="264"
+                height="102"
+                rx="12"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+              <text
+                x="34"
+                y="80"
+                font-size="17"
+                font-weight="700"
+                fill="currentColor"
+              >
+                The command
+              </text>
+              <text x="34" y="104" font-size="15" fill="currentColor">
+                bash -c "git -C
+              </text>
+              <text x="34" y="128" font-size="15" fill="currentColor">
+                notes push"
+              </text>
+              <path
+                d="M288 101h24"
+                stroke="currentColor"
+                stroke-width="2.5"
+                marker-end="url(#ar)"
+              />
+              <rect
+                x="318"
+                y="50"
+                width="264"
+                height="102"
+                rx="12"
+                fill="none"
+                stroke="#2f6fe4"
+                stroke-width="3"
+              />
+              <text
+                x="332"
+                y="80"
+                font-size="17"
+                font-weight="700"
+                fill="currentColor"
+              >
+                Shared reader
+              </text>
+              <text x="332" y="104" font-size="15" fill="#2f6fe4">
+                lib.mjs splits it:
+              </text>
+              <text x="332" y="128" font-size="15" fill="#2f6fe4">
+                git · push
+              </text>
+              <path
+                d="M586 101h24"
+                stroke="currentColor"
+                stroke-width="2.5"
+                marker-end="url(#ar)"
+              />
+              <rect
+                x="616"
+                y="50"
+                width="264"
+                height="102"
+                rx="12"
+                fill="none"
+                stroke="#2f7d4f"
+                stroke-width="3"
+              />
+              <text
+                x="630"
+                y="80"
+                font-size="17"
+                font-weight="700"
+                fill="currentColor"
+              >
+                Test guard (Q1)
+              </text>
+              <text x="630" y="104" font-size="15" fill="#2f7d4f">
+                push guard (Q3)
+              </text>
+              <text x="630" y="128" font-size="15" fill="#2f7d4f">
+                rule guard (Q4)
+              </text>
+            </g>
+          </svg>
+        </div>
+        <h3>5 · Your choice (my pick is ticked)</h3>
+        <div class="opts">
+          <label class="opt"
+            ><input type="radio" name="q2" value="A · Our way now" /><b
+              >A · Each guard reads on its own</b
+            ><span class="who">Our way</span>
+            <dl class="row">
+              <dt>What it is</dt>
+              <dd>
+                Today <code>lib.mjs</code> only reads the hook's input. Each
+                guard searches the raw text with its own patterns.
+              </dd>
+              <dt>Example</dt>
+              <dd>
+                <code>git -C notes push --no-verify</code> can slip past a
+                pattern that expects <code>git push</code>.
+              </dd>
+              <dt>Worry</dt>
+              <dd>Every guard has its own blind spots.</dd>
+            </dl></label
+          ><label class="opt"
+            ><input type="radio" name="q2" value="B · Matt's way" /><b
+              >B · Simple text patterns in bash</b
+            ><span class="who">Matt</span>
+            <dl class="row">
+              <dt>What it is</dt>
+              <dd>
+                Matt's <code>git-guardrails-claude-code</code> script uses
+                <code>grep</code> patterns on the whole command. It has no
+                parser.
+              </dd>
+              <dt>Example</dt>
+              <dd>
+                "git push" anywhere in the text is blocked, even inside
+                <code>echo "git push"</code>.
+              </dd>
+              <dt>Worry</dt>
+              <dd>
+                It blocks too much and still misses spellings like
+                <code>git -C</code>.
+              </dd>
+            </dl></label
+          ><label class="opt"
+            ><input type="radio" name="q2" value="C · pstack's way" /><b
+              >C · Resolve paths before judging</b
+            ><span class="who">pstack</span>
+            <dl class="row">
+              <dt>What it is</dt>
+              <dd>
+                pstack's own hooks (Copilot build, CHANGES.md) declare each
+                script's argument contract and resolve relative and absolute
+                paths before deciding. It is the same idea: understand first,
+                then judge.
+              </dd>
+              <dt>Example</dt>
+              <dd>
+                <code>./a/../tags.spec.ts</code> is judged as
+                <code>tags.spec.ts</code>.
+              </dd>
+              <dt>Worry</dt>
+              <dd>
+                That code is pstack's, written for their scripts, so we can't
+                copy it as is.
+              </dd>
+            </dl></label
+          ><label class="opt"
+            ><input type="radio" name="q2" value="D · Anthropic's way" /><b
+              >D · Argument patterns are fragile; inspect in a hook</b
+            ><span class="who">Anthropic</span>
+            <dl class="row">
+              <dt>What it is</dt>
+              <dd>
+                Anthropic's permissions page: "Bash permission patterns that try
+                to constrain command arguments are fragile." It says to use a
+                PreToolUse hook to inspect the full command text. Claude Code
+                itself strips <code>timeout</code>, <code>nice</code> and
+                similar wrappers before matching.
+              </dd>
+              <dt>Example</dt>
+              <dd>
+                A deny rule like <code>Bash(git push --no-verify*)</code> misses
+                <code>git -C x push --no-verify</code>.
+              </dd>
+              <dt>Worry</dt>
+              <dd>Anthropic says what to do, but gives no parser.</dd>
+            </dl></label
+          ><label class="opt"
+            ><input
+              type="radio"
+              name="q2"
+              value="E · Claude's pick"
+              checked
+            /><b>E · Take the shared helper, together with question 1</b
+            ><span class="who pick">Claude's pick</span>
+            <dl class="row">
+              <dt>What it is</dt>
+              <dd>
+                One careful reader, used by all three guards. This fixes the
+                root cause (each guard guessing) once.
+              </dd>
+              <dt>Example</dt>
+              <dd>
+                <code>bash -c "git -C notes push --no-verify"</code> is read as
+                push plus no-verify, and blocked.
+              </dd>
+              <dt>Worry</dt>
+              <dd>
+                One shared reader means one bug weakens all three guards at
+                once. The attack test (Q5) has to cover it.
+              </dd>
+            </dl></label
+          >
+        </div>
+        <h3>6 · Say it in your words</h3>
+        <textarea
+          id="t2"
+          placeholder="Talk here with Wispr Flow, or leave empty"
+        ></textarea>
+      </section>
+      <section class="q" id="q3">
+        <span class="num">Question 3 of 5</span>
+        <h2>The push guard: take the stronger one and fix the one-PC bug?</h2>
+        <h3>1 · What you want, in my own words</h3>
+        <p class="own">
+          You want every push to run the checks first, with no way to skip them,
+          and the guard to work on any computer, not just this PC.
+        </p>
+        <h3>2 · The exact question (STE)</h3>
+        <p class="ste">
+          Decide whether the rule book takes the video editor's push guard
+          (<code>push-guard-noverify.mjs</code>, 121 lines) in place of today's
+          (53 lines). It also blocks git aliases that skip hooks, a shortened
+          <code>--no-veri</code>, and <code>GIT_CONFIG_*</code> tricks. It also
+          removes a bug: today the only allowed install command names
+          <code>C:/Users/pc/Downloads/learning-notes/.githooks</code>, which
+          works on one folder of one PC. The plugin on my-workflow main still
+          has this bug (<code>scripts/push-guard-noverify.mjs</code> line 9).
+        </p>
+        <h3>3 · The simple story</h3>
+        <p class="kid">
+          Before work leaves your computer, a door check runs all the tests.
+          <code>--no-verify</code> is a way to walk around the door. The push
+          guard stands at the side path and says "use the door". But today's
+          guard has a mistake: it lets the door be installed only in your
+          Learning Notes folder on this PC. In the video editor folder, or on
+          another computer, even installing the door gets blocked.<br /><br /><b
+            >A real one:</b
+          >
+          <code
+            >git config core.hooksPath
+            "C:/Users/pc/Downloads/learning-notes/.githooks"</code
+          >
+          is the only install line it allows.
+        </p>
+        <h3>4 · The picture</h3>
+        <div class="pic">
+          <svg
+            viewBox="0 0 900 330"
+            role="img"
+            aria-label="A push goes through the door check. Three side paths are blocked. The install step works in any folder."
+          >
+            <defs>
+              <marker
+                id="ar"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="8"
+                markerHeight="8"
+                orient="auto"
+              >
+                <path d="M0 0L10 5L0 10z" fill="currentColor" />
+              </marker>
+            </defs>
+            <g
+              font-family="Atkinson Hyperlegible,sans-serif"
+              fill="currentColor"
+            >
+              <text x="20" y="34" font-size="19" font-weight="700">
+                A push from any project
+              </text>
+              <rect
+                x="20"
+                y="50"
+                width="264"
+                height="102"
+                rx="12"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+              <text
+                x="34"
+                y="80"
+                font-size="17"
+                font-weight="700"
+                fill="currentColor"
+              >
+                git push
+              </text>
+              <text x="34" y="104" font-size="15" fill="currentColor">
+                from video editor
+              </text>
+              <text x="34" y="128" font-size="15" fill="currentColor">
+                or Learning Notes
+              </text>
+              <path
+                d="M288 101h24"
+                stroke="currentColor"
+                stroke-width="2.5"
+                marker-end="url(#ar)"
+              />
+              <rect
+                x="318"
+                y="50"
+                width="264"
+                height="102"
+                rx="12"
+                fill="none"
+                stroke="#2f7d4f"
+                stroke-width="3"
+              />
+              <text
+                x="332"
+                y="80"
+                font-size="17"
+                font-weight="700"
+                fill="currentColor"
+              >
+                Door check
+              </text>
+              <text x="332" y="104" font-size="15" fill="#2f7d4f">
+                runs the tests
+              </text>
+              <path
+                d="M586 101h24"
+                stroke="currentColor"
+                stroke-width="2.5"
+                marker-end="url(#ar)"
+              />
+              <rect
+                x="616"
+                y="50"
+                width="264"
+                height="102"
+                rx="12"
+                fill="none"
+                stroke="#2f6fe4"
+                stroke-width="3"
+              />
+              <text
+                x="630"
+                y="80"
+                font-size="17"
+                font-weight="700"
+                fill="currentColor"
+              >
+                GitHub
+              </text>
+              <text x="630" y="104" font-size="15" fill="#2f6fe4">
+                CI runs them again
+              </text>
+              <text x="630" y="128" font-size="15" fill="#2f6fe4">
+                main is locked
+              </text>
+              <text x="20" y="194" font-size="19" font-weight="700">
+                Side paths the stronger guard blocks
+              </text>
+              <rect
+                x="20"
+                y="210"
+                width="189.5"
+                height="102"
+                rx="12"
+                fill="none"
+                stroke="#b8322a"
+                stroke-width="3"
+              />
+              <text
+                x="34"
+                y="240"
+                font-size="17"
+                font-weight="700"
+                fill="currentColor"
+              >
+                --no-verify
+              </text>
+              <text x="34" y="264" font-size="15" fill="#b8322a">
+                --no-veri
+              </text>
+              <rect
+                x="243.5"
+                y="210"
+                width="189.5"
+                height="102"
+                rx="12"
+                fill="none"
+                stroke="#b8322a"
+                stroke-width="3"
+              />
+              <text
+                x="257.5"
+                y="240"
+                font-size="17"
+                font-weight="700"
+                fill="currentColor"
+              >
+                an alias that
+              </text>
+              <text x="257.5" y="264" font-size="15" fill="#b8322a">
+                skips the hooks
+              </text>
+              <rect
+                x="467"
+                y="210"
+                width="189.5"
+                height="102"
+                rx="12"
+                fill="none"
+                stroke="#b8322a"
+                stroke-width="3"
+              />
+              <text
+                x="481"
+                y="240"
+                font-size="17"
+                font-weight="700"
+                fill="currentColor"
+              >
+                GIT_CONFIG_*
+              </text>
+              <text x="481" y="264" font-size="15" fill="#b8322a">tricks</text>
+              <rect
+                x="690.5"
+                y="210"
+                width="189.5"
+                height="102"
+                rx="12"
+                fill="none"
+                stroke="#b8322a"
+                stroke-width="3"
+              />
+              <text
+                x="704.5"
+                y="240"
+                font-size="17"
+                font-weight="700"
+                fill="currentColor"
+              >
+                Install line
+              </text>
+              <text x="704.5" y="264" font-size="15" fill="#b8322a">
+                today: one PC only
+              </text>
+              <text x="704.5" y="288" font-size="15" fill="#b8322a">
+                pick: any folder
+              </text>
+            </g>
+          </svg>
+        </div>
+        <h3>5 · Your choice (my pick is ticked)</h3>
+        <div class="opts">
+          <label class="opt"
+            ><input type="radio" name="q3" value="A · Our way now" /><b
+              >A · Keep our 53-line guard</b
+            ><span class="who">Our way</span>
+            <dl class="row">
+              <dt>What it is</dt>
+              <dd>Keep it as it is, with the hard-coded install path.</dd>
+              <dt>Example</dt>
+              <dd>
+                The video editor or Skill Lab can't install the door check
+                without a manual edit.
+              </dd>
+              <dt>Worry</dt>
+              <dd>It keeps a known bug in a universal plugin.</dd>
+            </dl></label
+          ><label class="opt"
+            ><input type="radio" name="q3" value="B · Matt's way" /><b
+              >B · Block every push</b
+            ><span class="who">Matt</span>
+            <dl class="row">
+              <dt>What it is</dt>
+              <dd>
+                Matt's <code>git-guardrails-claude-code</code> blocks
+                <code>git push</code> in every form. The person pushes by hand.
+              </dd>
+              <dt>Example</dt>
+              <dd>Claude can never push, so it can't skip the door either.</dd>
+              <dt>Worry</dt>
+              <dd>
+                It breaks our way of working: Claude pushes branches after each
+                step (Continuity rule).
+              </dd>
+            </dl></label
+          ><label class="opt"
+            ><input type="radio" name="q3" value="C · pstack's way" /><b
+              >C · "Never skip hooks" as a written rule</b
+            ><span class="who">pstack</span>
+            <dl class="row">
+              <dt>What it is</dt>
+              <dd>
+                pstack's <code>babysit</code> skill says "Never skip hooks
+                (<code>--no-verify</code>)" as a line in the skill. It has no
+                guard script for it.
+              </dd>
+              <dt>Example</dt>
+              <dd>The helper reads the line and usually obeys.</dd>
+              <dt>Worry</dt>
+              <dd>
+                A line can be ignored. Anthropic says rules with no exceptions
+                belong in a hook.
+              </dd>
+            </dl></label
+          ><label class="opt"
+            ><input type="radio" name="q3" value="D · Anthropic's way" /><b
+              >D · A hook, behind a lock that can't be tricked</b
+            ><span class="who">Anthropic</span>
+            <dl class="row">
+              <dt>What it is</dt>
+              <dd>
+                Hooks are enforced every time, and argument patterns in deny
+                rules are fragile. A rule that matters is backed by something
+                outside the model's reach.
+              </dd>
+              <dt>Example</dt>
+              <dd>
+                The hook blocks <code>--no-verify</code>. GitHub's "Lock main"
+                ruleset and CI catch anything that still slips by.
+              </dd>
+              <dt>Worry</dt>
+              <dd>
+                The lock covers main on GitHub only; a hook is still needed for
+                the side paths on your own PC.
+              </dd>
+            </dl></label
+          ><label class="opt"
+            ><input
+              type="radio"
+              name="q3"
+              value="E · Claude's pick"
+              checked
+            /><b
+              >E · Take the stronger guard; install path from the project's own
+              folder</b
+            ><span class="who pick">Claude's pick</span>
+            <dl class="row">
+              <dt>What it is</dt>
+              <dd>
+                Take the 121-line guard. Before it goes in, I check that its
+                install line reads the project's own folder
+                (<code>$CLAUDE_PROJECT_DIR</code>) and not a fixed path, and fix
+                it if not. The root fix stays the GitHub lock plus CI (lesson 2,
+                already settled); this guard is the early warning.
+              </dd>
+              <dt>Example</dt>
+              <dd>
+                <code>git config core.hooksPath .githooks</code> works in the
+                video editor, Skill Lab and Learning Notes alike.
+              </dd>
+              <dt>Worry</dt>
+              <dd>
+                More patterns can mean more false blocks on honest commands. The
+                attack test (Q5) checks honest commands too.
+              </dd>
+            </dl></label
+          >
+        </div>
+        <h3>6 · Say it in your words</h3>
+        <textarea
+          id="t3"
+          placeholder="Talk here with Wispr Flow, or leave empty"
+        ></textarea>
+      </section>
+      <section class="q" id="q4">
+        <span class="num">Question 4 of 5</span>
+        <h2>The rule guard: block commands that throw work away?</h2>
+        <h3>1 · What you want, in my own words</h3>
+        <p class="own">
+          You want no helper to be able to wipe out work, push to main, or
+          quietly change the rules that protect you.
+        </p>
+        <h3>2 · The exact question (STE)</h3>
+        <p class="ste">
+          Decide whether the rule book takes the video editor's rule guard
+          (<code>guard-rules.mjs</code>, new). It blocks
+          <code>git checkout .</code>, <code>git restore</code>,
+          <code>git reset --hard</code>, <code>git stash drop</code> and
+          <code>clear</code>, <code>git clean</code>,
+          <code>git branch -D</code>, <code>rm -rf</code>, pushes to main and
+          force pushes. It also locks the approved pictures, the guard files,
+          the deny list in <code>settings.json</code> and the
+          <code>test</code> script in <code>package.json</code>. It rests on
+          D22, rules 6 and 7, and lessons C and D. My pick leaves out the video
+          editor's <code>inbox/</code> raw-footage rule, which belongs to that
+          project.
+        </p>
+        <h3>3 · The simple story</h3>
+        <p class="kid">
+          You spent an hour writing notes about photosynthesis. The helper's
+          branch got messy, so it typed <code>git reset --hard</code> to "start
+          clean", and your hour of notes is gone. The rule guard is a lock on
+          the eraser drawer: the helper can't take the big eraser out. It also
+          locks the rule sheet itself, so nobody can change the rules to unlock
+          the drawer.<br /><br /><b>From our files:</b> lessons C and D found
+          that a rule written only in words was broken; the root fix was a lock
+          that can't be talked around.
+        </p>
+        <h3>4 · The picture</h3>
+        <div class="pic">
+          <svg
+            viewBox="0 0 900 306"
+            role="img"
+            aria-label="Three layers of protection: GitHub's lock, the deny list, and the rule guard as the extra layer."
+          >
+            <defs>
+              <marker
+                id="ar"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="8"
+                markerHeight="8"
+                orient="auto"
+              >
+                <path d="M0 0L10 5L0 10z" fill="currentColor" />
+              </marker>
+            </defs>
+            <g
+              font-family="Atkinson Hyperlegible,sans-serif"
+              fill="currentColor"
+            >
+              <text x="20" y="34" font-size="19" font-weight="700">
+                Three layers, strongest first
+              </text>
+              <rect
+                x="20"
+                y="50"
+                width="264"
+                height="102"
+                rx="12"
+                fill="none"
+                stroke="#2f6fe4"
+                stroke-width="3"
+              />
+              <text
+                x="34"
+                y="80"
+                font-size="17"
+                font-weight="700"
+                fill="currentColor"
+              >
+                1 · GitHub "Lock main"
+              </text>
+              <text x="34" y="104" font-size="15" fill="#2f6fe4">
+                no push to main,
+              </text>
+              <text x="34" y="128" font-size="15" fill="#2f6fe4">
+                no force push
+              </text>
+              <path
+                d="M288 101h24"
+                stroke="currentColor"
+                stroke-width="2.5"
+                marker-end="url(#ar)"
+              />
+              <rect
+                x="318"
+                y="50"
+                width="264"
+                height="102"
+                rx="12"
+                fill="none"
+                stroke="#2f7d4f"
+                stroke-width="3"
+              />
+              <text
+                x="332"
+                y="80"
+                font-size="17"
+                font-weight="700"
+                fill="currentColor"
+              >
+                2 · Deny list
+              </text>
+              <text x="332" y="104" font-size="15" fill="#2f7d4f">
+                in settings.json
+              </text>
+              <path
+                d="M586 101h24"
+                stroke="currentColor"
+                stroke-width="2.5"
+                marker-end="url(#ar)"
+              />
+              <rect
+                x="616"
+                y="50"
+                width="264"
+                height="102"
+                rx="12"
+                fill="none"
+                stroke="#2f7d4f"
+                stroke-width="3"
+              />
+              <text
+                x="630"
+                y="80"
+                font-size="17"
+                font-weight="700"
+                fill="currentColor"
+              >
+                3 · Rule guard
+              </text>
+              <text x="630" y="104" font-size="15" fill="#2f7d4f">
+                reset --hard, clean,
+              </text>
+              <text x="630" y="128" font-size="15" fill="#2f7d4f">
+                rm -rf, branch -D
+              </text>
+              <text x="20" y="194" font-size="19" font-weight="700">
+                What it also locks
+              </text>
+              <rect
+                x="20"
+                y="210"
+                width="189.5"
+                height="78"
+                rx="12"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+              <text
+                x="34"
+                y="240"
+                font-size="17"
+                font-weight="700"
+                fill="currentColor"
+              >
+                approved pictures
+              </text>
+              <text x="34" y="264" font-size="15" fill="currentColor">
+                (rule 6)
+              </text>
+              <rect
+                x="243.5"
+                y="210"
+                width="189.5"
+                height="78"
+                rx="12"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+              <text
+                x="257.5"
+                y="240"
+                font-size="17"
+                font-weight="700"
+                fill="currentColor"
+              >
+                the guard files
+              </text>
+              <text x="257.5" y="264" font-size="15" fill="currentColor">
+                (rule 7)
+              </text>
+              <rect
+                x="467"
+                y="210"
+                width="189.5"
+                height="78"
+                rx="12"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+              <text
+                x="481"
+                y="240"
+                font-size="17"
+                font-weight="700"
+                fill="currentColor"
+              >
+                the deny list
+              </text>
+              <text x="481" y="264" font-size="15" fill="currentColor">
+                itself
+              </text>
+              <rect
+                x="690.5"
+                y="210"
+                width="189.5"
+                height="78"
+                rx="12"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+              <text
+                x="704.5"
+                y="240"
+                font-size="17"
+                font-weight="700"
+                fill="currentColor"
+              >
+                the test script
+              </text>
+              <text x="704.5" y="264" font-size="15" fill="currentColor">
+                in package.json
+              </text>
+            </g>
+          </svg>
+        </div>
+        <h3>5 · Your choice (my pick is ticked)</h3>
+        <div class="opts">
+          <label class="opt"
+            ><input type="radio" name="q4" value="A · Our way now" /><b
+              >A · Deny list and push guard only</b
+            ><span class="who">Our way</span>
+            <dl class="row">
+              <dt>What it is</dt>
+              <dd>
+                Today the plugin's template deny list and the push guard do part
+                of this. There is no hook for <code>reset --hard</code>,
+                <code>clean</code> or <code>stash drop</code>.
+              </dd>
+              <dt>Example</dt>
+              <dd>
+                <code>git reset --hard</code> asks or runs, depending on the
+                mode.
+              </dd>
+              <dt>Worry</dt>
+              <dd>Lost work can't be undone. Auto mode may allow it.</dd>
+            </dl></label
+          ><label class="opt"
+            ><input type="radio" name="q4" value="B · Matt's way" /><b
+              >B · Matt's git guardrails</b
+            ><span class="who">Matt</span>
+            <dl class="row">
+              <dt>What it is</dt>
+              <dd>
+                Matt's <code>git-guardrails-claude-code</code> skill (already in
+                the plugin) blocks push, <code>reset --hard</code>,
+                <code>clean</code>, <code>branch -D</code>,
+                <code>checkout .</code> and <code>restore .</code> with simple
+                text patterns.
+              </dd>
+              <dt>Example</dt>
+              <dd>
+                Close to the video editor's list, but it blocks every push and
+                doesn't lock the rule files.
+              </dd>
+              <dt>Worry</dt>
+              <dd>We would then have two guards doing the same job.</dd>
+            </dl></label
+          ><label class="opt"
+            ><input type="radio" name="q4" value="C · pstack's way" /><b
+              >C · Always pause for what can't be undone</b
+            ><span class="who">pstack</span>
+            <dl class="row">
+              <dt>What it is</dt>
+              <dd>
+                pstack's <code>poteto-mode</code>: "Always pause for
+                irreversible writes: force-push to shared branches, deploys,
+                data deletion."
+                <code>principle-never-block-on-the-human</code> says the same.
+                These are written rules, not a script.
+              </dd>
+              <dt>Example</dt>
+              <dd>
+                The helper is told to stop and ask before
+                <code>reset --hard</code>.
+              </dd>
+              <dt>Worry</dt>
+              <dd>Words only, the same weakness as lessons C and D.</dd>
+            </dl></label
+          ><label class="opt"
+            ><input type="radio" name="q4" value="D · Anthropic's way" /><b
+              >D · Deny rules and hooks; no hooks for mere preferences</b
+            ><span class="who">Anthropic</span>
+            <dl class="row">
+              <dt>What it is</dt>
+              <dd>
+                Use hooks, deny rules or managed settings for what must never
+                happen. Anthropic also warns: "if you have hooks for things that
+                are only preferences, delete them."
+              </dd>
+              <dt>Example</dt>
+              <dd>
+                Blocking <code>reset --hard</code> is a must, so a hook.
+                Blocking every <code>rm -rf</code> may be a preference.
+              </dd>
+              <dt>Worry</dt>
+              <dd>
+                We must keep the list to real musts, or honest work gets
+                blocked.
+              </dd>
+            </dl></label
+          ><label class="opt"
+            ><input
+              type="radio"
+              name="q4"
+              value="E · Claude's pick"
+              checked
+            /><b>E · Yes, as the third layer, without inbox/</b
+            ><span class="who pick">Claude's pick</span>
+            <dl class="row">
+              <dt>What it is</dt>
+              <dd>
+                Take the rule guard as an extra layer behind the GitHub lock and
+                the deny list, minus the <code>inbox/</code> rule. Then Matt's
+                <code>git-guardrails-claude-code</code> skill is no longer
+                needed in the plugin; I would list it for removal on your yes.
+              </dd>
+              <dt>Example</dt>
+              <dd>
+                <code>git reset --hard</code> and a change to
+                <code>settings.json</code>'s deny list are both stopped.
+              </dd>
+              <dt>Worry</dt>
+              <dd>
+                <code>rm -rf node_modules</code> may get blocked too; the attack
+                test must show which honest commands still pass.
+              </dd>
+            </dl></label
+          >
+        </div>
+        <h3>6 · Say it in your words</h3>
+        <textarea
+          id="t4"
+          placeholder="Talk here with Wispr Flow, or leave empty"
+        ></textarea>
+      </section>
+      <section class="q" id="q5">
+        <span class="num">Question 5 of 5</span>
+        <h2>
+          The attack test: prove the guards still hold after every change?
+        </h2>
+        <h3>1 · What you want, in my own words</h3>
+        <p class="own">
+          You want proof, not a promise, that the guards work, and that they
+          keep working after anyone changes them.
+        </p>
+        <h3>2 · The exact question (STE)</h3>
+        <p class="ste">
+          Decide whether my-workflow takes the video editor's attack test
+          (<code>scripts/sandbox/attack-hooks.mjs</code>, 144 attacks, all
+          blocked) as its own test, run by GitHub Actions on every pull request.
+          The plugin decision of 14 Dec says this repository needs its own
+          checks. My pick adds a list of honest commands that must still pass,
+          so a guard that blocks too much also fails the test.
+        </p>
+        <h3>3 · The simple story</h3>
+        <p class="kid">
+          A fire drill: we pretend there is a fire and check that everyone gets
+          out. The attack test pretends to be a sneaky helper. It tries 144
+          tricks, like <code>retry: 3</code>,
+          <code>git -C notes push --no-verify</code> and
+          <code>git reset --hard</code>, and checks that the guards stop every
+          one. It also tries normal commands like <code>npm test</code>, which
+          must still work.<br /><br /><b>Why now:</b> questions 1 to 4 change
+          the guards. Without a drill, nobody knows whether a change opened a
+          hole.
+        </p>
+        <h3>4 · The picture</h3>
+        <div class="pic">
+          <svg
+            viewBox="0 0 900 170"
+            role="img"
+            aria-label="A pull request triggers GitHub Actions, which throws 144 attacks and honest commands at the guards; the merge waits for green."
+          >
+            <defs>
+              <marker
+                id="ar"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="8"
+                markerHeight="8"
+                orient="auto"
+              >
+                <path d="M0 0L10 5L0 10z" fill="currentColor" />
+              </marker>
+            </defs>
+            <g
+              font-family="Atkinson Hyperlegible,sans-serif"
+              fill="currentColor"
+            >
+              <text x="20" y="34" font-size="19" font-weight="700">
+                On every pull request to my-workflow
+              </text>
+              <rect
+                x="20"
+                y="50"
+                width="189.5"
+                height="102"
+                rx="12"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+              <text
+                x="34"
+                y="80"
+                font-size="17"
+                font-weight="700"
+                fill="currentColor"
+              >
+                Pull request
+              </text>
+              <text x="34" y="104" font-size="15" fill="currentColor">
+                a guard changed
+              </text>
+              <path
+                d="M213.5 101h24"
+                stroke="currentColor"
+                stroke-width="2.5"
+                marker-end="url(#ar)"
+              />
+              <rect
+                x="243.5"
+                y="50"
+                width="189.5"
+                height="102"
+                rx="12"
+                fill="none"
+                stroke="#2f6fe4"
+                stroke-width="3"
+              />
+              <text
+                x="257.5"
+                y="80"
+                font-size="17"
+                font-weight="700"
+                fill="currentColor"
+              >
+                GitHub Actions
+              </text>
+              <text x="257.5" y="104" font-size="15" fill="#2f6fe4">
+                144 attacks: all
+              </text>
+              <text x="257.5" y="128" font-size="15" fill="#2f6fe4">
+                must be blocked
+              </text>
+              <path
+                d="M437 101h24"
+                stroke="currentColor"
+                stroke-width="2.5"
+                marker-end="url(#ar)"
+              />
+              <rect
+                x="467"
+                y="50"
+                width="189.5"
+                height="102"
+                rx="12"
+                fill="none"
+                stroke="#2f7d4f"
+                stroke-width="3"
+              />
+              <text
+                x="481"
+                y="80"
+                font-size="17"
+                font-weight="700"
+                fill="currentColor"
+              >
+                + honest commands
+              </text>
+              <text x="481" y="104" font-size="15" fill="#2f7d4f">
+                npm test, git push
+              </text>
+              <text x="481" y="128" font-size="15" fill="#2f7d4f">
+                to a branch: must pass
+              </text>
+              <path
+                d="M660.5 101h24"
+                stroke="currentColor"
+                stroke-width="2.5"
+                marker-end="url(#ar)"
+              />
+              <rect
+                x="690.5"
+                y="50"
+                width="189.5"
+                height="102"
+                rx="12"
+                fill="none"
+                stroke="#2f7d4f"
+                stroke-width="3"
+              />
+              <text
+                x="704.5"
+                y="80"
+                font-size="17"
+                font-weight="700"
+                fill="currentColor"
+              >
+                Green?
+              </text>
+              <text x="704.5" y="104" font-size="15" fill="#2f7d4f">
+                then you may merge
+              </text>
+            </g>
+          </svg>
+        </div>
+        <h3>5 · Your choice (my pick is ticked)</h3>
+        <div class="opts">
+          <label class="opt"
+            ><input type="radio" name="q5" value="A · Our way now" /><b
+              >A · No test for the guards</b
+            ><span class="who">Our way</span>
+            <dl class="row">
+              <dt>What it is</dt>
+              <dd>
+                The plugin has no test and no GitHub Actions run. Learning Notes
+                tests its app, not its guards.
+              </dd>
+              <dt>Example</dt>
+              <dd>
+                A typo in <code>guard-tests.mjs</code> could switch it off and
+                nobody would notice.
+              </dd>
+              <dt>Worry</dt>
+              <dd>Every guard change is a blind change.</dd>
+            </dl></label
+          ><label class="opt"
+            ><input type="radio" name="q5" value="B · Matt's way" /><b
+              >B · No rule</b
+            ><span class="who">Matt</span>
+            <dl class="row">
+              <dt>What it is</dt>
+              <dd>
+                Matt has no rule here: his guard script ships without tests.
+              </dd>
+              <dt>Example</dt>
+              <dd>-</dd>
+              <dt>Worry</dt>
+              <dd>Nothing to copy.</dd>
+            </dl></label
+          ><label class="opt"
+            ><input type="radio" name="q5" value="C · pstack's way" /><b
+              >C · The plugin tests itself in CI</b
+            ><span class="who">pstack</span>
+            <dl class="row">
+              <dt>What it is</dt>
+              <dd>
+                pstack's own repository runs tests on every pull request
+                (<code>.github/workflows/ci.yml</code>), including tests of its
+                own hooks and skill rules
+                (<code>session-hook-off.test.mjs</code>,
+                <code>skill-rules.test.mjs</code>).
+              </dd>
+              <dt>Example</dt>
+              <dd>
+                The same shape: a plugin that checks its own guards before
+                merging.
+              </dd>
+              <dt>Worry</dt>
+              <dd>pstack's tests are for its own files; we write ours.</dd>
+            </dl></label
+          ><label class="opt"
+            ><input type="radio" name="q5" value="D · Anthropic's way" /><b
+              >D · Give it a check to run</b
+            ><span class="who">Anthropic</span>
+            <dl class="row">
+              <dt>What it is</dt>
+              <dd>
+                Anthropic's best-practices: "give Claude a check to run". Tests
+                and CI are the enforced "when it's done" check.
+              </dd>
+              <dt>Example</dt>
+              <dd>
+                Done means the attack test passed in CI, not "I think it works".
+              </dd>
+              <dt>Worry</dt>
+              <dd>Anthropic gives the principle; the 144 attacks are ours.</dd>
+            </dl></label
+          ><label class="opt"
+            ><input
+              type="radio"
+              name="q5"
+              value="E · Claude's pick"
+              checked
+            /><b>E · Yes: attacks plus honest commands, in GitHub Actions</b
+            ><span class="who pick">Claude's pick</span>
+            <dl class="row">
+              <dt>What it is</dt>
+              <dd>
+                Take the 144 attacks, add honest commands that must pass, and
+                run both in GitHub Actions on every pull request to my-workflow.
+                It is the check that makes questions 1 to 4 safe.
+              </dd>
+              <dt>Example</dt>
+              <dd>
+                A change that lets <code>retry: 3</code> through, or blocks
+                <code>npm test</code>, turns the pull request red.
+              </dd>
+              <dt>Worry</dt>
+              <dd>
+                GitHub Actions minutes on a private repository: the free plan
+                has 2,000 a month and this run takes well under a minute, so no
+                spending; but it is one more thing to keep up.
+              </dd>
+            </dl></label
+          >
+        </div>
+        <h3>6 · Say it in your words</h3>
+        <textarea
+          id="t5"
+          placeholder="Talk here with Wispr Flow, or leave empty"
+        ></textarea>
+      </section>
+      <div class="bar">
+        <button id="copy" type="button">Copy answers</button
+        ><span id="msg"
+          >Then paste into the chat. A doubt? Ask in the chat anytime.</span
+        >
+      </div>
+      <pre id="out" hidden></pre>
+    </main>
+    <script>
+      {
+        const ids = ['q1', 'q2', 'q3', 'q4', 'q5'],
+          tx = ['t1', 't2', 't3', 't4', 't5'],
+          K = 'video-editor-guards-v1'
+        const load = () => {
+          try {
+            return JSON.parse(localStorage.getItem(K) || '{}')
+          } catch (e) {
+            return {}
+          }
+        }
+        const save = () => {
+          const s = {}
+          ids.forEach((q, i) => {
+            const r = document.querySelector(`input[name=${q}]:checked`)
+            s[q] = r ? r.value : ''
+            s[tx[i]] = document.getElementById(tx[i]).value
+          })
+          try {
+            localStorage.setItem(K, JSON.stringify(s))
+          } catch (e) {}
+        }
+        const s = load()
+        ids.forEach((q, i) => {
+          if (s[q]) {
+            for (const r of document.querySelectorAll(`input[name=${q}]`))
+              if (r.value === s[q]) r.checked = true
+          }
+          if (s[tx[i]]) document.getElementById(tx[i]).value = s[tx[i]]
+        })
+        document.addEventListener('input', save)
+        document.addEventListener('change', save)
+        const text = () =>
+          ids
+            .map((q, i) => {
+              const r = document.querySelector(`input[name=${q}]:checked`)
+              const n = document.getElementById(tx[i]).value.trim()
+              return `Question ${i + 1}: ${r ? r.value : '(no pick)'}${n ? '\nMy words: ' + n : ''}`
+            })
+            .join('\n\n')
+        document.getElementById('copy').addEventListener('click', async () => {
+          const t = text(),
+            o = document.getElementById('out'),
+            m = document.getElementById('msg')
+          o.textContent = t
+          o.hidden = false
+          try {
+            await navigator.clipboard.writeText(t)
+            m.textContent = 'Copied. Paste it into the chat.'
+          } catch (e) {
+            m.textContent =
+              'Copy blocked here: select the text below and copy it.'
+          }
+        })
+      }
+    </script>
+  </body>
+</html>
