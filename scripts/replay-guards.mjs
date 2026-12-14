@@ -1,0 +1,109 @@
+// Replays the plugin's file guards (the test guard and the rule guard) over a branch's whole
+// change, as if each changed file had been written in one Write call. Hooks are not live in
+// every session (a cloud session, a helper outside Claude Code, a session that did not start
+// at the repository root), so this runs again on every pull request: what slipped past the
+// guards during the work is caught before the merge.
+// Usage, from the project's repository root (full history fetched):
+//   node "<my-workflow>/scripts/replay-guards.mjs" <base> <head>
+// Exit 0: nothing would have been blocked. Exit 2: at least one file would have been.
+// The same exceptions as the live guards: a `test-guard-reason: <5+ words>` comment on the
+// line (test guard), or a `push-guard-skip: <approved reason, 5+ words>` line in the head
+// commit's message (rule guard only, the owner-approved skip line of the push guard).
+// From the video editor (branch workflow-setup, scripts/sandbox/replay-guards.mjs), settled
+// by lesson 2 and Point 6 (docs/VIDEO-EDITOR-LEARNINGS.md item 6). What changed: it also
+// replays the rule guard and deleted or renamed files, and runs against a clean copy of the
+// base so imported constants and the approved-pictures list are read as they were.
+import { spawnSync, execFileSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { testPathRe } from './lib.mjs'
+
+const [base, head] = process.argv.slice(2)
+if (!base || !head) {
+  console.error('usage: replay-guards.mjs <base> <head>')
+  process.exit(1)
+}
+const scripts = dirname(fileURLToPath(import.meta.url))
+const plugin = join(scripts, '..')
+const git = (...a) =>
+  execFileSync('git', a, { encoding: 'utf8', maxBuffer: 64e6 }).trim()
+const show = (ref, f) => {
+  try {
+    return execFileSync('git', ['show', `${ref}:${f}`], {
+      maxBuffer: 64e6,
+      stdio: ['ignore', 'pipe', 'ignore'],
+    })
+  } catch {
+    return null
+  }
+}
+
+const from = git('merge-base', base, head)
+// --no-renames: a renamed test shows as deleted plus added, so a test that moved away is seen.
+const changes = git('diff', '--no-renames', '--name-status', from, head)
+  .split('\n')
+  .filter(Boolean)
+  .map((l) => {
+    const [status, f] = l.split('\t')
+    return { status: status[0], f }
+  })
+const skipLine = /^push-guard-skip: ([^ ]+ ){4,}/m.test(
+  git('log', '-1', '--format=%B', head),
+)
+
+// A clean copy of the base: the guards read "before" from disk.
+const dir = mkdtempSync(join(tmpdir(), 'replay-'))
+git('worktree', 'add', '-q', '--detach', dir, from)
+const env = {
+  ...process.env,
+  CLAUDE_PROJECT_DIR: dir,
+  CLAUDE_PLUGIN_ROOT: plugin,
+}
+const guard = (name, input) =>
+  spawnSync('node', [join(scripts, name)], {
+    cwd: dir,
+    env,
+    input: JSON.stringify({ tool_name: 'Write', tool_input: input, cwd: dir }),
+    encoding: 'utf8',
+  })
+
+// Files that are not tests first, written into the copy as they go, so a test that imports
+// a changed constant reads the new value.
+const order = [
+  ...changes.filter((c) => !testPathRe.test(c.f)),
+  ...changes.filter((c) => testPathRe.test(c.f)),
+]
+let bad = 0
+try {
+  for (const { status, f } of order) {
+    const after = status === 'D' ? Buffer.alloc(0) : show(head, f)
+    if (after === null) continue
+    const path = join(dir, f)
+    const input = { file_path: path, content: after.toString('utf8') }
+    for (const name of ['guard-tests.mjs', 'guard-rules.mjs']) {
+      const r = guard(name, input)
+      if (r.status !== 2) continue
+      const why = r.stderr.trim().split('\n')[0]
+      if (name === 'guard-rules.mjs' && skipLine) {
+        console.log(`SKIP   ${f} (push-guard-skip line)\n       ${why}`)
+        continue
+      }
+      bad++
+      console.log(`BLOCK  ${f}\n       ${why}`)
+      break
+    }
+    if (status === 'D') rmSync(path, { force: true })
+    else {
+      mkdirSync(dirname(path), { recursive: true })
+      writeFileSync(path, after)
+    }
+  }
+} finally {
+  git('worktree', 'remove', '--force', dir)
+}
+console.log(
+  `${changes.length} changed files replayed through the guards, ${bad} would have been blocked`,
+)
+process.exit(bad ? 2 : 0)
