@@ -1,0 +1,26 @@
+# The plugin's own checks on every pull request: the guard attack test (every attack blocked,
+# every honest command allowed), the node tests and prettier.
+name: Guards
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  guards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 22
+      - name: Attack test (every attack blocked, every honest command allowed)
+        run: node scripts/sandbox/attack-hooks.mjs
+      - name: Node tests
+        run: node --test scripts/*.test.mjs
+      - name: Prettier
+        run: npx --yes prettier@3.8.1 --check .

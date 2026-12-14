@@ -2,18 +2,18 @@
 
 The one universal rule book and skill set, packaged as a Claude Code plugin that every project installs: Learning Notes, the video editor, the Skill Lab and the Obsidian project.
 
-**Status: version 0.1.0, a draft.** It is the newest skill set from Learning Notes (branch `claude/handoff-split-s05-s12-fquvve`, commit `21ac4c2`, with the `verify-app` fix), packaged as a plugin. It is not built from the video editor's 10 Dec copy, which fell behind (video editor `docs/WORKFLOW-LESSONS-SORTED.md`, lesson A). The video editor's own improvements are listed in `docs/VIDEO-EDITOR-LEARNINGS.md` and wait for the owner's yes. The one rule book becomes version 1.0. Rule changes happen only in this repository.
+**Status: version 0.1.0, a draft.** It is the newest skill set from Learning Notes (branch `claude/handoff-split-s05-s12-fquvve`, commit `21ac4c2`, with the `verify-app` fix), packaged as a plugin. It is not built from the video editor's 10 Dec copy, which fell behind (video editor `docs/WORKFLOW-LESSONS-SORTED.md`, lesson A). The video editor's own improvements are listed in `docs/VIDEO-EDITOR-LEARNINGS.md`; its stronger guards (items 1 to 5, owner's yes 14 Dec) are ported. The one rule book becomes version 1.0. Rule changes happen only in this repository.
 
 ## What is inside
 
-| Folder             | What it holds                                                                                                                                                                                              |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `skills/`          | 91 skills: Matt Pocock's, pstack's, Spec Kit's and our own. Each runs as `/my-workflow:<name>`.                                                                                                            |
-| `agents/`          | The two thermo-nuclear reviewers (used by `/my-workflow:thermos`).                                                                                                                                         |
-| `hooks/hooks.json` | The guards, wired to every session that loads the plugin, as Learning Notes wires them today, and the decision check (before a question or proposal to the owner).                                         |
-| `scripts/`         | The guard scripts: test guard, push guard, secret scan, the decision check and their shared `lib.mjs`. Tests: `node --test scripts/*.test.mjs`.                                                            |
-| `templates/`       | `project-settings.json`, the starting `.claude/settings.json` for a project: it installs this plugin and carries the deny and ask rules; `CLAUDE-lines.md`, the lines every project's `CLAUDE.md` carries. |
-| `.claude-plugin/`  | `plugin.json` (the plugin) and `marketplace.json` (our own catalog with this one plugin).                                                                                                                  |
+| Folder             | What it holds                                                                                                                                                                                                                                                                                                             |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `skills/`          | 91 skills: Matt Pocock's, pstack's, Spec Kit's and our own. Each runs as `/my-workflow:<name>`.                                                                                                                                                                                                                           |
+| `agents/`          | The two thermo-nuclear reviewers (used by `/my-workflow:thermos`).                                                                                                                                                                                                                                                        |
+| `hooks/hooks.json` | The guards, wired to every session that loads the plugin (the test guard on Edit, Write, MultiEdit and Bash; the push guard, secret scan and rule guard), and the decision check (before a question or proposal to the owner).                                                                                            |
+| `scripts/`         | The guard scripts: test guard, push guard, rule guard, secret scan, the decision check and their shared `lib.mjs`. Tests: `node --test scripts/*.test.mjs` and `node scripts/sandbox/attack-hooks.mjs` (every attack blocked, every honest command allowed); GitHub Actions runs both and prettier on every pull request. |
+| `templates/`       | `project-settings.json`, the starting `.claude/settings.json` for a project: it installs this plugin and carries the deny and ask rules; `CLAUDE-lines.md`, the lines every project's `CLAUDE.md` carries.                                                                                                                |
+| `.claude-plugin/`  | `plugin.json` (the plugin) and `marketplace.json` (our own catalog with this one plugin).                                                                                                                                                                                                                                 |
 
 The builder, phase-manager and reviewer agents are not in this draft. Learning Notes' copies are written for Learning Notes only, and the universal versions come from the D11 design of the merged build skill (Learning Notes handoff, Pending item 2). Until then each project keeps its own.
 
@@ -44,12 +44,13 @@ A plugin cannot carry permission rules (Anthropic's plugin docs), so the deny an
 ## What changed from the Learning Notes copy
 
 - The hooks run from the plugin (`${CLAUDE_PLUGIN_ROOT}/scripts/`) instead of `.claude/hooks/`.
+- The guards are the video editor's stronger ones (owner's yes, 14 Dec): the test guard (also on Bash), the shared `lib.mjs`, the push guard (installs `core.hooksPath` only to the project's own `.githooks`, no one PC's path) and the rule guard (without the video editor's `inbox/` rule). The rule guard also locks the plugin's own `hooks/` and `scripts/`.
 - The template's allow and ask lists lost the two Learning Notes lines (Playwright and the `learning-notes` MCP server).
 - Prettier formatting with Learning Notes' own settings (`.prettierrc.json`); no wording changed.
 
 ## Open before 1.0
 
 - The one rule book itself (Learning Notes handoff, Pending item 7), the small yeses (item 3) and the D11 design (item 2).
-- The owner's answers on `docs/VIDEO-EDITOR-LEARNINGS.md`.
+- Writing the ported guards (items 1 to 5 of `docs/VIDEO-EDITOR-LEARNINGS.md`) into the one rule book.
 - Licence notices for the skills that come from Matt Pocock, pstack and Spec Kit, and a licence for this repository.
 - The owner's "Lock main" ruleset on this repository.
