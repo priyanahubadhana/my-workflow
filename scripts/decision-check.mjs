@@ -8,6 +8,8 @@ export const CHECK =
   'Decision check (my-workflow): only when you are about to ask the owner a question or propose a decision, ' +
   'first (1) search the decision home named in CLAUDE.md and put "Already decided: <file:line>" or ' +
   '"Already decided: no (searched)" on it; if found, follow it and say if it is still best; ' +
+  'an answer marked "later, on the owner\'s yes" is decided (only its timing is open), so never ask it again as new; ' +
+  're-run this check on a questionnaire page made earlier before you show it; ' +
   "(2) compare our current way, Matt Pocock's, pstack's and Anthropic's (say when one has no rule); " +
   '(3) give your pick and the case against it in one line; (4) end with how the owner can help. ' +
   'Skip all of this for simple answers, facts and reports. ' +
