@@ -1,5 +1,9 @@
 # Changelog
 
+## Plugin version unpinned, 15 Dec 2026
+
+- `"version"` removed from `.claude-plugin/plugin.json` (owner's yes, 15 Dec, by voice: "let's fix it too"; first test of rule book version 1, ARIA project, test log line 22). Why: an install gets a new copy only when the plugin's computed version changes, and that version comes from `plugin.json` first, so a fixed "0.1.0" would keep every install on today's copy; with no version, installs track the commits ("Omit `version`: users track your commits instead", https://code.claude.com/docs/en/plugins/host-marketplace#release-a-new-version). `.claude-plugin/marketplace.json` sets no version for the entry, as the docs ask. No other field and no rule is changed.
+
 ## Rule book version 1 changes (draft), 15 Dec 2026
 
 - The owner's approved answers of 15 Dec (owner's message, 15 Dec, by voice: "So yes, just do it"; page "Rule book version 1 answers"). Why: the book is frozen as version 1 before testing starts. What: `RULEBOOK.md` rules A02 (short question cards, the "Explain this" fold, plain words, the Sketchbook look), F01 and P23 (`PRINCIPLES.md` and a short core in every new chat), F09 (each rule gives its reason), M01 (tiny fixes and helpers), F04 (read an outside skill first; Version 3's skill method), P02, P03, F21 and N10 (time guides, room in a brief, the task log, length numbers as guides), F12 (six handoff parts), a "What we dropped and why" section and the "Work in progress" lines; a "Reason:" line on 83 rules (13 of them guessed, in their own commit); the new `PRINCIPLES.md` (the principles layout, the Toyota habits, seven talking habits, the six picture rules plus "the picture shows every option"); `docs/approved/question-card-sample.html`, the lasting copy of the approved sample card, kept out of prettier. No checker, skill, hook or inventory row is changed.
