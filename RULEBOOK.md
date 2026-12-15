@@ -18,10 +18,6 @@
 
 These parts of the book are written but not working yet. They are checked once the book is live. This section holds no new rules; each line points to a rule and says what proves it done.
 
-**Still open, tested after the merge and the plugin install:**
-
-- [I05] Short skill names (`/tdd`) or long ones (`/my-workflow:tdd`). Done when: at the next plugin install, in a signed-in Claude Code, `/tdd` is typed and the result is recorded, and the rule names the chosen form.
-
 **Decided, but a tool still has to be built:**
 
 - [F01] Skills point to this book, and a program makes the short core. Done when: each skill that repeats a book rule carries a pointer line instead of the copy, and a program makes the short core of this book.
@@ -893,11 +889,13 @@ _In force: now. Source: VEL 9-12._
 
 ### [I05] Skill names and the `my-workflow:` prefix
 
-**Rule (STE):** OPEN. A plugin skill runs under the prefixed name: `/tdd` becomes `/my-workflow:tdd`. The agents and the project `CLAUDE.md` files say the bare names (`/tdd`, `/thermos`, `/mp-code-review`). Whether a bare name still runs is not tested live. After the live test, the choice between the two name forms (bare `/tdd` or prefixed `/my-workflow:tdd`) is a two-way door. The test: in a signed-in session, load the plugin with `--plugin-dir`, type `/tdd`, see whether it runs, then pick.
+**Rule (STE):** Both name forms of a plugin skill work for the owner: the bare name (`/tdd`) and the long name (`/my-workflow:tdd`). In new text, write the long name. Do not change the bare names in existing text.
 
-**In plain words:** When a tool comes from the plugin, its name gets longer: `/tdd` becomes `/my-workflow:tdd`. We do not know yet whether the short name still works. Until someone tries it in a signed-in Claude Code (on your PC), this rule stays open, and it shows both name forms. Example: `/tdd` (short) and `/my-workflow:tdd` (long).
+**Reason:** the owner's live test (15 Dec 2026, signed-in Claude Code on the owner's computer): typing `/tdd` showed `my-workflow:tdd`, and Enter ran it. Claude's own skill list has only the long names (read-only cloud check, 15 Dec, ARIA test log line 18), so the long name is the form that is sure to match. A change of the existing bare names fixes nothing, and in copied skills such as `ask-matt` it makes our copy drift from the source.
 
-_Open: waits for the live test (rule A04). The test could not run in the cloud container (Claude Code is not signed in there). Source: VE1 B8; VE1 L6._
+**In plain words:** When you type the short name, Claude Code fills in the long one for you, so both work. Claude writes the long name in new text, because that is the name it sees. Old text keeps its short names. Example: you can type `/to-tickets` and press Enter; a new line by Claude says `/my-workflow:to-tickets`.
+
+_In force: now. Source: VE1 B8; VE1 L6; the owner's live test, 15 Dec 2026, reported by voice; the read-only cloud check, 15 Dec 2026 (ARIA `docs/TEST-LOG.md` line 18)._
 
 ## S10 Guards and settings
 
@@ -1010,7 +1008,7 @@ _In force: now (a platform fact, not a choice). Source: README "What stays in ea
 
 - See [I02] (the plugin loads a project's own guards, written in S10).
 - See [I03] (the attack test lives in the plugin, written in S10).
-- See [I05] (skill names and the `my-workflow:` prefix, written in S9): open.
+- See [I05] (skill names and the `my-workflow:` prefix, written in S9).
 
 ### [F02] The rule book lives in my-workflow
 

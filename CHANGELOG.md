@@ -1,5 +1,9 @@
 # Changelog
 
+## Rule I05 settled, 15 Dec 2026
+
+- Rule I05 is decided: both skill-name forms work for the owner; new text says the long name, `/my-workflow:tdd`; existing bare names stay (owner's yes, 15 Dec, by voice). Why: the owner's live test (15 Dec, signed-in Claude Code on the owner's computer, reported by voice) found that typing `/tdd` shows `my-workflow:tdd` and Enter runs it; Claude's own skill list has only the long names (read-only cloud check, ARIA test log line 18, where nobody typed `/tdd`). Changing the existing bare names would fix nothing and would make copied skills such as `ask-matt` drift from their source. What: `RULEBOOK.md` rule I05 rewritten (rule, reason, plain words, "In force" line) and removed from "Still open" in "Work in progress", the S11 pointer no longer says "open"; `docs/RULEBOOK-INVENTORY.md` row I05, the counts (Decided 56, Open 0) and the open-items list. No skill, agent or hook is changed.
+
 ## Prompt-audit fixes, 15 Dec 2026
 
 - The owner's yes to each fix, 15 Dec 2026, by voice, one finding at a time (ARIA test, `docs/TEST-LOG.md` line 29 in the aria repository). Why: Claude Code's `/doctor prompt-audit .` on this repository found references to files and skills that the plugin does not ship, emphasis that current models over-apply, a reporting filter that lowers recall, and a delegation line that contradicts rule M01. What:
