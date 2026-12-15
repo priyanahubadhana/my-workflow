@@ -221,15 +221,15 @@ _In force: now, until rule A06 replaces it at the merge of this rule book. Sourc
 
 _In force: from the merge of this rule book; until then rule A05 holds. Source: AUD:144 (D18); NT 2._
 
-### [A09] The owner's references and test data
+### [A09] The owner's references, test data and test accounts
 
-**Rule (STE):** For a reference or for test data, look in the repo, search the web, or simply ask the owner. Ask as often as needed, and never stop asking.
+**Rule (STE):** Words: a test account is an account that only Claude uses for tests; it is not the owner's account. Test data is the notes and other content that Claude makes in a test account or in the test files. For a reference (a design or an example that the owner wants copied), look in the repo, search the web, or ask the owner. Ask as often as needed. For test data, look in the repo first. If no test data fits, make it yourself in a test account or in the test files. Do not ask the owner for it. Test only in a test account, never in the owner's account. Make a test account yourself, without a question to the owner, when its sign-up needs no real email inbox and no live server (for example, the pretend server of the tests). For checks on the live app, the owner makes one test account once, because its sign-up needs an email code. Then use only that test account. A test account is not the owner's login, so its use needs no question. Keep the password of a test account out of the repo, like any secret. Never add, change or delete anything in the owner's account.
 
-**Reason:** a guess at the owner's reference or test data can build the wrong thing, and a question costs less than a rebuild.
+**Reason:** test data and test accounts are small jobs that touch none of the owner's real work, and they make the tests better; a question about them only slows the work, and the owner's account stays clean.
 
-**In plain words:** When Claude needs a design to copy or sample notes to test with, it looks at what you already gave, searches the web, or simply asks you, as many times as it needs. Example: Learning Notes keeps your references in `docs/design/refs/` and its test data in the "Test" notebook.
+**In plain words:** Claude has its own test account, like a spare notebook that only it writes in. To check that search works in Learning Notes, it makes a few test pages there itself, without asking you. Your real notebooks never see them. For a design you want copied, it still asks you.
 
-_In force: now. Source: CM:40._
+_In force: from the merge of this rule book. Source: CM:40; owner, 15 Dec 2026, by voice (test data and test accounts, after the check of the guessed reasons)._
 
 ### [P08] The door rule
 
