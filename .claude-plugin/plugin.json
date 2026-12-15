@@ -1,7 +1,6 @@
 {
   "name": "my-workflow",
   "displayName": "My Workflow",
-  "version": "0.1.0",
   "description": "Draft of the one universal rule book: skills, helper agents and guard hooks for every project.",
   "author": {
     "name": "priyanahubadhana",
