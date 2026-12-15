@@ -1,0 +1,1556 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Rule book fix: the step map</title>
+    <meta
+      name="claude:search"
+      content="A fact-checked map of a personal AI build workflow, drawn in a hand-made sketchbook look on cream paper. A small overview drawing comes first, then fifteen numbered steps from project heading to look back, each with one line, a status badge, the skills that can be used there and a folded fact check. It ends with one question card about the step order."
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@700&family=Nunito:wght@700&display=swap"
+    />
+    <style>
+      :root {
+        /* Sketchbook theme, Day only by the owner's choice (rule A02). Same tokens as docs/approved/question-card-sample.html. */
+        --paper: #fbf8f1;
+        --card: #fffaf3;
+        --line: #d0d6dc;
+        --edge: #7c818a;
+        --ink: #141c2b;
+        --detail: #2b3445;
+        --muted: #525e70;
+        --accent: #1d65a0;
+        --onaccent: #ffffff;
+        --soft: #dae7f3;
+        --paint: #c8963e;
+        --danger: #8b2a4c;
+        --due: #f08a3c;
+        --done: #2e7d4f;
+        --dtext: #3a3566;
+        --dglow: #fbf8ef;
+        --dink: #141c2b;
+        --p1: #cceafc;
+        --p2: #f5ecc6;
+        --p3: #eadcfc;
+        --p4: #d8e9cf;
+        --read: 'Atkinson Hyperlegible', system-ui, sans-serif;
+        --hand: 'Caveat', 'Patrick Hand', cursive;
+        --num: 'Nunito', system-ui, sans-serif;
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font: 16px/1.55 var(--read);
+        overflow-x: clip;
+      }
+      h1,
+      h2 {
+        font-family: var(--read);
+        font-weight: 700;
+        line-height: 1.15;
+        margin: 0;
+        text-wrap: balance;
+      }
+      .w {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 0 16px;
+      }
+      .n {
+        font-family: var(--num);
+        font-weight: 700;
+      }
+      .ic {
+        width: 20px;
+        height: 20px;
+        flex: none;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.75;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      @media (min-width: 600px) {
+        .w {
+          padding: 0 24px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      .top {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 0 4px;
+      }
+      .tagline {
+        margin: 0;
+        font: 700 22px/1.1 var(--hand);
+        color: var(--dtext);
+      }
+      .status {
+        margin: 0;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        font-weight: 700;
+        font-size: 15px;
+      }
+      .status .ic {
+        color: var(--due);
+      }
+      .intro {
+        margin: 8px 0 0;
+        color: var(--detail);
+      }
+      .card {
+        margin: 40px 0 0;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+      }
+      .cardno {
+        margin: 0 0 8px;
+        font: 700 24px/1 var(--hand);
+        color: var(--dtext);
+      }
+      .pic {
+        margin: 0 0 20px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+      }
+      .pic svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+      .pic svg text {
+        font-family: var(--hand);
+        font-weight: 700;
+        fill: var(--dtext);
+        paint-order: stroke;
+        stroke: var(--dglow);
+        stroke-width: 4px;
+        stroke-linejoin: round;
+      }
+      .hd {
+        font-size: 28px;
+        text-anchor: middle;
+      }
+      .bt {
+        font-size: 25px;
+        text-anchor: middle;
+      }
+      .nt {
+        font-size: 22px;
+        text-anchor: middle;
+      }
+      .bx {
+        stroke: var(--dink);
+        stroke-width: 2;
+        stroke-linejoin: round;
+      }
+      .dash {
+        stroke-dasharray: 7 6;
+      }
+      .p1 {
+        fill: var(--p1);
+      }
+      .p2 {
+        fill: var(--p2);
+      }
+      .p3 {
+        fill: var(--p3);
+      }
+      .p4 {
+        fill: var(--p4);
+      }
+      .ar {
+        fill: none;
+        stroke: var(--dink);
+        stroke-width: 1.8;
+        stroke-linecap: round;
+      }
+      .ah {
+        fill: var(--dink);
+        stroke: var(--dink);
+        stroke-width: 1;
+        stroke-linejoin: round;
+      }
+      .wall {
+        fill: none;
+        stroke: var(--dink);
+        stroke-width: 5;
+        stroke-linecap: round;
+      }
+      .sw {
+        fill: none;
+        stroke: var(--paint);
+        stroke-width: 3.5;
+        stroke-linecap: round;
+      }
+      figcaption {
+        margin-top: 12px;
+        font-weight: 700;
+      }
+      .legend {
+        margin: 4px 0 0;
+        font-size: 15px;
+        color: var(--muted);
+      }
+      .qrow {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        margin: 0 0 16px;
+      }
+      .blob {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 52px;
+        height: 52px;
+        background: var(--paint);
+        color: #141c2b;
+        border-radius: 56% 44% 52% 48%/46% 54% 46% 54%;
+      }
+      .blob .ic {
+        width: 26px;
+        height: 26px;
+      }
+      .qrow h2 {
+        font-size: clamp(22px, 5vw, 27px);
+      }
+      .opts {
+        border: 0;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .vh {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      .opt {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        cursor: pointer;
+        min-height: 56px;
+      }
+      .opt.big {
+        grid-column: 1/-1;
+        font-size: 18px;
+      }
+      .opt:has(input:checked) {
+        background: var(--soft);
+        outline: 1.5px solid var(--accent);
+        border-color: transparent;
+        animation: pop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      @keyframes pop {
+        from {
+          transform: scale(0.93);
+        }
+        to {
+          transform: scale(1);
+        }
+      }
+      .opt input {
+        flex: none;
+        width: 22px;
+        height: 22px;
+        margin: 2px 0 0;
+        accent-color: var(--accent);
+      }
+      .opt b {
+        display: block;
+      }
+      .mine {
+        display: inline-block;
+        margin-top: 4px;
+        font: 700 20px/1 var(--hand);
+        color: var(--dtext);
+        background: var(--p2);
+        border-radius: 999px;
+        padding: 4px 12px;
+      }
+      .down {
+        margin: 16px 0 12px;
+      }
+      @media (max-width: 480px) {
+        .opts {
+          grid-template-columns: 1fr;
+        }
+      }
+      .lab {
+        display: block;
+        font-weight: 700;
+        margin: 0 0 4px;
+      }
+      textarea {
+        display: block;
+        width: 100%;
+        min-height: 80px;
+        font: 16px/1.5 var(--read);
+        padding: 12px;
+        border: 1px solid var(--edge);
+        border-radius: 8px;
+        background: var(--card);
+        color: var(--ink);
+      }
+      details {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 0 16px;
+        font-size: 15px;
+        color: var(--detail);
+        margin: 12px 0 0;
+      }
+      summary {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        min-height: 44px;
+        cursor: pointer;
+        font-weight: 700;
+        color: var(--ink);
+        list-style: none;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      details[open] summary .ic {
+        transform: rotate(180deg);
+      }
+      details p,
+      details ul {
+        margin: 0 0 12px;
+      }
+      details ul {
+        padding-left: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .sendbox {
+        margin: 40px 0 48px;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+      }
+      .hint {
+        margin: 4px 0 16px;
+        font-size: 15px;
+        color: var(--muted);
+      }
+      .send {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+      }
+      .main {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        font: 700 16px var(--read);
+        background: var(--accent);
+        color: var(--onaccent);
+        border: 0;
+        border-radius: 999px;
+        padding: 12px 24px;
+        min-height: 44px;
+        cursor: pointer;
+        transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .main:active {
+        transform: scale(0.93);
+        transition-duration: 0.06s;
+      }
+      #ok {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        font-weight: 700;
+      }
+      #ok .ic {
+        color: var(--done);
+      }
+      #out {
+        display: none;
+        white-space: pre-wrap;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 12px;
+        margin: 12px 0 0;
+        font: 15px/1.45 var(--read);
+      }
+      .help {
+        margin: 16px 0 0;
+        font-weight: 700;
+      }
+
+      .row {
+        display: flex;
+        gap: 12px;
+        padding: 16px 0;
+        border-top: 1px solid var(--line);
+      }
+      .steps {
+        list-style: none;
+        margin: 16px 0 0;
+        padding: 0;
+      }
+      .num {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        background: var(--paint);
+        color: #141c2b;
+        border-radius: 52% 48% 55% 45%/48% 56% 44% 52%;
+        font-size: 18px;
+      }
+      .body {
+        flex: 1;
+      }
+      .body h3 {
+        margin: 6px 0 2px;
+        font-size: 20px;
+      }
+      .one {
+        margin: 0 0 6px;
+        font-size: 17px;
+      }
+      .badge {
+        display: inline-block;
+        margin: 0 0 8px;
+        font-size: 13px;
+        font-weight: 700;
+        border-radius: 999px;
+        padding: 3px 10px;
+        border: 1px solid var(--line);
+      }
+      .bk {
+        background: var(--p4);
+      }
+      .v3 {
+        background: var(--p2);
+      }
+      .nb {
+        background: var(--p3);
+      }
+      .no {
+        background: #f3d9e1;
+        color: var(--danger);
+        border-color: var(--danger);
+      }
+      .sk {
+        margin: 0;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--muted);
+      }
+      .skills {
+        margin: 2px 0 0;
+        padding-left: 18px;
+        font-size: 15px;
+        color: var(--detail);
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .skills code,
+      details code {
+        font-size: 14px;
+        background: var(--soft);
+        border-radius: 6px;
+        padding: 0 4px;
+        overflow-wrap: anywhere;
+      }
+      .always {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        margin: 24px 0 0;
+      }
+      .always h2 {
+        font-size: 20px;
+        margin: 0 0 8px;
+      }
+      .always ul {
+        margin: 0;
+        padding-left: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .rid {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .keys {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 12px 0 0;
+      }
+      .wrong {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--danger);
+        border-radius: 14px;
+        padding: 12px 16px;
+        margin: 16px 0 0;
+      }
+      .wrong p {
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="w">
+      <div class="top">
+        <p class="tagline">Rule book fix: the step map</p>
+        <p class="status">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" /></svg
+          >Waiting on you
+        </p>
+      </div>
+      <div class="wrong">
+        <p>
+          <b>What was wrong with my first map:</b> it had no project heading, no
+          goal and no planning step, and it followed Matt's order, not ours.
+          This one is checked against the rule book on main, PRINCIPLES.md and
+          your Version 3 doc (Workflow and Management tabs).
+        </p>
+      </div>
+
+      <figure class="pic" style="margin-top: 20px">
+        <svg viewBox="0 0 600 300" role="img" aria-labelledby="ot od">
+          <title id="ot">The whole path in four parts</title>
+          <desc id="od">
+            Start, then Think, then Write, then Ship. Your changes after a
+            release go back to Think as one batch.
+          </desc>
+          <rect class="bx p1" x="10" y="40" width="130" height="150" rx="14" />
+          <text class="hd" x="75" y="78">Start</text>
+          <text class="nt" x="75" y="118">heading</text>
+          <text class="nt" x="75" y="146">goal</text>
+          <rect class="bx p2" x="160" y="40" width="130" height="150" rx="14" />
+          <text class="hd" x="225" y="78">Think</text>
+          <text class="nt" x="225" y="108">explore</text>
+          <text class="nt" x="225" y="130">research</text>
+          <text class="nt" x="225" y="152">plan, grill</text>
+          <text class="nt" x="225" y="174">read-back</text>
+          <rect class="bx p3" x="310" y="40" width="130" height="150" rx="14" />
+          <text class="hd" x="375" y="78">Write</text>
+          <text class="nt" x="375" y="118">spec</text>
+          <text class="nt" x="375" y="146">tickets</text>
+          <rect class="bx p4" x="460" y="40" width="130" height="150" rx="14" />
+          <text class="hd" x="525" y="78">Ship</text>
+          <text class="nt" x="525" y="108">build, review</text>
+          <text class="nt" x="525" y="130">your merge</text>
+          <text class="nt" x="525" y="152">release, test</text>
+          <text class="nt" x="525" y="174">look back</text>
+          <path class="ar" d="M142,115 L152,115" />
+          <path class="ah" d="M150,109 L159,115 L150,121 Z" />
+          <path class="ar" d="M292,115 L302,115" />
+          <path class="ah" d="M300,109 L309,115 L300,121 Z" />
+          <path class="ar" d="M442,115 L452,115" />
+          <path class="ah" d="M450,109 L459,115 L450,121 Z" />
+          <path class="ar" d="M525,192 C520,260 230,260 225,200" />
+          <path class="ah" d="M219,203 L225,192 L231,203 Z" />
+          <text class="nt" x="375" y="282">your changes, one batch</text>
+        </svg>
+        <figcaption>
+          Fifteen steps in four parts. Below, each step has one line, its skills
+          and a fact check.
+        </figcaption>
+        <p class="legend">
+          Blue: start. Yellow: think. Violet: write. Green: ship.
+        </p>
+      </figure>
+
+      <div class="keys">
+        <span class="badge bk">In the book</span
+        ><span class="badge v3">Partly: in Version 3, not all in the book</span
+        ><span class="badge nb">In the book; tool not built yet</span
+        ><span class="badge no">Not in the book</span>
+      </div>
+
+      <ol class="steps">
+        <li class="row">
+          <span class="num n">0</span>
+          <div class="body">
+            <h3>Project heading</h3>
+            <p class="one">
+              Name the project, its one goal, and its stages and phases.
+            </p>
+            <p class="badge v3">Partly: in Version 3, not all in the book</p>
+            <p class="sk">Skills you can use here</p>
+            <ul class="skills">
+              <li>
+                <code>/my-workflow:wayfinder</code> for a huge, foggy project: a
+                map of decisions before any plan (on the menu, K01).
+              </li>
+            </ul>
+            <details>
+              <summary>
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" /></svg
+                >Fact check
+              </summary>
+              <ul>
+                <li>
+                  Version 3 Workflow opens with the goal line; Learning Notes
+                  keeps stages and phases.
+                </li>
+                <li>
+                  The book only says "build only what the stage plan lists"
+                  (F22) and that a stage or phase plan uses Fable only when you
+                  open a Fable window (M03).
+                </li>
+              </ul>
+              <p><b>Rules:</b> F22, F20, M03</p>
+            </details>
+          </div>
+        </li>
+        <li class="row">
+          <span class="num n">1</span>
+          <div class="body">
+            <h3>Goal</h3>
+            <p class="one">
+              Claude retells your goal in its own words before any idea, and you
+              correct it.
+            </p>
+            <p class="badge v3">Partly: in Version 3, not all in the book</p>
+            <p class="sk">Skills you can use here</p>
+            <ul class="skills">
+              <li>
+                <code>/my-workflow:in-your-own-words</code> retell the goal and
+                the problem behind it.
+              </li>
+              <li>
+                <code>/my-workflow:reframe</code> teach the expert words for
+                what you are building.
+              </li>
+            </ul>
+            <details>
+              <summary>
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" /></svg
+                >Fact check
+              </summary>
+              <ul>
+                <li>
+                  Version 3 Explore: "Start with /in-your-own-words so the AI
+                  restates the goal before generating ideas."
+                </li>
+                <li>
+                  The book keeps the goal line only at the end, in the read-back
+                  (P07).
+                </li>
+              </ul>
+              <p><b>Rules:</b> P07</p>
+            </details>
+          </div>
+        </li>
+        <li class="row">
+          <span class="num n">2</span>
+          <div class="body">
+            <h3>Explore</h3>
+            <p class="one">
+              Look around: the app, ideas, reference pictures and documents.
+              Notes only, no code.
+            </p>
+            <p class="badge no">Not in the book</p>
+            <p class="sk">Skills you can use here</p>
+            <ul class="skills">
+              <li>
+                <code>/my-workflow:how</code> how a part of the app works today.
+              </li>
+              <li>
+                <code>/my-workflow:why</code> why something was decided (helps
+                the &quot;Already decided?&quot; check, F05).
+              </li>
+              <li>
+                <code>/my-workflow:improve-codebase-architecture</code> find
+                weak spots worth a change.
+              </li>
+              <li>
+                <code>/my-workflow:prototype</code> a throwaway try-out when a
+                picture says more than words (P10).
+              </li>
+            </ul>
+            <details>
+              <summary>
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" /></svg
+                >Fact check
+              </summary>
+              <ul>
+                <li>
+                  Version 3 phase 1: find ideas, turn them into reference
+                  images, specs and documents; done when everything for planning
+                  is explored.
+                </li>
+                <li>
+                  Version 3 "Look first": Claude decides how much of the
+                  existing app to check.
+                </li>
+                <li>
+                  Not in the book: chapter S4 has no step before the questions.
+                  This is the gap ARIA found.
+                </li>
+              </ul>
+              <p><b>Rules:</b> none yet; written rule chosen (your answer 2)</p>
+            </details>
+          </div>
+        </li>
+        <li class="row">
+          <span class="num n">3</span>
+          <div class="body">
+            <h3>Research</h3>
+            <p class="one">
+              Read outside sources for facts the project cannot show.
+            </p>
+            <p class="badge no">Not in the book</p>
+            <p class="sk">Skills you can use here</p>
+            <ul class="skills">
+              <li>
+                <code>/my-workflow:research</code> a helper reads primary
+                sources and saves a cited notes file (helper, K01).
+              </li>
+            </ul>
+            <details>
+              <summary>
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" /></svg
+                >Fact check
+              </summary>
+              <ul>
+                <li>
+                  Your order in the ARIA test log, line 25 (quoted in the
+                  handoff): explore, then outside research, then the grill.
+                </li>
+                <li>
+                  Matt: research is "something to take into the main flow at
+                  /grill-with-docs".
+                </li>
+                <li>Not in the book as a step.</li>
+              </ul>
+              <p><b>Rules:</b> K01 (helper list)</p>
+            </details>
+          </div>
+        </li>
+        <li class="row">
+          <span class="num n">4</span>
+          <div class="body">
+            <h3>Planning talk</h3>
+            <p class="one">
+              Free talk with you until it reaches a conclusion; then the
+              plan&#x27;s size and doors.
+            </p>
+            <p class="badge bk">In the book</p>
+            <p class="sk">Skills you can use here</p>
+            <ul class="skills">
+              <li>
+                <code>/my-workflow:in-your-own-words</code> the five-line
+                &quot;What I heard&quot;.
+              </li>
+              <li>
+                <code>/my-workflow:sharpen</code> make the ask deeper, not
+                bigger.
+              </li>
+              <li>
+                <code>/my-workflow:architect</code> for big work: sketch the
+                shape before code (P02 top level).
+              </li>
+            </ul>
+            <details>
+              <summary>
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" /></svg
+                >Fact check
+              </summary>
+              <ul>
+                <li>
+                  A02: "First discuss the plan with the owner; then make the
+                  page from it."
+                </li>
+                <li>
+                  After each round: a five-line "What I heard" that you correct
+                  (PRINCIPLES.md; Version 3 Planning rules 1 and 2).
+                </li>
+                <li>
+                  Size: big, small or tiny, with a time guide (P02). Each change
+                  marked a two-way or one-way door (P08). The spec names what it
+                  builds on (F18).
+                </li>
+              </ul>
+              <p><b>Rules:</b> A02, P02, P08, F18</p>
+            </details>
+          </div>
+        </li>
+        <li class="row">
+          <span class="num n">5</span>
+          <div class="body">
+            <h3>Grill</h3>
+            <p class="one">
+              The questions, on a question page, until every one has an answer.
+            </p>
+            <p class="badge bk">In the book</p>
+            <p class="sk">Skills you can use here</p>
+            <ul class="skills">
+              <li>
+                <code>/my-workflow:grilling</code> the interview engine the
+                grill uses (helper, K01).
+              </li>
+              <li>
+                <code>/my-workflow:domain-modeling</code> sharpen the
+                project&#x27;s words (helper, K01).
+              </li>
+              <li>
+                <code>/my-workflow:speckit-clarify</code> its blind-spot list
+                used as a checklist (P01).
+              </li>
+              <li>
+                <code>/my-workflow:prototype</code> settle a design question by
+                looking (P10, P03).
+              </li>
+            </ul>
+            <details>
+              <summary>
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" /></svg
+                >Fact check
+              </summary>
+              <ul>
+                <li>
+                  You type <code>/my-workflow:grill-with-docs</code> (one of the
+                  8 locked flow skills, K01). It writes the word list and short
+                  decision notes as it goes (P06).
+                </li>
+                <li>
+                  Each question carries "Already decided: ..." (F05, F06) and
+                  comes on a question page (A02).
+                </li>
+                <li>
+                  If the grill finds a change, loop back to explore (Version 3,
+                  loop 1).
+                </li>
+              </ul>
+              <p><b>Rules:</b> K01, A02, F05, F06, P06, P10</p>
+            </details>
+          </div>
+        </li>
+        <li class="row">
+          <span class="num n">6</span>
+          <div class="body">
+            <h3>Read-back</h3>
+            <p class="one">
+              Claude reads the settled change back once; your yes is the go.
+            </p>
+            <p class="badge bk">In the book</p>
+            <p class="sk">Skills you can use here</p>
+            <ul class="skills">
+              <li>
+                <code>/my-workflow:in-your-own-words</code> layer 1 of the
+                read-back.
+              </li>
+            </ul>
+            <details>
+              <summary>
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" /></svg
+                >Fact check
+              </summary>
+              <ul>
+                <li>
+                  Three layers: your words retold, the exact words, a
+                  first-grader version (P07).
+                </li>
+                <li>
+                  Carries the goal line, the rules, the scenarios, the Design
+                  and quality check (N07), the picture for a new screen, your
+                  "done" examples and "must never" lines (A04).
+                </li>
+                <li>
+                  A storage change is said here in plain words (P18). The door
+                  rule decides the stop (P08).
+                </li>
+              </ul>
+              <p><b>Rules:</b> P07, N07, A04, P18, P08</p>
+            </details>
+          </div>
+        </li>
+        <li class="row">
+          <span class="num n">7</span>
+          <div class="body">
+            <h3>Spec</h3>
+            <p class="one">
+              The settled change is written as a &quot;Change in progress&quot;
+              box on the feature&#x27;s page.
+            </p>
+            <p class="badge nb">In the book; tool not built yet</p>
+            <p class="sk">Skills you can use here</p>
+            <ul class="skills">
+              <li>
+                <code>/my-workflow:architect</code> top level of the plan for
+                big work (P02).
+              </li>
+              <li>
+                <code>/my-workflow:speckit-specify</code> its quality checks on
+                the top layer only (P01).
+              </li>
+              <li>
+                <code>/my-workflow:codebase-design</code> where a seam goes
+                (helper vocabulary).
+              </li>
+            </ul>
+            <details>
+              <summary>
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" /></svg
+                >Fact check
+              </summary>
+              <ul>
+                <li>
+                  You type <code>/my-workflow:to-spec</code> (K01). It has no
+                  interview: the questions came first (P05).
+                </li>
+                <li>
+                  The box holds a three-level plan: the whole map for big work,
+                  the build decisions, the detail lines (P02); plus test seams
+                  (P09) and proof lines (P06).
+                </li>
+                <li>
+                  Not built yet: our own copy of to-spec (P05) is still Matt's
+                  original.
+                </li>
+              </ul>
+              <p><b>Rules:</b> P05, P06, P02, P09, N07, F18</p>
+            </details>
+          </div>
+        </li>
+        <li class="row">
+          <span class="num n">8</span>
+          <div class="body">
+            <h3>Tickets</h3>
+            <p class="one">
+              The spec is cut into small slices, each one a user can try.
+            </p>
+            <p class="badge nb">In the book; tool not built yet</p>
+            <p class="sk">Skills you can use here</p>
+            <ul class="skills">
+              <li>No extra skills here.</li>
+            </ul>
+            <details>
+              <summary>
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" /></svg
+                >Fact check
+              </summary>
+              <ul>
+                <li>
+                  You type <code>/my-workflow:to-tickets</code> (K01). Each
+                  ticket: blocked-by links, acceptance checks, the files it
+                  edits, three proof boxes (P03).
+                </li>
+                <li>
+                  Saved as files in .scratch/&lt;feature&gt;/issues/ (P04). This
+                  is your second planning stop (P07); the approved plan then
+                  needs no size question (A06).
+                </li>
+                <li>
+                  Not built yet: the ticket-file edits to to-tickets (P04).
+                </li>
+              </ul>
+              <p><b>Rules:</b> P03, P04, P07, A06</p>
+            </details>
+          </div>
+        </li>
+        <li class="row">
+          <span class="num n">9</span>
+          <div class="body">
+            <h3>Build</h3>
+            <p class="one">
+              Builders make each ticket, tests first, until all tickets are
+              done.
+            </p>
+            <p class="badge nb">In the book; tool not built yet</p>
+            <p class="sk">Skills you can use here</p>
+            <ul class="skills">
+              <li>
+                <code>/my-workflow:tdd</code> red, green, one slice at a time
+                (helper, K01; P12).
+              </li>
+              <li>
+                <code>/my-workflow:diagnosing-bugs</code> a hard bug (P14).
+              </li>
+              <li>
+                <code>/my-workflow:blast-radius</code> what a change could break
+                elsewhere.
+              </li>
+              <li><code>/my-workflow:deslop</code> clean up the code style.</li>
+            </ul>
+            <details>
+              <summary>
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" /></svg
+                >Fact check
+              </summary>
+              <ul>
+                <li>
+                  You type <code>/my-workflow:implement</code> (one ticket) or
+                  <code>/my-workflow:implement-spec</code> (the whole graph)
+                  (K01). One merged build skill is decided but not built (P24).
+                </li>
+                <li>
+                  Sonnet builds, Opus manages (M01); failures climb the 3, 2, 1
+                  ladder (M02); a red test stops that ticket (F17); a doubt is
+                  logged, not asked (F07).
+                </li>
+                <li>
+                  A small commit after each step (F11); no extras (F22); stops
+                  only for the five things (A01).
+                </li>
+              </ul>
+              <p>
+                <b>Rules:</b> P24, M01, M02, F17, F07, F11, F22, A01, P12, P13
+              </p>
+            </details>
+          </div>
+        </li>
+        <li class="row">
+          <span class="num n">10</span>
+          <div class="body">
+            <h3>Review</h3>
+            <p class="one">
+              Each ticket is checked against its spec before it goes in.
+            </p>
+            <p class="badge bk">In the book</p>
+            <p class="sk">Skills you can use here</p>
+            <ul class="skills">
+              <li>
+                <code>/my-workflow:mp-code-review</code> Matt&#x27;s two-axis
+                review: standards and spec (helper, K01).
+              </li>
+            </ul>
+            <details>
+              <summary>
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" /></svg
+                >Fact check
+              </summary>
+              <ul>
+                <li>
+                  Opus reviewer, never the writer (M01); checks against the
+                  Change in progress box only (P21, P15).
+                </li>
+                <li>
+                  Checks every test (P12) and asks "did the change do more than
+                  asked?" (P17).
+                </li>
+                <li>
+                  A ticket that changes the screen waits for your look (P03).
+                </li>
+              </ul>
+              <p><b>Rules:</b> P15, P21, P12, P17, P03, M01</p>
+            </details>
+          </div>
+        </li>
+        <li class="row">
+          <span class="num n">11</span>
+          <div class="body">
+            <h3>Your merge</h3>
+            <p class="one">Checks run first; then you merge.</p>
+            <p class="badge bk">In the book</p>
+            <p class="sk">Skills you can use here</p>
+            <ul class="skills">
+              <li>
+                <code>/my-workflow:pr</code> writes the pull request body.
+              </li>
+            </ul>
+            <details>
+              <summary>
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" /></svg
+                >Fact check
+              </summary>
+              <ul>
+                <li>
+                  The merge checks run and are reported before Claude asks
+                  (A08). Only you merge to main (F13).
+                </li>
+                <li>
+                  The guards are replayed on the pull request (G10). Statuses
+                  are set by programs (F19).
+                </li>
+              </ul>
+              <p><b>Rules:</b> A08, F13, G10, F19</p>
+            </details>
+          </div>
+        </li>
+        <li class="row">
+          <span class="num n">12</span>
+          <div class="body">
+            <h3>Release</h3>
+            <p class="one">
+              One deep review of the whole release, then you switch it on.
+            </p>
+            <p class="badge v3">Partly: in Version 3, not all in the book</p>
+            <p class="sk">Skills you can use here</p>
+            <ul class="skills">
+              <li>
+                <code>/my-workflow:thermos</code> bugs-and-security plus
+                code-quality review (helper, K01).
+              </li>
+            </ul>
+            <details>
+              <summary>
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" /></svg
+                >Fact check
+              </summary>
+              <ul>
+                <li>
+                  Book: <code>/my-workflow:thermos</code> (two deep reviewers)
+                  and the outside auditors run once per release (P15, P16).
+                  Switching ON in the live app is on the always-ask list (A01).
+                </li>
+                <li>
+                  Version 3 has a ten-point Final Audit Check (goal, security,
+                  privacy, speed, a way back...) and Install. Only part of it is
+                  in the book.
+                </li>
+              </ul>
+              <p><b>Rules:</b> P15, P16, P18, A01</p>
+            </details>
+          </div>
+        </li>
+        <li class="row">
+          <span class="num n">13</span>
+          <div class="body">
+            <h3>Your test and feedback</h3>
+            <p class="one">
+              You test the build, collect changes, and send them back as one
+              batch.
+            </p>
+            <p class="badge v3">Partly: in Version 3, not all in the book</p>
+            <p class="sk">Skills you can use here</p>
+            <ul class="skills">
+              <li>
+                <code>/my-workflow:triage</code> sort a bug report into a brief
+                (locked flow skill, K01).
+              </li>
+            </ul>
+            <details>
+              <summary>
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" /></svg
+                >Fact check
+              </summary>
+              <ul>
+                <li>
+                  Version 3 Feedback Loop: the batch re-enters at explore,
+                  starting with the root cause of each problem.
+                </li>
+                <li>
+                  Book: Claude tests first and you judge (A04); bugs go through
+                  <code>/my-workflow:triage</code> and six root-cause steps
+                  (P14). "Change in batches" is in PRINCIPLES.md.
+                </li>
+              </ul>
+              <p><b>Rules:</b> A04, P14</p>
+            </details>
+          </div>
+        </li>
+        <li class="row">
+          <span class="num n">14</span>
+          <div class="body">
+            <h3>Look back</h3>
+            <p class="one">
+              Turn what went wrong into checks and rule changes.
+            </p>
+            <p class="badge bk">In the book</p>
+            <p class="sk">Skills you can use here</p>
+            <ul class="skills">
+              <li>
+                <code>/my-workflow:correct</code> make a repeated mistake
+                impossible.
+              </li>
+              <li>
+                <code>/my-workflow:chief-of-staff</code> a locked flow skill
+                that also proposes lessons (K01, P25).
+              </li>
+            </ul>
+            <details>
+              <summary>
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" /></svg
+                >Fact check
+              </summary>
+              <ul>
+                <li>
+                  You type <code>/my-workflow:retro</code> (K01). A lesson
+                  change is shown to you first and made on your yes (P25).
+                </li>
+                <li>
+                  A repeated mechanical finding becomes a check (N01). The
+                  removed-tests list is checked here (G02). Rules change at a
+                  phase end, from the weekly card's numbers (F21).
+                </li>
+              </ul>
+              <p><b>Rules:</b> P25, N01, G02, F21</p>
+            </details>
+          </div>
+        </li>
+      </ol>
+
+      <section class="always">
+        <h2>On during every step</h2>
+        <ul>
+          <li>Status line on every message <span class="n rid">F10</span></li>
+          <li>
+            One live state file, small pushes, you only type
+            &quot;continue&quot; <span class="n rid">F11</span>
+          </li>
+          <li>One handoff file, six parts <span class="n rid">F12</span></li>
+          <li>
+            &quot;Already decided?&quot; before any question
+            <span class="n rid">F05</span>
+          </li>
+          <li>Questions on a question page <span class="n rid">A02</span></li>
+          <li>
+            Each pick with its case against <span class="n rid">F08</span>
+          </li>
+          <li>
+            Check-in every hour, with open questions
+            <span class="n rid">PRINCIPLES.md</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="card" aria-labelledby="q1h">
+        <p class="cardno">Question 1, again</p>
+        <figure class="pic">
+          <svg viewBox="0 0 600 250" role="img" aria-labelledby="t1 d1">
+            <title id="t1">Grill before or after the spec?</title>
+            <desc id="d1">
+              Top, the rule book: grill, then read-back, then spec. Bottom,
+              Version 3: spec, then check, then grill, then a final plan.
+            </desc>
+            <text class="hd" x="80" y="38">Rule book</text>
+            <rect
+              class="bx p2"
+              x="170"
+              y="12"
+              width="120"
+              height="50"
+              rx="14"
+            />
+            <text class="bt" x="230" y="45">Grill</text>
+            <rect
+              class="bx p2"
+              x="320"
+              y="12"
+              width="120"
+              height="50"
+              rx="14"
+            />
+            <text class="bt" x="380" y="45">Read-back</text>
+            <rect
+              class="bx p3"
+              x="470"
+              y="12"
+              width="120"
+              height="50"
+              rx="14"
+            />
+            <text class="bt" x="530" y="45">Spec</text>
+            <path class="ar" d="M292,37 L310,37" />
+            <path class="ah" d="M308,31 L318,37 L308,43 Z" />
+            <path class="ar" d="M442,37 L460,37" />
+            <path class="ah" d="M458,31 L468,37 L458,43 Z" />
+            <text class="hd" x="80" y="148">Version 3</text>
+            <rect
+              class="bx p3"
+              x="150"
+              y="122"
+              width="100"
+              height="50"
+              rx="14"
+            />
+            <text class="bt" x="200" y="155">Spec</text>
+            <rect
+              class="bx p1"
+              x="270"
+              y="122"
+              width="100"
+              height="50"
+              rx="14"
+            />
+            <text class="bt" x="320" y="155">Check</text>
+            <rect
+              class="bx p2"
+              x="390"
+              y="122"
+              width="90"
+              height="50"
+              rx="14"
+            />
+            <text class="bt" x="435" y="155">Grill</text>
+            <rect
+              class="bx p1"
+              x="500"
+              y="122"
+              width="90"
+              height="50"
+              rx="14"
+            />
+            <text class="bt" x="545" y="155">/plan</text>
+            <path class="ar" d="M252,147 L262,147" />
+            <path class="ah" d="M260,141 L269,147 L260,153 Z" />
+            <path class="ar" d="M372,147 L382,147" />
+            <path class="ah" d="M380,141 L389,147 L380,153 Z" />
+            <path class="ar" d="M482,147 L492,147" />
+            <path class="ah" d="M490,141 L499,147 L490,153 Z" />
+            <text class="nt" x="300" y="222">same pieces, different order</text>
+            <path class="sw" d="M190,234 C260,240 340,230 410,236" />
+          </svg>
+          <figcaption>
+            The book (15 Dec) grills first and writes the spec last. Version 3
+            (9 Dec) wrote the spec first.
+          </figcaption>
+          <p class="legend">
+            Yellow: questions. Violet: the written spec. Blue: checks and the
+            final plan.
+          </p>
+        </figure>
+        <div class="qrow">
+          <span class="blob" aria-hidden="true"
+            ><svg class="ic" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+              <path d="M12 17h.01" /></svg
+          ></span>
+          <h2 id="q1h">Is this map your path?</h2>
+        </div>
+        <fieldset class="opts" aria-labelledby="q1h">
+          <legend class="vh">Your choice for question 1</legend>
+          <label class="opt big" for="a1"
+            ><input
+              type="radio"
+              name="q1"
+              id="a1"
+              value="Yes, this map: the book's order, with heading, goal, explore, research and planning talk added before the grill"
+              checked
+            /><span
+              ><b>Yes, this map.</b> The book's order, with heading, goal,
+              explore, research and the planning talk added before the grill.<br /><span
+                class="mine"
+                >My pick</span
+              ></span
+            ></label
+          >
+          <label class="opt" for="a2"
+            ><input
+              type="radio"
+              name="q1"
+              id="a2"
+              value="Use Version 3's order: spec first, check, grill, then a final plan"
+            /><span
+              ><b>Version 3's order.</b> Spec first, check, grill, then a final
+              plan.</span
+            ></label
+          >
+          <label class="opt" for="a3"
+            ><input
+              type="radio"
+              name="q1"
+              id="a3"
+              value="Something else (see my words)"
+            /><span
+              ><b>Something else.</b> Say it below, step by step.</span
+            ></label
+          >
+        </fieldset>
+        <p class="down">
+          <b>One downside of my pick:</b> the grill no longer questions a
+          finished spec; the read-back is the last full check before the spec is
+          written.
+        </p>
+        <label class="lab" for="w1"
+          >Your words (say which steps to move, add or drop)</label
+        >
+        <textarea id="w1"></textarea>
+        <details>
+          <summary>
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" /></svg
+            >Explain this
+          </summary>
+          <p>
+            <b>Simply.</b> Your two big documents put the same steps in a
+            different order. The rule book asks all the questions first, then
+            writes the spec. Version 3 wrote the spec first, then asked
+            questions about it, then made a final plan. Example: for a dark-mode
+            button, the book asks &ldquo;where does the button go?&rdquo; before
+            any spec exists; Version 3 writes a spec with the button somewhere,
+            then grills it.
+          </p>
+          <p>
+            <b>Exact line.</b> The steps are, in this order: project heading,
+            goal, explore, research (only when outside facts are needed),
+            planning talk, grill, read-back, spec, tickets, build, review, the
+            owner's merge, release, the owner's test and feedback, look back. A
+            change from the grill or from the feedback goes back to explore as
+            one batch.
+          </p>
+          <p>
+            <b>Already decided:</b> partly. RULEBOOK.md P05:
+            <i
+              >&ldquo;It holds no interview; the questions come first.&rdquo;</i
+            >
+            P07:
+            <i
+              >&ldquo;The owner's yes to the read-back is the confirmation;
+              /to-spec then writes the spec.&rdquo;</i
+            >
+            A02:
+            <i
+              >&ldquo;First discuss the plan with the owner; then make the page
+              from it.&rdquo;</i
+            >
+            The book was merged on 15 Dec and is newer than the Version 3 cycle
+            (9 Dec). Still the best: yes, and it matches your words today
+            (&ldquo;exploring, then planning, then grilling&rdquo;). Not
+            decided: steps 0 to 3 and the order around them.
+          </p>
+          <ul>
+            <li>
+              <b>Our way today.</b> The rule book order above; Version 3's cycle
+              is older and its /plan step is not in the book (no /plan skill
+              exists in the plugin; the written plan lives in the spec, P02).
+            </li>
+            <li>
+              <b>Matt.</b> &ldquo;/grill-with-docs sharpens the idea by
+              interview&rdquo;, then &ldquo;/to-spec (turn the thread into a
+              spec), then /to-tickets&rdquo;. Grill before spec, like the book.
+            </li>
+            <li>
+              <b>pstack.</b> No step order. Its architect way (sketch the shape
+              before code) sits inside the spec's plan for big work (P02).
+            </li>
+            <li>
+              <b>Anthropic.</b> Its best-practices page sets no step order. It
+              says to tell Claude what it cannot see from the code, which this
+              map does.
+            </li>
+            <li>
+              <b>Case against my pick.</b> Version 3 grilled finished, checked
+              specs and looped back if the questions found problems.
+            </li>
+          </ul>
+        </details>
+      </section>
+
+      <section class="sendbox">
+        <div class="send">
+          <button class="main" id="cp" type="button">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="8" y="8" width="14" height="14" rx="2" />
+              <path
+                d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+              /></svg
+            >Copy my answer</button
+          ><span id="ok" role="status"></span>
+        </div>
+        <pre id="out"></pre>
+        <p class="hint">
+          If you type in the box, press Copy: the page cannot send your words by
+          itself.
+        </p>
+        <p class="help">
+          How you can help: open any &ldquo;Fact check&rdquo; that looks wrong
+          to you and tell me which line; that is the fastest way to fix the map.
+        </p>
+      </section>
+    </main>
+    <script>
+      {
+        const cp = document.getElementById('cp'),
+          out = document.getElementById('out'),
+          ok = document.getElementById('ok'),
+          ta = document.getElementById('w1')
+        try {
+          ta.value = localStorage.getItem('rbmap-w1') || ''
+        } catch (e) {}
+        ta.addEventListener('input', () => {
+          try {
+            localStorage.setItem('rbmap-w1', ta.value)
+          } catch (e) {}
+        })
+        const tick =
+          '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
+        cp.addEventListener('click', async () => {
+          const r = document.querySelector('input[name="q1"]:checked')
+          const t = ta.value.trim()
+          const txt =
+            'Step map answer (question 1): ' +
+            (r ? r.value : '(none)') +
+            (t ? ' | My words: ' + t : '')
+          out.textContent = txt
+          out.style.display = 'block'
+          try {
+            await navigator.clipboard.writeText(txt)
+            ok.innerHTML = tick + 'Copied. Paste it into the chat.'
+          } catch (e) {
+            ok.textContent = 'Select the text below and copy it.'
+          }
+        })
+      }
+    </script>
+  </body>
+</html>
