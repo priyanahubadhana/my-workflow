@@ -225,6 +225,8 @@ _In force: from the merge of this rule book; until then rule A05 holds. Source: 
 
 **Rule (STE):** For a reference or for test data, look in the repo, search the web, or simply ask the owner. Ask as often as needed, and never stop asking.
 
+**Reason:** a guess at the owner's reference or test data can build the wrong thing, and a question costs less than a rebuild.
+
 **In plain words:** When Claude needs a design to copy or sample notes to test with, it looks at what you already gave, searches the web, or simply asks you, as many times as it needs. Example: Learning Notes keeps your references in `docs/design/refs/` and its test data in the "Test" notebook.
 
 _In force: now. Source: CM:40._
@@ -349,6 +351,8 @@ _In force: now. Source: AUD:174._
 
 **Rule (STE):** Each Saturday evening, make the weekly card: eight computed numbers and the owner's one line. Rules change only at a phase end, from the numbers. The one exception is rule P25. The build writes one task-log line per finished ticket: the date, the model, the tokens, the review rounds and the hours. The weekly card takes its numbers from this log.
 
+**Reason:** rules changed in the middle of a phase make that phase's numbers impossible to compare; the numbers, not one bad day, show what to change.
+
 **In plain words:** Once a week you get one small card with eight numbers about how the work went, and you add one line. The rules are changed at the end of a phase, by looking at those numbers, not in the middle of the work. Example: in Learning Notes the card's numbers are computed by `scripts/weekly-card.mjs`. The numbers come from a task log with one line per finished ticket. Example: the Learning Notes log (`docs/metrics/tasks.csv`) stopped on 23 Nov while work went on to 28 Nov, so the week's numbers were wrong.
 
 _In force: now. The task-log line: from the merge of this rule book. Source: CM:27; owner, 15 Dec 2026, page "Rule book version 1 answers", card 10 (limits and log)._
@@ -409,6 +413,8 @@ _In force: now. Source: CM:25._
 
 **Rule (STE):** Build only what the stage plan and the confirmed specs list. Add no extras. Put a new wish on the project's ideas list with "must", "nice" or "later", for the next phase. The scope is frozen inside a phase.
 
+**Reason:** extras added during a phase grow the scope, delay the plan that the owner approved and add work that no spec tested.
+
 **In plain words:** A good new idea in the middle of a phase is written down, not built. It waits for the next phase. Example: in Learning Notes a new wish goes to `docs/IDEAS.md`.
 
 _In force: now. Source: CM:65._
@@ -416,6 +422,8 @@ _In force: now. Source: CM:65._
 ### [P01] Spec Kit: two skills only
 
 **Rule (STE):** From Spec Kit, use only `/speckit-specify` and `/speckit-clarify`, and only by name. Claude uses the blind-spot list of `/speckit-clarify` as a checklist on our own two-layer spec, without its scripts. The quality checks of `/speckit-specify` run on the top (owner) layer only: they never delete or move the bottom layer; they list findings and do not rewrite. `/speckit-tasks` is not used: the work list comes from our own plan step, tests first. The rest of Spec Kit is off. The plugin still ships all 9 Spec Kit skills.
+
+**Reason:** the other Spec Kit skills repeat our own planning steps (to-spec, to-tickets) and would make a second, clashing plan.
 
 **In plain words:** Spec Kit is a toolbox from GitHub. We use only two of its tools, and only when you type their names. Example: `/speckit-clarify` gives a list of things a spec often forgets; Claude reads that list against our own spec and reports what is missing.
 
@@ -463,6 +471,8 @@ _In force: now (decided 12 Dec; our copy is not built yet: the plugin's `to-spec
 
 **Rule (STE):** The spec for a change is a clearly headed "Change in progress" box on the feature's own page. A new feature gets its own new page. There is one box per change. The builder builds from the box. The reviewer checks against the box only. The box carries pstack's proof lines. During the questions, the word list (the glossary) and short decision notes (only for hard-to-undo choices) are written; the tests stay the lasting proof. At the end, fold the box into the page and add a dated line to the page's history at the bottom (or to the project's changelog). The fold is the last job of each change, and the reviewer checks it. The analyze check finds a spec by the "Change in progress" heading.
 
+**Reason:** one box per change gives the builder and the reviewer the same single source to build from and to check against.
+
 **In plain words:** While something is being changed, its page shows a box at the top that says what is changing. When the change is done, the box melts into the page and one line of history is added. Example: the tag colour filter is a box at the top of `tags.md` with the proof line "open the app, pick red, see only red-tagged pages"; at the end the history says "colour filter added, 12 Dec".
 
 _In force: from the merge of this rule book (the change to the analyze check is not built yet). Source: AUD:154 (Point 4b); HO:126._
@@ -490,6 +500,8 @@ _In force: from the merge of this rule book. Source: AUD:141 (D12); VEL 8._
 ### [N07] Each spec carries the project's quality check
 
 **Rule (STE):** Each spec carries the project's Design and quality check. Fill it before the owner confirms the spec. The reviewer verifies it. The list itself belongs to each project.
+
+**Reason:** "good" differs per project; a filled list before the owner's yes means the reviewer checks against agreed points, not against taste.
 
 **In plain words:** Every spec has a checklist of what "good" means for that project, filled in before you say yes. Example: Learning Notes' list is: the approved picture, the quality standard, the owner's UI patterns, accessibility, i18n keys, one Undo per change, a speed budget, device-neutral, flexible (simple default, advanced ▾), and no new UI where an approved one exists.
 
@@ -587,6 +599,8 @@ _In force: from the merge of this rule book. Source: CM:29, 52, 70; project memo
 
 **Rule (STE):** Run `npx prettier --check` on every changed file.
 
+**Reason:** one format on every file keeps each change small, so a review sees real changes and not spacing.
+
 **In plain words:** Before Claude shows you its work, a tool checks that every changed file is tidy in the same way. Example: this rule book and its checking script passed the check before the pull request was opened.
 
 _In force: now. Source: project goal._
@@ -594,6 +608,8 @@ _In force: now. Source: project goal._
 ### [F17] Stop the line
 
 **Rule (STE):** A red test stops that ticket until the root cause is fixed. Never weaken, skip or delete a test.
+
+**Reason:** work built on a red test is built on a crack, and the cause is cheapest to find while it is fresh.
 
 **In plain words:** When a test fails, that piece of work stops right there until the real reason is found and fixed. Example: a failing Tags test in Learning Notes is not skipped to keep the build moving.
 
@@ -630,6 +646,8 @@ _In force: from the merge of this rule book (the local line in the tdd skill is 
 ### [P12] Who writes the tests
 
 **Rule (STE):** The builder writes the tests, test first. At the end of each ticket the reviewer checks every test. Where a test is missing, the reviewer names it and the builder adds it. The reviewer checks each test against pstack's rules: it fails for the right reason (the failure message quoted); it tests what the user sees and not the insides (break the behaviour and it must fail; change only the insides and it must pass); it is never bent to fit wrong code and never loosened. The reviewer stays read-only: it names the test, the builder writes it, the reviewer checks it again. For a bug, the lead first reproduces it on the real app, and the fix is also checked on the real app, not by tests alone.
+
+**Reason:** a test written first shows that it fails for the right reason, and a second, stronger judge finds the tests the builder missed.
 
 **In plain words:** The cheaper builder writes the tests; the stronger reviewer judges them and says which ones are missing. Example: for the tag chip ticket, the builder writes the tests first, and the reviewer notices there is no test for a tag with a very long name and asks for it.
 
@@ -752,6 +770,8 @@ _In force: now (the reviewer checks against the spec; from the merge of this rul
 ### [M01] Roles
 
 **Rule (STE):** Builders are Sonnet at medium effort, one planned ticket each. No Haiku is used in the build. The manager and the reviewer are Opus at medium effort: it runs the build, drafts ordinary specs, reviews each ticket once (the code against the spec, the look against the picture, the Design and quality check) and takes over when Sonnet failed the same thing three times. The manager itself makes a change that is smaller than a ticket. A planned ticket still goes to a builder. The reviewer is never the writer of the change. Start a helper only when the reading is big and the answer is small, or when work can run side by side.
+
+**Reason:** Sonnet builds well at a lower price, so the budget goes further; Opus manages and judges, where a mistake costs the most.
 
 **In plain words:** The cheaper model does the building. The stronger model manages and checks. The smallest model is not used for building. Example: in Learning Notes, a Sonnet builder writes the tag chip and Opus reviews it once against the spec and the picture. Example: a one-letter typo ("Exprot") on the Learning Notes Export button is fixed by the manager itself, and a reviewer who did not write the fix still checks it; the three Tags tickets still go to builders.
 
@@ -948,6 +968,8 @@ _In force: the rule, from the merge of this rule book; the two marker names are 
 
 **Rule (STE):** A secret scan runs on each push and blocks a push that holds a secret.
 
+**Reason:** a secret pushed to GitHub can be copied at once and cannot be fully taken back.
+
 **In plain words:** Before anything is sent to GitHub, a guard looks for passwords and keys in it. Example: in the video editor trial the scan blocked a push of a fake key.
 
 _In force: now (in the plugin's hooks, MW #1 and #6). Source: VE1 "Proof"; plugin hooks._
@@ -1050,6 +1072,8 @@ _In force: from the merge of this rule book. Source: VE1 L6._
 
 **Rule (STE):** The video editor's `inbox/` folder (the owner's original recordings) is read-only for tools on the PC. A tool reads it and writes every edit as a new file in `out/`. New recordings can still be added.
 
+**Reason:** the recordings are the owner's originals and cannot be recorded again.
+
 **In plain words:** Your original recordings are never touched. Every edit becomes a new file somewhere else. Example: a trimmed clip is saved in `out/`; the file in `inbox/` stays exactly as you recorded it.
 
 _In force: now. Source: AUD:192; VEL 4, 12._
@@ -1077,6 +1101,8 @@ _In force: from the merge of this rule book; not built yet (a small Learning Not
 ### [N04] Learning Notes: new screens follow V3's look
 
 **Rule (STE):** A new screen follows V3's Sketchbook design. An existing screen keeps the old look until its move. Never both looks on one screen. The full rewrite of the old look in `rules/` comes at the phase end.
+
+**Reason:** two looks on one screen look broken, and moving every screen at once would stop feature work.
 
 **In plain words:** New screens get the new look, old screens keep the old look until it is their turn, and one screen never mixes the two. Example: a brand-new screen is drawn in the Sketchbook look from its first day.
 
