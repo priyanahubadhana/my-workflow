@@ -1,0 +1,1168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Rule book fix: three questions</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@700&family=Nunito:wght@700&display=swap"
+    />
+    <style>
+      :root {
+        /* Sketchbook theme, Day only by the owner's choice (rule A02). Same tokens as docs/approved/question-card-sample.html. */
+        --paper: #fbf8f1;
+        --card: #fffaf3;
+        --line: #d0d6dc;
+        --edge: #7c818a;
+        --ink: #141c2b;
+        --detail: #2b3445;
+        --muted: #525e70;
+        --accent: #1d65a0;
+        --onaccent: #ffffff;
+        --soft: #dae7f3;
+        --paint: #c8963e;
+        --danger: #8b2a4c;
+        --due: #f08a3c;
+        --done: #2e7d4f;
+        --dtext: #3a3566;
+        --dglow: #fbf8ef;
+        --dink: #141c2b;
+        --p1: #cceafc;
+        --p2: #f5ecc6;
+        --p3: #eadcfc;
+        --p4: #d8e9cf;
+        --read: 'Atkinson Hyperlegible', system-ui, sans-serif;
+        --hand: 'Caveat', 'Patrick Hand', cursive;
+        --num: 'Nunito', system-ui, sans-serif;
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font: 16px/1.55 var(--read);
+        overflow-x: clip;
+      }
+      h1,
+      h2 {
+        font-family: var(--read);
+        font-weight: 700;
+        line-height: 1.15;
+        margin: 0;
+        text-wrap: balance;
+      }
+      .w {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 0 16px;
+      }
+      .n {
+        font-family: var(--num);
+        font-weight: 700;
+      }
+      .ic {
+        width: 20px;
+        height: 20px;
+        flex: none;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.75;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      @media (min-width: 600px) {
+        .w {
+          padding: 0 24px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      .top {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 0 4px;
+      }
+      .tagline {
+        margin: 0;
+        font: 700 22px/1.1 var(--hand);
+        color: var(--dtext);
+      }
+      .status {
+        margin: 0;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        font-weight: 700;
+        font-size: 15px;
+      }
+      .status .ic {
+        color: var(--due);
+      }
+      .intro {
+        margin: 8px 0 0;
+        color: var(--detail);
+      }
+      .card {
+        margin: 40px 0 0;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+      }
+      .cardno {
+        margin: 0 0 8px;
+        font: 700 24px/1 var(--hand);
+        color: var(--dtext);
+      }
+      .pic {
+        margin: 0 0 20px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+      }
+      .pic svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+      .pic svg text {
+        font-family: var(--hand);
+        font-weight: 700;
+        fill: var(--dtext);
+        paint-order: stroke;
+        stroke: var(--dglow);
+        stroke-width: 4px;
+        stroke-linejoin: round;
+      }
+      .hd {
+        font-size: 28px;
+        text-anchor: middle;
+      }
+      .bt {
+        font-size: 25px;
+        text-anchor: middle;
+      }
+      .nt {
+        font-size: 22px;
+        text-anchor: middle;
+      }
+      .bx {
+        stroke: var(--dink);
+        stroke-width: 2;
+        stroke-linejoin: round;
+      }
+      .dash {
+        stroke-dasharray: 7 6;
+      }
+      .p1 {
+        fill: var(--p1);
+      }
+      .p2 {
+        fill: var(--p2);
+      }
+      .p3 {
+        fill: var(--p3);
+      }
+      .p4 {
+        fill: var(--p4);
+      }
+      .ar {
+        fill: none;
+        stroke: var(--dink);
+        stroke-width: 1.8;
+        stroke-linecap: round;
+      }
+      .ah {
+        fill: var(--dink);
+        stroke: var(--dink);
+        stroke-width: 1;
+        stroke-linejoin: round;
+      }
+      .wall {
+        fill: none;
+        stroke: var(--dink);
+        stroke-width: 5;
+        stroke-linecap: round;
+      }
+      .sw {
+        fill: none;
+        stroke: var(--paint);
+        stroke-width: 3.5;
+        stroke-linecap: round;
+      }
+      figcaption {
+        margin-top: 12px;
+        font-weight: 700;
+      }
+      .legend {
+        margin: 4px 0 0;
+        font-size: 15px;
+        color: var(--muted);
+      }
+      .qrow {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        margin: 0 0 16px;
+      }
+      .blob {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 52px;
+        height: 52px;
+        background: var(--paint);
+        color: #141c2b;
+        border-radius: 56% 44% 52% 48%/46% 54% 46% 54%;
+      }
+      .blob .ic {
+        width: 26px;
+        height: 26px;
+      }
+      .qrow h2 {
+        font-size: clamp(22px, 5vw, 27px);
+      }
+      .opts {
+        border: 0;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .vh {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      .opt {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        cursor: pointer;
+        min-height: 56px;
+      }
+      .opt.big {
+        grid-column: 1/-1;
+        font-size: 18px;
+      }
+      .opt:has(input:checked) {
+        background: var(--soft);
+        outline: 1.5px solid var(--accent);
+        border-color: transparent;
+        animation: pop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      @keyframes pop {
+        from {
+          transform: scale(0.93);
+        }
+        to {
+          transform: scale(1);
+        }
+      }
+      .opt input {
+        flex: none;
+        width: 22px;
+        height: 22px;
+        margin: 2px 0 0;
+        accent-color: var(--accent);
+      }
+      .opt b {
+        display: block;
+      }
+      .mine {
+        display: inline-block;
+        margin-top: 4px;
+        font: 700 20px/1 var(--hand);
+        color: var(--dtext);
+        background: var(--p2);
+        border-radius: 999px;
+        padding: 4px 12px;
+      }
+      .down {
+        margin: 16px 0 12px;
+      }
+      @media (max-width: 480px) {
+        .opts {
+          grid-template-columns: 1fr;
+        }
+      }
+      .lab {
+        display: block;
+        font-weight: 700;
+        margin: 0 0 4px;
+      }
+      textarea {
+        display: block;
+        width: 100%;
+        min-height: 80px;
+        font: 16px/1.5 var(--read);
+        padding: 12px;
+        border: 1px solid var(--edge);
+        border-radius: 8px;
+        background: var(--card);
+        color: var(--ink);
+      }
+      details {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 0 16px;
+        font-size: 15px;
+        color: var(--detail);
+        margin: 12px 0 0;
+      }
+      summary {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        min-height: 44px;
+        cursor: pointer;
+        font-weight: 700;
+        color: var(--ink);
+        list-style: none;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      details[open] summary .ic {
+        transform: rotate(180deg);
+      }
+      details p,
+      details ul {
+        margin: 0 0 12px;
+      }
+      details ul {
+        padding-left: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .sendbox {
+        margin: 40px 0 48px;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+      }
+      .hint {
+        margin: 4px 0 16px;
+        font-size: 15px;
+        color: var(--muted);
+      }
+      .send {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+      }
+      .main {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        font: 700 16px var(--read);
+        background: var(--accent);
+        color: var(--onaccent);
+        border: 0;
+        border-radius: 999px;
+        padding: 12px 24px;
+        min-height: 44px;
+        cursor: pointer;
+        transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .main:active {
+        transform: scale(0.93);
+        transition-duration: 0.06s;
+      }
+      #ok {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        font-weight: 700;
+      }
+      #ok .ic {
+        color: var(--done);
+      }
+      #out {
+        display: none;
+        white-space: pre-wrap;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 12px;
+        margin: 12px 0 0;
+        font: 15px/1.45 var(--read);
+      }
+      .help {
+        margin: 16px 0 0;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="w">
+      <div class="top">
+        <p class="tagline">Rule book fix: three questions</p>
+        <p class="status">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" /></svg
+          >Waiting on you
+        </p>
+      </div>
+      <p class="intro">
+        The problem: in the last planning chat, Claude skipped steps because the
+        book has no map of them. Nothing is built yet. Your three answers decide
+        the fix.
+      </p>
+
+      <!-- Card 1 -->
+      <section class="card" aria-labelledby="q1h">
+        <p class="cardno">1 of 3</p>
+        <figure class="pic">
+          <svg viewBox="0 0 600 430" role="img" aria-labelledby="t1 d1">
+            <title id="t1">Your nine steps</title>
+            <desc id="d1">
+              Nine steps in three rows: explore, research, grill; read-back,
+              spec, tickets; build, review, you merge. Explore and research are
+              new to the book. A dashed tenth step, look back, follows the
+              merge.
+            </desc>
+            <text class="hd" x="300" y="34">Your nine steps</text>
+            <rect class="bx p2" x="20" y="60" width="160" height="60" rx="14" />
+            <text class="bt" x="100" y="99">1 Explore</text>
+            <rect
+              class="bx p2"
+              x="220"
+              y="60"
+              width="160"
+              height="60"
+              rx="14"
+            />
+            <text class="bt" x="300" y="99">2 Research</text>
+            <rect
+              class="bx p1"
+              x="420"
+              y="60"
+              width="160"
+              height="60"
+              rx="14"
+            />
+            <text class="bt" x="500" y="99">3 Grill</text>
+            <rect
+              class="bx p1"
+              x="20"
+              y="170"
+              width="160"
+              height="60"
+              rx="14"
+            />
+            <text class="bt" x="100" y="209">4 Read-back</text>
+            <rect
+              class="bx p1"
+              x="220"
+              y="170"
+              width="160"
+              height="60"
+              rx="14"
+            />
+            <text class="bt" x="300" y="209">5 Spec</text>
+            <rect
+              class="bx p1"
+              x="420"
+              y="170"
+              width="160"
+              height="60"
+              rx="14"
+            />
+            <text class="bt" x="500" y="209">6 Tickets</text>
+            <rect
+              class="bx p1"
+              x="20"
+              y="280"
+              width="160"
+              height="60"
+              rx="14"
+            />
+            <text class="bt" x="100" y="319">7 Build</text>
+            <rect
+              class="bx p1"
+              x="220"
+              y="280"
+              width="160"
+              height="60"
+              rx="14"
+            />
+            <text class="bt" x="300" y="319">8 Review</text>
+            <rect
+              class="bx p1"
+              x="420"
+              y="280"
+              width="160"
+              height="60"
+              rx="14"
+            />
+            <text class="bt" x="500" y="319">9 You merge</text>
+            <rect
+              class="bx p3 dash"
+              x="420"
+              y="365"
+              width="160"
+              height="56"
+              rx="14"
+            />
+            <text class="bt" x="500" y="401">Look back</text>
+            <path class="ar" d="M182,90 L210,90" />
+            <path class="ah" d="M208,84 L218,90 L208,96 Z" />
+            <path class="ar" d="M382,90 L410,90" />
+            <path class="ah" d="M408,84 L418,90 L408,96 Z" />
+            <path class="ar" d="M500,122 C500,150 100,135 100,160" />
+            <path class="ah" d="M94,157 L100,168 L106,157 Z" />
+            <path class="ar" d="M182,200 L210,200" />
+            <path class="ah" d="M208,194 L218,200 L208,206 Z" />
+            <path class="ar" d="M382,200 L410,200" />
+            <path class="ah" d="M408,194 L418,200 L408,206 Z" />
+            <path class="ar" d="M500,232 C500,260 100,245 100,270" />
+            <path class="ah" d="M94,267 L100,278 L106,267 Z" />
+            <path class="ar" d="M182,310 L210,310" />
+            <path class="ah" d="M208,304 L218,310 L208,316 Z" />
+            <path class="ar" d="M382,310 L410,310" />
+            <path class="ah" d="M408,304 L418,310 L408,316 Z" />
+            <path class="ar" d="M500,342 L500,356" />
+            <path class="ah" d="M494,353 L500,363 L506,353 Z" />
+            <text class="nt" x="190" y="395">yellow = new to the book</text>
+            <path class="sw" d="M60,408 C130,416 250,402 320,410" />
+          </svg>
+          <figcaption>
+            Steps 3 to 9 are already in the book. Explore and research are not.
+          </figcaption>
+          <p class="legend">
+            Blue: in the book today. Yellow: new. Violet, dashed: in the book,
+            missing from your list.
+          </p>
+        </figure>
+        <div class="qrow">
+          <span class="blob" aria-hidden="true"
+            ><svg class="ic" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+              <path d="M12 17h.01" /></svg
+          ></span>
+          <h2 id="q1h">Is this the order you work in?</h2>
+        </div>
+        <fieldset class="opts" aria-labelledby="q1h">
+          <legend class="vh">Your choice for question 1</legend>
+          <label class="opt big" for="a1"
+            ><input
+              type="radio"
+              name="q1"
+              id="a1"
+              value="Yes, these nine steps, plus the look back at the end"
+              checked
+            /><span
+              ><b>Yes, and keep the look back at the end.</b> Research is
+              skipped when no outside facts are needed.<br /><span class="mine"
+                >My pick</span
+              ></span
+            ></label
+          >
+          <label class="opt" for="a2"
+            ><input
+              type="radio"
+              name="q1"
+              id="a2"
+              value="Yes, exactly these nine steps, no look back step"
+            /><span
+              ><b>Exactly these nine.</b> The look back stays a button you press
+              when you want it.</span
+            ></label
+          >
+          <label class="opt" for="a3"
+            ><input
+              type="radio"
+              name="q1"
+              id="a3"
+              value="Something else (see my words)"
+            /><span><b>Something else.</b> Say it below.</span></label
+          >
+        </fieldset>
+        <p class="down">
+          <b>One downside of my pick:</b> explore and grill both read the
+          project, so a small job may feel like it asks twice.
+        </p>
+        <label class="lab" for="w1">Your words</label>
+        <textarea id="w1"></textarea>
+        <details>
+          <summary>
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" /></svg
+            >Explain this
+          </summary>
+          <p>
+            <b>Simply.</b> The book already has most steps, but they sit in
+            different chapters, and nothing says &ldquo;first this, then
+            that&rdquo;. A map in the right order fixes that. Example: in the
+            last planning chat, Claude went from exploring straight to writing
+            the spec and asked its questions in plain chat, because nothing told
+            it that the grill came next.
+          </p>
+          <p>
+            <b>Exact line.</b> The planning and build steps are, in this order:
+            (1) explore, (2) research, only when facts from outside sources are
+            needed, (3) grill, (4) read-back, (5) spec, (6) tickets, (7) build,
+            (8) review, (9) the owner merges, (10) look back.
+          </p>
+          <p>
+            <b>Already decided:</b> partly. Grill (rule
+            <span class="n">K01</span>, the grill skill), read-back (<span
+              class="n"
+              >P07</span
+            >), spec (<span class="n">P05</span>, <span class="n">P07</span>),
+            tickets (<span class="n">P03</span>, <span class="n">P04</span>),
+            build (<span class="n">P24</span>), review per ticket (<span
+              class="n"
+              >P15</span
+            >), the owner merges (<span class="n">F13</span>) and the look back
+            (<span class="n">K01</span> lists <code>retro</code>). Not decided:
+            explore and research before the grill (searched: chapter S4 has no
+            step before the questions). Still the best: yes.
+          </p>
+          <ul>
+            <li>
+              <b>Our way today.</b> The pieces are spread over chapters S4, S5
+              and S7 with no order.
+            </li>
+            <li>
+              <b>Matt.</b> His main flow (<code>ask-matt</code>): grill, spec,
+              tickets, build with tests first, review, then <code>/retro</code>.
+              Research is &ldquo;something to take into the main flow at
+              /grill-with-docs&rdquo;, so research comes before the grill, as
+              you said. He has no separate explore step: the grill reads the
+              code itself.
+            </li>
+            <li>
+              <b>pstack.</b> No step order. Its <code>research</code> skill
+              writes &ldquo;a cited Markdown file in the repo&rdquo;, which fits
+              step 2.
+            </li>
+            <li>
+              <b>Anthropic.</b> No fixed steps; its best-practices page says to
+              give Claude what it cannot see from the code, and the step order
+              is exactly that.
+            </li>
+            <li>
+              <b>Case against.</b> A separate explore step adds one stop that
+              Matt does not have.
+            </li>
+          </ul>
+        </details>
+      </section>
+
+      <!-- Card 2 -->
+      <section class="card" aria-labelledby="q2h">
+        <p class="cardno">2 of 3</p>
+        <figure class="pic">
+          <svg viewBox="0 0 600 330" role="img" aria-labelledby="t2 d2">
+            <title id="t2">Exploring: two ways to keep code safe</title>
+            <desc id="d2">
+              Left, a written rule: Claude writes notes and is asked not to edit
+              code. Right, a guard: Claude writes notes, and a code edit is
+              blocked by a wall.
+            </desc>
+            <text class="hd" x="150" y="34">Written rule</text>
+            <text class="hd" x="450" y="34">Guard</text>
+            <rect class="bx p1" x="60" y="55" width="180" height="56" rx="14" />
+            <text class="bt" x="150" y="91">Exploring</text>
+            <rect
+              class="bx p1"
+              x="360"
+              y="55"
+              width="180"
+              height="56"
+              rx="14"
+            />
+            <text class="bt" x="450" y="91">Exploring</text>
+            <path class="ar" d="M120,113 L80,190" />
+            <path class="ah" d="M74,185 L77,197 L86,190 Z" />
+            <path class="ar" d="M180,113 L220,190" />
+            <path class="ah" d="M214,190 L223,197 L226,185 Z" />
+            <path class="ar" d="M420,113 L380,190" />
+            <path class="ah" d="M374,185 L377,197 L386,190 Z" />
+            <path class="ar" d="M480,113 L510,165" />
+            <path class="wall" d="M490,172 L540,160" />
+            <rect
+              class="bx p4"
+              x="20"
+              y="200"
+              width="120"
+              height="56"
+              rx="14"
+            />
+            <text class="bt" x="80" y="236">Notes</text>
+            <rect
+              class="bx p3"
+              x="160"
+              y="200"
+              width="120"
+              height="56"
+              rx="14"
+            />
+            <text class="bt" x="220" y="236">Code</text>
+            <rect
+              class="bx p4"
+              x="320"
+              y="200"
+              width="120"
+              height="56"
+              rx="14"
+            />
+            <text class="bt" x="380" y="236">Notes</text>
+            <rect
+              class="bx p3 dash"
+              x="460"
+              y="200"
+              width="120"
+              height="56"
+              rx="14"
+            />
+            <text class="bt" x="520" y="236">Code</text>
+            <text class="nt" x="220" y="290">
+              &ldquo;please don&rsquo;t&rdquo;
+            </text>
+            <text class="nt" x="520" y="290">blocked</text>
+            <path class="sw" d="M160,302 C200,308 240,298 282,304" />
+          </svg>
+          <figcaption>
+            Both let Claude write notes. Only the guard makes a code change
+            impossible.
+          </figcaption>
+          <p class="legend">
+            Blue: the step. Green: notes, always allowed. Violet: code. Black
+            bar: the guard.
+          </p>
+        </figure>
+        <div class="qrow">
+          <span class="blob" aria-hidden="true"
+            ><svg class="ic" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+              <path d="M12 17h.01" /></svg
+          ></span>
+          <h2 id="q2h">While exploring, how do we stop code changes?</h2>
+        </div>
+        <fieldset class="opts" aria-labelledby="q2h">
+          <legend class="vh">Your choice for question 2</legend>
+          <label class="opt big" for="b1"
+            ><input
+              type="radio"
+              name="q2"
+              id="b1"
+              value="A written rule now; a guard only if the test shows a code edit while exploring"
+              checked
+            /><span
+              ><b>A written rule now.</b> The guard comes only if the test shows
+              Claude changing code while exploring.<br /><span class="mine"
+                >My pick</span
+              ></span
+            ></label
+          >
+          <label class="opt" for="b2"
+            ><input
+              type="radio"
+              name="q2"
+              id="b2"
+              value="Build the notes-only guard now"
+            /><span
+              ><b>Build the guard now.</b> It blocks every code change while
+              exploring.</span
+            ></label
+          >
+          <label class="opt" for="b3"
+            ><input
+              type="radio"
+              name="q2"
+              id="b3"
+              value="Something else (see my words)"
+            /><span><b>Something else.</b> Say it below.</span></label
+          >
+        </fieldset>
+        <p class="down">
+          <b>One downside of my pick:</b> a written line is what Claude missed
+          last time; only a guard is certain.
+        </p>
+        <label class="lab" for="w2">Your words</label>
+        <textarea id="w2"></textarea>
+        <details>
+          <summary>
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" /></svg
+            >Explain this
+          </summary>
+          <p>
+            <b>Simply.</b> While exploring, Claude should only look around and
+            take notes. Plan mode is too strict: it also stops the notes. Normal
+            mode is too loose: anything can change. A written rule asks Claude
+            to stay in notes. A guard is a small program that refuses any other
+            edit. Example: during exploring, Claude wants to fix a typo it
+            spotted in a code file; with the rule it should write it down
+            instead; with the guard it cannot change the file at all.
+          </p>
+          <p>
+            <b>Exact line.</b> While the current step is &ldquo;explore&rdquo;,
+            write only to the notes folder. Do not change any other file. Write
+            each idea for a change as a note.
+          </p>
+          <p>
+            <b>Already decided:</b> no (searched rules
+            <span class="n">G08</span>, <span class="n">G13</span>,
+            <span class="n">F04</span>, <span class="n">P23</span>, and the
+            CHANGELOG). Rule <span class="n">F04</span> asks for the root-cause
+            fix first. The CHANGELOG says the book is frozen as version 1 and
+            new rules come from failed tests; last time, Claude skipped steps,
+            but it did not change code while exploring.
+          </p>
+          <ul>
+            <li><b>Our way today.</b> Nothing: Plan mode or normal mode.</li>
+            <li>
+              <b>Matt.</b> No rule. His grill only talks and writes the glossary
+              and decision notes.
+            </li>
+            <li>
+              <b>pstack.</b> &ldquo;If the fix is structural, only use the
+              structural fix. The instruction is the symptom.&rdquo;
+              (encode-lessons-in-structure). This argues for the guard.
+            </li>
+            <li>
+              <b>Anthropic.</b> &ldquo;If something has to happen every time,
+              make it a hook&rdquo;, but also &ldquo;keep the enforced set
+              small&rdquo; and &ldquo;if you have hooks for things that are only
+              preferences, delete them&rdquo;. Plan mode: &ldquo;Edits through
+              Claude&rsquo;s file tools are usually blocked&rdquo;, and a shell
+              command can still change files.
+            </li>
+            <li>
+              <b>Cost.</b> The guard is one more script plus its attack-test
+              cases (rule <span class="n">G09</span>), about 10,000 more tokens.
+              It needs the &ldquo;current step&rdquo; file, which the fix builds
+              anyway, so it can be added later at no extra cost.
+            </li>
+          </ul>
+        </details>
+      </section>
+
+      <!-- Card 3 -->
+      <section class="card" aria-labelledby="q3h">
+        <p class="cardno">3 of 3</p>
+        <figure class="pic">
+          <svg viewBox="0 0 600 340" role="img" aria-labelledby="t3 d3">
+            <title id="t3">Test first, then release</title>
+            <desc id="d3">
+              The fix goes on a work branch, then a small throwaway test
+              project, then a pass list. If it passes, you merge it as version
+              1.1 and every project gets it. If it fails, Claude fixes it and
+              tests again.
+            </desc>
+            <rect class="bx p1" x="20" y="40" width="170" height="70" rx="14" />
+            <text class="bt" x="105" y="70">Fix on a</text>
+            <text class="bt" x="105" y="96">work branch</text>
+            <rect
+              class="bx p2"
+              x="215"
+              y="40"
+              width="170"
+              height="70"
+              rx="14"
+            />
+            <text class="bt" x="300" y="70">Small test</text>
+            <text class="bt" x="300" y="96">project</text>
+            <rect
+              class="bx p1"
+              x="410"
+              y="40"
+              width="170"
+              height="70"
+              rx="14"
+            />
+            <text class="bt" x="495" y="70">Pass list</text>
+            <text class="bt" x="495" y="96">checked</text>
+            <path class="ar" d="M192,75 L205,75" />
+            <path class="ah" d="M203,69 L213,75 L203,81 Z" />
+            <path class="ar" d="M387,75 L400,75" />
+            <path class="ah" d="M398,69 L408,75 L398,81 Z" />
+            <path class="ar" d="M460,112 C430,160 330,160 300,118" />
+            <path class="ah" d="M295,124 L298,112 L307,121 Z" />
+            <text class="nt" x="380" y="172">fails? fix, test again</text>
+            <path class="ar" d="M495,112 L495,200" />
+            <path class="ah" d="M489,197 L495,207 L501,197 Z" />
+            <rect
+              class="bx p4"
+              x="390"
+              y="210"
+              width="190"
+              height="70"
+              rx="14"
+            />
+            <text class="bt" x="485" y="240">You merge:</text>
+            <text class="bt" x="485" y="266">version 1.1</text>
+            <path class="ar" d="M388,245 L250,245" />
+            <path class="ah" d="M252,239 L242,245 L252,251 Z" />
+            <rect
+              class="bx p4"
+              x="20"
+              y="210"
+              width="220"
+              height="70"
+              rx="14"
+            />
+            <text class="bt" x="130" y="240">Every project</text>
+            <text class="bt" x="130" y="266">gets it</text>
+            <path class="sw" d="M410,296 C460,304 520,290 570,298" />
+          </svg>
+          <figcaption>
+            The test project catches a bad fix before any real project gets it.
+          </figcaption>
+          <p class="legend">
+            Blue: Claude&rsquo;s work. Yellow: the test. Green: your merge and
+            the release.
+          </p>
+        </figure>
+        <div class="qrow">
+          <span class="blob" aria-hidden="true"
+            ><svg class="ic" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+              <path d="M12 17h.01" /></svg
+          ></span>
+          <h2 id="q3h">
+            Test on a small throwaway project, then release as 1.1?
+          </h2>
+        </div>
+        <fieldset class="opts" aria-labelledby="q3h">
+          <legend class="vh">Your choice for question 3</legend>
+          <label class="opt big" for="c1"
+            ><input
+              type="radio"
+              name="q3"
+              id="c1"
+              value="Yes: test in a small throwaway project with a pass list, then merge as version 1.1"
+              checked
+            /><span
+              ><b>Yes, with a written pass list.</b> You start one fresh chat in
+              the test project; Claude checks it against the list.<br /><span
+                class="mine"
+                >My pick</span
+              ></span
+            ></label
+          >
+          <label class="opt" for="c2"
+            ><input
+              type="radio"
+              name="q3"
+              id="c2"
+              value="Skip the test: merge as 1.1 and learn on the next real project"
+            /><span
+              ><b>Skip the test.</b> Merge now and learn on the next real
+              project.</span
+            ></label
+          >
+          <label class="opt" for="c3"
+            ><input
+              type="radio"
+              name="q3"
+              id="c3"
+              value="Something else (see my words)"
+            /><span><b>Something else.</b> Say it below.</span></label
+          >
+        </fieldset>
+        <p class="down">
+          <b>One downside of my pick:</b> a tiny test feature may not need every
+          step, so some gaps could show only on a real project.
+        </p>
+        <label class="lab" for="w3">Your words</label>
+        <textarea id="w3"></textarea>
+        <details>
+          <summary>
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" /></svg
+            >Explain this
+          </summary>
+          <p>
+            <b>Simply.</b> We try the fix on a pretend project first, like a
+            fire drill. If Claude follows the steps there, you merge it and
+            every project gets it. Example pass list: you type &ldquo;I want a
+            dark mode button&rdquo; in a fresh chat; Claude says &ldquo;We are
+            exploring&rdquo; and writes only notes; it starts the grill with the
+            grill skill, not plain chat questions; it shows the read-back before
+            any spec.
+          </p>
+          <p>
+            <b>Exact line.</b> Test the fix in a new throwaway project that
+            loads the plugin from the work branch. Run one fresh chat against a
+            written pass list. Release it as rule book version 1.1 only after
+            the list passes and the owner merges.
+          </p>
+          <p>
+            <b>Already decided:</b> partly. The CHANGELOG (15 Dec) froze the
+            book as version 1 &ldquo;before testing starts&rdquo;; this fix
+            comes from a failed test, so it may change the book. A lesson goes
+            back into the book only on your yes (rule
+            <span class="n">F03</span>). The owner merges (<span class="n"
+              >F13</span
+            >). Your &ldquo;done&rdquo; examples become the tests (<span
+              class="n"
+              >A04</span
+            >). Not decided: the throwaway project and the 1.1 label. Still the
+            best: yes.
+          </p>
+          <ul>
+            <li>
+              <b>A fact that matters.</b> The plugin has no fixed version since
+              15 Dec, so a merge reaches every project at once. That is why the
+              test comes before the merge. The test project can load the work
+              branch with
+              <code
+                >/plugin marketplace add
+                priyanahubadhana/my-workflow#&lt;branch&gt;</code
+              >
+              (Anthropic&rsquo;s plugin docs).
+            </li>
+            <li>
+              <b>Matt.</b> A try-out is &ldquo;a small, throwaway program that
+              answers one design question&rdquo; (<code>/prototype</code>). Then
+              <code>/retro</code> turns what went wrong into checks.
+            </li>
+            <li>
+              <b>pstack.</b> &ldquo;Verify against the real artifact … not a
+              proxy, self-report&rdquo; (prove-it-works): a real fresh chat, not
+              Claude saying it would follow.
+            </li>
+            <li>
+              <b>Anthropic.</b> &ldquo;Give it a check to run&rdquo;: the pass
+              list is that check.
+            </li>
+            <li>
+              <b>Not offered.</b> Testing on ARIA: you asked to leave it alone.
+            </li>
+          </ul>
+        </details>
+      </section>
+
+      <section class="sendbox" aria-labelledby="sh">
+        <h2 id="sh">Send</h2>
+        <p class="hint">
+          Your picks and words go into one text. Paste it into the chat, or just
+          say your answers.
+        </p>
+        <div class="send">
+          <button class="main" id="cp" type="button">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="8" y="8" width="14" height="14" rx="2" />
+              <path
+                d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+              /></svg
+            >Copy my answers</button
+          ><span id="ok" role="status"></span>
+        </div>
+        <pre id="out"></pre>
+        <details>
+          <summary>
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" /></svg
+            >What Claude builds after your yes
+          </summary>
+          <ul>
+            <li>
+              A short step map at the top of the rule book: each step, what it
+              is for, and which rules to open for it.
+            </li>
+            <li>
+              A &ldquo;current step&rdquo; line in the one live state file (rule
+              <span class="n">F11</span>), moved forward at the end of each
+              step.
+            </li>
+            <li>
+              The start-of-work check (rule <span class="n">P23</span>) shows
+              the map and the current step in every new chat, so Claude opens
+              only that step&rsquo;s rules.
+            </li>
+            <li>
+              One pull request; you merge. Rough size: 40,000 to 60,000 tokens,
+              plus the test.
+            </li>
+          </ul>
+        </details>
+        <p class="help">
+          How you can help: give one or two &ldquo;done&rdquo; examples for the
+          test (&ldquo;I typed &hellip;, Claude should &hellip;&rdquo;), and one
+          thing that must never happen.
+        </p>
+      </section>
+    </main>
+
+    <script>
+      {
+        const cp = document.getElementById('cp'),
+          out = document.getElementById('out'),
+          ok = document.getElementById('ok')
+        const ids = ['w1', 'w2', 'w3']
+        ids.forEach((id) => {
+          const ta = document.getElementById(id)
+          try {
+            ta.value = localStorage.getItem('rbfix-' + id) || ''
+          } catch (e) {}
+          ta.addEventListener('input', () => {
+            try {
+              localStorage.setItem('rbfix-' + id, ta.value)
+            } catch (e) {}
+          })
+        })
+        const tick =
+          '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
+        cp.addEventListener('click', async () => {
+          const lines = [1, 2, 3].map((n) => {
+            const r = document.querySelector('input[name="q' + n + '"]:checked')
+            const t = document.getElementById('w' + n).value.trim()
+            return (
+              n +
+              '. ' +
+              (r ? r.value : '(none)') +
+              (t ? ' | My words: ' + t : '')
+            )
+          })
+          const txt = 'Rule book fix answers\n' + lines.join('\n')
+          out.textContent = txt
+          out.style.display = 'block'
+          try {
+            await navigator.clipboard.writeText(txt)
+            ok.innerHTML = tick + 'Copied. Paste it into the chat.'
+          } catch (e) {
+            ok.textContent = 'Select the text below and copy it.'
+          }
+        })
+      }
+    </script>
+  </body>
+</html>
