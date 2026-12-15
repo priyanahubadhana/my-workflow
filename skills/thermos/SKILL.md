@@ -5,14 +5,6 @@ description: 'Launch both thermo-nuclear review subagents in parallel, then synt
 
 # Thermos
 
-On Codex, read the [platform mapping](../poteto-mode/references/codex-tools.md), including its per-skill notes, before following this skill.
-
-On GitHub Copilot, read the [platform mapping](../poteto-mode/references/copilot-tools.md), including its per-skill notes, before following this skill.
-
-On Muse, read the [platform mapping](../poteto-mode/references/muse-tools.md), including its per-skill notes, before following this skill.
-
-On Antigravity, read the [platform mapping](../poteto-mode/references/agy-tools.md), including its per-skill notes, before following this skill.
-
 Run the two thermo review passes as async background subagents in parallel, then synthesize their results.
 
 ## Workflow

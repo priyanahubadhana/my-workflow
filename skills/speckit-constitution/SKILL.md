@@ -17,7 +17,7 @@ disable-model-invocation: true
 $ARGUMENTS
 ```
 
-You **MUST** consider the user input before proceeding (if not empty).
+You must consider the user input before proceeding (if not empty).
 
 ## Scope Guard
 
