@@ -891,13 +891,13 @@ _In force: now. Source: VEL 9-12._
 
 ### [I05] Skill names and the `my-workflow:` prefix
 
-**Rule (STE):** Use the long name to start a plugin skill: `/my-workflow:tdd`, not `/tdd`. When you tell the owner or an agent which skill to type, write the long name. The bare name does not exist in a session that loads the plugin.
+**Rule (STE):** Write the long name of a plugin skill: `/my-workflow:tdd`, not `/tdd`. When you tell the owner or an agent which skill to type, write the long name. The owner can type the bare name: Claude Code completes it to the long name.
 
-**Reason:** the live test found that only the long name exists; a bare name gives nothing (ARIA test log line 18, 15 Dec 2026).
+**Reason:** the long name works everywhere; the bare name works only where a person types it and the menu completes it. The owner's live test (15 Dec 2026, signed-in Claude Code on the owner's computer): typing `/tdd` showed `my-workflow:tdd`, and Enter ran it. In a cloud session, Claude's own skill list has only the long names (read-only check, 15 Dec, the basis of ARIA test log line 18, where nobody typed `/tdd`).
 
-**In plain words:** When a tool comes from the plugin, its name has the plugin's name in front, and only that long name works. So Claude always tells you the long name. Example: Claude says "type `/my-workflow:to-tickets` now", not "type `/to-tickets` now".
+**In plain words:** A tool from the plugin has the plugin's name in front. When you type the short name, Claude Code fills in the long one for you, so both work for you. Claude itself only sees the long name, so the book and Claude always write the long name. Example: Claude says "type `/my-workflow:to-tickets` now"; you may still type `/to-tickets` and press Enter.
 
-_In force: now. Changing the bare names that the book, the skills, the agents and `templates/CLAUDE-lines.md` still say is not built yet. Source: VE1 B8; VE1 L6; ARIA `docs/TEST-LOG.md` line 18 (cloud session, 15 Dec 2026); owner's yes, 15 Dec 2026, by voice._
+_In force: now. Changing the bare names that the book, the skills, the agents and `templates/CLAUDE-lines.md` still say is not built yet. Source: VE1 B8; VE1 L6; the owner's live test, 15 Dec 2026, reported by voice; the read-only cloud check, 15 Dec 2026 (ARIA `docs/TEST-LOG.md` line 18)._
 
 ## S10 Guards and settings
 
