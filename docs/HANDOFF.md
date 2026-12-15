@@ -9,7 +9,7 @@ Rewritten in place (rule F12). Last update: 15 Dec 2026, late evening.
 - my-workflow `main` is clean. Pull request 14 (rule I05) is merged.
 - Nothing in `RULEBOOK.md` is marked open.
 - The workflow problem below has only been discussed. Nothing is built.
-- The owner's three questions (step order, explore guard, test then version 1.1) are on `docs/questions/rule-book-fix-questions.html`, branch `claude/project-thread-fgyqzf`. Waiting for the owner's answers.
+- The owner's three questions (step order, explore guard, test then version 1.1) are on `docs/questions/rule-book-fix-questions.html`, branch `claude/project-thread-fgyqzf` (artifact: https://claude.ai/artifact/CdEtgBixScJpNjk8Fzb3hE). Waiting for the owner's answers.
 
 ## 2. What was decided
 
