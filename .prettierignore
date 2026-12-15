@@ -1,2 +1,4 @@
 # Upstream licence files are kept byte-identical to their sources; never reformat them.
 skills/_licenses/
+# The approved sample card is the lasting copy of the owner's artifact (rule P26); keep it byte-identical.
+docs/approved/
