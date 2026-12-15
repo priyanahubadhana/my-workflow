@@ -14,11 +14,11 @@ In this repository, a topic is a section of this file, and the "link back" is a 
 
 ## Toyota habits (for all work)
 
-From Version 3's Principles tab:
+From Version 3's Principles tab, with the stop-the-line habit as the owner changed it on 14 Dec:
 
 > These five habits hold for every piece of work, not only apps.
 >
-> - **Stop the line when any test is red.** Fix the fault before any other work goes on.
+> - **Stop the line when a test is red.** That ticket, and the tickets that depend on it, stop until the root cause is fixed. Every other ready ticket goes on.
 > - **Find the root cause (5 whys).** Ask "why?" until the real cause shows, then fix that cause, not only the symptom.
 > - **Small steady improvements (kaizen).**
 > - **Standard work for every builder.**
@@ -26,7 +26,7 @@ From Version 3's Principles tab:
 
 Where the rule book applies each habit:
 
-- Stop the line: since 14 Dec a red test stops only that ticket and the tickets that depend on it; every other ready ticket goes on (rules F17 and A01). The quote above is Version 3's older wording.
+- Stop the line: rules F17 and A01 (source: owner, 14 Dec, by voice: the stop holds only the ticket and its Blocked by chain).
 - Find the root cause: rule P14 (the six root-cause steps).
 - Small steady improvements: rules P25 and N01 (a repeated correction becomes a check, not more text) and F21 (rules change at a phase end, from the numbers).
 - Standard work for every builder: rules P24 (one merged build skill), P03, P04 and P05 (every ticket and every spec has the same shape).
