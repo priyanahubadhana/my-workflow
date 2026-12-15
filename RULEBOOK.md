@@ -351,7 +351,7 @@ _In force: now. Source: AUD:174._
 
 **Rule (STE):** Each Saturday evening, make the weekly card: eight computed numbers and the owner's one line. Rules change only at a phase end, from the numbers. The one exception is rule P25. The build writes one task-log line per finished ticket: the date, the model, the tokens, the review rounds and the hours. The weekly card takes its numbers from this log.
 
-**Reason:** rules changed in the middle of a phase make that phase's numbers impossible to compare; the numbers, not one bad day, show what to change.
+**Reason:** a rule changed in the middle of a phase makes that phase's numbers impossible to compare. It also causes confusion: work that is already planned or half built on the old rule, for example the front end and the back end of one Learning Notes feature, can end up following two different rules and get stuck in the middle. So rules change only at the end of a phase, from the numbers.
 
 **In plain words:** Once a week you get one small card with eight numbers about how the work went, and you add one line. The rules are changed at the end of a phase, by looking at those numbers, not in the middle of the work. Example: in Learning Notes the card's numbers are computed by `scripts/weekly-card.mjs`. The numbers come from a task log with one line per finished ticket. Example: the Learning Notes log (`docs/metrics/tasks.csv`) stopped on 23 Nov while work went on to 28 Nov, so the week's numbers were wrong.
 
