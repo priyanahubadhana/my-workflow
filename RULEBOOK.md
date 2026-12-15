@@ -501,7 +501,7 @@ _In force: from the merge of this rule book. Source: AUD:141 (D12); VEL 8._
 
 **Rule (STE):** Each spec carries the project's Design and quality check. Fill it before the owner confirms the spec. The reviewer verifies it. The list itself belongs to each project.
 
-**Reason:** "good" differs per project; a filled list before the owner's yes means the reviewer checks against agreed points, not against taste.
+**Reason:** "good" differs per project and is hard to judge, and Claude tends to praise its own work, most of all on how a screen looks. A list of concrete points, filled in before the owner's yes, turns "is it good?" into yes-or-no checks that the reviewer can prove, each with a pointer to the picture, file or test.
 
 **In plain words:** Every spec has a checklist of what "good" means for that project, filled in before you say yes. Example: Learning Notes' list is: the approved picture, the quality standard, the owner's UI patterns, accessibility, i18n keys, one Undo per change, a speed budget, device-neutral, flexible (simple default, advanced ▾), and no new UI where an approved one exists.
 
