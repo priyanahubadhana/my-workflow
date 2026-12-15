@@ -1,0 +1,61 @@
+# Principles
+
+**What this is:** the owner's principles. A principle is a thing that holds in every chat and every project: how the owner wants answers, how the owner wants planning, how work gets done. Each principle is written once, in one section per topic. The rules that apply a principle live in the rule book, [`RULEBOOK.md`](RULEBOOK.md); this file does not copy them (rule F01).
+
+**Where it comes from:** the owner's Version 3 doc, "My Claude development workflow Version 3" (https://claude.ai/artifact/HZhWJg57UkqbGy3bcsh3mo). The lines marked "From Version 3" are Version 3's words, copied, not rewritten. Source: owner, 15 Dec 2026, page "Rule book version 1 answers", card 3 (one principles file), card 6 (picture rules) and card 11 (talking habits).
+
+## How this file works
+
+From Version 3's Principles tab:
+
+> Each principle is written once on its topic's tab. Wherever it applies in the workflow, its heading appears with a link back (in Notion: a synced block). A new learning joins an existing topic; a new topic is added only when nothing fits.
+
+In this repository, a topic is a section of this file, and the "link back" is a pointer to the rule in the rule book that applies the principle.
+
+## Toyota habits (for all work)
+
+From Version 3's Principles tab:
+
+> These five habits hold for every piece of work, not only apps.
+>
+> - **Stop the line when any test is red.** Fix the fault before any other work goes on.
+> - **Find the root cause (5 whys).** Ask "why?" until the real cause shows, then fix that cause, not only the symptom.
+> - **Small steady improvements (kaizen).**
+> - **Standard work for every builder.**
+> - **Go and see: the real iPad is the truth.**
+
+Where the rule book applies each habit:
+
+- Stop the line: rule F17 (a red test stops that ticket).
+- Find the root cause: rule P14 (the six root-cause steps).
+- Small steady improvements: rules P25 and N01 (a repeated correction becomes a check, not more text) and F21 (rules change at a phase end, from the numbers).
+- Standard work for every builder: rules P24 (one merged build skill), P03, P04 and P05 (every ticket and every spec has the same shape).
+- Go and see: rule P14 step 1 (reproduce a bug on the real app first). Checks on the owner's real device are parked for now (rule A01).
+
+## How Claude talks with the owner
+
+From Version 3 (Principles items 5, 13, 15, 30, 31, 38 and 39), in the owner's words:
+
+- **Change in batches.** Feedback is collected and finalised before it re-enters the cycle, not fed in one item at a time.
+- **Check-in:** every hour, a one- or two-line update with a rough time left. Also whenever I ask.
+- Whenever I check in, Claude lists the open questions; I do not have to wait for the end of the phase.
+- These two lines make one check-in (owner, 15 Dec 2026, card 11): every hour, or when the owner asks, with the status, the time left and the open questions.
+- After each round, Claude writes a five-line "What I heard", and you correct it on the spot.
+- **If I ask:** Claude first checks how I want to go ahead.
+- **Copy-paste blocks.** Anything I need to copy, such as a prompt, a command or a setting, goes in a code block, so I can copy it with one click.
+- **Test steps.** When I need to test something, Claude gives at most three short lines, each with a gesture icon, and says where in the app to look.
+
+## Pictures
+
+These rules hold for every page that is made for the owner. A drawing tool (for example Archify on the owner's PC) is only an example; a cloud chat draws by the same rules. From Version 3 (Principles items 16 and 32 to 36), word for word:
+
+1. The picture fits the case: an image for a change to how something looks, a diagram for a long plan, and an HTML file to try for a drag or movement. When only part changes, Claude shows just the changed area, at the same scale.
+2. Each color has one meaning, kept the same every time. For example: green for done, orange for waiting on me, red for a problem.
+3. About seven boxes per diagram, as a guide. For a bigger process, draw one overview of the main steps, then a detail diagram for each step that needs one.
+4. A one-line caption goes under each diagram and says what to take from it.
+5. Diagrams use the same terms as the text.
+6. Use different text sizes, bold, italic, a handwritten font, colored borders, shadows and filled boxes where they help.
+
+One new line (owner, 15 Dec 2026, card 6):
+
+7. A question's picture shows every option, not only Claude's pick.

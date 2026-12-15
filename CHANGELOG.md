@@ -1,5 +1,9 @@
 # Changelog
 
+## Rule book version 1 changes (draft), 15 Dec 2026
+
+- The owner's approved answers of 15 Dec (owner's message, 15 Dec, by voice: "So yes, just do it"; page "Rule book version 1 answers"). Why: the book is frozen as version 1 before testing starts. What: `RULEBOOK.md` rules A02 (short question cards, the "Explain this" fold, plain words, the Sketchbook look), F01 and P23 (`PRINCIPLES.md` and a short core in every new chat), F09 (each rule gives its reason), M01 (tiny fixes and helpers), F04 (read an outside skill first; Version 3's skill method), P02, P03, F21 and N10 (time guides, room in a brief, the task log, length numbers as guides), F12 (six handoff parts), a "What we dropped and why" section and the "Work in progress" lines; a "Reason:" line on 83 rules (13 of them guessed, in their own commit); the new `PRINCIPLES.md` (the principles layout, the Toyota habits, seven talking habits, the six picture rules plus "the picture shows every option"); `docs/approved/question-card-sample.html`, the lasting copy of the approved sample card, kept out of prettier. No checker, skill, hook or inventory row is changed.
+
 ## 0.1.0 (draft), 14 Dec 2026
 
 - The one rule book, as a draft that waits for the owner's yes (owner's message, 14 Dec). Why: every decided item was spread over many files; `docs/RULEBOOK-INVENTORY.md` listed the 102 items the book must carry. What: `RULEBOOK.md` at the repository root (no other place was named): each inventory row once, in its first-listed section S1 to S13, as an STE line for Claude and a plain explanation with an example, with a pointer line in the second section (21 rows) and I05 as Open; `scripts/check-rulebook.mjs` and its test, which prove each ID is a rule exactly once. No skill, hook or inventory row is changed.

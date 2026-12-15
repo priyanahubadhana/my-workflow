@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sample question card</title>
+<meta name="claude:search" content="A sample questionnaire card for a personal AI build workflow, drawn in a hand-made sketchbook look on cream paper. A hand-drawn picture comes first, then one plain question with three choices and a default pick, one downside line, an answer box and folded details. It also lists the design rules it follows and compares its length with the older card format.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@700&family=Nunito:wght@700&display=swap">
+<style>
+:root{/* Sketchbook theme, Day only by the owner's choice. Layout: one calm column that reads as a path: 1 Look, 2 Pick, 3 Send. Drawing carries the idea; words label it. Depth is folded. */
+--paper:#fbf8f1;--card:#fffaf3;--line:#d0d6dc;--edge:#7c818a;--ink:#141c2b;--detail:#2B3445;--muted:#525e70;--accent:#1d65a0;--onaccent:#ffffff;--soft:#dae7f3;--paint:#c8963e;--danger:#8b2a4c;--due:#f08a3c;--done:#2e7d4f;
+--dtext:#3a3566;--dglow:#fbf8ef;--dink:#141c2b;--p1:#cceafc;--p2:#f5ecc6;--p3:#eadcfc;--p4:#d8e9cf;
+--read:'Atkinson Hyperlegible',system-ui,sans-serif;--hand:'Caveat','Patrick Hand',cursive;--num:'Nunito',system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--read);overflow-x:clip}
+h1,h2{font-family:var(--read);font-weight:700;line-height:1.15;margin:0;text-wrap:balance}
+.w{max-width:720px;margin:0 auto;padding:0 16px}
+.n{font-family:var(--num);font-weight:700}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (min-width:600px){.w{padding:0 24px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<main class="w">
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:20px 0 4px}
+.tagline{margin:0;font:700 22px/1.1 var(--hand);color:var(--dtext)}
+.status{margin:0;display:flex;gap:8px;align-items:center;font-weight:700;font-size:15px}
+.status .ic{color:var(--due)}
+.step{margin:24px 0 8px;display:flex;gap:8px;align-items:center;font:700 24px/1 var(--hand);color:var(--dtext)}
+.dot{display:grid;place-items:center;width:30px;height:30px;background:var(--paint);color:#141c2b;border-radius:52% 48% 55% 45%/48% 56% 44% 52%;font:700 22px/1 var(--hand)}
+</style>
+<div class="top">
+<p class="tagline">Sample card. Nothing is decided here.</p>
+<p class="status"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Waiting on you</p>
+</div>
+
+<style>
+.pic{margin:0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.pic svg{display:block;width:100%;height:auto;max-width:600px;margin:0 auto}
+.pic svg text{font-family:var(--hand);font-weight:700;fill:var(--dtext);paint-order:stroke;stroke:var(--dglow);stroke-width:4px;stroke-linejoin:round}
+.ttl{font-size:32px}.hd{font-size:30px;text-anchor:middle}.bt{font-size:27px;text-anchor:middle}
+.nt{font-size:24px;text-anchor:middle}
+.pic svg text.nb{font-size:22px;text-anchor:middle;fill:var(--danger)}
+.bx{stroke:var(--dink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.p1{fill:var(--p1)}.p2{fill:var(--p2)}.p3{fill:var(--p3)}.p4{fill:var(--p4)}
+.ar{fill:none;stroke:var(--dink);stroke-width:1.8;stroke-linecap:round}
+.ah{fill:var(--dink);stroke:var(--dink);stroke-width:1;stroke-linejoin:round}
+.bad{fill:none;stroke:var(--danger);stroke-width:2.6;stroke-linecap:round}
+.badl{fill:none;stroke:var(--danger);stroke-width:1.8;stroke-linecap:round}
+.badh{fill:var(--danger);stroke:var(--danger);stroke-width:1;stroke-linejoin:round}
+.sw{fill:none;stroke:var(--paint);stroke-width:3.5;stroke-linecap:round}
+figcaption{margin-top:12px;font-weight:700}
+.legend{margin:4px 0 0;font-size:15px;color:var(--muted)}
+</style>
+<p class="step"><span class="dot">1</span>Look</p>
+<figure class="pic">
+<svg viewBox="0 0 600 505" role="img" aria-labelledby="dt dd"><title id="dt">One typo to fix: two ways</title><desc id="dd">Today the manager writes a long brief, a builder fixes the typo and a checker checks it. In my pick the manager fixes the typo and the checker checks it: one step less.</desc>
+<text class="ttl" x="22" y="36">One typo to fix: two ways</text>
+<text class="hd" x="125.0" y="82">Today</text><text class="hd" x="475.0" y="82">My pick</text>
+<path class="bx p2" d="M34,99.7 C93.5,99.1 167.0,100.4 218,99.5 Q230.0,99.8 229.5,112 C230.0,128.8 228.8,150.4 229.9,160 Q229.5,171.5 218,171.9 C156.5,172.8 83.0,171.0 32,171.7 Q20.2,172.5 20.1,160 C19.7,146.8 21.2,125.2 20.5,113 Q19.5,98.5 36,97.8 L51,98.8"/>
+<text class="bt" x="125.0" y="145.0">Typo: &ldquo;Exprot&rdquo;</text>
+<path class="ar" d="M124.3,175 C127.2,184.0 123.0,189.0 125.0,193"/><path class="ah" d="M119.5,190.5 L130.5,190.5 L125.0,200 Z"/>
+<path class="bx p1" d="M34,202.6 C93.5,201.5 167.0,201.1 218,201.5 Q229.8,202.4 229.6,214 C230.2,231.2 230.4,253.1 229.8,263 Q230.1,274.5 218,274.5 C156.5,274.2 83.0,275.5 32,274.9 Q19.8,275.1 19.9,263 C19.5,249.45 20.8,227.55 20.5,215 Q19.5,200.5 36,199.8 L51,200.8"/>
+<text class="bt" x="125.0" y="234.5">Manager writes</text><text class="bt" x="125.0" y="261.5">a long brief</text>
+<path class="ar" d="M125.3,278 C127.2,289.0 123.0,294.0 125.0,300"/><path class="ah" d="M119.5,297.5 L130.5,297.5 L125.0,307 Z"/>
+<path class="bx p3" d="M34,308.6 C93.5,309.2 167.0,309.1 218,309.5 Q230.3,308.7 230.6,321 C229.0,337.8 229.8,359.4 230.3,369 Q229.6,381.0 218,380.4 C156.5,381.4 83.0,381.7 32,381.1 Q20.5,380.8 20.2,369 C20.2,355.8 20.2,334.2 20.5,322 Q19.5,307.5 36,306.8 L51,307.8"/>
+<text class="bt" x="125.0" y="354.0">Builder fixes it</text>
+<path class="ar" d="M124.9,384 C127.2,393.5 123.0,398.5 125.0,403"/><path class="ah" d="M119.5,400.5 L130.5,400.5 L125.0,410 Z"/>
+<path class="bx p4" d="M34,412.5 C93.5,413.2 167.0,411.9 218,412.2 Q229.5,412.2 230.2,424 C231.3,441.2 230.8,463.1 229.7,473 Q229.9,485.2 218,484.4 C156.5,484.9 83.0,484.1 32,484.5 Q19.5,485.3 19.6,473 C19.3,459.45 19.7,437.55 20.5,425 Q19.5,410.5 36,409.8 L51,410.8"/>
+<text class="bt" x="125.0" y="457.5">Checker checks</text>
+<path class="bx p2" d="M384,101.6 C443.5,99.9 517.0,100.9 568,101.1 Q580.5,101.4 580.4,113 C579.4,129.8 579.8,151.4 579.8,161 Q580.5,173.5 568,172.6 C506.5,172.2 433.0,172.3 382,172.7 Q370.0,173.1 369.7,161 C368.7,147.8 369.8,126.2 370.5,114 Q369.5,99.5 386,98.8 L401,99.8"/>
+<text class="bt" x="475.0" y="146.0">Typo: &ldquo;Exprot&rdquo;</text>
+<path class="ar" d="M474.8,176 C477.2,185.5 473.0,190.5 475.0,195"/><path class="ah" d="M469.5,192.5 L480.5,192.5 L475.0,202 Z"/>
+<path class="bx p1" d="M384,204.1 C443.5,205.2 517.0,204.5 568,204.0 Q580.1,204.2 579.5,216 C581.0,233.2 580.7,255.1 580.4,265 Q580.4,276.9 568,276.9 C506.5,276.0 433.0,277.3 382,276.5 Q369.5,276.7 369.6,265 C369.6,251.45 368.8,229.55 370.5,217 Q369.5,202.5 386,201.8 L401,202.8"/>
+<text class="bt" x="475.0" y="249.5">Manager fixes it</text>
+<path class="ar" d="M474.2,280 C477.2,289.0 473.0,294.0 475.0,298"/><path class="ah" d="M469.5,295.5 L480.5,295.5 L475.0,305 Z"/>
+<path class="bx p4" d="M384,306.4 C443.5,306.0 517.0,306.6 568,306.4 Q580.4,307.1 579.6,319 C579.4,335.8 579.6,357.4 579.8,367 Q579.5,379.4 568,379.6 C506.5,378.9 433.0,379.0 382,378.5 Q369.5,378.8 369.7,367 C370.9,353.8 369.1,332.2 370.5,320 Q369.5,305.5 386,304.8 L401,305.8"/>
+<text class="bt" x="475.0" y="352.0">Checker checks</text>
+<path class="bad" d="M241,214 l11,12 M252,213 l-12,13"/>
+<text class="nb" x="310" y="228">wasted work</text>
+<path class="badl" d="M300,240 C284,255 262,257 246,251"/><path class="badh" d="M247,244 L235,250 L248,257 Z"/>
+<text class="nt" x="475.0" y="424">one step less,</text><text class="nt" x="475.0" y="450">the check stays</text>
+<path class="sw" d="M408,462 C450,470 500,456 546,464"/>
+</svg>
+<figcaption>For a tiny fix, the long brief is wasted work. Big jobs still go to a builder.</figcaption>
+<p class="legend">Manager: the costly model that plans. Builder: the cheaper model that builds.</p>
+</figure>
+
+<style>
+.qrow{display:flex;gap:12px;align-items:center;margin:0 0 16px}
+.blob{flex:none;display:grid;place-items:center;width:52px;height:52px;background:var(--paint);color:#141c2b;border-radius:56% 44% 52% 48%/46% 54% 46% 54%}
+.blob .ic{width:26px;height:26px}
+.qrow h1{font-size:clamp(24px,5.6vw,30px)}
+.opts{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.opt{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;cursor:pointer;min-height:56px}
+.opt.big{grid-column:1/-1;font-size:18px}
+.opt:has(input:checked){background:var(--soft);outline:1.5px solid var(--accent);border-color:transparent;animation:pop .28s cubic-bezier(.22,1,.36,1)}
+@keyframes pop{from{transform:scale(.93)}to{transform:scale(1)}}
+.opt input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--accent)}
+.opt b{display:block}
+.mine{display:inline-block;margin-top:4px;font:700 20px/1 var(--hand);color:var(--dtext);background:var(--p2);border-radius:999px;padding:4px 12px}
+.down{margin:16px 0 0}
+@media (max-width:480px){.opts{grid-template-columns:1fr}}
+</style>
+<p class="step"><span class="dot">2</span>Pick</p>
+<div class="qrow">
+<span class="blob" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span>
+<h1 id="qh">A tiny fix, like one typo: who should do it?</h1>
+</div>
+<fieldset class="opts" aria-labelledby="qh">
+<legend class="vh">Your choice</legend>
+<label class="opt big" for="c1"><input type="radio" name="q" id="c1" value="The manager fixes tiny fixes itself; the checker still checks" checked><span><b>The manager fixes it.</b> The checker still checks.<br><span class="mine">My pick</span></span></label>
+<label class="opt" for="c2"><input type="radio" name="q" id="c2" value="Keep today's way: a builder does every job, even a typo"><span><b>Keep today&rsquo;s way.</b> A builder does every job, even a typo.</span></label>
+<label class="opt" for="c3"><input type="radio" name="q" id="c3" value="Something else (see my words)"><span><b>Something else.</b> Say it below.</span></label>
+</fieldset>
+<p class="down"><b>One downside of my pick:</b> the manager is the costly model, so many tiny fixes could use more of your weekly usage.</p>
+
+<style>
+.lab{display:block;font-weight:700;margin:0 0 4px}
+textarea{display:block;width:100%;min-height:96px;font:16px/1.5 var(--read);padding:12px;border:1px solid var(--edge);border-radius:8px;background:var(--card);color:var(--ink)}
+.hint{margin:4px 0 16px;font-size:15px;color:var(--muted)}
+.send{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.main{display:inline-flex;gap:8px;align-items:center;font:700 16px var(--read);background:var(--accent);color:var(--onaccent);border:0;border-radius:999px;padding:12px 24px;min-height:44px;cursor:pointer;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.main:active{transform:scale(.93);transition-duration:.06s}
+#ok{display:flex;gap:8px;align-items:center;font-weight:700}
+#ok .ic{color:var(--done)}
+#out{display:none;white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0 0;font:15px/1.45 var(--read)}
+</style>
+<p class="step"><span class="dot">3</span>Send</p>
+<label class="lab" for="ans">Anything to add?</label>
+<textarea id="ans"></textarea>
+<p class="hint">Type, or use your keyboard&rsquo;s microphone.</p>
+<div class="send"><button class="main" id="cp" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Copy my answer</button><span id="ok" role="status"></span></div>
+<pre id="out"></pre>
+
+<style>
+.folds{display:flex;flex-direction:column;gap:12px;margin:32px 0 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 16px;font-size:15px;color:var(--detail)}
+summary{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer;font-weight:700;color:var(--ink);list-style:none}
+summary::-webkit-details-marker{display:none}
+details[open] summary .ic{transform:rotate(180deg)}
+details p,details ul{margin:0 0 12px}
+details ul{padding-left:20px;display:flex;flex-direction:column;gap:6px}
+</style>
+<div class="folds">
+<details>
+<summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>Details for Claude (you can skip this)</summary>
+<p><b>Card.</b> S2 on &ldquo;Audit picks: page 1&rdquo;.</p>
+<p><b>Exact question.</b> Does rule <span class="n">M01</span> keep its fixed seats (&ldquo;Builders are Sonnet at medium effort, one planned ticket each&rdquo;; the Opus manager does not build), or does <span class="n">M01</span> keep the model split with its reason and add a condition that says when the manager hands work to a builder and when it makes a small change itself?</p>
+<p><b>Already decided.</b> The model split stays (<span class="n">M01</span>). Not decided: who builds a tiny fix.</p>
+<ul>
+<li><b>Our rule today.</b> <span class="n">M01</span>, line 619: fixed seats. Simple to watch; briefing a builder costs extra on tiny jobs.</li>
+<li><b>Matt.</b> implement-spec, line 15: all hands-on work goes to sub-agents. His /implement works in the same window. Neither has a condition.</li>
+<li><b>pstack.</b> Feature playbook: the lead plans, reviews and verifies, and must hand the build to someone else.</li>
+<li><b>Anthropic.</b> Checklist: avoid mandatory delegation and fixed sub-agent roles. On their test, a rule to always delegate raised cost about 55%.</li>
+<li><b>My pick in full.</b> <span class="n">M01</span> keeps &ldquo;Sonnet builds, Opus manages and reviews&rdquo; and gains its reason. One condition is added: hand a planned ticket to a builder; make a change smaller than one ticket yourself. A reviewer who did not write the change checks it. Nothing is removed.</li>
+</ul>
+<p>Copied from &ldquo;Audit picks: page 1&rdquo; (15 Dec). Not checked again for this sample.</p>
+</details>
+<details>
+<summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>Design rules used on this card</summary>
+<ul>
+<li>Sketchbook theme: cream paper, ink and the final Day palette.</li>
+<li>Artist look: one slightly wobbly ink stroke round each box; every box the same width.</li>
+<li>Lettering in the drawing: Caveat Bold, violet with a cream glow.</li>
+<li>Pastel fills from the ten colours, one colour per role in both paths.</li>
+<li>Picture first, words label; one caption under the drawing.</li>
+<li>Reading font Atkinson Hyperlegible; handwriting only for small tags.</li>
+<li>An icon on a paint dot beside the title; Lucide icons; no arrow characters.</li>
+<li>Wine red only for the problem, with a mark and a word.</li>
+<li>Blue only for the main button, the chosen option and focus.</li>
+<li>Depth folded one tap away; every control 44 points or more.</li>
+<li>Day only: this page always opens in the Day look.</li>
+</ul>
+</details>
+</div>
+
+<style>
+.cmp{margin:32px 0 48px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:16px}
+.cmp h2{font-size:24px}
+.tiles{display:grid;grid-template-columns:1fr 1.4fr;gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.tile.now{background:var(--soft);border-color:transparent}
+.tile small{display:block;font-size:13px;color:var(--muted);font-weight:700}
+.tile .big{display:block;font:700 30px/1.15 var(--num)}
+.tile.now .big{font-size:40px}
+.tile span.u{font-size:15px;color:var(--detail)}
+.cmp ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.ask{margin:0;font-weight:700}
+</style>
+<section class="cmp" aria-labelledby="ch2">
+<h2 id="ch2">Old card and this card</h2>
+<div class="tiles">
+<div class="tile"><small>Old card</small><span class="big">300 to 440</span><span class="u">words to read</span></div>
+<div class="tile now"><small>This card</small><span class="big">about 130</span><span class="u">words to read</span></div>
+</div>
+<ul>
+<li>The picture comes first and is drawn by hand.</li>
+<li>No rule codes in the part you read.</li>
+<li>The exact question and the four sources are folded, not deleted.</li>
+</ul>
+<p class="ask">Does this look, and this way of asking, work for you? Tell Claude in the chat.</p>
+</section>
+</main>
+
+<script>
+{
+const cp=document.getElementById('cp'),out=document.getElementById('out'),ok=document.getElementById('ok'),ta=document.getElementById('ans');
+const tick='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+try{ta.value=localStorage.getItem('sample-card-s2')||'';}catch(e){}
+ta.addEventListener('input',()=>{try{localStorage.setItem('sample-card-s2',ta.value)}catch(e){}});
+cp.addEventListener('click',async()=>{
+const r=document.querySelector('input[name="q"]:checked');
+const t=ta.value.trim();
+const txt='Sample card answer (S2): '+(r?r.value:'(none)')+(t?' | My words: '+t:'');
+out.textContent=txt;out.style.display='block';
+try{await navigator.clipboard.writeText(txt);ok.innerHTML=tick+'Copied. Paste it into the chat.'}catch(e){ok.textContent='Select the text below and copy it.'}
+});
+}
+</script>
+</body></html>

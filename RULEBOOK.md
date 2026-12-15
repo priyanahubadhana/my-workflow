@@ -24,15 +24,16 @@ These parts of the book are written but not working yet. They are checked once t
 
 **Decided, but a tool still has to be built:**
 
-- [F01] Skills point to this book. Done when: each skill that repeats a book rule carries a pointer line instead of the copy.
+- [F01] Skills point to this book, and a program makes the short core. Done when: each skill that repeats a book rule carries a pointer line instead of the copy, and a program makes the short core of this book.
 - [G03] One test per feature. Done when: each row of a project's feature register has its test.
 - [G04] Wider deny rules. Done when: the template's deny list holds the other spellings and the tool names of every surface.
 - [G05] The ask list for every surface. Done when: the template's ask list holds both name forms, and Adobe-style tools are on ask, not deny.
 - [P04] Tickets as files. Done when: `/to-tickets` saves to `.scratch/<feature-slug>/issues/` with the proof boxes and the Picture and Source lines.
+- [A02] The check before a question page is shown. Done when: before the owner sees a page, a check counts the words and finds the pick first, a caption under each picture and one meaning per colour.
 - [P05] Our own `/to-spec`. Done when: the plugin's `to-spec` writes the Change in progress box on our template.
 - [P06] The Change in progress box. Done when: the analyze check finds a spec by the box heading.
 - [P11] Seams kept on purpose. Done when: the four skills carry the pointer line and each listed seam has its code comment.
-- [P23] The start-of-work check. Done when: a SessionStart hook in the plugin catches a broken repo state and stays quiet outside git.
+- [P23] The start-of-work check. Done when: a SessionStart hook in the plugin catches a broken repo state, stays quiet outside git, and loads the short core into every new chat.
 - [P24] The merged build skill. Done when: the design is shown to the owner and the skill is built.
 - [G12] The builder cannot change the reviewer's tests. Done when: the hook blocks such a change in the attack test.
 - [P09] Test seams. Done when: our tdd copy carries the local line.
@@ -56,11 +57,11 @@ These parts of the book are written but not working yet. They are checked once t
 
 ### [F01] One rule book
 
-**Rule (STE):** Only one rule book exists. No older book wins by default: each point where the older books disagreed was settled alone, on its merits. This book holds the best of the three older books (the project `CLAUDE.md`, the 26 Nov answers, V3) and of the skills. A skill points to this book. A skill does not copy a rule from this book.
+**Rule (STE):** Only one rule book exists. No older book wins by default: each point where the older books disagreed was settled alone, on its merits. This book holds the best of the three older books (the project `CLAUDE.md`, the 26 Nov answers, V3) and of the skills. A skill points to this book. A skill does not copy a rule from this book. The principles live in `PRINCIPLES.md` at the repository root: one section per topic, each principle written once. A principle holds in every chat and every project (how the owner wants answers, how the owner wants planning, how work gets done). A short core loads in every new chat: the five always-ask stops (rule A01), the hard limits (section S1), "no token gate" (rule A06), and pointers to this book and to `PRINCIPLES.md`. A program makes the core from this book.
 
-**In plain words:** Before, three books gave rules, and sometimes they said different things. Now there is one book, so Claude never has to guess which book is right. Example: V3 said "ask before a job over about 30,000 tokens" and a later answer said something else; this book says in one place which one holds and from when (rules A05 and A06).
+**In plain words:** Before, three books gave rules, and sometimes they said different things. Now there is one book, so Claude never has to guess which book is right. Example: V3 said "ask before a job over about 30,000 tokens" and a later answer said something else; this book says in one place which one holds and from when (rules A05 and A06). Since 15 Dec the habits that hold everywhere (how Claude talks to you, how pictures look) are in one more file, `PRINCIPLES.md`, and a short core of this book opens by itself in every new chat. Example: a new video editor chat knows the five always-ask stops before you type anything.
 
-_In force: now. The pointer lines in the skills are not built yet (no skill is changed with this book). Source: AUD:118 (R1)._
+_In force: now. The pointer lines in the skills are not built yet (no skill is changed with this book). The program that makes the short core is not built yet. Source: AUD:118 (R1); owner, 15 Dec 2026, page "Rule book version 1 answers", card 3 (one principles file, and a short card that loads by itself)._
 
 ## S1 Never-ever rules
 
@@ -132,11 +133,11 @@ _In force: now (the log format as changed on 14 Dec). Source: CM:34 (owner, 21 N
 
 ### [F09] The owner is a beginner
 
-**Rule (STE):** Write to the owner in plain words: what the thing is, what it does, why it matters. Write Simplified Technical English everywhere, and add a beginner reply for the owner. Take each estimate from the measured pace.
+**Rule (STE):** Write to the owner in plain words: what the thing is, what it does, why it matters. Write Simplified Technical English everywhere, and add a beginner reply for the owner. Take each estimate from the measured pace. Each rule in this book gives its reason, because Claude follows a rule better when it knows why.
 
-**In plain words:** Claude explains things to you like to someone new to coding, with no jargon. Example: this book gives every rule twice, once exact for Claude and once in simple words for you.
+**In plain words:** Claude explains things to you like to someone new to coding, with no jargon. Example: this book gives every rule twice, once exact for Claude and once in simple words for you. Each rule also says why it exists, in a "Reason:" line.
 
-_In force: now. Source: CM:33; AUD:212 (D24, clash 12)._
+_In force: now. Source: CM:33; AUD:212 (D24, clash 12); owner, 15 Dec 2026, page "Rule book version 1 answers", card 5 (reasons)._
 
 ### [F10] The status line
 
@@ -156,11 +157,11 @@ _In force: from the merge of this rule book. Source: AUD:145 (D19); AUD:160 (Poi
 
 ### [A02] Questions come on a questionnaire page
 
-**Rule (STE):** Put questions for the owner on a questionnaire page (an HTML page, rule P26), not one at a time in chat. First discuss the plan with the owner; then make the page from it. Show each question in this order: (1) "in your own words": the owner's goal and the problem behind the question, retold; (2) the STE version: the exact, complete question; (3) the first-grader version: simple words, a little story and an example from the project itself; (4) one big, clear picture that shows what the question is for and what each choice means; (5) the options: our current way (when there is one), Matt's way, pstack's way, Anthropic's way and Claude's pick, each with what it means for us, an example, the cost in tokens and the worry; say when a source has no rule; Claude's pick is selected by default; (6) an answer box that the owner fills by typing or by voice. Take the facts in the options from sources read in that chat. Never ask a fact: look it up. Use chat beside the page only when the owner has a doubt. A question that depends on an open answer waits for the next page. Copy each answer into the repo the same day; the repo copy wins. When the owner is on voice only, a short chat question is the fallback. Draw a diagram with a diagram tool (for example Archify) only when the question has a shape (steps, states, where data goes, what the app is made of), at most one per page; for any other question use a small hand-drawn picture or a real labelled screenshot. This rule replaces "2 to 5 questions at once" and "one question at a time in chat".
+**Rule (STE):** Put questions for the owner on a questionnaire page (an HTML page, rule P26), not one at a time in chat. First discuss the plan with the owner; then make the page from it. A question card is short and picture first, in this order: (1) one picture that shows what the question is for and what each choice means; (2) one plain question; (3) 2 to 4 options, with Claude's pick first and ticked, and the one downside of Claude's pick; (4) the answer box, which the owner fills by typing or by voice. Put the explanation of each question in a fold with the label "Explain this". Keep the fold closed by default. The fold has two parts: the first-grader explanation with an example from the project, and the exact line. Write the exact line in full Simplified Technical English. The other parts stay, but folded: "in your own words" (the owner's goal and the problem behind the question, retold); and what our current way (when there is one), Matt, pstack and Anthropic say, each with what it means for us, an example, the cost in tokens and the worry; say when a source has no rule. On a question card, write the part that the owner reads in plain words. Do not use a rule number, a decision number, a skill name or a short name as if the owner knows it. Say in a few words what the thing is. Explain only these project words. Do not explain an ordinary sentence. Do not show the method or the full reasons for a decision unless the owner asks. A question page follows the owner's Design principles and the owner's hand-drawn Sketchbook look, Day look only, with no Night option. These pages are also the real-life test of the owner's Design principles. The Design home stays where it is today: the Design tabs of the Version 3 doc (https://claude.ai/artifact/HZhWJg57UkqbGy3bcsh3mo#4fcca16c-ebff). Do not move or copy the design rules. The two approved examples are the sample card (lasting copy, rule P26: `docs/approved/question-card-sample.html`; artifact: https://claude.ai/artifact/KjjVf9c1XNqYmV75QPtFH7) and the page https://claude.ai/artifact/5ydbHjUqzopqU7KF2RxMxB. Before the owner sees a page, a check runs: the word count, the pick first, a caption under each picture, one meaning per colour. Take the facts in the options from sources read in that chat. Never ask a fact: look it up. Use chat beside the page only when the owner has a doubt. A question that depends on an open answer waits for the next page. Copy each answer into the repo the same day; the repo copy wins. When the owner is on voice only, a short chat question is the fallback. Draw a diagram with a diagram tool (for example Archify) only when the question has a shape (steps, states, where data goes, what the app is made of), at most one per page; for any other question use a small hand-drawn picture or a real labelled screenshot. This rule replaces "2 to 5 questions at once" and "one question at a time in chat".
 
-**In plain words:** Instead of asking you one thing after another in chat, Claude makes one page with all the questions. Each question has a simple story, a picture, the choices and Claude's pick already ticked, and a box where you speak or type your answer. Example: the two "last questions" of the audit came on one page, `last-two-questions.html`, and your answers were copied into the repo the same day.
+**In plain words:** Instead of asking you one thing after another in chat, Claude makes one page with all the questions. Each question has a simple story, a picture, the choices and Claude's pick already ticked, and a box where you speak or type your answer. Example: the two "last questions" of the audit came on one page, `last-two-questions.html`, and your answers were copied into the repo the same day. Since 15 Dec each card is short: a hand-drawn picture first, one plain question, two to four choices with Claude's pick first, and a closed "Explain this" fold for the simple story and the exact line. Example: the approved sample card (who fixes a one-letter typo such as "Exprot" on the Export button) has about 130 words to read instead of 300 to 440.
 
-_In force: from the merge of this rule book. Source: AUD:165-167 (Point 10); CM:48; VEL 10._
+_In force: from the merge of this rule book. The check before a page is shown is not built yet. Source: AUD:165-167 (Point 10); CM:48; VEL 10; owner, 15 Dec 2026, page "Rule book version 1 answers", card 2 (short cards, picture first) and by voice (plain words on a card; the "Explain this" fold; the Sketchbook look, Day only)._
 
 ### [A03] When the owner is away or says "you decide"
 
@@ -230,11 +231,49 @@ _In force: now. Source: AUD:191; PH; project goal._
 
 ### [F04] Check first
 
-**Rule (STE):** Before changing or adding anything in the workflow (rules, skills, checks, hooks, templates, the way we build; not everyday app work inside a ticket), check deeply what pstack, Matt and Anthropic say and what our own goals, guidelines and approved answers already settle. Bring to the owner only a change that is still needed after this check. Mark a lesson that an approved answer already covers as "covered", with the answer it rests on. The decision check hook gives this reminder.
+**Rule (STE):** Before changing or adding anything in the workflow (rules, skills, checks, hooks, templates, the way we build; not everyday app work inside a ticket), check deeply what pstack, Matt and Anthropic say and what our own goals, guidelines and approved answers already settle. Bring to the owner only a change that is still needed after this check. Mark a lesson that an approved answer already covers as "covered", with the answer it rests on. The decision check hook gives this reminder. Before an outside skill is installed, read the skill and its allowed tools: security scanners flag some community skills as risky, so check what a skill does first. Build each new skill by Version 3's skill method, written below as Version 3 has it: three tests first; run the task once without the skill, then with it.
 
-**In plain words:** Most things are already decided. So before Claude suggests a new rule, it reads what the experts and your own answers say, and it brings you only what is really still open. Example: on 13 Dec most of the day's questions turned out to be answered already; this rule stops that.
+Version 3's skill method, as written there (Workflow tab, "Skill: how we build one"):
 
-_In force: now (the hook is built, MW #4). Source: AUD:189; MW #4._
+> Every new skill is built with /skill-creator and follows the format of Anthropic's published skills ([anthropics/skills](https://github.com/anthropics/skills)). A skill is treated like a spec: it is done when its tests prove it works.
+>
+> **The format.** A skill is a folder. Only SKILL.md is required. SKILL.md starts with a header (name and description), then the instructions.
+>
+> ```
+> ---
+> name: skill-name
+> description: What the skill does and when to use it.
+> ---
+>
+> Instructions go here.
+> ```
+>
+> **Rules for writing one**
+>
+> - **name:** lowercase, with hyphens for spaces.
+> - **description** decides when the skill is used, so every "when to use" goes here, not in the body. Make it a little pushy: Claude tends to use skills less often than it should.
+> - **Three loading levels.** The name and description are always visible to Claude. The body loads only when the skill is used. Files in scripts/, references/ and assets/ load only when the body points to them.
+> - **Keep SKILL.md under about 500 lines.** Move longer material into references/ and say in the body when to read each file.
+> - **Explain why, not just what.** Plain reasons work better than all-caps MUST rules. Add examples, and give the exact output template when the format matters.
+> - **No surprises.** A skill does only what its description says.
+>
+> **Steps with /skill-creator**
+>
+> 1. **Capture the intent:** what the skill should do, when it should trigger, what it outputs, and whether it needs tests.
+> 2. **Interview for edge cases:** inputs, outputs, example files, what counts as success.
+> 3. **Draft SKILL.md** in the format above.
+> 4. **Write 2–3 realistic test prompts** in an evals/ folder, the way a real user would ask.
+> 5. **Run each test with and without the skill,** then compare and review the results.
+> 6. **Rewrite from the feedback** and repeat until the results are right.
+> 7. **Tune the description** so the skill triggers at the right moments.
+>
+> **Update, tests first (added 8 Dec).** Before step 3, run the task once without the skill and note where Claude struggles. Then write 3 tests for those gaps, and only then draft SKILL.md. This follows Anthropic's skill guide ("build evaluations first") and the Design Rulebook.
+>
+> Worked examples: /in-your-own-words is the smallest possible skill, one instruction. /skill-creator is a full one, with scripts, references and a test setup.
+
+**In plain words:** Most things are already decided. So before Claude suggests a new rule, it reads what the experts and your own answers say, and it brings you only what is really still open. Example: on 13 Dec most of the day's questions turned out to be answered already; this rule stops that. Since 15 Dec this also covers skills: Claude reads a borrowed skill, and the tools it may use, before it is installed; and a new skill of our own is built the Version 3 way, with three tests written first. Example: `/explain` (rule K02) is built this way: first Claude explains a Learning Notes topic without the skill, then three tests catch where it struggled, then the skill is written and tested with and without it.
+
+_In force: now (the hook is built, MW #4). The skill method and the read before an install: from the merge of this rule book. Source: AUD:189; MW #4; owner, 15 Dec 2026, page "Rule book version 1 answers", card 9 (skill method; Workflow items 9 and 11, Principles item 9)._
 
 ### [F05] Already decided?
 
@@ -270,11 +309,11 @@ _In force: now. Source: AUD:174._
 
 ### [F21] The weekly card
 
-**Rule (STE):** Each Saturday evening, make the weekly card: eight computed numbers and the owner's one line. Rules change only at a phase end, from the numbers. The one exception is rule P25.
+**Rule (STE):** Each Saturday evening, make the weekly card: eight computed numbers and the owner's one line. Rules change only at a phase end, from the numbers. The one exception is rule P25. The build writes one task-log line per finished ticket: the date, the model, the tokens, the review rounds and the hours. The weekly card takes its numbers from this log.
 
-**In plain words:** Once a week you get one small card with eight numbers about how the work went, and you add one line. The rules are changed at the end of a phase, by looking at those numbers, not in the middle of the work. Example: in Learning Notes the card's numbers are computed by `scripts/weekly-card.mjs`.
+**In plain words:** Once a week you get one small card with eight numbers about how the work went, and you add one line. The rules are changed at the end of a phase, by looking at those numbers, not in the middle of the work. Example: in Learning Notes the card's numbers are computed by `scripts/weekly-card.mjs`. The numbers come from a task log with one line per finished ticket. Example: the Learning Notes log (`docs/metrics/tasks.csv`) stopped on 23 Nov while work went on to 28 Nov, so the week's numbers were wrong.
 
-_In force: now. Source: CM:27._
+_In force: now. The task-log line: from the merge of this rule book. Source: CM:27; owner, 15 Dec 2026, page "Rule book version 1 answers", card 10 (limits and log)._
 
 ### [A07] An answer says when it takes effect
 
@@ -338,19 +377,19 @@ _In force: now. Source: AUD:127-129 (D5, D6, D7)._
 
 ### [P02] The three-level Plan line and one size scale
 
-**Rule (STE):** The Plan line of a spec's bottom layer has three stacked levels. (1) Top, pstack's architect way for the whole thing: trace every system touched, sketch two shapes, pick by "one owner per piece of data, one way per job, callers know least", keep the sketch, and log each accepted change and who accepted it. (2) Middle, the "Implementation decisions" list of Matt's `/to-spec`: the parts built or changed, how they connect, the data changes, the architecture choices. (3) Below, our own detail lines: the work list, the Design and quality check, the security check and the tests. Use the top level only for big work. Work is big if one of these is true: a new screen or feature; a change to how the data is stored; it touches more than one part; it is hard to undo. All other work is small (levels 2 and 3 only). Tiny is a kind of small: no screen change, under 3 files. This book keeps this one size scale: big, small, and tiny inside small. Write the size and its reason at the top of the plan. The owner can overrule it. A small job that grows on the way switches to big. The other size words point to this scale and keep their own rules: "one or two files" (no ticket plan, rule P03) and "one normal ticket" (rules A06 and P14).
+**Rule (STE):** The Plan line of a spec's bottom layer has three stacked levels. (1) Top, pstack's architect way for the whole thing: trace every system touched, sketch two shapes, pick by "one owner per piece of data, one way per job, callers know least", keep the sketch, and log each accepted change and who accepted it. (2) Middle, the "Implementation decisions" list of Matt's `/to-spec`: the parts built or changed, how they connect, the data changes, the architecture choices. (3) Below, our own detail lines: the work list, the Design and quality check, the security check and the tests. Use the top level only for big work. Work is big if one of these is true: a new screen or feature; a change to how the data is stored; it touches more than one part; it is hard to undo. All other work is small (levels 2 and 3 only). Tiny is a kind of small: no screen change, under 3 files. This book keeps this one size scale: big, small, and tiny inside small. Write the size and its reason at the top of the plan. The owner can overrule it. A small job that grows on the way switches to big. The other size words point to this scale and keep their own rules: "one or two files" (no ticket plan, rule P03) and "one normal ticket" (rules A06 and P14). Each feature gets a time guide in planning, from its size and its importance. The guide is not a hard limit: when a feature runs over, Claude goes on and tells the owner. Never skip a check to stay on time.
 
-**In plain words:** A big job gets a big plan: first the whole map, then the building decisions, then the small details. A small job skips the map. Example: adding Boards to Learning Notes changes how notes are stored, so it is big; a new label on a button is small; a spelling fix in two text files, with no screen change, is tiny.
+**In plain words:** A big job gets a big plan: first the whole map, then the building decisions, then the small details. A small job skips the map. Example: adding Boards to Learning Notes changes how notes are stored, so it is big; a new label on a button is small; a spelling fix in two text files, with no screen change, is tiny. Each feature also gets a time guide when it is planned. Example: if the Tags feature runs past its guide, Claude keeps going, tells you, and still runs every check.
 
-_In force: from the merge of this rule book; the spec template changes at a phase end, on the owner's OK. Went ahead, 14 Dec. Rule: two-way door, see rule P08 (the alignment of "tiny"). Source: AUD:130; HO:126; CM:29; owner, 14 Dec._
+_In force: from the merge of this rule book; the spec template changes at a phase end, on the owner's OK. Went ahead, 14 Dec. Rule: two-way door, see rule P08 (the alignment of "tiny"). Source: AUD:130; HO:126; CM:29; owner, 14 Dec; owner, 15 Dec 2026, page "Rule book version 1 answers", card 10 (limits and log)._
 
 ### [P03] Tickets replace parts and tasks; part cards stay
 
-**Rule (STE):** Cut the work with `/to-tickets` into small tickets. A ticket is a thin, complete slice that a user can try, sized for one fresh builder window. Tickets replace parts and tasks. Each ticket carries: the "blocked by" links and the acceptance checks (from Matt); the files it edits, "the result you see" and three proof boxes: unit, live on the real app with a named scenario and a pass line, and speed with the number that fails (from pstack). The scope has one name: the exact files. The manager writes them just before hand-out and gives them to the builder as its limit. Tickets with different files run together; tickets with a shared file run one after the other. Each builder works in its own copy, with a check at the merge. A ticket that changes how something behaves on screen waits for the owner's look before the merge. Settle open questions with a quick prototype before the tickets are written. A change of one or two files gets no ticket plan (size scale: rule P02). The part cards stay: one file per shared piece of the app, no new file per job. Each part card starts with a label of three short lines: (1) what the piece does, (2) where it lives in the code, (3) which screens use it. The label has no word limit, and nothing is added that is not required. A ticket reads only the labels and names the pieces it uses; open a full card only when its label says it matters. Three checks keep the label complete: a fixed shape; the analyze check (all three lines filled, the code place and the screens exist); the reviewer's look, at the end of each ticket that changes a shared piece, that the label still tells the truth (that ticket updates the label). There are no separate how-to guides: such knowledge lives in a part-card label, when the piece is a shared piece.
+**Rule (STE):** Cut the work with `/to-tickets` into small tickets. A ticket is a thin, complete slice that a user can try, sized for one fresh builder window. Tickets replace parts and tasks. Each ticket carries: the "blocked by" links and the acceptance checks (from Matt); the files it edits, "the result you see" and three proof boxes: unit, live on the real app with a named scenario and a pass line, and speed with the number that fails (from pstack). The scope has one name: the exact files. The manager writes them just before hand-out and gives them to the builder as its limit. Tickets with different files run together; tickets with a shared file run one after the other. Each builder works in its own copy, with a check at the merge. A ticket that changes how something behaves on screen waits for the owner's look before the merge. Settle open questions with a quick prototype before the tickets are written. A change of one or two files gets no ticket plan (size scale: rule P02). The part cards stay: one file per shared piece of the app, no new file per job. Each part card starts with a label of three short lines: (1) what the piece does, (2) where it lives in the code, (3) which screens use it. The label has no word limit, and nothing is added that is not required. A ticket reads only the labels and names the pieces it uses; open a full card only when its label says it matters. Three checks keep the label complete: a fixed shape; the analyze check (all three lines filled, the code place and the screens exist); the reviewer's look, at the end of each ticket that changes a shared piece, that the label still tells the truth (that ticket updates the label). There are no separate how-to guides: such knowledge lives in a part-card label, when the piece is a shared piece. Each builder brief states the real time and the room that the builder has.
 
-**In plain words:** Big work is cut into small cards called tickets, each one a small thing you can try. The shared building blocks of the app each keep one card with a three-line name tag on top, so Claude reads the tag and opens the whole card only when needed. Example: the Tags spec becomes three tickets (tag field, tag chip, filter by tag). In Learning Notes, "how to add a Settings section" is a line on the Settings part card (if Settings is a shared piece), not a separate guide.
+**In plain words:** Big work is cut into small cards called tickets, each one a small thing you can try. The shared building blocks of the app each keep one card with a three-line name tag on top, so Claude reads the tag and opens the whole card only when needed. Example: the Tags spec becomes three tickets (tag field, tag chip, filter by tag). In Learning Notes, "how to add a Settings section" is a line on the Settings part card (if Settings is a shared piece), not a separate guide. Each builder is also told how much time and room it really has. Example: the brief for the tag chip says how long the ticket may take and how much room the builder has.
 
-_In force: from the merge of this rule book (the labels on the Learning Notes cards were done on 12 Dec). Source: AUD:139, 147, 148 (Point 1); AUD:177 (NT lesson 7)._
+_In force: from the merge of this rule book (the labels on the Learning Notes cards were done on 12 Dec). Source: AUD:139, 147, 148 (Point 1); AUD:177 (NT lesson 7); owner, 15 Dec 2026, page "Rule book version 1 answers", card 10 (limits and log)._
 
 ### [P04] Where tickets are saved
 
@@ -412,11 +451,11 @@ _In force: now. Source: CM:53._
 
 ### [F12] Handoffs
 
-**Rule (STE):** A handoff is one file in the repo. Rewrite it in place. Push it.
+**Rule (STE):** A handoff is one file in the repo. Rewrite it in place. Push it. A handoff has six fixed parts: where things stand, what was decided, what is open, what comes next, what failed, what must not change.
 
-**In plain words:** When one chat hands work to the next, there is one note, in one known place, always the newest version. Example: `docs/questions/HANDOFF-conflicts-audit.md` in Learning Notes was rewritten in place after each chat of the audit.
+**In plain words:** When one chat hands work to the next, there is one note, in one known place, always the newest version. Example: `docs/questions/HANDOFF-conflicts-audit.md` in Learning Notes was rewritten in place after each chat of the audit. Each handoff note has the same six parts, so "what failed" and "what must not change" are never left out.
 
-_In force: now. Source: AUD:208 (D13, clash 8)._
+_In force: now. Source: AUD:208 (D13, clash 8); owner, 15 Dec 2026, page "Rule book version 1 answers", card 14 (handoffs and the dropped list)._
 
 ### [F19] Statuses are set by programs
 
@@ -444,11 +483,11 @@ _In force: from the merge of this rule book. Source: AUD:136-138 (D20)._
 
 ### [P23] A start-of-work check
 
-**Rule (STE):** A check at the start of each session catches a broken repo state. It is a SessionStart hook in the plugin, so nobody has to remember it. It stays quiet outside a git folder.
+**Rule (STE):** A check at the start of each session catches a broken repo state. It is a SessionStart hook in the plugin, so nobody has to remember it. It stays quiet outside a git folder. The same hook loads the short core of this book (rule F01) into every new chat.
 
-**In plain words:** Before work starts, a small automatic check looks whether the project folder is healthy. Example: your Learning Notes folder once had a broken link to main (fetch failed), and it was found only after the work had begun.
+**In plain words:** Before work starts, a small automatic check looks whether the project folder is healthy. Example: your Learning Notes folder once had a broken link to main (fetch failed), and it was found only after the work had begun. The same check also gives each new chat the short core of this book.
 
-_In force: now (went ahead on 14 Dec under the two-way door rule; the owner can change it); the hook is not built yet. Source: NT 8._
+_In force: now (went ahead on 14 Dec under the two-way door rule; the owner can change it); the hook is not built yet. Source: NT 8; owner, 15 Dec 2026, page "Rule book version 1 answers", card 3 (the short core loads by itself)._
 
 ### [P24] The merged build skill
 
@@ -460,11 +499,11 @@ _In force: decided; not built yet: the design starts after the owner's yes on it
 
 ### [N10] Old advice is dropped or reworded
 
-**Rule (STE):** This book does not carry a rule that Anthropic's best practices call old advice: such a rule is dropped or reworded. A rule must help Claude. Three lines of the Learning Notes `CLAUDE.md` are flagged and are not carried into this book: the window numbers "one fresh builder window planned under 100K tokens, safety compaction at 120K never relied on" (CM:29); "no re-reading" (CM:52); the read limit "a helper reads no more than the files its brief names" (CM:70). The owner sees these three lines in the final read of this book.
+**Rule (STE):** This book does not carry a rule that Anthropic's best practices call old advice: such a rule is dropped or reworded. A rule must help Claude. Three lines of the Learning Notes `CLAUDE.md` are flagged and are not carried into this book: the window numbers "one fresh builder window planned under 100K tokens, safety compaction at 120K never relied on" (CM:29); "no re-reading" (CM:52); the read limit "a helper reads no more than the files its brief names" (CM:70). The owner sees these three lines in the final read of this book. Version 3's length numbers stay as guides, not hard caps: a brief is under 200 words and points to files instead of pasting them; helper reports are 15 lines at most, summaries under 20, reviews under 25.
 
-**In plain words:** Some old rules are what Anthropic's guide now calls old advice; they hold Claude back. Those are taken out. Example: "no re-reading" from the Learning Notes `CLAUDE.md` is one of them. Three such lines are named here so that you can look at them when you read this book and say whether they really go.
+**In plain words:** Some old rules are what Anthropic's guide now calls old advice; they hold Claude back. Those are taken out. Example: "no re-reading" from the Learning Notes `CLAUDE.md` is one of them. Three such lines are named here so that you can look at them when you read this book and say whether they really go. Version 3's length numbers stay, but only as guides. Example: a Learning Notes builder brief may run past 200 words when the extra words make it clearer.
 
-_In force: from the merge of this rule book. Source: CM:29, 52, 70; project memory "Decisions to review"._
+_In force: from the merge of this rule book. Source: CM:29, 52, 70; project memory "Decisions to review"; owner, 15 Dec 2026, page "Rule book version 1 answers", card 10 (length numbers stay as guides)._
 
 ## S6 Tests and proof
 
@@ -616,11 +655,11 @@ _In force: now (the reviewer checks against the spec; from the merge of this rul
 
 ### [M01] Roles
 
-**Rule (STE):** Builders are Sonnet at medium effort, one planned ticket each. No Haiku is used in the build. The manager and the reviewer are Opus at medium effort: it runs the build, drafts ordinary specs, reviews each ticket once (the code against the spec, the look against the picture, the Design and quality check) and takes over when Sonnet failed the same thing three times.
+**Rule (STE):** Builders are Sonnet at medium effort, one planned ticket each. No Haiku is used in the build. The manager and the reviewer are Opus at medium effort: it runs the build, drafts ordinary specs, reviews each ticket once (the code against the spec, the look against the picture, the Design and quality check) and takes over when Sonnet failed the same thing three times. The manager itself makes a change that is smaller than a ticket. A planned ticket still goes to a builder. The reviewer is never the writer of the change. Start a helper only when the reading is big and the answer is small, or when work can run side by side.
 
-**In plain words:** The cheaper model does the building. The stronger model manages and checks. The smallest model is not used for building. Example: in Learning Notes, a Sonnet builder writes the tag chip and Opus reviews it once against the spec and the picture.
+**In plain words:** The cheaper model does the building. The stronger model manages and checks. The smallest model is not used for building. Example: in Learning Notes, a Sonnet builder writes the tag chip and Opus reviews it once against the spec and the picture. Example: a one-letter typo ("Exprot") on the Learning Notes Export button is fixed by the manager itself, and a reviewer who did not write the fix still checks it; the three Tags tickets still go to builders.
 
-_In force: now. Source: CM:21-22._
+_In force: now. The tiny-fix and helper lines: from the merge of this rule book. Source: CM:21-22; owner, 15 Dec 2026, page "Rule book version 1 answers", card 8 (tiny fixes and helpers)._
 
 ### [M02] One escalation ladder: 3, 2, 1
 
@@ -974,3 +1013,19 @@ _In force: now. Source: `skills/pr/CREDITS.md`; upstream `LICENSE`._
 **In plain words:** Anyone may use this rule book and these skills, also for money, if your name and the licence text stay with them. Your reason: "why don't we allow users to use it? If it is for their benefit, why not help them?"
 
 _In force: now (owner, 14 Dec, by voice). Source: README "Licence and credits" (the inventory says "Not yet", line 66); project memory._
+
+## What we dropped and why
+
+Ways of working we tried and stopped, with the reason, so nobody goes back to an old mistake. The rows come from Version 3's "What we dropped" table, from rule N10 and from rule A05. Source: owner, 15 Dec 2026, page "Rule book version 1 answers", card 14 (handoffs and the dropped list).
+
+| Old way                                                                                                                                                | New way                                                                                                                                            | Why                                                                                                                           |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Fable reviewed how things look, every time                                                                                                             | The manager (Opus) reviews each task once. Reviews run side by side, each in a fresh helper chat that sends back a short report (15 lines at most) | Fable is expensive. Fresh helper chats keep the main chat small and sharp.                                                    |
+| The whole product built at once                                                                                                                        | Small phases that reach my device early                                                                                                            | Mistakes showed up only at the end. Small daily changes, tested daily, worked best (learning notes app, 6 to 12 Nov).         |
+| Full checks only at night                                                                                                                              | Full checks every time work is saved, in parallel                                                                                                  | Problems piled up for days, and 26 failures turned up at once.                                                                |
+| A "read the code first" rule                                                                                                                           | Dropped                                                                                                                                            | Claude does it anyway, and "Look first" covers the planning step.                                                             |
+| A strict 20-word limit for everything                                                                                                                  | Only for writing meant for Claude, and only as a guide                                                                                             | It was too hard for me to read. Replies to me can be longer when that makes them easier to understand.                        |
+| The window numbers "one fresh builder window planned under 100K tokens, safety compaction at 120K never relied on" (Learning Notes `CLAUDE.md`, CM:29) | Not carried (rule N10)                                                                                                                             | Anthropic's best practices call it old advice: such a rule holds Claude back.                                                 |
+| "No re-reading" (Learning Notes `CLAUDE.md`, CM:52)                                                                                                    | Not carried (rule N10)                                                                                                                             | Anthropic's best practices call it old advice: such a rule holds Claude back.                                                 |
+| The read limit "a helper reads no more than the files its brief names" (Learning Notes `CLAUDE.md`, CM:70)                                             | Not carried (rule N10)                                                                                                                             | Anthropic's best practices call it old advice: such a rule holds Claude back.                                                 |
+| The size gate: for a job over about 30,000 tokens, give the owner a rough size and wait for the owner's yes (rule A05)                                 | No token gate on work the plan approved (rule A06)                                                                                                 | The owner already approved the plan and its size in planning, so a size question for each planned ticket only slows the work. |
