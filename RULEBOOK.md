@@ -599,7 +599,7 @@ _In force: from the merge of this rule book. Source: CM:29, 52, 70; project memo
 
 **Rule (STE):** Run `npx prettier --check` on every changed file.
 
-**Reason:** one format on every file keeps each change small, so a review sees real changes and not spacing.
+**Reason:** Claude's edits can change spacing and line breaks by accident. With one format on every changed file, a review sees only the real changes, and a spacing change never hides a real one.
 
 **In plain words:** Before Claude shows you its work, a tool checks that every changed file is tidy in the same way. Example: this rule book and its checking script passed the check before the pull request was opened.
 
@@ -609,7 +609,7 @@ _In force: now. Source: project goal._
 
 **Rule (STE):** A red test stops that ticket until the root cause is fixed. Never weaken, skip or delete a test.
 
-**Reason:** work built on a red test is built on a crack, and the cause is cheapest to find while it is fresh.
+**Reason:** work built on a failing test is built on a crack, and each new change makes the real cause harder to find. Skipping or weakening the test hides the fault instead of fixing it. Only that ticket stops, so the rest of the build goes on.
 
 **In plain words:** When a test fails, that piece of work stops right there until the real reason is found and fixed. Example: a failing Tags test in Learning Notes is not skipped to keep the build moving.
 
@@ -647,7 +647,7 @@ _In force: from the merge of this rule book (the local line in the tdd skill is 
 
 **Rule (STE):** The builder writes the tests, test first. At the end of each ticket the reviewer checks every test. Where a test is missing, the reviewer names it and the builder adds it. The reviewer checks each test against pstack's rules: it fails for the right reason (the failure message quoted); it tests what the user sees and not the insides (break the behaviour and it must fail; change only the insides and it must pass); it is never bent to fit wrong code and never loosened. The reviewer stays read-only: it names the test, the builder writes it, the reviewer checks it again. For a bug, the lead first reproduces it on the real app, and the fix is also checked on the real app, not by tests alone.
 
-**Reason:** a test written first shows that it fails for the right reason, and a second, stronger judge finds the tests the builder missed.
+**Reason:** a test written first proves it fails for the right reason. Claude tends to judge its own work too kindly, so a second judge who did not write the code finds the missing tests, and the builder cannot make a wrong result pass by changing the exam.
 
 **In plain words:** The cheaper builder writes the tests; the stronger reviewer judges them and says which ones are missing. Example: for the tag chip ticket, the builder writes the tests first, and the reviewer notices there is no test for a tag with a very long name and asks for it.
 
@@ -771,7 +771,7 @@ _In force: now (the reviewer checks against the spec; from the merge of this rul
 
 **Rule (STE):** Builders are Sonnet at medium effort, one planned ticket each. No Haiku is used in the build. The manager and the reviewer are Opus at medium effort: it runs the build, drafts ordinary specs, reviews each ticket once (the code against the spec, the look against the picture, the Design and quality check) and takes over when Sonnet failed the same thing three times. The manager itself makes a change that is smaller than a ticket. A planned ticket still goes to a builder. The reviewer is never the writer of the change. Start a helper only when the reading is big and the answer is small, or when work can run side by side.
 
-**Reason:** Sonnet builds well at a lower price, so the budget goes further; Opus manages and judges, where a mistake costs the most.
+**Reason:** the stronger model plans and judges, where one mistake costs the most. Builders work on small tickets that each fit in one fresh window, which is where Anthropic found this split pays off. The writer never reviews its own change, because Claude judges its own work too kindly.
 
 **In plain words:** The cheaper model does the building. The stronger model manages and checks. The smallest model is not used for building. Example: in Learning Notes, a Sonnet builder writes the tag chip and Opus reviews it once against the spec and the picture. Example: a one-letter typo ("Exprot") on the Learning Notes Export button is fixed by the manager itself, and a reviewer who did not write the fix still checks it; the three Tags tickets still go to builders.
 
@@ -968,7 +968,7 @@ _In force: the rule, from the merge of this rule book; the two marker names are 
 
 **Rule (STE):** A secret scan runs on each push and blocks a push that holds a secret.
 
-**Reason:** a secret pushed to GitHub can be copied at once and cannot be fully taken back.
+**Reason:** bots search GitHub for keys all the time and can use a leaked key within minutes. A pushed key stays in the history and must be replaced, so the only safe moment to catch it is before the push.
 
 **In plain words:** Before anything is sent to GitHub, a guard looks for passwords and keys in it. Example: in the video editor trial the scan blocked a push of a fake key.
 
@@ -1072,7 +1072,7 @@ _In force: from the merge of this rule book. Source: VE1 L6._
 
 **Rule (STE):** The video editor's `inbox/` folder (the owner's original recordings) is read-only for tools on the PC. A tool reads it and writes every edit as a new file in `out/`. New recordings can still be added.
 
-**Reason:** the recordings are the owner's originals and cannot be recorded again.
+**Reason:** the recordings are the owner's originals and cannot be recorded again. A tool that edits in place can ruin a file with one bad command, while an edited copy can always be made again from the original.
 
 **In plain words:** Your original recordings are never touched. Every edit becomes a new file somewhere else. Example: a trimmed clip is saved in `out/`; the file in `inbox/` stays exactly as you recorded it.
 
@@ -1102,7 +1102,7 @@ _In force: from the merge of this rule book; not built yet (a small Learning Not
 
 **Rule (STE):** A new screen follows V3's Sketchbook design. An existing screen keeps the old look until its move. Never both looks on one screen. The full rewrite of the old look in `rules/` comes at the phase end.
 
-**Reason:** two looks on one screen look broken, and moving every screen at once would stop feature work.
+**Reason:** a screen with two looks looks broken to the user. Moving one screen at a time keeps feature work going, and each move is checked against its approved picture.
 
 **In plain words:** New screens get the new look, old screens keep the old look until it is their turn, and one screen never mixes the two. Example: a brand-new screen is drawn in the Sketchbook look from its first day.
 
