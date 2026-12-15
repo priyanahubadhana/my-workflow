@@ -1,5 +1,16 @@
 # Changelog
 
+## Prompt-audit fixes, 15 Dec 2026
+
+- The owner's yes to each fix, 15 Dec 2026, by voice, one finding at a time (ARIA test, `docs/TEST-LOG.md` line 29 in the aria repository). Why: Claude Code's `/doctor prompt-audit .` on this repository found references to files and skills that the plugin does not ship, emphasis that current models over-apply, a reporting filter that lowers recall, and a delegation line that contradicts rule M01. What:
+  - Broken links: the "On Codex / GitHub Copilot / Muse / Antigravity / OpenCode 2, read the platform mapping" lines are removed from `why`, `how`, `architect`, `thermos` and `typescript-best-practices`; the `poteto-mode` folder they point to is not in this plugin, and the owner uses only Claude Code.
+  - `arena` and `swarm`: copied from `michael-denyer/pstack-claude` at commit `843f044` (MIT, see `skills/_licenses/pstack/`), so the lines in `architect`, `blast-radius` and `thermo-nuclear-code-quality-review` that name them now resolve. Local changes: the platform-mapping lines and the other-runtime effort sentences are removed; the pointers to `poteto-mode`, `models.json`, `tools/generate.mjs` and `/setup-pstack` are reworded, because those are not in this plugin. `swarm` gets one line: for reviews and research, not for building (rule P24). Both are on the work-skills menu (rule K01, now 48 skills); the plugin has 93 skills.
+  - Rule M03: one exception, `arena` may use Fable (owner's override, logged in the rule).
+  - Volume: in `thermo-nuclear-review` the capitals and the empty boosters are lowered to normal words and the repeated closing booster line is removed; every check and every reason keeps its wording. The same small change in `thermo-nuclear-code-quality-review` (one line), the nine `speckit-*` skills ("You must consider the user input") and the two "hallucinate" lines of `speckit-analyze` and `speckit-checklist`.
+  - Intended changes: `thermo-nuclear-review` now lists an intended high-risk change once, at low priority, under "Intended changes", instead of not reporting it.
+  - `implement-spec`: its delegation line now follows rule M01 (a planned ticket goes to its own subagent; the manager makes a change smaller than a ticket; a helper only for big reading with a small answer, or work side by side).
+- Not changed (owner, 15 Dec): the audit's low-confidence flags on `ask-matt` (a context-size guess) and `chief-of-staff` (delegation is its purpose). The prompt-writing fix waits for the next version, after a test and a new audit.
+
 ## Plugin version unpinned, 15 Dec 2026
 
 - `"version"` removed from `.claude-plugin/plugin.json` (owner's yes, 15 Dec, by voice: "let's fix it too"; first test of rule book version 1, ARIA project, test log line 22). Why: an install gets a new copy only when the plugin's computed version changes, and that version comes from `plugin.json` first, so a fixed "0.1.0" would keep every install on today's copy; with no version, installs track the commits ("Omit `version`: users track your commits instead", https://code.claude.com/docs/en/plugins/host-marketplace#release-a-new-version). `.claude-plugin/marketplace.json` sets no version for the entry, as the docs ask. No other field and no rule is changed.

@@ -12,7 +12,7 @@ The goal is the entire spec implemented on a single **integration branch**, with
 
 The tickets are not a list of steps. They are a **task graph** with blocking relationships between them. This means there is always a **frontier** of tickets which are ready to be grabbed.
 
-Delegate all hands-on work, including debugging, to subagents, each started with a fresh context window.
+Give each planned ticket, with its debugging, to its own subagent, each started with a fresh context window. Make a change that is smaller than a ticket yourself. Start a helper subagent for other work only when the reading is big and the answer is small, or when work can run side by side (rule M01 of the my-workflow rule book).
 
 Communication to and from subagents should be sparse. Communicate primarily through **context pointers**: to the spec, tickets, research notes, and previous commits. Don't duplicate information already available via pointers.
 

@@ -789,11 +789,11 @@ _In force: from the merge of this rule book. Source: AUD:205 (D2); CM:24, 51; HO
 
 ### [M03] Fable only when the owner chooses it
 
-**Rule (STE):** Fable is never used automatically: not on the ladder, not for Opus's short questions, not for planning. Fable is used only when the owner chooses it: the owner opens a Fable window (for example for a stage plan, a phase plan or at the replan stop, rule F20). All other planning runs on Opus with the owner. For a hard case Opus raises its effort (high, then xhigh) before any change of model. Claude may recommend Fable now and then, with the reason; the owner decides.
+**Rule (STE):** Fable is never used automatically: not on the ladder, not for Opus's short questions, not for planning. Fable is used only when the owner chooses it: the owner opens a Fable window (for example for a stage plan, a phase plan or at the replan stop, rule F20). All other planning runs on Opus with the owner. For a hard case Opus raises its effort (high, then xhigh) before any change of model. Claude may recommend Fable now and then, with the reason; the owner decides. One exception: the `arena` skill may use Fable as one of its runners and in its judge pool, as its model list says. Owner's override log (rule F08): owner chose to let arena use Fable because a contest of several models gives better big designs; the reason against was that arena then runs Fable by itself on every big design or big change that calls it.
 
-**In plain words:** The strongest model is very expensive, and the next one is really good. So the strongest one is used only when you switch it on yourself. Example: you chose Fable for writing this rule book; no helper may pick it by itself.
+**In plain words:** The strongest model is very expensive, and the next one is really good. So the strongest one is used only when you switch it on yourself. Example: you chose Fable for writing this rule book; no helper may pick it by itself. The one exception is the contest skill, arena: there Fable is one of the cooks and may be a judge. Example: when `architect` runs arena for a big Learning Notes design, one of the four attempts may come from Fable.
 
-_In force: from the merge of this rule book. Source: AUD:162 (Point 7); CM:23._
+_In force: from the merge of this rule book. The arena exception: from the merge of the prompt-audit fixes. Source: AUD:162 (Point 7); CM:23; owner, 15 Dec 2026, by voice ("allow it as an exception for Fable")._
 
 ## S9 Skills
 
@@ -816,9 +816,10 @@ _In force: now. Source: AUD:173._
 
 **In plain words:** You press the big buttons yourself (plan, build, look back). Once a big button is pressed, the manager may pick up any tool it needs, the ones the plan already listed. Example: you type `/implement` for the Tags colour filter; `/implement` calls `/tdd` to write the test first and the code review at the end, without getting stuck.
 
-**The work-skills menu** (46 skills: every plugin skill that does a job when it is called and is not one of the 8 flow skills in (1) or one of the helpers in (2); each line is the first sentence of the skill's own description):
+**The work-skills menu** (48 skills: every plugin skill that does a job when it is called and is not one of the 8 flow skills in (1) or one of the helpers in (2); each line is the first sentence of the skill's own description):
 
 - `/architect`: Sketch types, signatures, and module structure before code, then stay in the loop while implementation fills in.
+- `/arena`: Spawn N parallel candidates at the same task, pick a base, graft the strongest parts of the losers into it.
 - `/ask-matt`: Ask which skill or flow fits your situation.
 - `/blast-radius`: Find what a change could break somewhere else before it ships, beyond the diff, and prove the one fact it's safe because of by running real code instead of writing it up.
 - `/bro`: Restate the last message in plain human language, with no jargon.
@@ -854,6 +855,7 @@ _In force: now. Source: AUD:173._
 - `/speckit-plan`: Execute the implementation planning workflow using the plan template to generate design artifacts.
 - `/speckit-specify`: Create or update the feature specification from a natural language feature description.
 - `/speckit-tasks`: Generate an actionable, dependency-ordered tasks.md for the feature based on available design artifacts.
+- `/swarm`: Fan out N parallel workers, drain them, and return one report.
 - `/teach`: Teach the user a new skill or concept, within this workspace.
 - `/to-questionnaire`: Turn a decision you can't fully answer into a questionnaire for someone else to fill in.
 - `/unslop`: Cut AI tells from any writing.
