@@ -36,25 +36,25 @@
    "n": 5,
    "problem": "Steps are skipped or forgotten",
    "cause": "The order of the steps is only text. A guard blocks a bad action, but no hook checks that a step was done before Claude says \"done\".",
-   "evidence": "hooks/hooks.json (five guards and the decision check, no Stop hook); rules P13 and P17 (not built)",
-   "fix": "A Stop hook that refuses to finish while the current stage's check has not passed. Anthropic: a Stop hook can block; an instruction is only advice.",
-   "state": "Part decided (P13, P17), part new"
+   "evidence": "hooks/hooks.json (five guards and the decision check, no Stop hook); rules P13 and P17 (not built); branch claude/focused-clarke-ah2wql has scripts/stop-check.mjs (16 Dec, not merged)",
+   "fix": "A stop check for builder agents is built on a branch and waits for a merge: no ticket ends without green tests (P13, P17). It does not check the stage yet. Anthropic: a Stop hook can block; an instruction is only advice.",
+   "state": "Partly built on a branch, not merged"
   },
   {
    "n": 6,
    "problem": "Steps are skipped or forgotten",
    "cause": "No file says which stage a project is in. The state file is free text and ticket statuses are typed by hand, so they go stale.",
-   "evidence": "Video editor: the silence cutter's 7 tickets say ready-for-agent, while docs/WORKFLOW-REPORT.md reports it built with 112 tests. Rule F19: statuses are set by programs.",
-   "fix": "One small stage file per project, written by the stage checkers. This dashboard would read the same file.",
-   "state": "New: needs your yes"
+   "evidence": "Video editor: the silence cutter's 7 tickets say ready-for-agent, while docs/WORKFLOW-REPORT.md reports it built with 112 tests. Rule F19: statuses are set by programs. Your idea of 15 Dec: docs/HANDOFF.md on branch claude/project-thread-fgyqzf.",
+   "fix": "Your idea of 15 Dec: a short map of the steps that Claude sees first, and one current-phase file per project. Claude then opens only the instructions of that phase. This dashboard would read the same file.",
+   "state": "Decided by you on 15 Dec, waits for your answer on the step map"
   },
   {
    "n": 7,
    "problem": "Steps are skipped or forgotten",
    "cause": "The book has no first step. It starts at the questions, so exploring and research are skipped unless you say so.",
-   "evidence": "ARIA test log line 25; RULEBOOK.md:1192 (\"read the code first\" was dropped)",
-   "fix": "Add Explore and Research as the first two stages of the book.",
-   "state": "Your correction is logged, not in the book"
+   "evidence": "ARIA test log line 25; RULEBOOK.md:1192 (\"read the code first\" was dropped); the new step map is docs/questions/step-map.html on branch claude/project-thread-fgyqzf",
+   "fix": "The step map, with explore and research as the first steps of the book.",
+   "state": "Waits for your answer on the step map"
   },
   {
    "n": 8,

@@ -44,6 +44,21 @@ dash.calc('summary', {
   ],
 })
 
+dash.calc('queue_summary', {
+  title: 'The order of work in numbers',
+  description:
+    'Counts of the steps by state, and of the branches with open work.',
+  inputs: ['queue', 'open_work'],
+  fn: (queue, open) => [
+    {
+      steps_total: queue.length,
+      steps_done: queue.filter((step) => step.state === 'Done').length,
+      steps_parked: queue.filter((step) => step.state === 'Parked').length,
+      open_branches: open.length,
+    },
+  ],
+})
+
 dash.calc('rules_by_section', {
   title: 'Rules in each section',
   description:
@@ -252,7 +267,7 @@ const TONES = [
   ['bad', /^(not done|gap|broken|missing|no)$/i],
   [
     'warn',
-    /^(partly|tool not built|unclear|hard|owner|risk|ready-for-agent|needs-info|decided|waits|part decided|new:|your correction|fixed, proof)/i,
+    /^(do now|you|partly|tool not built|unclear|hard|owner|risk|ready-for-agent|needs-info|decided|waits|part decided|new:|your correction|fixed, proof)/i,
   ],
 ]
 const tone = (text) =>
@@ -336,7 +351,7 @@ dash.draw('rows', (body) => {
   )
 })
 
-// A list of cards: a title, a pill, a body line and a small line, each from one column.
+// A list of cards: a title, a pill, a body line, a small line and a line to copy, each from one column.
 dash.draw('cards', (box) => {
   const source = box.dataset.source
   const rows = ready(box, source, box.dataset.filter)
@@ -388,6 +403,16 @@ dash.draw('cards', (box) => {
             box.dataset.smallLabel,
             box.dataset.small,
             row,
+            where,
+          ),
+        )
+      if (box.dataset.code)
+        card.append(
+          el('p', 'mw-item-small', `${box.dataset.codeLabel}:`),
+          mark(
+            el('pre', 'mw-code', row[box.dataset.code]),
+            source,
+            box.dataset.code,
             where,
           ),
         )
@@ -694,7 +719,7 @@ dash.draw('activity', (box) => {
   }
 })
 
-// ---------- The five pages ----------
+// ---------- The six pages ----------
 const pages = () => [...document.querySelectorAll('#dash-root .mw-page')]
 const show = (id, link) => {
   if (!pages().some((page) => page.id === id)) return
@@ -713,7 +738,7 @@ for (const swatch of document.querySelectorAll('#dash-root [data-swatch]'))
 // Print every page, then put the open one back.
 let openBeforePrint = null
 window.addEventListener('beforeprint', () => {
-  openBeforePrint ??= pages().find((page) => !page.hidden)?.id ?? 'overview'
+  openBeforePrint ??= pages().find((page) => !page.hidden)?.id ?? 'next'
   for (const page of pages()) page.hidden = false
 })
 window.addEventListener('afterprint', () => {

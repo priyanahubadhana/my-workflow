@@ -1,0 +1,86 @@
+{
+  "meta": [
+    {
+      "label": "What this is",
+      "value": "The order of work across the rule book and the projects: one step at a time. Claude changes this file when a step is done."
+    },
+    {
+      "label": "Where the order comes from",
+      "value": "The owner's decisions of 15 Dec 2026: fix the rule book first and leave ARIA alone (docs/HANDOFF.md, branch claude/project-thread-fgyqzf); test in a small throwaway project with a pass list, then merge as version 1.1 (docs/questions/rule-book-fix-answers.md, same branch). The order of the three projects after that is Claude's proposal."
+    }
+  ],
+  "rows": [
+    {
+      "n": 1,
+      "step": "Answer the one open question on the step map.",
+      "who": "You",
+      "state": "Do now",
+      "place": "my-workflow, branch claude/project-thread-fgyqzf, page docs/questions/step-map.html",
+      "why": "The rule book fix waits for this answer. You gave answers 2 and 3 on 15 Dec. The step order is the one that is still open.",
+      "say": "Read docs/HANDOFF.md and docs/questions/rule-book-fix-answers.md on branch claude/project-thread-fgyqzf. Show me the step map and ask me the one open question."
+    },
+    {
+      "n": 2,
+      "step": "Close the open work in the rule book repository: one pull request for each finished branch, then merge.",
+      "who": "You say yes. Claude does the rest.",
+      "state": "Next",
+      "place": "my-workflow, the branches in the table below",
+      "why": "Finished work on a branch helps no project. The tools branch holds the stop check for builders, the locked reviewer tests and the fixes for ARIA test log lines 2 and 3. The hand-over note is also on a branch, so a new chat cannot find it.",
+      "say": "Make one pull request for this branch. Tell me when its checks are green."
+    },
+    {
+      "n": 3,
+      "step": "Fix the rule book: the short map of the steps and the current-phase file. Claude writes the plan, you say yes, Claude builds it in one pull request.",
+      "who": "Claude, then your yes",
+      "state": "Next",
+      "place": "my-workflow, branch claude/project-thread-fgyqzf",
+      "why": "Your idea of 15 Dec: the book has almost everything, and the map is the missing piece. The stage checkers on the Workflow tab are an option for this plan. They are not separate work.",
+      "say": "Read docs/HANDOFF.md on branch claude/project-thread-fgyqzf and continue. Plan first. Build nothing until I say yes."
+    },
+    {
+      "n": 4,
+      "step": "Test the fixed rule book in a small throwaway project with a pass list.",
+      "who": "Claude",
+      "state": "Next",
+      "place": "a new throwaway project",
+      "why": "Your answer 3 of 15 Dec. A small project shows the mistakes in one day and breaks nothing that you care about.",
+      "say": "Run the rule book test in a throwaway project. Show me the pass list when it is done."
+    },
+    {
+      "n": 5,
+      "step": "Merge the rule book as version 1.1.",
+      "who": "You say yes",
+      "state": "Next",
+      "place": "my-workflow, main",
+      "why": "Your answer 3 of 15 Dec: test first, then merge as version 1.1.",
+      "say": "The pass list is green. Merge the rule book as version 1.1."
+    },
+    {
+      "n": 6,
+      "step": "ARIA: start the planning again with version 1.1.",
+      "who": "Claude",
+      "state": "Parked",
+      "place": "aria",
+      "why": "ARIA is the first real project. Your decision of 15 Dec: leave ARIA alone until the rule book is fixed. Nothing in ARIA is lost while it waits.",
+      "say": "Start the ARIA planning again from the first step of the map."
+    },
+    {
+      "n": 7,
+      "step": "Video editor: switch the plugin on and remove the old copies of the workflow.",
+      "who": "Claude, then your yes",
+      "state": "Parked",
+      "place": "video-editor, branch trial/my-workflow-plugin",
+      "why": "It still runs on its own copies of the skills and guards, so it does not test the rule book. It waits until ARIA works on version 1.1.",
+      "say": "Move the video editor to the plugin and show me what you will remove before you remove it."
+    },
+    {
+      "n": 8,
+      "step": "Learning Notes: switch the plugin on and remove the old copies of the workflow.",
+      "who": "Claude, then your yes",
+      "state": "Parked",
+      "place": "learning-notes",
+      "why": "It is the largest project and has the most branches, so it goes last. It waits until the video editor works on the plugin.",
+      "say": "Move Learning Notes to the plugin and show me what you will remove before you remove it."
+    }
+  ]
+}

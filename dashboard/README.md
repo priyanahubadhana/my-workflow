@@ -23,7 +23,8 @@ Ask Claude: "Refresh the dashboard." Claude then does these steps.
 
 1. Put clones of the project repositories (`aria`, `learning-notes`,
    `video-editor`) side by side in one folder.
-2. Run the collector:
+2. Run `git fetch` in this repository. The collector reads the local list of
+   branches for the table of open work. Then run the collector:
 
    ```sh
    node dashboard/collect.mjs <folder with the project clones> [<folder with the upstream skill repositories>]
@@ -39,6 +40,13 @@ Ask Claude: "Refresh the dashboard." Claude then does these steps.
 4. Run `node dashboard/publish.mjs`. Then write the documents that
    `build/writes.json` lists into the artifact.
 5. Commit the new `data/` files.
+
+## The order of work
+
+`curated/queue.json` is the one list of steps across the rule book and the
+projects. The first tab of the dashboard ("Do next") shows it. When a step is
+done, Claude sets its `state` to `Done` and sets the next step to `Do now`.
+Only one step has the state `Do now`.
 
 ## What the numbers mean
 

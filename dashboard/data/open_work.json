@@ -1,0 +1,56 @@
+{
+ "rows": [
+  {
+   "branch": "claude/ecstatic-gauss-n727ok",
+   "last_commit": "2026-12-16",
+   "commits_not_in_main": 1,
+   "files_changed": 25,
+   "last_message": "Add the workflow dashboard: collector, data, page and publish script"
+  },
+  {
+   "branch": "claude/focused-clarke-ah2wql",
+   "last_commit": "2026-12-16",
+   "commits_not_in_main": 5,
+   "files_changed": 20,
+   "last_message": "Rules P13 and P17: the stop check for builder agents"
+  },
+  {
+   "branch": "claude/project-thread-fgyqzf",
+   "last_commit": "2026-12-15",
+   "commits_not_in_main": 4,
+   "files_changed": 4,
+   "last_message": "Rule book fix: fact-checked step map for question 1"
+  },
+  {
+   "branch": "claude/elegant-fermat-ee1c89",
+   "last_commit": "2026-12-15",
+   "commits_not_in_main": 1,
+   "files_changed": 1,
+   "last_message": "Handoff: fix the rule book so Claude follows the workflow"
+  },
+  {
+   "branch": "claude/project-thread-s5rsth",
+   "last_commit": "2026-12-14",
+   "commits_not_in_main": 2,
+   "files_changed": 10,
+   "last_message": "Revert the deliberately bad commit: the test is back"
+  },
+  {
+   "branch": "claude/project-thread-hhhxxa",
+   "last_commit": "2026-12-14",
+   "commits_not_in_main": 1,
+   "files_changed": 2,
+   "last_message": "Add the video editor guards questionnaire page"
+  }
+ ],
+ "meta": [
+  {
+   "label": "Made by",
+   "value": "dashboard/collect.mjs in my-workflow"
+  },
+  {
+   "label": "What counts as open",
+   "value": "A branch of my-workflow on GitHub that has one or more commits whose change is not in main (git cherry). Run \"git fetch\" before the collector, because it reads the local copy of the branch list."
+  }
+ ]
+}

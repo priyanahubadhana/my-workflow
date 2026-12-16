@@ -69,6 +69,16 @@ const DATASETS = {
     'One row of headline numbers for each day the collector ran.',
     collector,
   ],
+  open_work: [
+    'Open work in the rule book repository',
+    'One row for each branch of my-workflow that has commits whose change is not in main.',
+    collector,
+  ],
+  queue: [
+    "Claude's reading: the order of work",
+    `The steps in order, across the rule book and the projects, with who does each step. ${byHand}`,
+    'Changed by hand in dashboard/curated/queue.json when a step is done.',
+  ],
   stages: [
     "Claude's reading: stages and judges",
     `The seven stages and three cross-cutting questions, with what each of the four ways says. ${byHand}`,

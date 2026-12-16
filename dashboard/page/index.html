@@ -68,11 +68,14 @@
   </header>
 
   <nav class="mw-tabs" aria-label="Pages of this dashboard">
+    <button type="button" class="mw-tab" data-tab="next" aria-selected="true">
+      Do next
+    </button>
     <button
       type="button"
       class="mw-tab"
       data-tab="overview"
-      aria-selected="true"
+      aria-selected="false"
     >
       Overview
     </button>
@@ -110,8 +113,147 @@
     </button>
   </nav>
 
+  <!-- ===================== Do next ===================== -->
+  <section class="mw-page" id="next">
+    <div class="mw-block" id="now">
+      <h2 class="mw-h2">Do this now</h2>
+      <p class="mw-p">
+        One step at a time. Do the step on this card. Leave everything else
+        until it is done. To start, copy the sentence into a Claude chat that is
+        open on the place the card names.
+      </p>
+      <div
+        class="mw-list dash-skeleton"
+        data-draw="cards"
+        data-source="queue"
+        data-filter="state=Do now"
+        data-key="n"
+        data-title="step"
+        data-pill="who"
+        data-body="why"
+        data-body-label="Why"
+        data-small="place"
+        data-small-label="Where"
+        data-code="say"
+        data-code-label="Say this to Claude"
+      ></div>
+    </div>
+
+    <div class="mw-tiles" id="next-tiles">
+      <div class="mw-card" id="tile-open" data-embeddable>
+        <p class="mw-tile-label">Branches with open work</p>
+        <p
+          class="mw-tile-num dash-skeleton"
+          data-draw="num"
+          data-source="queue_summary"
+          data-field="open_branches"
+          data-row="0"
+        >
+          —
+        </p>
+        <p class="mw-tile-sub">
+          in the rule book repository. Zero or one is calm. More means that work
+          runs side by side.
+        </p>
+      </div>
+      <div class="mw-card" id="tile-steps" data-embeddable>
+        <p class="mw-tile-label">Steps done</p>
+        <p
+          class="mw-tile-num dash-skeleton"
+          data-draw="num"
+          data-source="queue_summary"
+          data-field="steps_done"
+          data-row="0"
+        >
+          —
+        </p>
+        <p class="mw-tile-sub">
+          of
+          <span
+            class="mw-num"
+            data-draw="num"
+            data-source="queue_summary"
+            data-field="steps_total"
+            data-row="0"
+            >—</span
+          >
+          steps in the order of work
+        </p>
+      </div>
+      <div class="mw-card" id="tile-parked" data-embeddable>
+        <p class="mw-tile-label">Steps that are parked</p>
+        <p
+          class="mw-tile-num dash-skeleton"
+          data-draw="num"
+          data-source="queue_summary"
+          data-field="steps_parked"
+          data-row="0"
+        >
+          —
+        </p>
+        <p class="mw-tile-sub">
+          Parked means safe and waiting. Nothing is deleted and nothing is lost.
+        </p>
+      </div>
+    </div>
+
+    <div class="mw-block" id="order">
+      <h2 class="mw-h2">The order of work</h2>
+      <p class="mw-p">
+        The whole path from today to all three projects on the tested rule book.
+        Steps 1 to 5 follow your decisions of 15 Dec. The order of the three
+        projects is Claude's proposal.
+      </p>
+      <div class="mw-scroll">
+        <table class="mw-table" data-source="queue" data-row-key="n">
+          <thead>
+            <tr>
+              <th class="mw-th" data-field="n">Step</th>
+              <th class="mw-th" data-field="step" data-wide>What</th>
+              <th class="mw-th" data-field="state" data-pill>State</th>
+              <th class="mw-th" data-field="who">Who</th>
+              <th class="mw-th" data-field="place">Where</th>
+            </tr>
+          </thead>
+          <tbody data-draw="rows"></tbody>
+        </table>
+      </div>
+      <p class="mw-caption">
+        Read from the top down. Orange is the step to do now. Green is done.
+        Claude changes a state when a step is done.
+      </p>
+    </div>
+
+    <div class="mw-block" id="open-work">
+      <h2 class="mw-h2">Open work in the rule book repository</h2>
+      <p class="mw-p">
+        Each row is a branch with changes that are not in main. A chat that
+        starts from main cannot see these changes. Close a row with one pull
+        request and a merge, or tell Claude that the branch is not needed.
+      </p>
+      <div class="mw-scroll">
+        <table class="mw-table" data-source="open_work" data-row-key="branch">
+          <thead>
+            <tr>
+              <th class="mw-th" data-field="branch">Branch</th>
+              <th class="mw-th" data-field="last_commit">Last commit</th>
+              <th class="mw-th" data-field="commits_not_in_main">
+                Commits not in main
+              </th>
+              <th class="mw-th" data-field="files_changed">Files changed</th>
+              <th class="mw-th" data-field="last_message" data-wide>
+                Last message
+              </th>
+            </tr>
+          </thead>
+          <tbody data-draw="rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
   <!-- ===================== Overview ===================== -->
-  <section class="mw-page" id="overview">
+  <section class="mw-page" id="overview" hidden>
     <div class="mw-tiles" id="tiles">
       <div class="mw-card" id="tile-rules" data-embeddable>
         <p class="mw-tile-label">Rules that work today</p>

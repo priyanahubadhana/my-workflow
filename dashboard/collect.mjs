@@ -547,8 +547,48 @@ save('testlog', testlog, [
   ])
 }
 
+// ---------- 3c. Open work: branches of this repository with commits that main does not have ----------
+{
+  const refs = git(
+    root,
+    'for-each-ref',
+    '--sort=-committerdate',
+    '--format=%(refname:short)\t%(committerdate:short)\t%(subject)',
+    'refs/remotes/origin',
+  )
+    .split('\n')
+    .map((line) => line.split('\t'))
+    .filter(([ref]) => ref && !/^origin(\/(main|HEAD))?$/.test(ref))
+  const rows = []
+  for (const [ref, date, subject] of refs) {
+    // git cherry marks a commit with "+" when main has no commit with the same change.
+    const fresh = git(root, 'cherry', 'origin/main', ref)
+      .split('\n')
+      .filter((line) => line.startsWith('+')).length
+    if (!fresh) continue
+    const files = git(root, 'diff', '--name-only', `origin/main...${ref}`)
+      .split('\n')
+      .filter(Boolean).length
+    rows.push({
+      branch: ref.replace(/^origin\//, ''),
+      last_commit: date,
+      commits_not_in_main: fresh,
+      files_changed: files,
+      last_message: subject,
+    })
+  }
+  save('open_work', rows, [
+    madeBy,
+    {
+      label: 'What counts as open',
+      value:
+        'A branch of my-workflow on GitHub that has one or more commits whose change is not in main (git cherry). Run "git fetch" before the collector, because it reads the local copy of the branch list.',
+    },
+  ])
+}
+
 // ---------- 4. Curated tables (written by hand, each row with its evidence) ----------
-for (const name of ['stages', 'blockers', 'suggestions']) {
+for (const name of ['stages', 'blockers', 'suggestions', 'queue']) {
   const doc = JSON.parse(read(join(here, 'curated', `${name}.json`)))
   save(name, doc.rows, [
     {
