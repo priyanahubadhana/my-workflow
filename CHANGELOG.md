@@ -1,5 +1,15 @@
 # Changelog
 
+## Work in progress: five small items built, 16 Dec 2026
+
+- Built from the "Work in progress" list of `RULEBOOK.md` (owner's message, 16 Dec: "What are pending tasks? Let's do them first"). Each was decided earlier; the owner's merge of the book is the yes that starts it. Why: these five are small and live in this repository. What:
+  - P09: the local line in `skills/tdd/SKILL.md`, under "Test only at pre-agreed seams".
+  - P16: both thermos inspector agent files get `effort: medium` and `disallowedTools: Edit, Write, NotebookEdit`; Bash stays; both rubrics stay whole; the report comes back as the reply; "default base `main`" is replaced by "the base is the line the task names".
+  - P11: the pointer line in `codebase-design`, `improve-codebase-architecture`, `principle-minimize-reader-load` and `principle-laziness-protocol`. The code comments are made in each project, so P11 stays in "Work in progress" for them.
+  - G04: the template's deny list adds the other spellings of `rm -rf` and the cloud tool names (`mcp__Gmail` next to `mcp__claude_ai_Gmail`, and so on).
+  - G05: Adobe moves from deny to ask; every ask entry is listed in both name forms.
+- Doubt: rule G04 gives `rm -r` as an example spelling to deny, but the attack test keeps `rm -r .scratch-out/e2e` as an honest command, so plain `rm -r *` is not on the deny list. The rule guard still blocks `rm -r` with a force flag in every spelling (attack test, 195 of 195).
+
 ## Rule I05 settled, 15 Dec 2026
 
 - Rule I05 is decided: both skill-name forms work for the owner; new text says the long name, `/my-workflow:tdd`; existing bare names stay (owner's yes, 15 Dec, by voice). Why: the owner's live test (15 Dec, signed-in Claude Code on the owner's computer, reported by voice) found that typing `/tdd` shows `my-workflow:tdd` and Enter runs it; Claude's own skill list has only the long names (read-only cloud check, ARIA test log line 18, where nobody typed `/tdd`). Changing the existing bare names would fix nothing and would make copied skills such as `ask-matt` drift from their source. What: `RULEBOOK.md` rule I05 rewritten (rule, reason, plain words, "In force" line) and removed from "Still open" in "Work in progress", the S11 pointer no longer says "open"; `docs/RULEBOOK-INVENTORY.md` row I05, the counts (Decided 56, Open 0) and the open-items list. No skill, agent or hook is changed.
