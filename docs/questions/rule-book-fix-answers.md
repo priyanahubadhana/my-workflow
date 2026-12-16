@@ -32,8 +32,8 @@ These answers do not belong to pull request 15, but this file is the only decisi
 
 Still open (owner's addendum, 16 Dec 2026, 19:09 UTC; record only, not decided):
 
-- The Learning Notes repository description says "(private)", but the repository is public on purpose. The owner has not decided whether to fix the wording.
 - The M01 cost test.
 
 17. Role-brief extras (owner, 16 Dec, 19:11 UTC, by voice): keep both lines Claude added to the draft role briefs, "tests first" in `agents/builder.md` and "The reviewer's check (rules P15 and M01) still runs" in `agents/area-manager.md`, because they come from rules already decided.
 18. Not an owner decision (owner, 16 Dec, 19:11 UTC, by voice): the line "after the freeze, a new rule comes only from a test that went wrong" is not the owner's. Claude wrote it in the goal line of the 15 Dec brief. It is not a decision; do not cite it as the owner's.
+19. Learning Notes repository description (owner, 16 Dec, 19:14 UTC, "fix it"): done on GitHub. The description now reads "Learning Notes App"; "(private)" is removed, and the repository stays public on purpose.
