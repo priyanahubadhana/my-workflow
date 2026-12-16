@@ -2,7 +2,7 @@
 // a decision, it runs the decision check (owner, 14 Dec 2026).
 // A simple reply ("yes", "check it", "continue") gets nothing added, so the
 // full check never runs for it. Every other message gets one short reminder.
-import { input } from './lib.mjs'
+import { input, isMain } from './lib.mjs'
 
 export const CHECK =
   'Decision check (my-workflow): only when you are about to ask the owner a question or propose a decision, ' +
@@ -36,7 +36,7 @@ export function decide(prompt) {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   const out = decide(input().prompt)
   if (out) process.stdout.write(JSON.stringify(out))
   process.exit(0)
