@@ -1,0 +1,59 @@
+{
+ "rows": [
+  {
+   "project": "ARIA",
+   "repo": "priyanahubadhana/aria",
+   "branch": "main",
+   "last_commit": "2026-12-15",
+   "plugin_on": "yes",
+   "checks_done": 7,
+   "checks_total": 9,
+   "old_copies": 0,
+   "own_agents": 0,
+   "tickets_total": 0,
+   "tickets_done": 0,
+   "branches": 5,
+   "commits_last_35_days": 13
+  },
+  {
+   "project": "Learning Notes",
+   "repo": "priyanahubadhana/learning-notes",
+   "branch": "main",
+   "last_commit": "2026-12-14",
+   "plugin_on": "no",
+   "checks_done": 4,
+   "checks_total": 9,
+   "old_copies": 13,
+   "own_agents": 3,
+   "tickets_total": 0,
+   "tickets_done": 0,
+   "branches": 265,
+   "commits_last_35_days": 2988
+  },
+  {
+   "project": "Video editor",
+   "repo": "priyanahubadhana/video-editor",
+   "branch": "workflow-setup",
+   "last_commit": "2026-12-11",
+   "plugin_on": "no",
+   "checks_done": 0,
+   "checks_total": 9,
+   "old_copies": 98,
+   "own_agents": 3,
+   "tickets_total": 39,
+   "tickets_done": 11,
+   "branches": 3,
+   "commits_last_35_days": 1085
+  }
+ ],
+ "meta": [
+  {
+   "label": "Made by",
+   "value": "dashboard/collect.mjs in my-workflow"
+  },
+  {
+   "label": "Input",
+   "value": "Default branch of each project: aria e5c3d2a (2026-12-15); learning-notes 2a535f92 (2026-12-14); video-editor 8d6fb6f (2026-12-11)"
+  }
+ ]
+}

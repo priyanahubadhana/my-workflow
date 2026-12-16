@@ -1,0 +1,186 @@
+{
+ "rows": [
+  {
+   "date": "2026-11-12",
+   "project": "Learning Notes",
+   "commits": 402,
+   "merged_prs": 0
+  },
+  {
+   "date": "2026-11-13",
+   "project": "Learning Notes",
+   "commits": 246,
+   "merged_prs": 0
+  },
+  {
+   "date": "2026-11-14",
+   "project": "Learning Notes",
+   "commits": 411,
+   "merged_prs": 0
+  },
+  {
+   "date": "2026-11-15",
+   "project": "Learning Notes",
+   "commits": 492,
+   "merged_prs": 0
+  },
+  {
+   "date": "2026-11-16",
+   "project": "Learning Notes",
+   "commits": 216,
+   "merged_prs": 0
+  },
+  {
+   "date": "2026-11-17",
+   "project": "Learning Notes",
+   "commits": 124,
+   "merged_prs": 0
+  },
+  {
+   "date": "2026-11-18",
+   "project": "Learning Notes",
+   "commits": 98,
+   "merged_prs": 0
+  },
+  {
+   "date": "2026-11-19",
+   "project": "Learning Notes",
+   "commits": 82,
+   "merged_prs": 0
+  },
+  {
+   "date": "2026-11-20",
+   "project": "Learning Notes",
+   "commits": 99,
+   "merged_prs": 0
+  },
+  {
+   "date": "2026-11-21",
+   "project": "Learning Notes",
+   "commits": 98,
+   "merged_prs": 0
+  },
+  {
+   "date": "2026-11-22",
+   "project": "Learning Notes",
+   "commits": 122,
+   "merged_prs": 0
+  },
+  {
+   "date": "2026-11-23",
+   "project": "Learning Notes",
+   "commits": 52,
+   "merged_prs": 0
+  },
+  {
+   "date": "2026-11-24",
+   "project": "Learning Notes",
+   "commits": 94,
+   "merged_prs": 0
+  },
+  {
+   "date": "2026-11-25",
+   "project": "Learning Notes",
+   "commits": 110,
+   "merged_prs": 0
+  },
+  {
+   "date": "2026-11-26",
+   "project": "Learning Notes",
+   "commits": 71,
+   "merged_prs": 0
+  },
+  {
+   "date": "2026-11-27",
+   "project": "Learning Notes",
+   "commits": 76,
+   "merged_prs": 0
+  },
+  {
+   "date": "2026-11-28",
+   "project": "Learning Notes",
+   "commits": 35,
+   "merged_prs": 2
+  },
+  {
+   "date": "2026-12-09",
+   "project": "Learning Notes",
+   "commits": 4,
+   "merged_prs": 0
+  },
+  {
+   "date": "2026-12-10",
+   "project": "Learning Notes",
+   "commits": 53,
+   "merged_prs": 0
+  },
+  {
+   "date": "2026-12-10",
+   "project": "Video editor",
+   "commits": 830,
+   "merged_prs": 0
+  },
+  {
+   "date": "2026-12-11",
+   "project": "Video editor",
+   "commits": 255,
+   "merged_prs": 0
+  },
+  {
+   "date": "2026-12-12",
+   "project": "Learning Notes",
+   "commits": 15,
+   "merged_prs": 0
+  },
+  {
+   "date": "2026-12-13",
+   "project": "Learning Notes",
+   "commits": 73,
+   "merged_prs": 5
+  },
+  {
+   "date": "2026-12-14",
+   "project": "Learning Notes",
+   "commits": 15,
+   "merged_prs": 4
+  },
+  {
+   "date": "2026-12-14",
+   "project": "my-workflow",
+   "commits": 25,
+   "merged_prs": 6
+  },
+  {
+   "date": "2026-12-15",
+   "project": "ARIA",
+   "commits": 13,
+   "merged_prs": 3
+  },
+  {
+   "date": "2026-12-15",
+   "project": "my-workflow",
+   "commits": 18,
+   "merged_prs": 3
+  },
+  {
+   "date": "2026-12-16",
+   "project": "my-workflow",
+   "commits": 1,
+   "merged_prs": 1
+  }
+ ],
+ "meta": [
+  {
+   "label": "Made by",
+   "value": "dashboard/collect.mjs in my-workflow"
+  },
+  {
+   "label": "Input",
+   "value": "Default branch of each project: aria e5c3d2a (2026-12-15); learning-notes 2a535f92 (2026-12-14); video-editor 8d6fb6f (2026-12-11)"
+  },
+  {
+   "label": "Window",
+   "value": "Commits since 2026-11-12, by commit date. A commit count shows activity, not quality."
+  }
+ ]
+}

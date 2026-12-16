@@ -1,0 +1,27 @@
+{
+ "rows": [
+  {
+   "date": "2026-12-16",
+   "rules_working": 74,
+   "tools_not_built": 28,
+   "skills": 93,
+   "agents": 2,
+   "projects_on_plugin": 1,
+   "install_checks_done": 11,
+   "install_checks_total": 27,
+   "tickets_done": 11,
+   "tickets_total": 39,
+   "testlog_lines": 30
+  }
+ ],
+ "meta": [
+  {
+   "label": "Made by",
+   "value": "dashboard/collect.mjs in my-workflow"
+  },
+  {
+   "label": "How it grows",
+   "value": "Each run of the collector writes one row for its day and keeps the earlier days."
+  }
+ ]
+}

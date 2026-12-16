@@ -1,0 +1,180 @@
+{
+ "rows": [
+  {
+   "n": "1",
+   "kind": "stage",
+   "stage": "Explore",
+   "what": "Read the repo, the rule book and the decision home. Change nothing.",
+   "ours": "No rule. The book dropped \"read the code first\" (RULEBOOK.md:1192) and starts at the questions. You corrected this in the ARIA test (test log line 25).",
+   "matt": "Read the code, the word list and the decision records before a spec, tickets or tests. Facts are looked up, never asked of the owner. (to-spec:13, grilling:28)",
+   "pstack": "Trace every system the change touches. A read-only helper explains how it works; git history explains why. (architect:8, how:14)",
+   "anthropic": "Claude reads the code first. Give big reading to a helper so that only the findings come back. (best-practices, common-workflows)",
+   "verdict": "Gap",
+   "gap": "The other three all have this step. Ours has none, so a new chat can start at the questions.",
+   "agent_today": "None",
+   "checker": "Explore checker",
+   "checks": "The repo, the book and the decision home were read. A short \"what exists\" note is saved. No file was changed."
+  },
+  {
+   "n": "2",
+   "kind": "stage",
+   "stage": "Research and compare",
+   "what": "Look at the best outside sources and compare the options.",
+   "ours": "No step in the book (test log line 25). The decision check compares the four ways before each question (hooks/hooks.json). Rule P10 keeps Matt's /prototype.",
+   "matt": "A background helper reads first-hand sources and writes a file with its sources. A throwaway prototype answers a design question. (research:10, prototype:8)",
+   "pstack": "Build two or three competing versions side by side, judge them on a fixed list, then merge the best parts. (arena:27, principle-exhaust-the-design-space:3)",
+   "anthropic": "No rule of its own found. Nearest: give research to a helper to keep the main chat small. (common-workflows)",
+   "verdict": "Partly",
+   "gap": "The skills are in the plugin (research, prototype, arena), but no rule says when they run.",
+   "agent_today": "None",
+   "checker": "Research checker",
+   "checks": "Each source is first-hand and has a link. The four ways are compared. The pick and the case against it are written down."
+  },
+  {
+   "n": "3",
+   "kind": "stage",
+   "stage": "Questions",
+   "what": "Settle every open decision with the owner before a plan exists.",
+   "ours": "All questions on one page, Claude's pick first (A02). \"Already decided?\" is searched first (F05). The read-back ends the questions (P07).",
+   "matt": "Ask in rounds: every question that can be answered now, numbered, each with a recommended answer. Do not act until the owner confirms. (grilling:8, grilling:30)",
+   "pstack": "No rule for interviewing. It leans the other way: do not ask about work that can be undone; leave only product choices to the human. (principle-never-block-on-the-human:13)",
+   "anthropic": "Let Claude interview you until it could write the spec. Use plan mode for changes you want to review first. (best-practices, common-workflows)",
+   "verdict": "Strong",
+   "gap": "Ours is the strictest of the four. One tool is not built: the check before a question page is shown (A02).",
+   "agent_today": "None",
+   "checker": "Questions checker",
+   "checks": "Every open decision is on the page with a pick. Each has its \"Already decided\" line. The read-back got the owner's yes."
+  },
+  {
+   "n": "4",
+   "kind": "stage",
+   "stage": "Spec and tickets",
+   "what": "Write the spec and cut it into small tickets.",
+   "ours": "Our own /to-spec with a \"Change in progress\" box (P05, P06). Tickets are saved as files (P03, P04). Each spec carries the project's quality check (N07).",
+   "matt": "Write the spec from the talk, with no new questions. Cut thin end-to-end tickets that name their blockers. The owner approves the breakdown. (to-spec:7, to-tickets:31, to-tickets:56)",
+   "pstack": "Sketch two shapes, pick one, keep the sketch current. Small units that each end in a state you can check. No spec or ticket template. (architect:8, principle-sequence-verifiable-units:9)",
+   "anthropic": "Write the spec to a file, then start a fresh session to build from it. (best-practices)",
+   "verdict": "Partly",
+   "gap": "Decided, but three tools are not built: tickets as files (P04), our /to-spec (P05) and the box check (P06).",
+   "agent_today": "None",
+   "checker": "Plan checker",
+   "checks": "The spec has the Change in progress box and the quality check. Each ticket has its blockers, its size and its proof boxes."
+  },
+  {
+   "n": "5",
+   "kind": "stage",
+   "stage": "Build",
+   "what": "Build one ticket at a time, test first.",
+   "ours": "One merged build skill is decided but not designed (P24). The builder writes the tests first and the stronger reviewer judges them (P12, M01).",
+   "matt": "One failing test first, then just enough code. A fresh helper for each ticket in its own worktree; ready tickets run side by side. (tdd:36, implement-spec:29)",
+   "pstack": "Build a tool that can be run again instead of editing by hand. Parallel workers never share one place to write. (principle-build-the-lever:13, principle-separate-before-serializing-shared-state:9)",
+   "anthropic": "Give Claude a check it can run, so it knows when the work is done. Parallel work goes in separate worktrees. (best-practices, common-workflows)",
+   "verdict": "Gap",
+   "gap": "The biggest hole. The build skill and its builder, manager and reviewer are not in the plugin.",
+   "agent_today": "None in the plugin. Learning Notes and the video editor keep their own builder, phase-manager and reviewer.",
+   "checker": "Build checker",
+   "checks": "For each ticket: the test was seen red, then green. Only this ticket's files changed. The format check passed. No guard was skipped."
+  },
+  {
+   "n": "6",
+   "kind": "stage",
+   "stage": "Check and review",
+   "what": "Prove it works on the real thing. Review it with fresh eyes.",
+   "ours": "Claude runs every check it can and shows the proof (A04). A review on every ticket, the deep review once per release (P15). Check against the spec, not a guess (P21).",
+   "matt": "Typecheck and test often, the full set once at the end. Two separate reviews, Standards and Spec, each by its own fresh helper. (implement:13, mp-code-review:11)",
+   "pstack": "Prove it on the real thing; \"it compiles\" does not count. Two strict reviewers run side by side. (principle-prove-it-works:9, thermos:14)",
+   "anthropic": "Ask for evidence, such as command output or a screenshot. Use a reviewer that has not seen the work. (best-practices)",
+   "verdict": "Strong",
+   "gap": "The rules and both reviewers are here. Not built: the Stop hook that refuses to end a ticket without green output (P13).",
+   "agent_today": "Two: the thermo-nuclear reviewers",
+   "checker": "Proof checker",
+   "checks": "The project's checking skill ran, with real output or a picture. The review is against the spec. Nothing unmeasured is shown as 0."
+  },
+  {
+   "n": "7",
+   "kind": "stage",
+   "stage": "Release and learn",
+   "what": "Pull request, the owner's merge, then turn lessons into checks.",
+   "ours": "Merge checks run before the merge yes (A08). Never push to main (F13). A weekly card of numbers from the task log (F21). A repeated finding becomes a check (N01).",
+   "matt": "The pull request names the risk: a one-way or a two-way door. A retro turns mechanical mistakes into checks. (pr:168, retro:19)",
+   "pstack": "A fixed pull request template with before-and-after proof. A repeated mistake becomes a check, proven on a real past mistake. No merge or retro rule. (pr:26, correct:27)",
+   "anthropic": "Review a pull request before you submit it. If a CLAUDE.md line keeps being missed, move it into a hook. (best-practices, common-workflows)",
+   "verdict": "Partly",
+   "gap": "The rules exist, but the numbers do not flow: the task log is filled by hand and stops. ARIA's has no rows yet; Learning Notes' last row is 26 Nov.",
+   "agent_today": "None",
+   "checker": "Release checker",
+   "checks": "The merge checks ran before the yes. Each ticket has its task log line. The state file is rewritten. Each repeated finding has a check."
+  },
+  {
+   "n": "A",
+   "kind": "across",
+   "stage": "Memory between chats",
+   "what": "How work survives a new chat.",
+   "ours": "One live state file per project (F11) and one handoff note (F12). A start-of-work check should load a short core of the book into every new chat (P23): not built.",
+   "matt": "The issue tracker or ticket files, the word list and decision records, and a handoff document. (handoff:8, to-tickets:62)",
+   "pstack": "No rule for handing work to a new chat.",
+   "anthropic": "CLAUDE.md loads in every session; keep it under about 200 lines. Words said only in the chat do not last. (memory)",
+   "verdict": "Gap",
+   "gap": "Nothing loads the book. A new chat gets only the decision check reminder, so it starts without the stops and the step order.",
+   "agent_today": "",
+   "checker": "",
+   "checks": ""
+  },
+  {
+   "n": "B",
+   "kind": "across",
+   "stage": "What stops a skipped step",
+   "what": "What happens when a step is left out.",
+   "ours": "Guards block a weakened test, a secret, a forced push and a rule change (hooks/hooks.json). No hook checks the order of the steps. The Stop hook is decided, not built (P13, P17).",
+   "matt": "Nothing enforces the workflow. Only written gates and checklists. (diagnosing-bugs:66)",
+   "pstack": "No hook or gate. Its advice: turn lessons into lints and tests, because nothing fails when an agent skips a written rule. (correct:23)",
+   "anthropic": "Instructions are advice: Claude reads them and decides. A hook always runs. If something must happen every time, make it a hook. A Stop hook can refuse to let Claude finish. (best-practices, hooks-guide)",
+   "verdict": "Partly",
+   "gap": "We are ahead of Matt and pstack on guards. The step order is still only text, and text can be skipped.",
+   "agent_today": "",
+   "checker": "",
+   "checks": ""
+  },
+  {
+   "n": "C",
+   "kind": "across",
+   "stage": "Agents",
+   "what": "Who does the work and who checks it.",
+   "ours": "Two reviewer agents in the plugin. Builder, manager and reviewer wait for the P24 design. Sonnet builds; Opus manages and reviews (M01).",
+   "matt": "No named agent files. Skills start general helpers with a fresh context and give each a role in the prompt. (implement-spec:29)",
+   "pstack": "Two named reviewers. Everything else uses general workers started inside skills. (swarm:28)",
+   "anthropic": "Use helpers to keep noise out of the main chat, for parallel work, or for an independent review. Claude picks a helper by its description. A plugin's agent cannot carry its own hooks. (sub-agents)",
+   "verdict": "Gap",
+   "gap": "No judge uses one agent per stage. Anthropic's rule decides the design: Claude chooses when to call an agent, so an agent alone cannot guarantee a step. The guarantee must come from a hook.",
+   "agent_today": "",
+   "checker": "",
+   "checks": ""
+  }
+ ],
+ "meta": [
+  {
+   "label": "Written by",
+   "value": "Claude, by hand, from the sources named in each row. A judgement, not a measurement."
+  },
+  {
+   "label": "Our way",
+   "value": "RULEBOOK.md, README.md and hooks/hooks.json in my-workflow; the ARIA test log (aria docs/TEST-LOG.md)."
+  },
+  {
+   "label": "Matt Pocock and pstack",
+   "value": "Their skills as shipped in my-workflow/skills. The file and line of each claim is in the row."
+  },
+  {
+   "label": "Anthropic",
+   "value": "code.claude.com/docs (best-practices, common-workflows, memory, hooks-guide, sub-agents, skills), read on 16 Dec 2026 through a summarising fetch: the lines give the meaning, not the exact words."
+  },
+  {
+   "label": "Verdict",
+   "value": "Claude's reading of our way against the other three: Strong, Partly or Gap. A judgement, not a measurement."
+  },
+  {
+   "label": "Stage checkers",
+   "value": "Proposed, not built. Nothing in this column exists yet."
+  }
+ ]
+}

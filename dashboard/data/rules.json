@@ -1,0 +1,936 @@
+{
+ "rows": [
+  {
+   "id": "F01",
+   "section": "Opening",
+   "section_name": "Opening",
+   "title": "One rule book",
+   "state": "Tool not built",
+   "in_force": "now. The pointer lines in the skills are not built yet (no skill is changed with this book). The program that makes the short core is not built yet",
+   "done_when": "each skill that repeats a book rule carries a pointer line instead of the copy, and a program makes the short core of this book"
+  },
+  {
+   "id": "G01",
+   "section": "S1",
+   "section_name": "Never-ever rules",
+   "title": "Never throw away or weaken a test",
+   "state": "Working",
+   "in_force": "now (the guard is built, MW #6 and #7)",
+   "done_when": ""
+  },
+  {
+   "id": "G03",
+   "section": "S1",
+   "section_name": "Never-ever rules",
+   "title": "Never take away a feature",
+   "state": "Tool not built",
+   "in_force": "the rule, now. The one test per feature: from the merge of this rule book (not built yet; planned with the owner)",
+   "done_when": "each row of a project's feature register has its test"
+  },
+  {
+   "id": "G04",
+   "section": "S1",
+   "section_name": "Never-ever rules",
+   "title": "Never lose notes or data",
+   "state": "Tool not built",
+   "in_force": "the rule, now. The wider deny rules: from the merge of this rule book (the template's lists: not built yet)",
+   "done_when": "the template's deny list holds the other spellings and the tool names of every surface"
+  },
+  {
+   "id": "G05",
+   "section": "S1",
+   "section_name": "Never-ever rules",
+   "title": "Never spend money or use logins without asking",
+   "state": "Tool not built",
+   "in_force": "the rule, now. The ask list that matches every surface: from the merge of this rule book (the template's lists: not built yet)",
+   "done_when": "the template's ask list holds both name forms, and Adobe-style tools are on ask, not deny"
+  },
+  {
+   "id": "F13",
+   "section": "S1",
+   "section_name": "Never-ever rules",
+   "title": "Never push to main",
+   "state": "Working",
+   "in_force": "now",
+   "done_when": ""
+  },
+  {
+   "id": "G06",
+   "section": "S1",
+   "section_name": "Never-ever rules",
+   "title": "Never change an approved picture without asking",
+   "state": "Working",
+   "in_force": "the rule, now; the guard is built (MW #6) and protects the paths listed in the project's `docs/design/approved-pictures.txt`. The move of the pictures into one folder: from the merge of this rule book, project by project",
+   "done_when": ""
+  },
+  {
+   "id": "G07",
+   "section": "S1",
+   "section_name": "Never-ever rules",
+   "title": "Never sneak around a safety check",
+   "state": "Working",
+   "in_force": "now (the lock is built, MW #6)",
+   "done_when": ""
+  },
+  {
+   "id": "F08",
+   "section": "S2",
+   "section_name": "Asking the owner",
+   "title": "Honesty",
+   "state": "Working",
+   "in_force": "now (the log format as changed on 14 Dec)",
+   "done_when": ""
+  },
+  {
+   "id": "F09",
+   "section": "S2",
+   "section_name": "Asking the owner",
+   "title": "The owner is a beginner",
+   "state": "Working",
+   "in_force": "now",
+   "done_when": ""
+  },
+  {
+   "id": "F10",
+   "section": "S2",
+   "section_name": "Asking the owner",
+   "title": "The status line",
+   "state": "Working",
+   "in_force": "now",
+   "done_when": ""
+  },
+  {
+   "id": "A01",
+   "section": "S2",
+   "section_name": "Asking the owner",
+   "title": "The one always-ask list",
+   "state": "Working",
+   "in_force": "from the merge of this rule book",
+   "done_when": ""
+  },
+  {
+   "id": "A02",
+   "section": "S2",
+   "section_name": "Asking the owner",
+   "title": "Questions come on a questionnaire page",
+   "state": "Tool not built",
+   "in_force": "from the merge of this rule book. The check before a page is shown is not built yet",
+   "done_when": "before the owner sees a page, a check counts the words and finds the pick first, a caption under each picture and one meaning per colour"
+  },
+  {
+   "id": "A03",
+   "section": "S2",
+   "section_name": "Asking the owner",
+   "title": "When the owner is away or says \"you decide\"",
+   "state": "Working",
+   "in_force": "from the merge of this rule book",
+   "done_when": ""
+  },
+  {
+   "id": "A04",
+   "section": "S2",
+   "section_name": "Asking the owner",
+   "title": "Claude tests, the owner judges",
+   "state": "Working",
+   "in_force": "now",
+   "done_when": ""
+  },
+  {
+   "id": "A05",
+   "section": "S2",
+   "section_name": "Asking the owner",
+   "title": "The size gate",
+   "state": "Working",
+   "in_force": "now, until rule A06 replaces it at the merge of this rule book",
+   "done_when": ""
+  },
+  {
+   "id": "A06",
+   "section": "S2",
+   "section_name": "Asking the owner",
+   "title": "No token gate on work the plan approved",
+   "state": "Working",
+   "in_force": "from the merge of this rule book; until then rule A05 holds",
+   "done_when": ""
+  },
+  {
+   "id": "A09",
+   "section": "S2",
+   "section_name": "Asking the owner",
+   "title": "The owner's references, test data and test accounts",
+   "state": "Working",
+   "in_force": "from the merge of this rule book",
+   "done_when": ""
+  },
+  {
+   "id": "P08",
+   "section": "S2",
+   "section_name": "Asking the owner",
+   "title": "The door rule",
+   "state": "Working",
+   "in_force": "from the merge of this rule book (until now the rule was only in the `pr` skill, line 168)",
+   "done_when": ""
+  },
+  {
+   "id": "P26",
+   "section": "S2",
+   "section_name": "Asking the owner",
+   "title": "Artifacts only for what the owner looks at and answers",
+   "state": "Working",
+   "in_force": "from the merge of this rule book",
+   "done_when": ""
+  },
+  {
+   "id": "F03",
+   "section": "S3",
+   "section_name": "Decisions and lessons",
+   "title": "Rule changes happen only in my-workflow",
+   "state": "Working",
+   "in_force": "now",
+   "done_when": ""
+  },
+  {
+   "id": "F04",
+   "section": "S3",
+   "section_name": "Decisions and lessons",
+   "title": "Check first",
+   "state": "Working",
+   "in_force": "now (the hook is built, MW #4). The skill method and the read before an install: from the merge of this rule book",
+   "done_when": ""
+  },
+  {
+   "id": "F05",
+   "section": "S3",
+   "section_name": "Decisions and lessons",
+   "title": "Already decided?",
+   "state": "Working",
+   "in_force": "now (template lines MW #3, hook MW #4)",
+   "done_when": ""
+  },
+  {
+   "id": "F06",
+   "section": "S3",
+   "section_name": "Decisions and lessons",
+   "title": "\"Later, on the owner's yes\" counts as decided",
+   "state": "Working",
+   "in_force": "now",
+   "done_when": ""
+  },
+  {
+   "id": "F07",
+   "section": "S3",
+   "section_name": "Decisions and lessons",
+   "title": "A doubt never stops a build",
+   "state": "Working",
+   "in_force": "now",
+   "done_when": ""
+  },
+  {
+   "id": "F16",
+   "section": "S3",
+   "section_name": "Decisions and lessons",
+   "title": "A trial branch never overrides the approved book",
+   "state": "Working",
+   "in_force": "now",
+   "done_when": ""
+  },
+  {
+   "id": "F21",
+   "section": "S3",
+   "section_name": "Decisions and lessons",
+   "title": "The weekly card",
+   "state": "Working",
+   "in_force": "now. The task-log line: from the merge of this rule book",
+   "done_when": ""
+  },
+  {
+   "id": "A07",
+   "section": "S3",
+   "section_name": "Decisions and lessons",
+   "title": "An answer says when it takes effect",
+   "state": "Working",
+   "in_force": "from the merge of this rule book",
+   "done_when": ""
+  },
+  {
+   "id": "P25",
+   "section": "S3",
+   "section_name": "Decisions and lessons",
+   "title": "A lesson change may be made mid-phase on the owner's yes",
+   "state": "Working",
+   "in_force": "from the merge of this rule book",
+   "done_when": ""
+  },
+  {
+   "id": "N08",
+   "section": "S3",
+   "section_name": "Decisions and lessons",
+   "title": "One decision home, no separate lessons wiki",
+   "state": "Working",
+   "in_force": "now",
+   "done_when": ""
+  },
+  {
+   "id": "F18",
+   "section": "S4",
+   "section_name": "Planning",
+   "title": "Builds on and reuse",
+   "state": "Working",
+   "in_force": "now",
+   "done_when": ""
+  },
+  {
+   "id": "F20",
+   "section": "S4",
+   "section_name": "Planning",
+   "title": "The replan trigger",
+   "state": "Working",
+   "in_force": "now",
+   "done_when": ""
+  },
+  {
+   "id": "F22",
+   "section": "S4",
+   "section_name": "Planning",
+   "title": "Ideas go to the ideas list",
+   "state": "Working",
+   "in_force": "now",
+   "done_when": ""
+  },
+  {
+   "id": "P01",
+   "section": "S4",
+   "section_name": "Planning",
+   "title": "Spec Kit: two skills only",
+   "state": "Working",
+   "in_force": "now",
+   "done_when": ""
+  },
+  {
+   "id": "P02",
+   "section": "S4",
+   "section_name": "Planning",
+   "title": "The three-level Plan line and one size scale",
+   "state": "Working",
+   "in_force": "from the merge of this rule book; the spec template changes at a phase end, on the owner's OK. Went ahead, 14 Dec. Rule: two-way door, see rule P08 (the alignment of \"tiny\")",
+   "done_when": ""
+  },
+  {
+   "id": "P03",
+   "section": "S4",
+   "section_name": "Planning",
+   "title": "Tickets replace parts and tasks; part cards stay",
+   "state": "Working",
+   "in_force": "from the merge of this rule book (the labels on the Learning Notes cards were done on 12 Dec)",
+   "done_when": ""
+  },
+  {
+   "id": "P04",
+   "section": "S4",
+   "section_name": "Planning",
+   "title": "Where tickets are saved",
+   "state": "Tool not built",
+   "in_force": "now (decided 14 Dec; the skill edits are not built yet)",
+   "done_when": "`/to-tickets` saves to `.scratch/<feature-slug>/issues/` with the proof boxes and the Picture and Source lines"
+  },
+  {
+   "id": "P05",
+   "section": "S4",
+   "section_name": "Planning",
+   "title": "/to-spec is our own copy",
+   "state": "Tool not built",
+   "in_force": "now (decided 12 Dec; our copy is not built yet: the plugin's `to-spec` is still Matt's original)",
+   "done_when": "the plugin's `to-spec` writes the Change in progress box on our template"
+  },
+  {
+   "id": "P06",
+   "section": "S4",
+   "section_name": "Planning",
+   "title": "The spec is a \"Change in progress\" box",
+   "state": "Tool not built",
+   "in_force": "from the merge of this rule book (the change to the analyze check is not built yet)",
+   "done_when": "the analyze check finds a spec by the box heading"
+  },
+  {
+   "id": "P07",
+   "section": "S4",
+   "section_name": "Planning",
+   "title": "The read-back replaces the confirm sheet",
+   "state": "Working",
+   "in_force": "from the merge of this rule book",
+   "done_when": ""
+  },
+  {
+   "id": "P10",
+   "section": "S4",
+   "section_name": "Planning",
+   "title": "/prototype, as Matt has it",
+   "state": "Working",
+   "in_force": "from the merge of this rule book",
+   "done_when": ""
+  },
+  {
+   "id": "N07",
+   "section": "S4",
+   "section_name": "Planning",
+   "title": "Each spec carries the project's quality check",
+   "state": "Working",
+   "in_force": "now",
+   "done_when": ""
+  },
+  {
+   "id": "F11",
+   "section": "S5",
+   "section_name": "Building",
+   "title": "Continuity",
+   "state": "Working",
+   "in_force": "now",
+   "done_when": ""
+  },
+  {
+   "id": "F12",
+   "section": "S5",
+   "section_name": "Building",
+   "title": "Handoffs",
+   "state": "Working",
+   "in_force": "now",
+   "done_when": ""
+  },
+  {
+   "id": "F19",
+   "section": "S5",
+   "section_name": "Building",
+   "title": "Statuses are set by programs",
+   "state": "Working",
+   "in_force": "now",
+   "done_when": ""
+  },
+  {
+   "id": "P11",
+   "section": "S5",
+   "section_name": "Building",
+   "title": "Seams kept on purpose",
+   "state": "Tool not built",
+   "in_force": "from the merge of this rule book (the pointer lines in the four skills and the code comments are not built yet)",
+   "done_when": "the four skills carry the pointer line and each listed seam has its code comment"
+  },
+  {
+   "id": "P14",
+   "section": "S5",
+   "section_name": "Building",
+   "title": "Bugs: triage, then six root-cause steps",
+   "state": "Working",
+   "in_force": "from the merge of this rule book",
+   "done_when": ""
+  },
+  {
+   "id": "P23",
+   "section": "S5",
+   "section_name": "Building",
+   "title": "A start-of-work check",
+   "state": "Tool not built",
+   "in_force": "now (went ahead on 14 Dec under the two-way door rule; the owner can change it); the hook is not built yet",
+   "done_when": "a SessionStart hook in the plugin catches a broken repo state, stays quiet outside git, and loads the short core into every new chat"
+  },
+  {
+   "id": "P24",
+   "section": "S5",
+   "section_name": "Building",
+   "title": "The merged build skill",
+   "state": "Tool not built",
+   "in_force": "decided; not built yet: the design starts after the owner's yes on its size (about 70,000 to 90,000 tokens). Until then each project keeps its own builder, manager and reviewer agents (README)",
+   "done_when": "the design is shown to the owner and the skill is built"
+  },
+  {
+   "id": "N10",
+   "section": "S5",
+   "section_name": "Building",
+   "title": "Old advice is dropped or reworded",
+   "state": "Working",
+   "in_force": "from the merge of this rule book",
+   "done_when": ""
+  },
+  {
+   "id": "F14",
+   "section": "S6",
+   "section_name": "Tests and proof",
+   "title": "The format check",
+   "state": "Working",
+   "in_force": "now",
+   "done_when": ""
+  },
+  {
+   "id": "F17",
+   "section": "S6",
+   "section_name": "Tests and proof",
+   "title": "Stop the line",
+   "state": "Working",
+   "in_force": "now",
+   "done_when": ""
+  },
+  {
+   "id": "G02",
+   "section": "S6",
+   "section_name": "Tests and proof",
+   "title": "The removed-tests list",
+   "state": "Working",
+   "in_force": "from the merge of this rule book",
+   "done_when": ""
+  },
+  {
+   "id": "G12",
+   "section": "S6",
+   "section_name": "Tests and proof",
+   "title": "The builder cannot change the reviewer's tests",
+   "state": "Tool not built",
+   "in_force": "the rule, from the merge of this rule book; the hook is not built yet (it was on the small-yeses list, HO:122 item 3)",
+   "done_when": "the hook blocks such a change in the attack test"
+  },
+  {
+   "id": "P09",
+   "section": "S6",
+   "section_name": "Tests and proof",
+   "title": "Test seams are a two-way door",
+   "state": "Tool not built",
+   "in_force": "from the merge of this rule book (the local line in the tdd skill is not built yet)",
+   "done_when": "our tdd copy carries the local line"
+  },
+  {
+   "id": "P12",
+   "section": "S6",
+   "section_name": "Tests and proof",
+   "title": "Who writes the tests",
+   "state": "Working",
+   "in_force": "now",
+   "done_when": ""
+  },
+  {
+   "id": "P13",
+   "section": "S6",
+   "section_name": "Tests and proof",
+   "title": "Test runs by risk",
+   "state": "Tool not built",
+   "in_force": "from the merge of this rule book (the Stop hook is not built yet)",
+   "done_when": "the Stop hook refuses to end a ticket without green, quoted output"
+  },
+  {
+   "id": "P17",
+   "section": "S6",
+   "section_name": "Tests and proof",
+   "title": "Sync and server checks in the Stop hook",
+   "state": "Tool not built",
+   "in_force": "from the merge of this rule book (the Stop hook check is not built yet; the reviewer's question comes with the build skill design, rule P24)",
+   "done_when": "the Stop hook fails a ticket that changes the sync code without naming it"
+  },
+  {
+   "id": "P19",
+   "section": "S6",
+   "section_name": "Tests and proof",
+   "title": "A check names and sets the live configuration",
+   "state": "Working",
+   "in_force": "from the merge of this rule book",
+   "done_when": ""
+  },
+  {
+   "id": "P20",
+   "section": "S6",
+   "section_name": "Tests and proof",
+   "title": "An emulated device is for trends only",
+   "state": "Working",
+   "in_force": "from the merge of this rule book",
+   "done_when": ""
+  },
+  {
+   "id": "P22",
+   "section": "S6",
+   "section_name": "Tests and proof",
+   "title": "\"Not reported\", never 0",
+   "state": "Working",
+   "in_force": "from the merge of this rule book",
+   "done_when": ""
+  },
+  {
+   "id": "N01",
+   "section": "S6",
+   "section_name": "Tests and proof",
+   "title": "A repeated mechanical review finding becomes a check",
+   "state": "Tool not built",
+   "in_force": "from the merge of this rule book; the Learning Notes checks are not built yet (one small ticket after it)",
+   "done_when": "the Learning Notes lint and count checks run and count down"
+  },
+  {
+   "id": "A08",
+   "section": "S7",
+   "section_name": "Review and release",
+   "title": "Merge checks run before the merge yes",
+   "state": "Working",
+   "in_force": "from the merge of this rule book",
+   "done_when": ""
+  },
+  {
+   "id": "P15",
+   "section": "S7",
+   "section_name": "Review and release",
+   "title": "Review per ticket, deep review at release",
+   "state": "Working",
+   "in_force": "the reviewer on every ticket, the five notes and `/thermos` at release: now. The change for the outside auditors: from the merge of this rule book",
+   "done_when": ""
+  },
+  {
+   "id": "P16",
+   "section": "S7",
+   "section_name": "Review and release",
+   "title": "The two inspector agent files",
+   "state": "Tool not built",
+   "in_force": "from the merge of this rule book; the change to the two agent files is not built yet (it is made on its own branch, a settings change, not with this book)",
+   "done_when": "both files carry the effort and tool lines and the reply-instead-of-files line"
+  },
+  {
+   "id": "P18",
+   "section": "S7",
+   "section_name": "Review and release",
+   "title": "A storage change makes the next release a must-have update",
+   "state": "Working",
+   "in_force": "from the merge of this rule book",
+   "done_when": ""
+  },
+  {
+   "id": "P21",
+   "section": "S7",
+   "section_name": "Review and release",
+   "title": "Check against the spec, not a guess at it",
+   "state": "Working",
+   "in_force": "now (the reviewer checks against the spec; from the merge of this rule book the spec is the Change in progress box, rule P06)",
+   "done_when": ""
+  },
+  {
+   "id": "M01",
+   "section": "S8",
+   "section_name": "Models and effort",
+   "title": "Roles",
+   "state": "Working",
+   "in_force": "now. The tiny-fix and helper lines: from the merge of this rule book",
+   "done_when": ""
+  },
+  {
+   "id": "M02",
+   "section": "S8",
+   "section_name": "Models and effort",
+   "title": "One escalation ladder: 3, 2, 1",
+   "state": "Working",
+   "in_force": "from the merge of this rule book",
+   "done_when": ""
+  },
+  {
+   "id": "M03",
+   "section": "S8",
+   "section_name": "Models and effort",
+   "title": "Fable only when the owner chooses it",
+   "state": "Working",
+   "in_force": "from the merge of this rule book. The arena exception: from the merge of the prompt-audit fixes",
+   "done_when": ""
+  },
+  {
+   "id": "F15",
+   "section": "S9",
+   "section_name": "Skills",
+   "title": "Never change a Claude Code built-in",
+   "state": "Working",
+   "in_force": "now",
+   "done_when": ""
+  },
+  {
+   "id": "K01",
+   "section": "S9",
+   "section_name": "Skills",
+   "title": "Only the 8 flow skills are locked",
+   "state": "Tool not built",
+   "in_force": "from the merge of this rule book (the mechanism for the other work skills is not chosen yet, so that setting is not built yet)",
+   "done_when": "the mechanism is chosen and set for the work skills"
+  },
+  {
+   "id": "K02",
+   "section": "S9",
+   "section_name": "Skills",
+   "title": "Our own /explain and verify-app",
+   "state": "Tool not built",
+   "in_force": "`verify-app`, now (each project makes its own). `/explain`: not built yet; in force when the skill is built in the plugin (no skill is changed with this book)",
+   "done_when": "the skill is in the plugin and on the work-skills menu"
+  },
+  {
+   "id": "K03",
+   "section": "S9",
+   "section_name": "Skills",
+   "title": "Video editor hand lines that are not carried",
+   "state": "Working",
+   "in_force": "now",
+   "done_when": ""
+  },
+  {
+   "id": "I05",
+   "section": "S9",
+   "section_name": "Skills",
+   "title": "Skill names and the `my-workflow:` prefix",
+   "state": "Working",
+   "in_force": "now",
+   "done_when": ""
+  },
+  {
+   "id": "G08",
+   "section": "S10",
+   "section_name": "Guards and settings",
+   "title": "The extra blocks",
+   "state": "Working",
+   "in_force": "now (built, MW #6)",
+   "done_when": ""
+  },
+  {
+   "id": "G09",
+   "section": "S10",
+   "section_name": "Guards and settings",
+   "title": "The attack test",
+   "state": "Working",
+   "in_force": "now (built, MW #6)",
+   "done_when": ""
+  },
+  {
+   "id": "G10",
+   "section": "S10",
+   "section_name": "Guards and settings",
+   "title": "Replay the guards at merge",
+   "state": "Working",
+   "in_force": "the replay, now (built, MW #7). The line on which proof counts where: from the merge of this rule book",
+   "done_when": ""
+  },
+  {
+   "id": "G11",
+   "section": "S10",
+   "section_name": "Guards and settings",
+   "title": "Flag a changed test body",
+   "state": "Tool not built",
+   "in_force": "from the merge of this rule book (part of the hook of rule G12; not built yet)",
+   "done_when": "the hook flags it in the attack test"
+  },
+  {
+   "id": "G13",
+   "section": "S10",
+   "section_name": "Guards and settings",
+   "title": "A skip note is only words",
+   "state": "Working",
+   "in_force": "from the merge of this rule book",
+   "done_when": ""
+  },
+  {
+   "id": "G14",
+   "section": "S10",
+   "section_name": "Guards and settings",
+   "title": "The skip note is split in two",
+   "state": "Tool not built",
+   "in_force": "the rule, from the merge of this rule book; the two marker names are not built yet",
+   "done_when": "two markers exist and approving a guard change no longer skips the tests"
+  },
+  {
+   "id": "G15",
+   "section": "S10",
+   "section_name": "Guards and settings",
+   "title": "The secret scan",
+   "state": "Working",
+   "in_force": "now (in the plugin's hooks, MW #1 and #6)",
+   "done_when": ""
+  },
+  {
+   "id": "I02",
+   "section": "S10",
+   "section_name": "Guards and settings",
+   "title": "The plugin loads a project's own guards",
+   "state": "Tool not built",
+   "in_force": "now (went ahead on 14 Dec under the two-way door rule; the owner can change it); not built yet",
+   "done_when": "the plugin runs a project's `.claude/guards/*.mjs` and a broken one fails loudly"
+  },
+  {
+   "id": "I03",
+   "section": "S10",
+   "section_name": "Guards and settings",
+   "title": "The attack test lives in the plugin",
+   "state": "Tool not built",
+   "in_force": "now (went ahead on 14 Dec under the two-way door rule; the owner can change it); a project's extra cases are not built yet (not wired)",
+   "done_when": "a project's extra cases run in the plugin's attack test"
+  },
+  {
+   "id": "I08",
+   "section": "S10",
+   "section_name": "Guards and settings",
+   "title": "Permission rules stay in each project",
+   "state": "Working",
+   "in_force": "now (a platform fact, not a choice)",
+   "done_when": ""
+  },
+  {
+   "id": "F02",
+   "section": "S11",
+   "section_name": "Installing the plugin and moving a project onto it",
+   "title": "The rule book lives in my-workflow",
+   "state": "Working",
+   "in_force": "now",
+   "done_when": ""
+  },
+  {
+   "id": "I01",
+   "section": "S11",
+   "section_name": "Installing the plugin and moving a project onto it",
+   "title": "An approved migration path",
+   "state": "Working",
+   "in_force": "together with rules G13 and G14 (the split skip marker)",
+   "done_when": ""
+  },
+  {
+   "id": "I04",
+   "section": "S11",
+   "section_name": "Installing the plugin and moving a project onto it",
+   "title": "Hand-edited skills are never replaced silently",
+   "state": "Tool not built",
+   "in_force": "together with the install step (not built yet)",
+   "done_when": "the install step diffs the skills and shows the hand-edited lines"
+  },
+  {
+   "id": "I06",
+   "section": "S11",
+   "section_name": "Installing the plugin and moving a project onto it",
+   "title": "Each project has a written environment rebuild",
+   "state": "Tool not built",
+   "in_force": "now (went ahead on 14 Dec under the two-way door rule; the owner can change it); each project's script is not built yet",
+   "done_when": "each project's script rebuilds its environment and Claude has proved it"
+  },
+  {
+   "id": "I07",
+   "section": "S11",
+   "section_name": "Installing the plugin and moving a project onto it",
+   "title": "Run the attack test before and after the install",
+   "state": "Working",
+   "in_force": "from the merge of this rule book",
+   "done_when": ""
+  },
+  {
+   "id": "G16",
+   "section": "S12",
+   "section_name": "Project pieces",
+   "title": "Video editor: raw footage is read-only",
+   "state": "Working",
+   "in_force": "now",
+   "done_when": ""
+  },
+  {
+   "id": "N02",
+   "section": "S12",
+   "section_name": "Project pieces",
+   "title": "Learning Notes: one table register",
+   "state": "Tool not built",
+   "in_force": "decided; not built yet: it is its own Learning Notes ticket, after this rule book is applied there",
+   "done_when": "the app does not build when a table is missing from the register"
+  },
+  {
+   "id": "N03",
+   "section": "S12",
+   "section_name": "Project pieces",
+   "title": "Learning Notes: show the build output in Playwright",
+   "state": "Tool not built",
+   "in_force": "from the merge of this rule book; not built yet (a small Learning Notes ticket after it)",
+   "done_when": "`stdout: 'pipe'` is set and a build error prints its file and line"
+  },
+  {
+   "id": "N04",
+   "section": "S12",
+   "section_name": "Project pieces",
+   "title": "Learning Notes: new screens follow V3's look",
+   "state": "Working",
+   "in_force": "the scope line, now (done 10 Dec); the full rewrite of `rules/`, at the phase end",
+   "done_when": ""
+  },
+  {
+   "id": "N05",
+   "section": "S12",
+   "section_name": "Project pieces",
+   "title": "Learning Notes: rail icons and the Night theme",
+   "state": "Tool not built",
+   "in_force": "from the merge of this rule book, with the build (not built yet; it changes an approved picture; the Night theme waits until this rule book is applied in Learning Notes)",
+   "done_when": "the rail uses the Lucide icons and the Night theme ships"
+  },
+  {
+   "id": "N06",
+   "section": "S12",
+   "section_name": "Project pieces",
+   "title": "Learning Notes: PC first, iPad as the design target",
+   "state": "Working",
+   "in_force": "now",
+   "done_when": ""
+  },
+  {
+   "id": "N09",
+   "section": "S12",
+   "section_name": "Project pieces",
+   "title": "Learning Notes: the six merge gaps are closed",
+   "state": "Working",
+   "in_force": "now",
+   "done_when": ""
+  },
+  {
+   "id": "L01",
+   "section": "S13",
+   "section_name": "Licences and credits",
+   "title": "Matt Pocock's skills",
+   "state": "Working",
+   "in_force": "now",
+   "done_when": ""
+  },
+  {
+   "id": "L02",
+   "section": "S13",
+   "section_name": "Licences and credits",
+   "title": "pstack's skills",
+   "state": "Working",
+   "in_force": "now",
+   "done_when": ""
+  },
+  {
+   "id": "L03",
+   "section": "S13",
+   "section_name": "Licences and credits",
+   "title": "Spec Kit",
+   "state": "Working",
+   "in_force": "now",
+   "done_when": ""
+  },
+  {
+   "id": "L04",
+   "section": "S13",
+   "section_name": "Licences and credits",
+   "title": "HumanLayer's text in the pr skill",
+   "state": "Working",
+   "in_force": "now",
+   "done_when": ""
+  },
+  {
+   "id": "L05",
+   "section": "S13",
+   "section_name": "Licences and credits",
+   "title": "This repository's own licence",
+   "state": "Working",
+   "in_force": "now (owner, 14 Dec, by voice)",
+   "done_when": ""
+  }
+ ],
+ "meta": [
+  {
+   "label": "Made by",
+   "value": "dashboard/collect.mjs in my-workflow"
+  },
+  {
+   "label": "Input",
+   "value": "RULEBOOK.md at my-workflow bc3e134 (2026-12-16)"
+  },
+  {
+   "label": "How state is set",
+   "value": "A rule is \"Tool not built\" when the book lists it under \"Work in progress\"; every other rule is \"Working\"."
+  }
+ ]
+}

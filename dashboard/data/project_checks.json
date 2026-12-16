@@ -1,0 +1,207 @@
+{
+ "rows": [
+  {
+   "project": "ARIA",
+   "n": 1,
+   "check": "Plugin switched on in the project's settings",
+   "result": "Done",
+   "evidence": ".claude/settings.json on main"
+  },
+  {
+   "project": "ARIA",
+   "n": 2,
+   "check": "CLAUDE.md carries the \"Already decided?\" line",
+   "result": "Done",
+   "evidence": "CLAUDE.md"
+  },
+  {
+   "project": "ARIA",
+   "n": 3,
+   "check": "CLAUDE.md names a decision home and the file exists",
+   "result": "Done",
+   "evidence": "docs/DECISIONS.md"
+  },
+  {
+   "project": "ARIA",
+   "n": 4,
+   "check": "Old copies of the plugin's skills, guards and agents removed",
+   "result": "Done",
+   "evidence": "none left in .claude/"
+  },
+  {
+   "project": "ARIA",
+   "n": 5,
+   "check": "Guard replay runs on every pull request",
+   "result": "Done",
+   "evidence": ".github/workflows/guard-replay.yml"
+  },
+  {
+   "project": "ARIA",
+   "n": 6,
+   "check": "Own checking skill, named verify-app",
+   "result": "Not done",
+   "evidence": ".claude/skills/verify-app"
+  },
+  {
+   "project": "ARIA",
+   "n": 7,
+   "check": "One live state file",
+   "result": "Done",
+   "evidence": "docs/STATE.md"
+  },
+  {
+   "project": "ARIA",
+   "n": 8,
+   "check": "Task log with measured rows",
+   "result": "Partly",
+   "evidence": "docs/metrics/tasks.csv, 0 rows"
+  },
+  {
+   "project": "ARIA",
+   "n": 9,
+   "check": "Setup script that rebuilds the environment",
+   "result": "Done",
+   "evidence": "scripts/setup.sh"
+  },
+  {
+   "project": "Learning Notes",
+   "n": 1,
+   "check": "Plugin switched on in the project's settings",
+   "result": "Not done",
+   "evidence": ".claude/settings.json on main"
+  },
+  {
+   "project": "Learning Notes",
+   "n": 2,
+   "check": "CLAUDE.md carries the \"Already decided?\" line",
+   "result": "Done",
+   "evidence": "CLAUDE.md"
+  },
+  {
+   "project": "Learning Notes",
+   "n": 3,
+   "check": "CLAUDE.md names a decision home and the file exists",
+   "result": "Done",
+   "evidence": "docs/DECISIONS.md"
+  },
+  {
+   "project": "Learning Notes",
+   "n": 4,
+   "check": "Old copies of the plugin's skills, guards and agents removed",
+   "result": "Not done",
+   "evidence": "9 skills, 4 guard files, 0 agents still in .claude/"
+  },
+  {
+   "project": "Learning Notes",
+   "n": 5,
+   "check": "Guard replay runs on every pull request",
+   "result": "Not done",
+   "evidence": ".github/workflows/guard-replay.yml"
+  },
+  {
+   "project": "Learning Notes",
+   "n": 6,
+   "check": "Own checking skill, named verify-app",
+   "result": "Not done",
+   "evidence": ".claude/skills/verify-app"
+  },
+  {
+   "project": "Learning Notes",
+   "n": 7,
+   "check": "One live state file",
+   "result": "Done",
+   "evidence": "docs/STATE.md"
+  },
+  {
+   "project": "Learning Notes",
+   "n": 8,
+   "check": "Task log with measured rows",
+   "result": "Done",
+   "evidence": "docs/metrics/tasks.csv, 80 rows"
+  },
+  {
+   "project": "Learning Notes",
+   "n": 9,
+   "check": "Setup script that rebuilds the environment",
+   "result": "Not done",
+   "evidence": "scripts/setup.sh"
+  },
+  {
+   "project": "Video editor",
+   "n": 1,
+   "check": "Plugin switched on in the project's settings",
+   "result": "Not done",
+   "evidence": ".claude/settings.json on workflow-setup"
+  },
+  {
+   "project": "Video editor",
+   "n": 2,
+   "check": "CLAUDE.md carries the \"Already decided?\" line",
+   "result": "Not done",
+   "evidence": "CLAUDE.md"
+  },
+  {
+   "project": "Video editor",
+   "n": 3,
+   "check": "CLAUDE.md names a decision home and the file exists",
+   "result": "Not done",
+   "evidence": "no Decision home line"
+  },
+  {
+   "project": "Video editor",
+   "n": 4,
+   "check": "Old copies of the plugin's skills, guards and agents removed",
+   "result": "Not done",
+   "evidence": "91 skills, 5 guard files, 2 agents still in .claude/"
+  },
+  {
+   "project": "Video editor",
+   "n": 5,
+   "check": "Guard replay runs on every pull request",
+   "result": "Not done",
+   "evidence": ".github/workflows/guard-replay.yml"
+  },
+  {
+   "project": "Video editor",
+   "n": 6,
+   "check": "Own checking skill, named verify-app",
+   "result": "Partly",
+   "evidence": ".claude/skills/verify (old name)"
+  },
+  {
+   "project": "Video editor",
+   "n": 7,
+   "check": "One live state file",
+   "result": "Not done",
+   "evidence": "docs/STATE.md"
+  },
+  {
+   "project": "Video editor",
+   "n": 8,
+   "check": "Task log with measured rows",
+   "result": "Not done",
+   "evidence": "no docs/metrics/tasks.csv"
+  },
+  {
+   "project": "Video editor",
+   "n": 9,
+   "check": "Setup script that rebuilds the environment",
+   "result": "Not done",
+   "evidence": "scripts/setup.sh"
+  }
+ ],
+ "meta": [
+  {
+   "label": "Made by",
+   "value": "dashboard/collect.mjs in my-workflow"
+  },
+  {
+   "label": "Input",
+   "value": "Default branch of each project: aria e5c3d2a (2026-12-15); learning-notes 2a535f92 (2026-12-14); video-editor 8d6fb6f (2026-12-11)"
+  },
+  {
+   "label": "Not visible from a repository",
+   "value": "Whether the plugin is on the claude.ai account, auto-update, and the Lock main ruleset. These are not checked here."
+  }
+ ]
+}

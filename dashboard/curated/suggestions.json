@@ -1,0 +1,94 @@
+{
+  "meta": [
+    {
+      "label": "Sources",
+      "value": "Each suggestion names its evidence. The counts come from the same clones as the project checks."
+    }
+  ],
+  "rows": [
+    {
+      "project": "All projects",
+      "n": 1,
+      "helps": "Memory",
+      "suggestion": "Build the start-of-work hook first (rule P23).",
+      "why": "It is the smallest change that makes every new chat know the stops and the step order, in all projects at once."
+    },
+    {
+      "project": "All projects",
+      "n": 2,
+      "helps": "Quality",
+      "suggestion": "Fix the deny and ask lists in the template (rules G04, G05).",
+      "why": "They name tools as mcp__claude_ai_*, but a cloud chat calls them mcp__Gmail__* and so on, so the lists block nothing there (ARIA test log line 2)."
+    },
+    {
+      "project": "ARIA",
+      "n": 1,
+      "helps": "Speed",
+      "suggestion": "Plan the first feature with Explore and Research before the questions.",
+      "why": "Your correction of 15 Dec (test log line 25). The book would start at the questions."
+    },
+    {
+      "project": "ARIA",
+      "n": 2,
+      "helps": "Quality",
+      "suggestion": "Write a task log line for every ticket from the first one.",
+      "why": "docs/metrics/tasks.csv holds only its header, so the weekly card (F21) has no numbers yet."
+    },
+    {
+      "project": "ARIA",
+      "n": 3,
+      "helps": "Quality",
+      "suggestion": "Make the checking skill (verify-app) with the first feature.",
+      "why": "No .claude/skills/verify-app yet; the proof stage has nothing to run."
+    },
+    {
+      "project": "Learning Notes",
+      "n": 1,
+      "helps": "Speed",
+      "suggestion": "Move it onto the plugin by the approved path (rule I01).",
+      "why": "The plugin is not switched on in .claude/settings.json. The project runs its own guard files and agents, so a rule change in my-workflow does not reach it."
+    },
+    {
+      "project": "Learning Notes",
+      "n": 2,
+      "helps": "Quality",
+      "suggestion": "Restart the task log.",
+      "why": "The last row of docs/metrics/tasks.csv is 26 Nov, while commits go on to 14 Dec. Rule F21 names this same fault."
+    },
+    {
+      "project": "Learning Notes",
+      "n": 3,
+      "helps": "Speed",
+      "suggestion": "Run the branch clean-up step.",
+      "why": "GitHub holds hundreds of branches (the count is in the project's card above). Rule N09 sends the old branches to a clean-up step that is not written yet."
+    },
+    {
+      "project": "Video editor",
+      "n": 1,
+      "helps": "Quality",
+      "suggestion": "Let a program set ticket statuses (rule F19).",
+      "why": "Tickets of built features still say ready-for-agent, so nobody can see from the files what is done."
+    },
+    {
+      "project": "Video editor",
+      "n": 2,
+      "helps": "Speed",
+      "suggestion": "Finish the move onto the plugin.",
+      "why": "The default branch still carries its own copies of the plugin's skills, guards and agents. The branch trial/my-workflow-plugin already switches the plugin on."
+    },
+    {
+      "project": "Video editor",
+      "n": 3,
+      "helps": "Quality",
+      "suggestion": "Create and lock a main branch, and add the guard replay.",
+      "why": "The default branch is workflow-setup, so \"never push to main\" (F13) protects nothing, and no workflow replays the guards on a pull request."
+    },
+    {
+      "project": "Video editor",
+      "n": 4,
+      "helps": "Memory",
+      "suggestion": "Add the \"Already decided?\" lines and a state file.",
+      "why": "CLAUDE.md on the default branch has no decision home line, and docs/STATE.md does not exist."
+    }
+  ]
+}

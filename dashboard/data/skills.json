@@ -1,0 +1,580 @@
+{
+ "rows": [
+  {
+   "skill": "architect",
+   "source": "pstack",
+   "started_by": "Claude or the owner",
+   "stage": "4 Spec and tickets"
+  },
+  {
+   "skill": "arena",
+   "source": "pstack",
+   "started_by": "Claude or the owner",
+   "stage": "2 Research and compare"
+  },
+  {
+   "skill": "ask-matt",
+   "source": "Matt Pocock",
+   "started_by": "Only the owner, by name",
+   "stage": "Any stage"
+  },
+  {
+   "skill": "benchmark-checklist",
+   "source": "pstack",
+   "started_by": "Claude or the owner",
+   "stage": "6 Check and review"
+  },
+  {
+   "skill": "blast-radius",
+   "source": "pstack",
+   "started_by": "Claude or the owner",
+   "stage": "1 Explore"
+  },
+  {
+   "skill": "bro",
+   "source": "pstack",
+   "started_by": "Claude or the owner",
+   "stage": "Any stage"
+  },
+  {
+   "skill": "chief-of-staff",
+   "source": "Matt Pocock",
+   "started_by": "Only the owner, by name",
+   "stage": "Any stage"
+  },
+  {
+   "skill": "claude-handoff",
+   "source": "Matt Pocock",
+   "started_by": "Only the owner, by name",
+   "stage": "7 Release and learn"
+  },
+  {
+   "skill": "codebase-design",
+   "source": "Matt Pocock",
+   "started_by": "Claude or the owner",
+   "stage": "4 Spec and tickets"
+  },
+  {
+   "skill": "correct",
+   "source": "pstack",
+   "started_by": "Claude or the owner",
+   "stage": "7 Release and learn"
+  },
+  {
+   "skill": "create-verification-skill",
+   "source": "pstack",
+   "started_by": "Claude or the owner",
+   "stage": "6 Check and review"
+  },
+  {
+   "skill": "deslop",
+   "source": "pstack",
+   "started_by": "Claude or the owner",
+   "stage": "6 Check and review"
+  },
+  {
+   "skill": "diagnosing-bugs",
+   "source": "Matt Pocock",
+   "started_by": "Claude or the owner",
+   "stage": "5 Build"
+  },
+  {
+   "skill": "domain-modeling",
+   "source": "Matt Pocock",
+   "started_by": "Claude or the owner",
+   "stage": "3 Questions"
+  },
+  {
+   "skill": "git-guardrails-claude-code",
+   "source": "Matt Pocock",
+   "started_by": "Claude or the owner",
+   "stage": "Any stage"
+  },
+  {
+   "skill": "grill-me",
+   "source": "Matt Pocock",
+   "started_by": "Only the owner, by name",
+   "stage": "3 Questions"
+  },
+  {
+   "skill": "grill-with-docs",
+   "source": "Matt Pocock",
+   "started_by": "Only the owner, by name",
+   "stage": "3 Questions"
+  },
+  {
+   "skill": "grilling",
+   "source": "Matt Pocock",
+   "started_by": "Claude or the owner",
+   "stage": "3 Questions"
+  },
+  {
+   "skill": "handoff",
+   "source": "Matt Pocock",
+   "started_by": "Only the owner, by name",
+   "stage": "7 Release and learn"
+  },
+  {
+   "skill": "how",
+   "source": "pstack",
+   "started_by": "Claude or the owner",
+   "stage": "1 Explore"
+  },
+  {
+   "skill": "implement",
+   "source": "Matt Pocock",
+   "started_by": "Only the owner, by name",
+   "stage": "5 Build"
+  },
+  {
+   "skill": "implement-spec",
+   "source": "Matt Pocock",
+   "started_by": "Only the owner, by name",
+   "stage": "5 Build"
+  },
+  {
+   "skill": "improve-codebase-architecture",
+   "source": "Matt Pocock",
+   "started_by": "Only the owner, by name",
+   "stage": "Any stage"
+  },
+  {
+   "skill": "in-your-own-words",
+   "source": "pstack",
+   "started_by": "Claude or the owner",
+   "stage": "1 Explore"
+  },
+  {
+   "skill": "ketchup",
+   "source": "pstack",
+   "started_by": "Claude or the owner",
+   "stage": "Any stage"
+  },
+  {
+   "skill": "loop-me",
+   "source": "Matt Pocock",
+   "started_by": "Only the owner, by name",
+   "stage": "Any stage"
+  },
+  {
+   "skill": "maintain-verification-skill",
+   "source": "pstack",
+   "started_by": "Claude or the owner",
+   "stage": "6 Check and review"
+  },
+  {
+   "skill": "migrate-to-shoehorn",
+   "source": "Matt Pocock",
+   "started_by": "Claude or the owner",
+   "stage": "Any stage"
+  },
+  {
+   "skill": "mp-code-review",
+   "source": "Matt Pocock",
+   "started_by": "Claude or the owner",
+   "stage": "6 Check and review"
+  },
+  {
+   "skill": "perfect-docs",
+   "source": "Matt Pocock",
+   "started_by": "Claude or the owner",
+   "stage": "Any stage"
+  },
+  {
+   "skill": "pr",
+   "source": "Matt Pocock",
+   "started_by": "Claude or the owner",
+   "stage": "7 Release and learn"
+  },
+  {
+   "skill": "principle-attack-the-premise",
+   "source": "pstack",
+   "started_by": "Claude, by itself",
+   "stage": "Any stage"
+  },
+  {
+   "skill": "principle-boundary-discipline",
+   "source": "pstack",
+   "started_by": "Claude, by itself",
+   "stage": "Any stage"
+  },
+  {
+   "skill": "principle-build-the-lever",
+   "source": "pstack",
+   "started_by": "Claude, by itself",
+   "stage": "Any stage"
+  },
+  {
+   "skill": "principle-encode-lessons-in-structure",
+   "source": "pstack",
+   "started_by": "Claude, by itself",
+   "stage": "Any stage"
+  },
+  {
+   "skill": "principle-exhaust-the-design-space",
+   "source": "pstack",
+   "started_by": "Claude, by itself",
+   "stage": "2 Research and compare"
+  },
+  {
+   "skill": "principle-experience-first",
+   "source": "pstack",
+   "started_by": "Claude, by itself",
+   "stage": "Any stage"
+  },
+  {
+   "skill": "principle-explain-the-number",
+   "source": "pstack",
+   "started_by": "Claude, by itself",
+   "stage": "Any stage"
+  },
+  {
+   "skill": "principle-fix-root-causes",
+   "source": "pstack",
+   "started_by": "Claude, by itself",
+   "stage": "Any stage"
+  },
+  {
+   "skill": "principle-foundational-thinking",
+   "source": "pstack",
+   "started_by": "Claude, by itself",
+   "stage": "Any stage"
+  },
+  {
+   "skill": "principle-guard-the-context-window",
+   "source": "pstack",
+   "started_by": "Claude, by itself",
+   "stage": "Any stage"
+  },
+  {
+   "skill": "principle-laziness-protocol",
+   "source": "pstack",
+   "started_by": "Claude, by itself",
+   "stage": "Any stage"
+  },
+  {
+   "skill": "principle-make-operations-idempotent",
+   "source": "pstack",
+   "started_by": "Claude, by itself",
+   "stage": "Any stage"
+  },
+  {
+   "skill": "principle-minimize-reader-load",
+   "source": "pstack",
+   "started_by": "Claude, by itself",
+   "stage": "Any stage"
+  },
+  {
+   "skill": "principle-model-the-domain",
+   "source": "pstack",
+   "started_by": "Claude, by itself",
+   "stage": "Any stage"
+  },
+  {
+   "skill": "principle-never-block-on-the-human",
+   "source": "pstack",
+   "started_by": "Claude, by itself",
+   "stage": "Any stage"
+  },
+  {
+   "skill": "principle-prove-it-works",
+   "source": "pstack",
+   "started_by": "Claude, by itself",
+   "stage": "Any stage"
+  },
+  {
+   "skill": "principle-redesign-from-first-principles",
+   "source": "pstack",
+   "started_by": "Claude, by itself",
+   "stage": "Any stage"
+  },
+  {
+   "skill": "principle-separate-before-serializing-shared-state",
+   "source": "pstack",
+   "started_by": "Claude, by itself",
+   "stage": "Any stage"
+  },
+  {
+   "skill": "principle-sequence-verifiable-units",
+   "source": "pstack",
+   "started_by": "Claude, by itself",
+   "stage": "Any stage"
+  },
+  {
+   "skill": "principle-subtract-before-you-add",
+   "source": "pstack",
+   "started_by": "Claude, by itself",
+   "stage": "Any stage"
+  },
+  {
+   "skill": "principle-test-behavior-not-implementation",
+   "source": "pstack",
+   "started_by": "Claude, by itself",
+   "stage": "Any stage"
+  },
+  {
+   "skill": "principle-type-system-discipline",
+   "source": "pstack",
+   "started_by": "Claude, by itself",
+   "stage": "Any stage"
+  },
+  {
+   "skill": "prototype",
+   "source": "Matt Pocock",
+   "started_by": "Claude or the owner",
+   "stage": "2 Research and compare"
+  },
+  {
+   "skill": "reframe",
+   "source": "pstack",
+   "started_by": "Claude or the owner",
+   "stage": "2 Research and compare"
+  },
+  {
+   "skill": "research",
+   "source": "Matt Pocock",
+   "started_by": "Claude or the owner",
+   "stage": "2 Research and compare"
+  },
+  {
+   "skill": "retro",
+   "source": "Matt Pocock",
+   "started_by": "Only the owner, by name",
+   "stage": "7 Release and learn"
+  },
+  {
+   "skill": "scaffold-exercises",
+   "source": "Matt Pocock",
+   "started_by": "Claude or the owner",
+   "stage": "Any stage"
+  },
+  {
+   "skill": "setup-matt-pocock-skills",
+   "source": "Matt Pocock",
+   "started_by": "Only the owner, by name",
+   "stage": "Any stage"
+  },
+  {
+   "skill": "setup-pre-commit",
+   "source": "Matt Pocock",
+   "started_by": "Claude or the owner",
+   "stage": "Any stage"
+  },
+  {
+   "skill": "setup-ts-deep-modules",
+   "source": "Matt Pocock",
+   "started_by": "Only the owner, by name",
+   "stage": "Any stage"
+  },
+  {
+   "skill": "sharpen",
+   "source": "pstack",
+   "started_by": "Claude or the owner",
+   "stage": "2 Research and compare"
+  },
+  {
+   "skill": "software-factory",
+   "source": "Matt Pocock",
+   "started_by": "Only the owner, by name",
+   "stage": "5 Build"
+  },
+  {
+   "skill": "speckit-analyze",
+   "source": "Spec Kit",
+   "started_by": "Claude or the owner",
+   "stage": "4 Spec and tickets"
+  },
+  {
+   "skill": "speckit-checklist",
+   "source": "Spec Kit",
+   "started_by": "Claude or the owner",
+   "stage": "4 Spec and tickets"
+  },
+  {
+   "skill": "speckit-clarify",
+   "source": "Spec Kit",
+   "started_by": "Claude or the owner",
+   "stage": "3 Questions"
+  },
+  {
+   "skill": "speckit-constitution",
+   "source": "Spec Kit",
+   "started_by": "Only the owner, by name",
+   "stage": "4 Spec and tickets"
+  },
+  {
+   "skill": "speckit-converge",
+   "source": "Spec Kit",
+   "started_by": "Nobody (switched off)",
+   "stage": "6 Check and review"
+  },
+  {
+   "skill": "speckit-implement",
+   "source": "Spec Kit",
+   "started_by": "Nobody (switched off)",
+   "stage": "5 Build"
+  },
+  {
+   "skill": "speckit-plan",
+   "source": "Spec Kit",
+   "started_by": "Claude or the owner",
+   "stage": "4 Spec and tickets"
+  },
+  {
+   "skill": "speckit-specify",
+   "source": "Spec Kit",
+   "started_by": "Claude or the owner",
+   "stage": "4 Spec and tickets"
+  },
+  {
+   "skill": "speckit-tasks",
+   "source": "Spec Kit",
+   "started_by": "Claude or the owner",
+   "stage": "4 Spec and tickets"
+  },
+  {
+   "skill": "swarm",
+   "source": "pstack",
+   "started_by": "Claude or the owner",
+   "stage": "5 Build"
+  },
+  {
+   "skill": "tdd",
+   "source": "Matt Pocock and pstack",
+   "started_by": "Claude or the owner",
+   "stage": "5 Build"
+  },
+  {
+   "skill": "teach",
+   "source": "Matt Pocock and pstack",
+   "started_by": "Only the owner, by name",
+   "stage": "Any stage"
+  },
+  {
+   "skill": "technical-writing",
+   "source": "pstack",
+   "started_by": "Claude or the owner",
+   "stage": "Any stage"
+  },
+  {
+   "skill": "thermo-nuclear-code-quality-review",
+   "source": "pstack",
+   "started_by": "Claude or the owner",
+   "stage": "6 Check and review"
+  },
+  {
+   "skill": "thermo-nuclear-review",
+   "source": "pstack",
+   "started_by": "Claude or the owner",
+   "stage": "6 Check and review"
+  },
+  {
+   "skill": "thermos",
+   "source": "pstack",
+   "started_by": "Claude or the owner",
+   "stage": "6 Check and review"
+  },
+  {
+   "skill": "to-questionnaire",
+   "source": "Matt Pocock",
+   "started_by": "Only the owner, by name",
+   "stage": "3 Questions"
+  },
+  {
+   "skill": "to-spec",
+   "source": "Matt Pocock",
+   "started_by": "Only the owner, by name",
+   "stage": "4 Spec and tickets"
+  },
+  {
+   "skill": "to-tickets",
+   "source": "Matt Pocock",
+   "started_by": "Only the owner, by name",
+   "stage": "4 Spec and tickets"
+  },
+  {
+   "skill": "triage",
+   "source": "Matt Pocock",
+   "started_by": "Only the owner, by name",
+   "stage": "5 Build"
+  },
+  {
+   "skill": "typescript-best-practices",
+   "source": "pstack",
+   "started_by": "Claude or the owner",
+   "stage": "Any stage"
+  },
+  {
+   "skill": "unslop",
+   "source": "pstack",
+   "started_by": "Claude or the owner",
+   "stage": "Any stage"
+  },
+  {
+   "skill": "wait-what",
+   "source": "Matt Pocock",
+   "started_by": "Only the owner, by name",
+   "stage": "Any stage"
+  },
+  {
+   "skill": "wayfinder",
+   "source": "Matt Pocock",
+   "started_by": "Only the owner, by name",
+   "stage": "3 Questions"
+  },
+  {
+   "skill": "why",
+   "source": "pstack",
+   "started_by": "Claude or the owner",
+   "stage": "1 Explore"
+  },
+  {
+   "skill": "wizard",
+   "source": "Matt Pocock",
+   "started_by": "Claude or the owner",
+   "stage": "Any stage"
+  },
+  {
+   "skill": "writing-beats",
+   "source": "Matt Pocock",
+   "started_by": "Only the owner, by name",
+   "stage": "Any stage"
+  },
+  {
+   "skill": "writing-for-agents",
+   "source": "Matt Pocock",
+   "started_by": "Claude or the owner",
+   "stage": "Any stage"
+  },
+  {
+   "skill": "writing-fragments",
+   "source": "Matt Pocock",
+   "started_by": "Only the owner, by name",
+   "stage": "Any stage"
+  },
+  {
+   "skill": "writing-shape",
+   "source": "Matt Pocock",
+   "started_by": "Only the owner, by name",
+   "stage": "Any stage"
+  }
+ ],
+ "meta": [
+  {
+   "label": "Made by",
+   "value": "dashboard/collect.mjs in my-workflow"
+  },
+  {
+   "label": "Input",
+   "value": "skills/*/SKILL.md at my-workflow bc3e134 (2026-12-16)"
+  },
+  {
+   "label": "How source is set",
+   "value": "By name, against the skill folders of mattpocock/skills and michael-denyer/pstack-claude as cloned on the collection day. A skill in neither is 'Ours or other'."
+  },
+  {
+   "label": "How started_by is set",
+   "value": "From each skill's frontmatter: disable-model-invocation and user-invocable."
+  }
+ ]
+}

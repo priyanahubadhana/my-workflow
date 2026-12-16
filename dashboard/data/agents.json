@@ -1,0 +1,24 @@
+{
+ "rows": [
+  {
+   "agent": "thermo-nuclear-code-quality-review-subagent",
+   "model": "opus",
+   "file": "agents/thermo-nuclear-code-quality-review-subagent.md"
+  },
+  {
+   "agent": "thermo-nuclear-review-subagent",
+   "model": "opus",
+   "file": "agents/thermo-nuclear-review-subagent.md"
+  }
+ ],
+ "meta": [
+  {
+   "label": "Made by",
+   "value": "dashboard/collect.mjs in my-workflow"
+  },
+  {
+   "label": "Input",
+   "value": "agents/*.md at my-workflow bc3e134 (2026-12-16)"
+  }
+ ]
+}

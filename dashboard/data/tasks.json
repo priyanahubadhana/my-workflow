@@ -1,0 +1,822 @@
+{
+ "rows": [
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-14",
+   "phase": "0",
+   "task": "0.12 safety programs",
+   "model": "sonnet",
+   "review_rounds": 2,
+   "hours": 0.75,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-14",
+   "phase": "0",
+   "task": "0.4 clash merge and 0.8 fast test set",
+   "model": "fable",
+   "review_rounds": 1,
+   "hours": 0.8,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-14",
+   "phase": "0",
+   "task": "0.5 scroll fix merge",
+   "model": "opus",
+   "review_rounds": 0,
+   "hours": 0.4,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-14",
+   "phase": "0",
+   "task": "0.6 test preset",
+   "model": "sonnet",
+   "review_rounds": 2,
+   "hours": 0.55,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-14",
+   "phase": "0",
+   "task": "0.14 eslint update",
+   "model": "opus",
+   "review_rounds": 0,
+   "hours": 0.4,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-14",
+   "phase": "1",
+   "task": "P1.2 F10 phone search bar dim",
+   "model": "sonnet",
+   "review_rounds": 2,
+   "hours": 0.6,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-14",
+   "phase": "1",
+   "task": "P1.1 scroll bar Pencil + one bar per edge + size",
+   "model": "sonnet then opus",
+   "review_rounds": 3,
+   "hours": 1,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-14",
+   "phase": "1",
+   "task": "P1.3 must-have update never stalls",
+   "model": "sonnet",
+   "review_rounds": 2,
+   "hours": 1.2,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-14",
+   "phase": "1",
+   "task": "P1.4 scroll bar premium + dark + R7",
+   "model": "sonnet",
+   "review_rounds": 2,
+   "hours": 1.9,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-14",
+   "phase": "1",
+   "task": "P1.6",
+   "model": "sonnet",
+   "review_rounds": 1,
+   "hours": 1,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-15",
+   "phase": "1",
+   "task": "P1.5a",
+   "model": "sonnet",
+   "review_rounds": 2,
+   "hours": 1.3,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-15",
+   "phase": "1",
+   "task": "P1.7",
+   "model": "sonnet",
+   "review_rounds": 2,
+   "hours": 2,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-15",
+   "phase": "1",
+   "task": "R6",
+   "model": "sonnet",
+   "review_rounds": 1,
+   "hours": 0.4,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-15",
+   "phase": "2B",
+   "task": "2B.2",
+   "model": "sonnet",
+   "review_rounds": 2,
+   "hours": 2,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-15",
+   "phase": "2A",
+   "task": "2A.1",
+   "model": "sonnet",
+   "review_rounds": 2,
+   "hours": 3,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-15",
+   "phase": "1",
+   "task": "R5",
+   "model": "sonnet",
+   "review_rounds": 1,
+   "hours": 0.5,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-15",
+   "phase": "2B",
+   "task": "2B.3",
+   "model": "sonnet",
+   "review_rounds": 1,
+   "hours": 4.5,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-15",
+   "phase": "1",
+   "task": "R8",
+   "model": "sonnet",
+   "review_rounds": 2,
+   "hours": 2,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-15",
+   "phase": "1",
+   "task": "P1.5",
+   "model": "fable",
+   "review_rounds": 2,
+   "hours": 5.5,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-15",
+   "phase": "2A",
+   "task": "2A.2",
+   "model": "sonnet",
+   "review_rounds": 3,
+   "hours": 6.5,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-15",
+   "phase": "2B",
+   "task": "2B.4",
+   "model": "sonnet",
+   "review_rounds": 1,
+   "hours": 3,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-15",
+   "phase": "1",
+   "task": "F8",
+   "model": "sonnet",
+   "review_rounds": 1,
+   "hours": 5,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-15",
+   "phase": "2B",
+   "task": "2B.5",
+   "model": "sonnet",
+   "review_rounds": 1,
+   "hours": 2.5,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-15",
+   "phase": "2B",
+   "task": "2B.7",
+   "model": "sonnet",
+   "review_rounds": 1,
+   "hours": 2,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-15",
+   "phase": "2B",
+   "task": "2B.8",
+   "model": "opus",
+   "review_rounds": 2,
+   "hours": 6,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-15",
+   "phase": "2B",
+   "task": "2B.11",
+   "model": "sonnet",
+   "review_rounds": 1,
+   "hours": 4,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-15",
+   "phase": "1",
+   "task": "P1.8",
+   "model": "sonnet",
+   "review_rounds": 1,
+   "hours": 9,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-15",
+   "phase": "1",
+   "task": "P1.9",
+   "model": "sonnet",
+   "review_rounds": 1,
+   "hours": 10,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-16",
+   "phase": "1",
+   "task": "P1.10",
+   "model": "sonnet",
+   "review_rounds": 1,
+   "hours": 4,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-16",
+   "phase": "1",
+   "task": "H",
+   "model": "opus+fable",
+   "review_rounds": 1,
+   "hours": 8,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-15",
+   "phase": "2A",
+   "task": "2A.cfg",
+   "model": "sonnet",
+   "review_rounds": 1,
+   "hours": null,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-15",
+   "phase": "2A",
+   "task": "2A.14",
+   "model": "sonnet",
+   "review_rounds": 1,
+   "hours": null,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-16",
+   "phase": "1",
+   "task": "P1.11",
+   "model": "sonnet",
+   "review_rounds": 1,
+   "hours": 6,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-16",
+   "phase": "1",
+   "task": "P1.12",
+   "model": "sonnet",
+   "review_rounds": 1,
+   "hours": 6,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-15",
+   "phase": "2A",
+   "task": "2A.5",
+   "model": "sonnet",
+   "review_rounds": 1,
+   "hours": null,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-15",
+   "phase": "2A",
+   "task": "2A.6",
+   "model": "sonnet",
+   "review_rounds": 2,
+   "hours": null,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-15",
+   "phase": "2A",
+   "task": "2A.8",
+   "model": "sonnet+opus",
+   "review_rounds": 3,
+   "hours": null,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-15",
+   "phase": "2A",
+   "task": "2A.9",
+   "model": "sonnet",
+   "review_rounds": 2,
+   "hours": null,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-16",
+   "phase": "2A",
+   "task": "2A.7",
+   "model": "sonnet+opus",
+   "review_rounds": 3,
+   "hours": null,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-16",
+   "phase": "2A",
+   "task": "2A.10",
+   "model": "sonnet",
+   "review_rounds": 2,
+   "hours": null,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-17",
+   "phase": "re-test",
+   "task": "C24",
+   "model": "sonnet",
+   "review_rounds": 1,
+   "hours": null,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-17",
+   "phase": "re-test",
+   "task": "C23/C25/C26",
+   "model": "sonnet+opus",
+   "review_rounds": 3,
+   "hours": null,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-17",
+   "phase": "re-test",
+   "task": "C27",
+   "model": "sonnet+opus",
+   "review_rounds": 2,
+   "hours": null,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-17",
+   "phase": "re-test",
+   "task": "P1",
+   "model": "opus",
+   "review_rounds": 1,
+   "hours": null,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-17",
+   "phase": "re-test",
+   "task": "menu-layer",
+   "model": "opus(main)",
+   "review_rounds": 0,
+   "hours": 0.3,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-17",
+   "phase": "re-test",
+   "task": "sweep-2b",
+   "model": "opus",
+   "review_rounds": 1,
+   "hours": null,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-17",
+   "phase": "re-test",
+   "task": "preview-phase-default",
+   "model": "sonnet",
+   "review_rounds": 1,
+   "hours": 0.2,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-17",
+   "phase": "re-test",
+   "task": "c30-c29-c4",
+   "model": "sonnet",
+   "review_rounds": 1,
+   "hours": 2.4,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-17",
+   "phase": "re-test",
+   "task": "c31-c32-tb41",
+   "model": "sonnet",
+   "review_rounds": 2,
+   "hours": 2.9,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-18",
+   "phase": "re-test",
+   "task": "c28-c30b",
+   "model": "sonnet",
+   "review_rounds": 1,
+   "hours": 1.1,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-18",
+   "phase": "re-test",
+   "task": "main-frame-polish",
+   "model": "sonnet",
+   "review_rounds": 1,
+   "hours": 0.8,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-18",
+   "phase": "re-test",
+   "task": "q1-one-more",
+   "model": "sonnet",
+   "review_rounds": 1,
+   "hours": 0.3,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-18",
+   "phase": "re-test",
+   "task": "q1-q3",
+   "model": "sonnet",
+   "review_rounds": 2,
+   "hours": 1.6,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-18",
+   "phase": "re-test",
+   "task": "ci-reds-18nov",
+   "model": "sonnet",
+   "review_rounds": 1,
+   "hours": 0.4,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-18",
+   "phase": "re-test",
+   "task": "c33-c34",
+   "model": "sonnet",
+   "review_rounds": 2,
+   "hours": 1.6,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-18",
+   "phase": "box-bar",
+   "task": "box-bar-a",
+   "model": "sonnet",
+   "review_rounds": 2,
+   "hours": 2.2,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-18",
+   "phase": "box-bar",
+   "task": "box-bar-b",
+   "model": "sonnet",
+   "review_rounds": 2,
+   "hours": 1.5,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-18",
+   "phase": "re-test",
+   "task": "retest-bugs-18nov",
+   "model": "sonnet",
+   "review_rounds": 1,
+   "hours": 0.5,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-18",
+   "phase": "re-test",
+   "task": "pencil-mode-v2",
+   "model": "sonnet",
+   "review_rounds": 1,
+   "hours": 1.2,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-18",
+   "phase": "slice/first-box-tap",
+   "task": "F1-F4 first box taps + owner tap rules",
+   "model": "sonnet",
+   "review_rounds": 2,
+   "hours": null,
+   "row_shape": "other"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-18",
+   "phase": "slice/caret-jump-save",
+   "task": "B7 first letters scrambled on new page",
+   "model": "sonnet",
+   "review_rounds": 1,
+   "hours": null,
+   "row_shape": "other"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-18",
+   "phase": "slice/ios-select",
+   "task": "F5-F7 circle select + double tap + no Apple bar",
+   "model": "sonnet",
+   "review_rounds": 2,
+   "hours": null,
+   "row_shape": "other"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-19",
+   "phase": "slice/base-reds",
+   "task": "8 base reds + TB-04 after ios-select (2 app bugs)",
+   "model": "sonnet",
+   "review_rounds": 1,
+   "hours": null,
+   "row_shape": "other"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-19",
+   "phase": "slice/no-first-hint",
+   "task": "drop first box hint (owner)",
+   "model": "sonnet",
+   "review_rounds": 1,
+   "hours": null,
+   "row_shape": "other"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-19",
+   "phase": "slice/circle-recorder",
+   "task": "circle/tap recorder + generous circle select",
+   "model": "sonnet",
+   "review_rounds": 1,
+   "hours": null,
+   "row_shape": "other"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-19",
+   "phase": "slice/paste-buttons",
+   "task": "Paste ▾ in top row + floating bar; B9; B10; uniform names",
+   "model": "sonnet",
+   "review_rounds": 2,
+   "hours": null,
+   "row_shape": "other"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-19",
+   "phase": "slice/ci-reds",
+   "task": "~85 CI reds (helpers after C34; CDP pen driver; scribble-out read as circle bug)",
+   "model": "sonnet",
+   "review_rounds": 3,
+   "hours": null,
+   "row_shape": "other"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-19",
+   "phase": "slice/b11-b12",
+   "task": "B11 Text tool never makes ink; B12 Paste in owner's v8 row",
+   "model": "sonnet",
+   "review_rounds": 1,
+   "hours": null,
+   "row_shape": "other"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-20",
+   "phase": "slice/ci-reds-2+3",
+   "task": "last CI reds; 4 real bugs (mini bar after turn; column rounding; resize loses selection; v8 Pencil-only keys)",
+   "model": "opus builder",
+   "review_rounds": 1,
+   "hours": null,
+   "row_shape": "other"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-22",
+   "phase": "PC-1",
+   "task": "M1 docs archive and one STATE file",
+   "model": "sonnet",
+   "review_rounds": 3,
+   "hours": 2.6,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-22",
+   "phase": "PC-1/1A",
+   "task": "U0b update spec rewrite and templates",
+   "model": "opus",
+   "review_rounds": 3,
+   "hours": 3.5,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-22",
+   "phase": "PC-1/1A",
+   "task": "M2 Spec Kit installed and adapted",
+   "model": "sonnet",
+   "review_rounds": 2,
+   "hours": 1.2,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-22",
+   "phase": "PC-1/1A",
+   "task": "M3 GitHub Issues as bug source",
+   "model": "sonnet",
+   "review_rounds": 1,
+   "hours": 0.4,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-22",
+   "phase": "PC-1/1A",
+   "task": "Ideas sort and Pillar column",
+   "model": "sonnet",
+   "review_rounds": 3,
+   "hours": 1.2,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-22",
+   "phase": "PC-1/1A",
+   "task": "M8 rules and paths (manager share)",
+   "model": "sonnet",
+   "review_rounds": 3,
+   "hours": 1,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-23",
+   "phase": "PC-1/1A",
+   "task": "U0c + S0 update fix (window 2)",
+   "model": "sonnet",
+   "review_rounds": null,
+   "hours": null,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-23",
+   "phase": "PC-1/1A",
+   "task": "M5 Analyze v1",
+   "model": "sonnet",
+   "review_rounds": null,
+   "hours": 1,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-23",
+   "phase": "PC-1/1A",
+   "task": "M6 Weekly card",
+   "model": "sonnet",
+   "review_rounds": null,
+   "hours": 0.5,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-23",
+   "phase": "PC-1/1A",
+   "task": "U0a update repro (found)",
+   "model": "sonnet",
+   "review_rounds": 1,
+   "hours": null,
+   "row_shape": "as the header"
+  },
+  {
+   "project": "Learning Notes",
+   "date": "2026-11-26",
+   "phase": "after-1A/test-gate",
+   "task": "#71 and #72 app fixes",
+   "model": "not known",
+   "review_rounds": null,
+   "hours": 0.4,
+   "row_shape": "as the header"
+  }
+ ],
+ "meta": [
+  {
+   "label": "Made by",
+   "value": "dashboard/collect.mjs in my-workflow"
+  },
+  {
+   "label": "Input",
+   "value": "Default branch of each project: aria e5c3d2a (2026-12-15); learning-notes 2a535f92 (2026-12-14); video-editor 8d6fb6f (2026-12-11)"
+  },
+  {
+   "label": "Input file",
+   "value": "docs/metrics/tasks.csv (the project's own task log). An empty cell is kept empty, never 0."
+  },
+  {
+   "label": "Rows in another shape",
+   "value": "10 rows do not follow the header (the date is typed as \"18 Nov\"). Their date is read with the log's year, their review rounds from the words, and their hours are left empty."
+  }
+ ]
+}

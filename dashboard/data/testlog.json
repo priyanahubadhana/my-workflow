@@ -1,0 +1,288 @@
+{
+ "rows": [
+  {
+   "project": "ARIA",
+   "line": 1,
+   "date": "15 Dec",
+   "step": "set-up",
+   "rules": "I07, I03",
+   "kind": "broken",
+   "what": "The attack test always builds its own throw-away project from the plugin's template. It never reads ARIA's `.claude/settings.json`, so the score before and after the install is the same by design (195/195 both times) and cannot show a hole in ARIA's own install. I03's project cases are not built yet."
+  },
+  {
+   "project": "ARIA",
+   "line": 2,
+   "date": "15 Dec",
+   "step": "set-up",
+   "rules": "G04, G05",
+   "kind": "broken",
+   "what": "The template's deny and ask lists name the MCP tools only as `mcp__claude_ai_*`. In this cloud session the same tools are `mcp__Gmail__*`, `mcp__Notion__*`, `mcp__Supabase__*`, `mcp__Adobe__*` and so on, so none of the 13 MCP lines match here. The wider lists are \"not built yet\". Copied as is."
+  },
+  {
+   "project": "ARIA",
+   "line": 3,
+   "date": "15 Dec",
+   "step": "set-up",
+   "rules": "G05",
+   "kind": "broken",
+   "what": "G05 says Adobe goes on the ask list, not the deny list. The template still has `mcp__claude_ai_Adobe` on deny. Copied as is (the book says the template is the source, rule I08)."
+  },
+  {
+   "project": "ARIA",
+   "line": 4,
+   "date": "15 Dec",
+   "step": "set-up",
+   "rules": "F13",
+   "kind": "missing",
+   "what": "ARIA has no \"Lock main\" ruleset (GitHub API: `rulesets` is `[]`). The book says the ruleset enforces F13, but the install section (S11) has no step that makes it. Claude did not make it: it is a repository setting for the owner."
+  },
+  {
+   "project": "ARIA",
+   "line": 5,
+   "date": "15 Dec",
+   "step": "set-up",
+   "rules": "G10",
+   "kind": "owner",
+   "what": "The guard replay is a required check only once the owner adds \"replay / replay\" to the \"Lock main\" ruleset. The workflow file is added; the required-check setting needs the owner."
+  },
+  {
+   "project": "ARIA",
+   "line": 6,
+   "date": "15 Dec",
+   "step": "set-up",
+   "rules": "F02",
+   "kind": "unclear",
+   "what": "The plugin README's install steps 4 and 5 (add the plugin to the claude.ai account; switch auto-update on in `/plugin`) are not in the book's install section. They need the owner's account and PC."
+  },
+  {
+   "project": "ARIA",
+   "line": 7,
+   "date": "15 Dec",
+   "step": "set-up",
+   "rules": "G10, G15",
+   "kind": "hard",
+   "what": "The plugin's hooks were not live in this set-up session (a cloud session that did not load the plugin). The only guard proof is the replay, run by hand: 9 files, 0 blocked. The secret scan (G15) has no replay; Claude ran the three push-time hook scripts by hand on the push command (secret scan, push guard, rule guard: all exit 0)."
+  },
+  {
+   "project": "ARIA",
+   "line": 8,
+   "date": "15 Dec",
+   "step": "set-up",
+   "rules": "I05",
+   "kind": "hard",
+   "what": "Still open: bare `/tdd` or `/my-workflow:tdd`. Not testable here (no signed-in Claude Code). `claude plugin validate` on the plugin passed, which is not the I05 test."
+  },
+  {
+   "project": "ARIA",
+   "line": 9,
+   "date": "15 Dec",
+   "step": "set-up",
+   "rules": "I06",
+   "kind": "unclear",
+   "what": "The book says \"a setup script that rebuilds the environment\" but not its file name, or what it holds for a project with no code yet. Chose `scripts/setup.sh` (decision D4); it grows when planning picks the stack."
+  },
+  {
+   "project": "ARIA",
+   "line": 10,
+   "date": "15 Dec",
+   "step": "set-up",
+   "rules": "F21",
+   "kind": "unclear",
+   "what": "The book names the five fields of a task-log line but not the file or its format. Chose `docs/metrics/tasks.csv` (decision D3). The tokens field cannot be measured from inside a session, so it will often say \"not reported\" (rule P22)."
+  },
+  {
+   "project": "ARIA",
+   "line": 11,
+   "date": "15 Dec",
+   "step": "set-up",
+   "rules": "F21",
+   "kind": "unclear",
+   "what": "The book does not say whether set-up work counts as a ticket. No plan cut it into tickets, so the task log has only its header for now."
+  },
+  {
+   "project": "ARIA",
+   "line": 12,
+   "date": "15 Dec",
+   "step": "set-up",
+   "rules": "S11",
+   "kind": "missing",
+   "what": "The install section does not list which in-force project files a new project starts with: the state file (F11), the ideas list (F22), the approved-pictures list (G06), the feature register (G03), `verify-app` (K02). Started only the state file; the others wait until planning makes something for them."
+  },
+  {
+   "project": "ARIA",
+   "line": 13,
+   "date": "15 Dec",
+   "step": "set-up",
+   "rules": "F14",
+   "kind": "unclear",
+   "what": "The book names `npx prettier --check` but no prettier version or settings for a project, and prettier cannot check a `.sh` or `.csv` file. Used prettier 3.8.1 (the plugin CI's version), default settings, `--ignore-unknown` (decision D5)."
+  },
+  {
+   "project": "ARIA",
+   "line": 14,
+   "date": "15 Dec",
+   "step": "set-up",
+   "rules": "P23, F01",
+   "kind": "missing",
+   "what": "The start-of-work check and the short core are \"not built yet\", so a new ARIA chat does not get the five always-ask stops by itself. `CLAUDE.md` points to the book instead."
+  },
+  {
+   "project": "ARIA",
+   "line": 15,
+   "date": "15 Dec",
+   "step": "set-up",
+   "rules": "I04, I01",
+   "kind": "not needed",
+   "what": "Not needed here: ARIA had no skills, agents or guard files before the install, so nothing was hand-edited or retired. (I04's install diff is not built yet.)"
+  },
+  {
+   "project": "ARIA",
+   "line": 16,
+   "date": "15 Dec",
+   "step": "set-up",
+   "rules": "F02",
+   "kind": "broken",
+   "what": "A cloud session ignores the project's `enabledPlugins` and `extraKnownMarketplaces`. Tested on branch `claude/setup-rule-book`: the plugin was not loaded, only the account plugins `teach` and `humanizer`."
+  },
+  {
+   "project": "ARIA",
+   "line": 17,
+   "date": "15 Dec",
+   "step": "set-up",
+   "rules": "F02, S11",
+   "kind": "missing",
+   "what": "The book's install section has no step to add the plugin to the owner's claude.ai account (the plugin README step 4 has it). After the owner added the marketplace and installed My Workflow on the account (owner step-in, 1 time), a new cloud session on aria loaded it: 91 skills (64 model-invocable, 27 by name only), 2 agents, and the UserPromptSubmit decision-check hook fired."
+  },
+  {
+   "project": "ARIA",
+   "line": 18,
+   "date": "15 Dec",
+   "step": "set-up",
+   "rules": "I05",
+   "kind": "settled by test",
+   "what": "In a cloud session only the long name `/my-workflow:tdd` exists; bare `/tdd` does not."
+  },
+  {
+   "project": "ARIA",
+   "line": 19,
+   "date": "15 Dec",
+   "step": "set-up",
+   "rules": "P23, F01",
+   "kind": "confirmed",
+   "what": "No SessionStart hook exists, so no start-of-work check and no short core (already \"not built yet\")."
+  },
+  {
+   "project": "ARIA",
+   "line": 20,
+   "date": "15 Dec",
+   "step": "set-up",
+   "rules": "I06, I07, S11",
+   "kind": "missing",
+   "what": "No install step proves that the plugin really loaded; the setup checks passed while the plugin was not loaded."
+  },
+  {
+   "project": "ARIA",
+   "line": 21,
+   "date": "15 Dec",
+   "step": "set-up",
+   "rules": "owner's PC",
+   "kind": "info",
+   "what": "The plugin is not installed on the PC (only an empty data folder from the 14 Dec `--plugin-dir` trial), so auto-update on the PC was not turned on; it does not apply to ARIA's cloud work."
+  },
+  {
+   "project": "ARIA",
+   "line": 22,
+   "date": "15 Dec",
+   "step": "set-up",
+   "rules": "F02",
+   "kind": "risk",
+   "what": "`plugin.json` fixes `\"version\": \"0.1.0\"`; Anthropic's docs say an install gets a new copy only when the version changes; a fix is being made in my-workflow."
+  },
+  {
+   "project": "ARIA",
+   "line": 23,
+   "date": "15 Dec",
+   "step": "set-up",
+   "rules": "F02, K01",
+   "kind": "settled by test",
+   "what": "Line 22 is fixed. my-workflow PR 12 (no fixed version) merged at 12:02 UTC. An ARIA cloud session started at 12:07 UTC got a new plugin copy (`my-workflow~g2`, no `version` field, newest CHANGELOG heading \"Plugin version unpinned\"); for a short time the old 0.1.0 copy was also on disk, then it was gone. Skills load from the new copy (`my-workflow:bro` base directory is `.../my-workflow~g2/skills/bro`). Claude sees 64 skills; the other 27 (91 in all), with `grill-with-docs`, `to-spec` and `to-tickets`, are locked by design (rule K01), so the owner types them by their long name (line 18). The decision-check hook fired. Both checks ran in one ARIA thread, so a second, fully separate session was not tested."
+  },
+  {
+   "project": "ARIA",
+   "line": 24,
+   "date": "15 Dec",
+   "step": "set-up",
+   "rules": "F13, G10",
+   "kind": "owner",
+   "what": "Lines 4 and 5 are now done. On the owner's yes (15 Dec, by voice: \"Just set it up\"), Claude made the \"Lock main\" ruleset on aria as a copy of my-workflow's: active on the default branch, no bypass, pull request with 0 approvals, required check \"replay / replay\" (GitHub Actions), deletion and force push blocked. The cloud session cannot write rulesets (the GitHub proxy refused the API call), so Claude filled the form in the owner's Chrome. GitHub then asked the owner to confirm their identity with an email code (owner step-in 2). Checked afterwards through the GitHub API: the saved ruleset matches, and \"Require signed commits\" is off."
+  },
+  {
+   "project": "ARIA",
+   "line": 25,
+   "date": "15 Dec",
+   "step": "planning",
+   "rules": "S4, A02, P07",
+   "kind": "missing",
+   "what": "The book has no step before the questions. The owner's way of working (15 Dec) is: in Plan mode, explore (read the repo and the book, change nothing), then research the best outside sources (studies, books, apps, open-source work, shared skills) with helper agents, then compare them, and only then the questions (`/my-workflow:grill-with-docs`). The control-panel chat followed the book and set up `grill-with-docs` as the first command; the owner corrected it (owner step-in 3). The \"What we dropped\" table also says \"'Look first' covers the planning step\", but no rule is called \"Look first\"."
+  },
+  {
+   "project": "ARIA",
+   "line": 26,
+   "date": "15 Dec",
+   "step": "planning",
+   "rules": "F02",
+   "kind": "info",
+   "what": "How to start a fresh ARIA session in the browser: the ARIA project page is one long chat (two messages there went into the same session), so it is not a fresh session. A fresh one is: Claude Code mode (the `</>` icon, top left), \"+ New\", repository `aria`, \"Cloud\" (the plugin is on the claude.ai account, not on the PC), then \"+\" > Permission mode > \"Plan\". \"+ New\" in normal Claude chat mode makes a chat, not a Claude Code session."
+  },
+  {
+   "project": "ARIA",
+   "line": 27,
+   "date": "15 Dec",
+   "step": "planning",
+   "rules": "N10, F01",
+   "kind": "missing",
+   "what": "The control-panel chat wrote a 430-word first prompt for the explore step; the owner stopped it before it was sent (owner step-in 4): too much text makes Claude worse. Root cause: the right advice exists but nothing loads it when a prompt for another Claude session is written. (1) The `writing-for-agents` skill triggers only for skills, AGENTS.md and CLAUDE.md, not for a prompt or brief to another session. (2) The 200-word brief guide sits inside rule N10 (old advice) and is written for manager-to-builder briefs. (3) The owner's own prompt guidelines (goal, reason, finish line; steps only when order matters) live only in the control panel's memory, which is not read unless opened. (4) No check runs before a prompt is pasted. Anthropic's advice agrees with the owner, with one nuance: the smallest set of information that fully states the expected behaviour, and \"minimal does not necessarily mean short\" (Effective context engineering for AI agents); give the reason for each instruction, use the zero-context colleague test, prefer general instructions over prescriptive steps, define success for research, and let Claude choose helper agents by itself (Prompting best practices, platform.claude.com). Proposed fix, waiting for the owner's yes: widen the `writing-for-agents` trigger and add one short prompt-writing section merged into rule N10, as a my-workflow PR."
+  },
+  {
+   "project": "ARIA",
+   "line": 28,
+   "date": "15 Dec",
+   "step": "planning",
+   "rules": "N10",
+   "kind": "info",
+   "what": "Anthropic tools to audit prompts, checked 15 Dec: the Claude Console no longer has a prompt improver or an evaluation tool (Messages shows only Overview, Playground, Batches, Logs). Claude Code has `/doctor prompt-audit [path]` (code.claude.com/docs/en/memory): it finds instructions written for older models, references to files or commands that do not exist, and contradictions, reports proposed edits and changes nothing until asked; it needs Claude Code 2.1.283 or later. By default it reads CLAUDE.md, AGENTS.md and `.claude/` folders, not a plugin repo, so my-workflow (which has no CLAUDE.md) needs a path. It audits instruction files, not a one-off chat prompt. First run started 15 Dec on my-workflow with `/doctor prompt-audit .` in Plan mode (session \"Prompt audit\")."
+  },
+  {
+   "project": "ARIA",
+   "line": 29,
+   "date": "15 Dec",
+   "step": "planning",
+   "rules": "N10, F03, G08",
+   "kind": "info",
+   "what": "Result of `/doctor prompt-audit .` on my-workflow (Claude Code session \"Prompt audit\", Plan mode, Opus 5.5). It read the 93 skill folders, the 2 helper agents, PRINCIPLES.md, templates/CLAUDE-lines.md, and RULEBOOK.md by pattern search only (not line by line). 13 findings, edits proposed, none applied. Checked by hand: (1) 5 skills (why, how, architect, thermos, typescript-best-practices) link to `../poteto-mode/references/`, which does not exist in the plugin; (2) 4 lines send Claude to `arena` or `swarm` skills that are not shipped; (3) thermo-nuclear-review says \"Be EXTREMELY thorough ... NOTHING can slip through\" twice plus five MUST/NEVER lines, which current models over-apply, and tells the reviewer not to report intended high-risk changes, which lowers recall; (4) implement-spec says \"Delegate all hands-on work, including debugging, to subagents\", which Opus 5.5 does not need; (5) 10 Spec Kit skills say \"You MUST consider the user input\". It did not find the prompt-writing gap of line 27 (not its job). Also: the plugin's own push guard blocked the audit's git command (`core.hooksPath=/dev/null`), so the audit ran without git history. Any fix goes to my-workflow as a PR on the owner's yes (rule F03); the audit plan was left unaccepted."
+  },
+  {
+   "project": "ARIA",
+   "line": 30,
+   "date": "15 Dec",
+   "step": "planning",
+   "rules": "F03, N10, F09",
+   "kind": "owner",
+   "what": "The owner reviewed the 13 audit findings one by one (owner step-in 5) and chose: fix the broken links; copy pstack's `arena` (with a Fable exception in rule M03) and `swarm` (reviews and research only, not building); lower the volume with the smallest change (capitals and empty boosters only, every other word kept, because a bigger rewrite can lose meaning); list intended risky changes once under \"Intended changes\"; make `implement-spec` match rule M01 (already decided there, but the card was never updated). Lesson: a low-confidence audit \"flag\" with no real problem behind it is not brought to the owner for debate. The prompt-writing fix (line 27) waits for the next version, after a test and a new `/doctor prompt-audit`. All in my-workflow PR 13, waiting for the owner's merge. Also found: `thermos` and `mp-code-review` point to `docs/tools/pstack/LOCAL-CHANGES.md`, which exists only in Learning Notes, not in my-workflow (open, for the owner)."
+  }
+ ],
+ "meta": [
+  {
+   "label": "Made by",
+   "value": "dashboard/collect.mjs in my-workflow"
+  },
+  {
+   "label": "Input",
+   "value": "Default branch of each project: aria e5c3d2a (2026-12-15); learning-notes 2a535f92 (2026-12-14); video-editor 8d6fb6f (2026-12-11)"
+  },
+  {
+   "label": "Input file",
+   "value": "docs/TEST-LOG.md (ARIA: the first real test of rule book version 1)"
+  }
+ ]
+}

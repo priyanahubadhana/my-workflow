@@ -1,0 +1,78 @@
+{
+ "rows": [
+  {
+   "n": 1,
+   "problem": "Claude is not at full power",
+   "cause": "A cloud chat does not read the project's plugin setting. The plugin loads only when it is on your claude.ai account.",
+   "evidence": "ARIA test log lines 16 and 17; Anthropic cloud-environments docs",
+   "fix": "Done for your account on 15 Dec. Still missing: an install step that proves the plugin really loaded (test log line 20).",
+   "state": "Fixed, proof step missing"
+  },
+  {
+   "n": 2,
+   "problem": "Claude is not at full power",
+   "cause": "The skills that start each step are locked. A locked skill's description is not in Claude's context, so Claude cannot start it and does not know it exists unless something tells it.",
+   "evidence": "skills/*/SKILL.md (disable-model-invocation); rule K01; Anthropic skills docs; video editor docs/WORKFLOW-LOG.md (\"read them from disk\")",
+   "fix": "Keep the lock (rule K01), and load the menu of flow skills into every new chat with the short core (P23).",
+   "state": "Decided, not built"
+  },
+  {
+   "n": 3,
+   "problem": "Claude is not at full power",
+   "cause": "A long prompt makes Claude worse, and nothing checks a prompt before it is pasted into another chat.",
+   "evidence": "ARIA test log line 27 (you stopped a 430-word prompt)",
+   "fix": "Widen the writing-for-agents skill to cover prompts, and add one short prompt-writing section to the book.",
+   "state": "Waits for your yes"
+  },
+  {
+   "n": 4,
+   "problem": "Steps are skipped or forgotten",
+   "cause": "Nothing loads the rule book into a new chat. The start-of-work check and the short core are decided but not built, so a new chat does not know the five always-ask stops or the order of the steps.",
+   "evidence": "RULEBOOK.md rule P23 (not built); hooks/hooks.json has no SessionStart hook; ARIA test log lines 14 and 19",
+   "fix": "Build the SessionStart hook (P23). Anthropic's docs confirm that a plugin can ship one and that its output goes into Claude's context.",
+   "state": "Decided, not built"
+  },
+  {
+   "n": 5,
+   "problem": "Steps are skipped or forgotten",
+   "cause": "The order of the steps is only text. A guard blocks a bad action, but no hook checks that a step was done before Claude says \"done\".",
+   "evidence": "hooks/hooks.json (five guards and the decision check, no Stop hook); rules P13 and P17 (not built)",
+   "fix": "A Stop hook that refuses to finish while the current stage's check has not passed. Anthropic: a Stop hook can block; an instruction is only advice.",
+   "state": "Part decided (P13, P17), part new"
+  },
+  {
+   "n": 6,
+   "problem": "Steps are skipped or forgotten",
+   "cause": "No file says which stage a project is in. The state file is free text and ticket statuses are typed by hand, so they go stale.",
+   "evidence": "Video editor: the silence cutter's 7 tickets say ready-for-agent, while docs/WORKFLOW-REPORT.md reports it built with 112 tests. Rule F19: statuses are set by programs.",
+   "fix": "One small stage file per project, written by the stage checkers. This dashboard would read the same file.",
+   "state": "New: needs your yes"
+  },
+  {
+   "n": 7,
+   "problem": "Steps are skipped or forgotten",
+   "cause": "The book has no first step. It starts at the questions, so exploring and research are skipped unless you say so.",
+   "evidence": "ARIA test log line 25; RULEBOOK.md:1192 (\"read the code first\" was dropped)",
+   "fix": "Add Explore and Research as the first two stages of the book.",
+   "state": "Your correction is logged, not in the book"
+  },
+  {
+   "n": 8,
+   "problem": "Steps are skipped or forgotten",
+   "cause": "The builder, manager and reviewer agents are not in the plugin. Each older project keeps its own copy, and ARIA has none.",
+   "evidence": "README.md:18; RULEBOOK.md rule P24; aria has no .claude/agents folder",
+   "fix": "The D11 design of the build skill, then the agents.",
+   "state": "Decided, waits for your yes on its size"
+  }
+ ],
+ "meta": [
+  {
+   "label": "Written by",
+   "value": "Claude, by hand, from the sources named in each row. A judgement, not a measurement."
+  },
+  {
+   "label": "Sources",
+   "value": "The evidence column names the file and line of each cause: my-workflow (RULEBOOK.md, README.md, hooks/hooks.json, skills), the ARIA test log (aria docs/TEST-LOG.md), the video editor (docs/WORKFLOW-REPORT.md, .scratch tickets) and Anthropic's docs as read on 16 Dec 2026."
+  }
+ ]
+}

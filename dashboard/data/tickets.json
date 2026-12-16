@@ -1,0 +1,252 @@
+{
+ "rows": [
+  {
+   "project": "Video editor",
+   "feature": "captions",
+   "ticket": "01-tracer-caption-a-video",
+   "status": "ready-for-agent"
+  },
+  {
+   "project": "Video editor",
+   "feature": "captions",
+   "ticket": "02-brand-look-and-highlight",
+   "status": "ready-for-agent"
+  },
+  {
+   "project": "Video editor",
+   "feature": "captions",
+   "ticket": "03-words-fillers-fixes",
+   "status": "ready-for-agent"
+  },
+  {
+   "project": "Video editor",
+   "feature": "captions",
+   "ticket": "04-shorts-layout",
+   "status": "ready-for-agent"
+  },
+  {
+   "project": "Video editor",
+   "feature": "captions",
+   "ticket": "05-errors-and-scale",
+   "status": "ready-for-agent"
+  },
+  {
+   "project": "Video editor",
+   "feature": "captions",
+   "ticket": "06-late-line-after-gap",
+   "status": "ready-for-agent"
+  },
+  {
+   "project": "Video editor",
+   "feature": "captions-zooms-review",
+   "ticket": "R1-review-bug-fixes",
+   "status": "ready-for-agent"
+  },
+  {
+   "project": "Video editor",
+   "feature": "captions-zooms-review",
+   "ticket": "R2-reshape-for-presets",
+   "status": "ready-for-agent"
+  },
+  {
+   "project": "Video editor",
+   "feature": "captions-zooms-review",
+   "ticket": "R3-one-pass-edit",
+   "status": "ready-for-agent"
+  },
+  {
+   "project": "Video editor",
+   "feature": "captions-zooms-review",
+   "ticket": "R4-verify-journeys",
+   "status": "ready-for-agent"
+  },
+  {
+   "project": "Video editor",
+   "feature": "learn-style",
+   "ticket": "01-learn-pace-and-loudness",
+   "status": "ready-for-agent"
+  },
+  {
+   "project": "Video editor",
+   "feature": "learn-style",
+   "ticket": "02-learn-caption-look",
+   "status": "ready-for-agent"
+  },
+  {
+   "project": "Video editor",
+   "feature": "learn-style",
+   "ticket": "03-compare",
+   "status": "ready-for-agent"
+  },
+  {
+   "project": "Video editor",
+   "feature": "learn-style",
+   "ticket": "04-plain-report-words",
+   "status": "needs-info"
+  },
+  {
+   "project": "Video editor",
+   "feature": "learn-style",
+   "ticket": "05-review-bug-fixes",
+   "status": "done"
+  },
+  {
+   "project": "Video editor",
+   "feature": "learn-style",
+   "ticket": "06-one-measure-model",
+   "status": "done"
+  },
+  {
+   "project": "Video editor",
+   "feature": "learn-style",
+   "ticket": "07-faster-punch-in-search",
+   "status": "done"
+  },
+  {
+   "project": "Video editor",
+   "feature": "learn-style",
+   "ticket": "08-learn-no-captions",
+   "status": "done"
+  },
+  {
+   "project": "Video editor",
+   "feature": "learn-style",
+   "ticket": "09-no-captions-polish",
+   "status": "done"
+  },
+  {
+   "project": "Video editor",
+   "feature": "silence-cutter",
+   "ticket": "01-tracer-cut-a-clip",
+   "status": "ready-for-agent"
+  },
+  {
+   "project": "Video editor",
+   "feature": "silence-cutter",
+   "ticket": "02-cut-styles-and-noise",
+   "status": "ready-for-agent"
+  },
+  {
+   "project": "Video editor",
+   "feature": "silence-cutter",
+   "ticket": "03-safety-and-edge-cases",
+   "status": "ready-for-agent"
+  },
+  {
+   "project": "Video editor",
+   "feature": "silence-cutter",
+   "ticket": "04-smooth-joins",
+   "status": "ready-for-agent"
+  },
+  {
+   "project": "Video editor",
+   "feature": "silence-cutter",
+   "ticket": "05-review-fixes",
+   "status": "ready-for-agent"
+  },
+  {
+   "project": "Video editor",
+   "feature": "silence-cutter",
+   "ticket": "06-render-at-real-size",
+   "status": "ready-for-agent"
+  },
+  {
+   "project": "Video editor",
+   "feature": "silence-cutter",
+   "ticket": "07-shape-for-more-steps",
+   "status": "ready-for-agent"
+  },
+  {
+   "project": "Video editor",
+   "feature": "thumbnails",
+   "ticket": "01-pick-frames",
+   "status": "done"
+  },
+  {
+   "project": "Video editor",
+   "feature": "thumbnails",
+   "ticket": "02-cutout",
+   "status": "done"
+  },
+  {
+   "project": "Video editor",
+   "feature": "thumbnails",
+   "ticket": "03-layout",
+   "status": "done"
+  },
+  {
+   "project": "Video editor",
+   "feature": "thumbnails",
+   "ticket": "04-title",
+   "status": "done"
+  },
+  {
+   "project": "Video editor",
+   "feature": "thumbnails",
+   "ticket": "05-thumb-command",
+   "status": "done"
+  },
+  {
+   "project": "Video editor",
+   "feature": "thumbnails",
+   "ticket": "06-review-bugs",
+   "status": "done"
+  },
+  {
+   "project": "Video editor",
+   "feature": "thumbnails",
+   "ticket": "07-shape-and-look",
+   "status": "ready-for-agent"
+  },
+  {
+   "project": "Video editor",
+   "feature": "voice",
+   "ticket": "01-voice-tracer",
+   "status": "ready-for-agent"
+  },
+  {
+   "project": "Video editor",
+   "feature": "voice",
+   "ticket": "02-voice-in-edit-and-style",
+   "status": "ready-for-agent"
+  },
+  {
+   "project": "Video editor",
+   "feature": "zooms",
+   "ticket": "01-zoom-plan-and-render",
+   "status": "ready-for-agent"
+  },
+  {
+   "project": "Video editor",
+   "feature": "zooms",
+   "ticket": "02-slow-push-and-strength",
+   "status": "ready-for-agent"
+  },
+  {
+   "project": "Video editor",
+   "feature": "zooms",
+   "ticket": "03-one-click-edit",
+   "status": "ready-for-agent"
+  },
+  {
+   "project": "Video editor",
+   "feature": "zooms",
+   "ticket": "04-odd-size-input",
+   "status": "ready-for-agent"
+  }
+ ],
+ "meta": [
+  {
+   "label": "Made by",
+   "value": "dashboard/collect.mjs in my-workflow"
+  },
+  {
+   "label": "Input",
+   "value": "Default branch of each project: aria e5c3d2a (2026-12-15); learning-notes 2a535f92 (2026-12-14); video-editor 8d6fb6f (2026-12-11)"
+  },
+  {
+   "label": "Input files",
+   "value": ".scratch/<feature>/issues/*.md, the **Status:** line of each ticket"
+  }
+ ]
+}

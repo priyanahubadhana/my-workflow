@@ -2,3 +2,5 @@
 skills/_licenses/
 # The approved sample card is the lasting copy of the owner's artifact (rule P26); keep it byte-identical.
 docs/approved/
+# The dashboard data files are written by dashboard/collect.mjs on each run; never format them by hand.
+dashboard/data/

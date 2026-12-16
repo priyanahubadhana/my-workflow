@@ -1,0 +1,841 @@
+<meta name="dash-one-writer" />
+<meta name="dash-form" content="dashboard" />
+<link rel="stylesheet" href="style.css" />
+<div class="mw">
+  <header class="mw-block">
+    <h1 class="mw-title" id="title">My Workflow dashboard</h1>
+    <p class="mw-lede" id="takeaway">
+      <b
+        class="mw-num"
+        data-draw="num"
+        data-source="summary"
+        data-field="rules_working"
+        data-row="0"
+        >—</b
+      >
+      of
+      <b
+        class="mw-num"
+        data-draw="num"
+        data-source="summary"
+        data-field="rules_total"
+        data-row="0"
+        >—</b
+      >
+      rules work today and
+      <b
+        class="mw-num"
+        data-draw="num"
+        data-source="summary"
+        data-field="rules_not_built"
+        data-row="0"
+        >—</b
+      >
+      wait for a tool.
+      <b
+        class="mw-num"
+        data-draw="num"
+        data-source="summary"
+        data-field="projects_on_plugin"
+        data-row="0"
+        >—</b
+      >
+      of
+      <b
+        class="mw-num"
+        data-draw="num"
+        data-source="summary"
+        data-field="projects_total"
+        data-row="0"
+        >—</b
+      >
+      projects run on the plugin.
+      <b
+        class="mw-num"
+        data-draw="num"
+        data-source="summary"
+        data-field="blockers"
+        data-row="0"
+        >—</b
+      >
+      causes hold Claude back; they are listed below.
+    </p>
+    <p class="mw-note">
+      Green means done or working. Orange means decided or partly done, still
+      waiting. Red means missing or a problem. A verdict is Claude's reading of
+      the evidence, not a measurement.
+    </p>
+  </header>
+
+  <nav class="mw-tabs" aria-label="Pages of this dashboard">
+    <button
+      type="button"
+      class="mw-tab"
+      data-tab="overview"
+      aria-selected="true"
+    >
+      Overview
+    </button>
+    <button
+      type="button"
+      class="mw-tab"
+      data-tab="workflow"
+      aria-selected="false"
+    >
+      Workflow
+    </button>
+    <button
+      type="button"
+      class="mw-tab"
+      data-tab="judges"
+      aria-selected="false"
+    >
+      Judges
+    </button>
+    <button
+      type="button"
+      class="mw-tab"
+      data-tab="projects"
+      aria-selected="false"
+    >
+      Projects
+    </button>
+    <button
+      type="button"
+      class="mw-tab"
+      data-tab="rulebook"
+      aria-selected="false"
+    >
+      Rule book
+    </button>
+  </nav>
+
+  <!-- ===================== Overview ===================== -->
+  <section class="mw-page" id="overview">
+    <div class="mw-tiles" id="tiles">
+      <div class="mw-card" id="tile-rules" data-embeddable>
+        <p class="mw-tile-label">Rules that work today</p>
+        <p
+          class="mw-tile-num dash-skeleton"
+          data-draw="num"
+          data-source="summary"
+          data-field="rules_working"
+          data-row="0"
+        >
+          —
+        </p>
+        <p class="mw-tile-sub">
+          of
+          <span
+            class="mw-num"
+            data-draw="num"
+            data-source="summary"
+            data-field="rules_total"
+            data-row="0"
+            >—</span
+          >
+          rules in the rule book
+        </p>
+      </div>
+      <div class="mw-card" id="tile-tools" data-embeddable>
+        <p class="mw-tile-label">Tools still to build</p>
+        <p
+          class="mw-tile-num dash-skeleton"
+          data-draw="num"
+          data-source="summary"
+          data-field="rules_not_built"
+          data-row="0"
+        >
+          —
+        </p>
+        <p class="mw-tile-sub">
+          rules that are decided but have no hook, skill or check yet
+        </p>
+      </div>
+      <div class="mw-card" id="tile-skills" data-embeddable>
+        <p class="mw-tile-label">Skills in the plugin</p>
+        <p
+          class="mw-tile-num dash-skeleton"
+          data-draw="num"
+          data-source="summary"
+          data-field="skills_total"
+          data-row="0"
+        >
+          —
+        </p>
+        <p class="mw-tile-sub">
+          <span
+            class="mw-num"
+            data-draw="num"
+            data-source="summary"
+            data-field="skills_locked"
+            data-row="0"
+            >—</span
+          >
+          are locked: Claude cannot see or start them
+        </p>
+      </div>
+      <div class="mw-card" id="tile-agents" data-embeddable>
+        <p class="mw-tile-label">Agents in the plugin</p>
+        <p
+          class="mw-tile-num dash-skeleton"
+          data-draw="num"
+          data-source="summary"
+          data-field="agents_built"
+          data-row="0"
+        >
+          —
+        </p>
+        <p class="mw-tile-sub">
+          <span
+            class="mw-num"
+            data-draw="num"
+            data-source="summary"
+            data-field="checkers_proposed"
+            data-row="0"
+            >—</span
+          >
+          stage checkers are proposed, none built
+        </p>
+      </div>
+      <div class="mw-card" id="tile-projects" data-embeddable>
+        <p class="mw-tile-label">Projects on the plugin</p>
+        <p
+          class="mw-tile-num dash-skeleton"
+          data-draw="num"
+          data-source="summary"
+          data-field="projects_on_plugin"
+          data-row="0"
+        >
+          —
+        </p>
+        <p class="mw-tile-sub">
+          of
+          <span
+            class="mw-num"
+            data-draw="num"
+            data-source="summary"
+            data-field="projects_total"
+            data-row="0"
+            >—</span
+          >
+          projects, by each default branch
+        </p>
+      </div>
+      <div class="mw-card" id="tile-testlog" data-embeddable>
+        <p class="mw-tile-label">Problems in the first real test</p>
+        <p
+          class="mw-tile-num dash-skeleton"
+          data-draw="num"
+          data-source="summary"
+          data-field="testlog_problems"
+          data-row="0"
+        >
+          —
+        </p>
+        <p class="mw-tile-sub">
+          of
+          <span
+            class="mw-num"
+            data-draw="num"
+            data-source="summary"
+            data-field="testlog_lines"
+            data-row="0"
+            >—</span
+          >
+          lines in ARIA's test log: broken, missing, unclear, hard, or you had
+          to step in
+        </p>
+      </div>
+    </div>
+
+    <div class="mw-block" id="blockers">
+      <h2 class="mw-h2">What holds Claude back</h2>
+      <p class="mw-p">
+        Your two problems, each with the causes found in the repositories. Every
+        cause names its evidence.
+      </p>
+      <h3 class="mw-h3" id="blockers-power">
+        1. The plugin is installed, but Claude is not at full power
+      </h3>
+      <div
+        class="mw-list dash-skeleton"
+        data-draw="cards"
+        data-source="blockers"
+        data-filter="problem=Claude is not at full power"
+        data-key="n"
+        data-title="cause"
+        data-body="fix"
+        data-body-label="Fix"
+        data-small="evidence"
+        data-small-label="Evidence"
+        data-pill="state"
+      ></div>
+      <h3 class="mw-h3" id="blockers-steps">
+        2. The workflow skips steps and forgets
+      </h3>
+      <div
+        class="mw-list dash-skeleton"
+        data-draw="cards"
+        data-source="blockers"
+        data-filter="problem=Steps are skipped or forgotten"
+        data-key="n"
+        data-title="cause"
+        data-body="fix"
+        data-body-label="Fix"
+        data-small="evidence"
+        data-small-label="Evidence"
+        data-pill="state"
+      ></div>
+    </div>
+
+    <div class="mw-block mw-card" id="activity-card" data-embeddable>
+      <h2 class="mw-h2">Daily activity, last five weeks</h2>
+      <div
+        class="mw-activity dash-skeleton"
+        data-draw="activity"
+        data-source="activity activity_by_project"
+        role="img"
+        aria-label="Commits per day for each repository over the last five weeks"
+      ></div>
+      <p class="mw-caption">
+        One bar is one day of commits. Each repository has its own height scale,
+        so compare days inside one row, not across rows. A commit count shows
+        activity, not quality.
+      </p>
+    </div>
+
+    <div class="mw-block" id="snapshots">
+      <h2 class="mw-h2">Daily snapshots</h2>
+      <p class="mw-p">
+        One row for each day the numbers were collected. Progress shows as the
+        rows change.
+      </p>
+      <div class="mw-scroll">
+        <table class="mw-table" data-source="history" data-row-key="date">
+          <thead>
+            <tr>
+              <th class="mw-th" data-field="date">Day</th>
+              <th class="mw-th" data-field="rules_working">Rules working</th>
+              <th class="mw-th" data-field="tools_not_built">Tools to build</th>
+              <th class="mw-th" data-field="agents">Agents</th>
+              <th class="mw-th" data-field="projects_on_plugin">
+                Projects on plugin
+              </th>
+              <th class="mw-th" data-field="install_checks_done">
+                Install checks done
+              </th>
+              <th class="mw-th" data-field="install_checks_total">of</th>
+              <th class="mw-th" data-field="tickets_done">Tickets done</th>
+              <th class="mw-th" data-field="tickets_total">of</th>
+            </tr>
+          </thead>
+          <tbody data-draw="rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Workflow ===================== -->
+  <section class="mw-page" id="workflow" hidden>
+    <div class="mw-block" id="stage-strip">
+      <h2 class="mw-h2">The seven stages</h2>
+      <p class="mw-p">
+        Your way of working, cut into seven stages. Stages 1 and 2 come from
+        your correction in the ARIA test; stages 3 to 7 follow sections S4 to S7
+        of the rule book.
+      </p>
+      <div
+        class="mw-strip dash-skeleton"
+        data-draw="strip"
+        data-source="stages skills_by_stage"
+      ></div>
+      <p class="mw-caption">
+        Read left to right. The pill is the verdict against the three other
+        judges. "Agent today" shows what the plugin ships for the stage now.
+      </p>
+    </div>
+
+    <div class="mw-block mw-proposed" id="checkers">
+      <h2 class="mw-h2">Stage checkers: proposed, not built</h2>
+      <p class="mw-p">
+        Your idea of one small agent per stage, with one change that the
+        evidence asks for. Claude chooses when to call an agent, so an agent
+        alone cannot guarantee a step. The guarantee comes from a hook, which
+        always runs.
+      </p>
+      <ol class="mw-steps">
+        <li>
+          <b>A checker for each stage.</b> A small agent that only reads. It
+          answers pass or fail and names what is missing.
+        </li>
+        <li>
+          <b>One stage file in each project.</b> It records the stage and each
+          checker's answer. A new chat reads it first, so nothing is forgotten.
+          This dashboard would read the same file.
+        </li>
+        <li>
+          <b>Two hooks.</b> A start hook loads the stage file and the short core
+          of the book into every new chat. A stop hook refuses to finish while
+          the stage's check has not passed.
+        </li>
+      </ol>
+      <div class="mw-scroll">
+        <table class="mw-table" data-source="stages" data-row-key="n">
+          <thead>
+            <tr>
+              <th class="mw-th" data-field="n">#</th>
+              <th class="mw-th" data-field="stage">Stage</th>
+              <th class="mw-th" data-field="checker">Checker</th>
+              <th class="mw-th" data-field="checks" data-wide>
+                What it would check
+              </th>
+              <th class="mw-th" data-field="agent_today" data-wide>
+                Agent today
+              </th>
+            </tr>
+          </thead>
+          <tbody data-draw="rows" data-filter="kind=stage"></tbody>
+        </table>
+      </div>
+      <p class="mw-caption">
+        Nothing in this table exists yet. It needs your yes, and it belongs to
+        the design of the build skill (rule P24).
+      </p>
+    </div>
+
+    <div class="mw-block mw-card" id="skills-stage-card" data-embeddable>
+      <h2 class="mw-h2">Skills for each stage</h2>
+      <p class="mw-legend">
+        <span
+          ><span class="mw-swatch" data-swatch="0"></span>Claude can start
+          it</span
+        ><span
+          ><span class="mw-swatch" data-swatch="1"></span>Locked: only you can
+          start it</span
+        >
+      </p>
+      <div
+        class="mw-bars dash-skeleton"
+        data-draw="bars"
+        data-source="skills_by_stage"
+        data-label="stage"
+        data-a="open"
+        data-b="locked"
+        data-tone="series"
+        role="img"
+        aria-label="Number of skills for each stage, split into skills Claude can start and locked skills"
+      ></div>
+      <p class="mw-caption">
+        A locked skill is one you start by typing its name. Claude does not see
+        its description, so it cannot suggest it unless the book's menu is
+        loaded.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== Judges ===================== -->
+  <section class="mw-page" id="judges" hidden>
+    <div class="mw-block" id="judges-stages">
+      <h2 class="mw-h2">The four judges, stage by stage</h2>
+      <p class="mw-p">
+        Our way beside Matt Pocock's, pstack's and Anthropic's. Each line of
+        Matt's and pstack's names the skill file and line it comes from.
+        Anthropic's lines give the meaning of its docs, not the exact words.
+      </p>
+      <div
+        class="mw-list dash-skeleton"
+        data-draw="judges"
+        data-source="stages"
+        data-filter="kind=stage"
+      ></div>
+    </div>
+    <div class="mw-block" id="judges-across">
+      <h2 class="mw-h2">Across all stages</h2>
+      <p class="mw-p">
+        Three questions that decide whether a step can be skipped or forgotten.
+      </p>
+      <div
+        class="mw-list dash-skeleton"
+        data-draw="judges"
+        data-source="stages"
+        data-filter="kind=across"
+      ></div>
+    </div>
+  </section>
+
+  <!-- ===================== Projects ===================== -->
+  <section class="mw-page" id="projects" hidden>
+    <div class="mw-block" id="project-cards">
+      <h2 class="mw-h2">Where each project stands</h2>
+      <div
+        class="mw-two dash-skeleton"
+        data-draw="project-cards"
+        data-source="projects"
+      ></div>
+      <p class="mw-caption">
+        Read from each project's default branch. Whether the plugin is on your
+        claude.ai account, auto-update and the "Lock main" ruleset cannot be
+        seen from a repository, so they are not counted.
+      </p>
+    </div>
+
+    <div class="mw-block" id="install-checks">
+      <h2 class="mw-h2">Install checks</h2>
+      <p class="mw-p">
+        The steps that move a project onto the plugin, from the plugin's README
+        and the rule book.
+      </p>
+      <div class="mw-scroll">
+        <table class="mw-table" data-source="check_matrix" data-row-key="n">
+          <thead>
+            <tr>
+              <th class="mw-th" data-field="n">#</th>
+              <th class="mw-th" data-field="check" data-wide>Check</th>
+              <th class="mw-th" data-field="aria" data-pill>ARIA</th>
+              <th class="mw-th" data-field="learning_notes" data-pill>
+                Learning Notes
+              </th>
+              <th class="mw-th" data-field="video_editor" data-pill>
+                Video editor
+              </th>
+            </tr>
+          </thead>
+          <tbody data-draw="rows"></tbody>
+        </table>
+      </div>
+      <details class="mw-details">
+        <summary class="mw-summary">The evidence for each check</summary>
+        <div class="mw-scroll">
+          <table
+            class="mw-table"
+            data-source="project_checks"
+            data-row-key="project,n"
+          >
+            <thead>
+              <tr>
+                <th class="mw-th" data-field="project">Project</th>
+                <th class="mw-th" data-field="n">#</th>
+                <th class="mw-th" data-field="result" data-pill>Result</th>
+                <th class="mw-th" data-field="evidence" data-wide>Evidence</th>
+              </tr>
+            </thead>
+            <tbody data-draw="rows"></tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+
+    <div class="mw-block" id="suggestions">
+      <h2 class="mw-h2">
+        What would make each project faster without losing quality
+      </h2>
+      <h3 class="mw-h3">All projects</h3>
+      <div
+        class="mw-list dash-skeleton"
+        data-draw="cards"
+        data-source="suggestions"
+        data-filter="project=All projects"
+        data-key="project,n"
+        data-title="suggestion"
+        data-body="why"
+        data-body-label="Why"
+        data-pill="helps"
+      ></div>
+      <h3 class="mw-h3">ARIA</h3>
+      <div
+        class="mw-list dash-skeleton"
+        data-draw="cards"
+        data-source="suggestions"
+        data-filter="project=ARIA"
+        data-key="project,n"
+        data-title="suggestion"
+        data-body="why"
+        data-body-label="Why"
+        data-pill="helps"
+      ></div>
+      <h3 class="mw-h3">Learning Notes</h3>
+      <div
+        class="mw-list dash-skeleton"
+        data-draw="cards"
+        data-source="suggestions"
+        data-filter="project=Learning Notes"
+        data-key="project,n"
+        data-title="suggestion"
+        data-body="why"
+        data-body-label="Why"
+        data-pill="helps"
+      ></div>
+      <h3 class="mw-h3">Video editor</h3>
+      <div
+        class="mw-list dash-skeleton"
+        data-draw="cards"
+        data-source="suggestions"
+        data-filter="project=Video editor"
+        data-key="project,n"
+        data-title="suggestion"
+        data-body="why"
+        data-body-label="Why"
+        data-pill="helps"
+      ></div>
+    </div>
+
+    <div class="mw-two">
+      <div class="mw-block mw-card" id="tickets-card" data-embeddable>
+        <h2 class="mw-h2">Video editor: tickets by feature</h2>
+        <p class="mw-legend">
+          <span><span class="mw-swatch mw-fill-ok"></span>Status says done</span
+          ><span
+            ><span class="mw-swatch mw-fill-warn"></span>Status says not
+            done</span
+          >
+        </p>
+        <div
+          class="mw-bars dash-skeleton"
+          data-draw="bars"
+          data-source="tickets_by_feature"
+          data-label="feature"
+          data-a="done"
+          data-b="open"
+          data-tone="status"
+          role="img"
+          aria-label="Tickets for each video editor feature, split by the status written in the ticket file"
+        ></div>
+        <p class="mw-caption">
+          Statuses are typed by hand in the ticket files, so some built features
+          still show as not done.
+        </p>
+      </div>
+      <div class="mw-block mw-card" id="tasks-card" data-embeddable>
+        <h2 class="mw-h2">Learning Notes: tasks merged per day</h2>
+        <div
+          class="mw-bars dash-skeleton"
+          data-draw="bars"
+          data-source="tasks_by_day"
+          data-label="date"
+          data-a="tasks"
+          data-tone="series"
+          role="img"
+          aria-label="Tasks merged per day in the Learning Notes task log"
+        ></div>
+        <p class="mw-caption">
+          From the project's own task log:
+          <b
+            class="mw-num"
+            data-draw="num"
+            data-source="tasks_summary"
+            data-field="tasks"
+            data-row="0"
+            >—</b
+          >
+          tasks. Hours are logged for
+          <b
+            class="mw-num"
+            data-draw="num"
+            data-source="tasks_summary"
+            data-field="with_hours"
+            data-row="0"
+            >—</b
+          >
+          of them, with a middle value of
+          <b
+            class="mw-num"
+            data-draw="num"
+            data-source="tasks_summary"
+            data-field="median_hours"
+            data-row="0"
+            >—</b
+          >
+          hours. Review rounds are logged for
+          <b
+            class="mw-num"
+            data-draw="num"
+            data-source="tasks_summary"
+            data-field="with_rounds"
+            data-row="0"
+            >—</b
+          >;
+          <b
+            class="mw-num"
+            data-draw="num"
+            data-source="tasks_summary"
+            data-field="two_plus_rounds"
+            data-row="0"
+            >—</b
+          >
+          of those needed two rounds or more. The last row is
+          <b
+            data-draw="num"
+            data-source="tasks_summary"
+            data-field="last_day"
+            data-row="0"
+            >—</b
+          >.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Rule book ===================== -->
+  <section class="mw-page" id="rulebook" hidden>
+    <div class="mw-block mw-card" id="sections-card" data-embeddable>
+      <h2 class="mw-h2">The rule book, section by section</h2>
+      <p class="mw-legend">
+        <span><span class="mw-swatch mw-fill-ok"></span>Rule works today</span
+        ><span
+          ><span class="mw-swatch mw-fill-warn"></span>Decided, its tool is not
+          built</span
+        >
+      </p>
+      <div
+        class="mw-bars dash-skeleton"
+        data-draw="bars"
+        data-source="rules_by_section"
+        data-label="section_name"
+        data-a="working"
+        data-b="not_built"
+        data-tone="status"
+        role="img"
+        aria-label="Rules in each section of the rule book, split into working rules and rules whose tool is not built"
+      ></div>
+      <p class="mw-caption">
+        A rule counts as "tool not built" when the book lists it under "Work in
+        progress". Every other rule counts as working.
+      </p>
+    </div>
+
+    <div class="mw-block" id="to-build">
+      <h2 class="mw-h2">Tools still to build</h2>
+      <p class="mw-p">
+        Each is a decided rule that still needs a hook, a setting, a skill or a
+        check. "Done when" is the book's own test.
+      </p>
+      <div class="mw-scroll">
+        <table class="mw-table" data-source="rules" data-row-key="id">
+          <thead>
+            <tr>
+              <th class="mw-th" data-field="id">Rule</th>
+              <th class="mw-th" data-field="section_name">Section</th>
+              <th class="mw-th" data-field="title" data-wide>What</th>
+              <th class="mw-th" data-field="done_when" data-wide>Done when</th>
+            </tr>
+          </thead>
+          <tbody data-draw="rows" data-filter="state=Tool not built"></tbody>
+        </table>
+      </div>
+      <details class="mw-details">
+        <summary class="mw-summary">Every rule in the book</summary>
+        <div class="mw-scroll">
+          <table class="mw-table" data-source="rules" data-row-key="id">
+            <thead>
+              <tr>
+                <th class="mw-th" data-field="id">Rule</th>
+                <th class="mw-th" data-field="section">Section</th>
+                <th class="mw-th" data-field="title" data-wide>What</th>
+                <th class="mw-th" data-field="state" data-pill>State</th>
+                <th class="mw-th" data-field="in_force" data-wide>In force</th>
+              </tr>
+            </thead>
+            <tbody data-draw="rows"></tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+
+    <div class="mw-two">
+      <div class="mw-block mw-card" id="skills-source-card" data-embeddable>
+        <h2 class="mw-h2">Skills by where they come from</h2>
+        <div
+          class="mw-bars dash-skeleton"
+          data-draw="bars"
+          data-source="skills_by_source"
+          data-label="source"
+          data-a="skills"
+          data-tone="series"
+          role="img"
+          aria-label="Number of skills from each source"
+        ></div>
+        <p class="mw-caption">
+          By skill name, against the two upstream repositories as they stand
+          today.
+        </p>
+      </div>
+      <div class="mw-block mw-card" id="skills-start-card" data-embeddable>
+        <h2 class="mw-h2">Skills by who can start them</h2>
+        <div
+          class="mw-bars dash-skeleton"
+          data-draw="bars"
+          data-source="skills_by_start"
+          data-label="started_by"
+          data-a="skills"
+          data-tone="series"
+          role="img"
+          aria-label="Number of skills by who can start them"
+        ></div>
+        <p class="mw-caption">
+          From each skill's own settings. "Claude, by itself" are the advice
+          skills that load when their description fits.
+        </p>
+      </div>
+    </div>
+    <details class="mw-details" id="all-skills">
+      <summary class="mw-summary">Every skill in the plugin</summary>
+      <div class="mw-scroll">
+        <table class="mw-table" data-source="skills" data-row-key="skill">
+          <thead>
+            <tr>
+              <th class="mw-th" data-field="skill">Skill</th>
+              <th class="mw-th" data-field="source">Source</th>
+              <th class="mw-th" data-field="started_by">Started by</th>
+              <th class="mw-th" data-field="stage">Stage</th>
+            </tr>
+          </thead>
+          <tbody data-draw="rows"></tbody>
+        </table>
+      </div>
+    </details>
+
+    <div class="mw-block" id="testlog">
+      <h2 class="mw-h2">The first real test: ARIA's test log</h2>
+      <p class="mw-p">
+        ARIA is the first project set up by rule book version 1. Its log has one
+        line for every rule that was hard to follow, unclear, missing or broken,
+        and for every time you had to step in.
+      </p>
+      <div class="mw-card">
+        <div
+          class="mw-bars dash-skeleton"
+          data-draw="bars"
+          data-source="testlog_by_kind"
+          data-label="kind"
+          data-a="lines"
+          data-tone="series"
+          role="img"
+          aria-label="Lines in ARIA's test log for each kind of finding"
+        ></div>
+      </div>
+      <p class="mw-caption">
+        Kinds are as logged. The log has no "fixed" column, so a line that was
+        settled later still counts under its first kind.
+      </p>
+      <details class="mw-details">
+        <summary class="mw-summary">Every line of the test log</summary>
+        <div class="mw-scroll">
+          <table class="mw-table" data-source="testlog" data-row-key="line">
+            <thead>
+              <tr>
+                <th class="mw-th" data-field="line">Line</th>
+                <th class="mw-th" data-field="step">Step</th>
+                <th class="mw-th" data-field="rules">Rules</th>
+                <th class="mw-th" data-field="kind" data-pill>Kind</th>
+                <th class="mw-th" data-field="what" data-wide>What happened</th>
+              </tr>
+            </thead>
+            <tbody data-draw="rows"></tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+  </section>
+</div>
+<script src="app.js"></script>
