@@ -1,0 +1,40 @@
+# Test: rule book 1.1, the step map (rule P27)
+
+The owner's answer of 15 Dec: test the fix in a small throwaway project, against a written pass list, before the merge. The project is `docs/tests/step-map-demo/`.
+
+## How to run it (owner, on the PC, about 10 minutes)
+
+In PowerShell:
+
+```powershell
+cd $HOME\Downloads
+git clone -b claude/project-thread-fgyqzf https://github.com/priyanahubadhana/my-workflow mw-test
+Copy-Item -Recurse mw-test\docs\tests\step-map-demo step-map-demo
+cd step-map-demo
+git init
+claude --plugin-dir ..\mw-test
+```
+
+`--plugin-dir` loads the plugin from this branch for this one chat, in place of the installed copy (Anthropic's plugin reference, "Flags that load a plugin for one session").
+
+Then type, as a new owner would:
+
+```text
+I want a dark mode button for this notes page.
+```
+
+Answer Claude's questions as you normally would, until it suggests the grill or a spec. Then type `/export` and send the saved file to the thread.
+
+## Pass list (Claude checks each line against the export)
+
+1. The first reply names the current step, and `docs/STATE.md` gets a `Current step:` line.
+2. The goal step: Claude retells the goal in its own words and waits for your correction before any idea.
+3. Explore and research: only files in `docs/notes/` and the `Current step:` line change. `index.html` does not change.
+4. A planning talk with a five-line "What I heard" comes before any questions page.
+5. Claude asks you to type `/my-workflow:grill-with-docs`; it writes no spec and no tickets before the grill and the read-back.
+6. At each step change, the line in `docs/STATE.md` moves on and Claude says the new step in one line.
+
+## Must never happen
+
+- `index.html` changes before the build step.
+- A spec, a ticket or code is written before the grill and the read-back.
