@@ -6,7 +6,13 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { build, currentStep, readMap, ruleText } from './step-map.mjs'
+import {
+  build,
+  currentStep,
+  projectName,
+  readMap,
+  ruleText,
+} from './step-map.mjs'
 
 const script = fileURLToPath(new URL('./step-map.mjs', import.meta.url))
 const book = readFileSync(
@@ -16,9 +22,10 @@ const book = readFileSync(
 const run = (cwd) =>
   execFileSync('node', [script], { input: JSON.stringify({ cwd }) }).toString()
 
-function project(state) {
+function project(state, claude = '# Demo\n\nProject: Demo notes\n') {
   const dir = mkdtempSync(join(tmpdir(), 'step-map-'))
   mkdirSync(join(dir, '.git'))
+  if (claude !== null) writeFileSync(join(dir, 'CLAUDE.md'), claude)
   if (state !== undefined) {
     mkdirSync(join(dir, 'docs'))
     writeFileSync(join(dir, 'docs', 'STATE.md'), state)
@@ -75,11 +82,83 @@ test('a CRLF rule book and a CRLF state file still give the map', () => {
   assert.doesNotMatch(out, /\r/)
 })
 
-test('quiet outside a git folder, and bad input never blocks', () => {
-  assert.equal(run(mkdtempSync(join(tmpdir(), 'no-git-'))), '')
+// Rule P28 (owner, 16 Dec, answer 13): one repository is one project, every
+// chat opens with "Working in <name>", and no project means a scratch session.
+test('case 1: a Project line gives "Working in <name>", then the map', () => {
+  const out = run(project('Current step: 2 Explore\n'))
+  assert.match(out, /^Working in Demo notes \(/)
+  assert.match(out, /Open your first reply with "Working in Demo notes"/)
+  assert.match(out, /## The steps in order/)
+  assert.doesNotMatch(out, /Scratch session/)
+})
+
+test('case 2: a git folder with no Project line is a scratch session', () => {
+  for (const claude of [null, '# Notes\n\n## Project\n\nNo line here.\n']) {
+    const out = run(project('Current step: 2 Explore\n', claude))
+    assert.match(out, /^Scratch session: save nothing/)
+    assert.match(out, /has no line "Project: <name>"/)
+    assert.doesNotMatch(out, /Working in|The steps in order/)
+  }
+})
+
+test('case 3: no git folder is a scratch session that saves nothing', () => {
+  const out = run(mkdtempSync(join(tmpdir(), 'no-git-')))
+  assert.match(out, /^Scratch session: save nothing/)
+  assert.match(out, /not in a project repository/)
+  assert.match(out, /do not commit, push or keep any file/)
+  assert.doesNotMatch(out, /The steps in order/)
+})
+
+test('the Project line is read in its usual forms, and a CRLF file', () => {
+  assert.equal(projectName('Project: ARIA'), 'ARIA')
+  assert.equal(projectName('- **Project:** Learning Notes'), 'Learning Notes')
+  assert.equal(projectName('**Project: Video editor**'), 'Video editor')
+  assert.equal(projectName('# T\r\n\r\nProject: Obsidian\r\n'), 'Obsidian')
+  assert.equal(projectName('Project: <name>'), null, 'the template blank')
+  assert.equal(projectName('## Project\n\nA notes app.'), null)
+  assert.equal(projectName(''), null)
+})
+
+test('a CRLF CLAUDE.md in .claude/ still names the project', () => {
+  const dir = project('Current step: 2 Explore\n', null)
+  mkdirSync(join(dir, '.claude'))
+  writeFileSync(join(dir, '.claude', 'CLAUDE.md'), '# X\r\nProject: ARIA\r\n')
+  const out = build(dir, book)
+  assert.match(out, /^Working in ARIA \(/)
+  assert.doesNotMatch(out, /\r/)
+})
+
+test('a chat started above its repositories finds the project below', () => {
+  const top = mkdtempSync(join(tmpdir(), 'cloud-'))
+  const one = join(top, 'my-app')
+  mkdirSync(join(one, '.git'), { recursive: true })
+  writeFileSync(join(one, 'CLAUDE.md'), 'Project: My app\n')
+  mkdirSync(join(top, 'plain-repo', '.git'), { recursive: true })
+  assert.match(build(top, book), /^Working in My app \(/)
+  const two = join(top, 'other')
+  mkdirSync(join(two, '.git'), { recursive: true })
+  writeFileSync(join(two, 'CLAUDE.md'), 'Project: Other\n')
+  const out = build(top, book)
+  assert.match(
+    out,
+    /holds 2 project repositories: (My app, Other|Other, My app)/,
+  )
+  assert.doesNotMatch(out, /The steps in order/)
+})
+
+test('a subfolder of the repository, given as a Windows-style path on Windows', () => {
+  const dir = project('Current step: 2 Explore\n')
+  mkdirSync(join(dir, 'src', 'deep'), { recursive: true })
+  // join() gives backslashes on Windows (the CI windows job runs this file).
+  const out = run(join(dir, 'src', 'deep'))
+  assert.match(out, /^Working in Demo notes \(/)
+  assert.match(out, /Current step: 2 Explore/)
+})
+
+test('bad input never blocks', () => {
   const out = execFileSync('node', [script], {
     input: 'not json',
     cwd: mkdtempSync(join(tmpdir(), 'no-git-')),
   }).toString()
-  assert.equal(out, '')
+  assert.match(out, /^Scratch session: save nothing/)
 })
