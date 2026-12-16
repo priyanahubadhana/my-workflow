@@ -1,5 +1,9 @@
 # Changelog
 
+## Principle: best recommendation in every reply, 16 Dec 2026
+
+- Owner's yes, 16 Dec 2026, by voice ("the most helpful thing learned this year"). What: one line in `PRINCIPLES.md` ("How Claude talks with the owner"); `scripts/decision-check.mjs` now adds a short every-reply line to every owner message (simple replies included), and step 4 of the decision check points to it instead of applying only to decisions. No other step was cut. Tests: `scripts/decision-check.test.mjs`.
+
 ## Rule P04 built: tickets saved as files, 16 Dec 2026
 
 - Built from "Work in progress" (owner, 16 Dec: "all picks" plus "only the link check for now"). Why: a ticket file lives with the code and travels with its branch, and pointers keep one true version of each picture and spec. What:
