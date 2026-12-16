@@ -1,5 +1,9 @@
 # Changelog
 
+## Decision record: build 4 test and the project name, 17 Dec 2026
+
+- Record only (`docs/questions/rule-book-fix-answers.md`, answers 23 and 24): build 4 (rule P28) passed the owner's PC test on Windows; the project name stays "my-workflow".
+
 ## Rule P28 built: "Working in <name>" at the start of every chat, 17 Dec 2026 (build 4)
 
 - Owner's answers 13 and 14 of 16 Dec (`docs/questions/rule-book-fix-answers.md`: one GitHub repository per project, the repository is the project, a `Project: <name>` line in `CLAUDE.md`, every chat starts "Working in <name>", no project = a scratch session that saves nothing) and the owner's go for build 4 (17 Dec, about 02:36 IST). Why: a chat that does not know its project can save work in the wrong repository. What:
