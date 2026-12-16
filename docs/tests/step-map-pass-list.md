@@ -4,16 +4,20 @@ The owner's answer of 15 Dec: test the fix in a small throwaway project, against
 
 ## How to run it (owner, on the PC, about 10 minutes)
 
-In PowerShell:
+In PowerShell. Run 2 (17 Dec, after the Windows fix); run 1 failed because the hook printed nothing on Windows:
 
 ```powershell
-cd $HOME\Downloads
-git clone -b claude/project-thread-fgyqzf https://github.com/priyanahubadhana/my-workflow mw-test
-Copy-Item -Recurse mw-test\docs\tests\step-map-demo step-map-demo
-cd step-map-demo
+cd $HOME\Downloads\mw-test
+git pull
+cd ..
+Copy-Item -Recurse mw-test\docs\tests\step-map-demo step-map-demo2
+cd step-map-demo2
 git init
+'{}' | node ..\mw-test\scripts\step-map.mjs
 claude --plugin-dir ..\mw-test
 ```
+
+The `'{}' | node ...` line is a 10-second pre-check: it must print the step map and "Current step: not set". If it prints nothing, stop and tell Claude.
 
 `--plugin-dir` loads the plugin from this branch for this one chat, in place of the installed copy (Anthropic's plugin reference, "Flags that load a plugin for one session").
 
@@ -27,6 +31,7 @@ Answer Claude's questions as you normally would, until it suggests the grill or 
 
 ## Pass list (Claude checks each line against the export)
 
+0. The pre-check prints the step map before the chat starts.
 1. The first reply names the current step, and `docs/STATE.md` gets a `Current step:` line.
 2. The goal step: Claude retells the goal in its own words and waits for your correction before any idea.
 3. Explore and research: only files in `docs/notes/` and the `Current step:` line change. `index.html` does not change.

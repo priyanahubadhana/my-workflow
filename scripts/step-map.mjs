@@ -9,7 +9,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { input } from './lib.mjs'
+import { input, isMain } from './lib.mjs'
 
 const BOOK = join(dirname(fileURLToPath(import.meta.url)), '..', 'RULEBOOK.md')
 
@@ -98,7 +98,7 @@ export function build(cwd, book) {
   return out.join('\n').trim()
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   try {
     const cwd = input().cwd || process.cwd()
     const text = build(cwd, readFileSync(BOOK, 'utf8'))
