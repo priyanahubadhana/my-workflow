@@ -20,6 +20,7 @@
 import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { isMain, lf } from './lib.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const inventoryPath =
@@ -29,7 +30,7 @@ const bookPath = process.argv[3] ?? join(root, 'RULEBOOK.md')
 /** Reads the inventory's table rows: ID, target sections, status. */
 export function readInventory(text) {
   const rows = []
-  for (const line of text.split('\n')) {
+  for (const line of lf(text).split('\n')) {
     const cells = line.split('|').map((cell) => cell.trim())
     // A table row starts with an empty cell (before the first pipe).
     if (cells.length < 6 || !/^[A-Z]\d\d$/.test(cells[1])) continue
@@ -55,7 +56,7 @@ export function readBook(text) {
   let rule = null
   let inWip = false
   let wipList = null
-  const lines = text.split('\n')
+  const lines = lf(text).split('\n')
   lines.forEach((line, index) => {
     const at = index + 1
     const sectionHead = line.match(/^## (S\d+|Opening)\b/)
@@ -225,5 +226,4 @@ function main() {
   process.exitCode = 1
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1])
-  main()
+if (isMain(import.meta.url)) main()

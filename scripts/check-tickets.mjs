@@ -5,6 +5,7 @@
 // or when a claimed ticket has no Files. Exit 0 when all is well, 1 with one line per problem.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
+import { isMain, lf } from './lib.mjs'
 
 const PLACEHOLDER = /^filled in by the manager/i
 
@@ -46,7 +47,7 @@ export function check(root) {
   const problems = []
   let open = 0
   for (const file of tickets(root)) {
-    const text = readFileSync(file, 'utf8')
+    const text = lf(readFileSync(file, 'utf8'))
     const name = relative(root, file).split('\\').join('/')
     const status = (field(text, 'Status') || '').toLowerCase()
     if (status.startsWith('resolved')) continue
@@ -76,7 +77,7 @@ export function check(root) {
   return { open, problems }
 }
 
-if (process.argv[1]?.endsWith('check-tickets.mjs')) {
+if (isMain(import.meta.url)) {
   const root = resolve(process.argv[2] || '.')
   const { open, problems } = check(root)
   if (problems.length) {

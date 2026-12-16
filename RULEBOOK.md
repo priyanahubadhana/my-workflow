@@ -2,7 +2,7 @@
 
 **What this is:** the one rule book for every project of the owner (Learning Notes, the video editor, the Skill Lab, the Obsidian project). It lives in `my-workflow`, the plugin that every project installs. The one rule book becomes version 1.0 of the plugin, and every project updates from it (AUD:190).
 
-**Where it comes from:** `docs/RULEBOOK-INVENTORY.md` lists 102 items. Each item is one rule here, with the same ID. Nothing else is in this book. `node scripts/check-rulebook.mjs` proves it: every ID is here exactly once.
+**Where it comes from:** `docs/RULEBOOK-INVENTORY.md` lists 103 items. Each item is one rule here, with the same ID. Nothing else is in this book. `node scripts/check-rulebook.mjs` proves it: every ID is here exactly once.
 
 ## How to read this book
 
@@ -13,6 +13,26 @@
 - **Source:** the short names of `docs/RULEBOOK-INVENTORY.md` (AUD, HO, CM, PH, DEC, NT, VE1, VEL, MW, OWN) and, where the inventory names them, the project goal, the README, the upstream licence files and project memory. The source holds the owner's words, the date and the case against each pick.
 - **"See" lines:** a rule that belongs to two sections is written once, in its first section. The other section has one line that points to it.
 - **Words:** "the owner" is the person who owns the project. "Ticket" is one small piece of work; older sources say "part" or "task", and tickets replace both (rule P03). "The decision home" is the one place where a project keeps its decisions (rule F05). Tool names in a universal rule are examples; each project picks its own tools.
+
+## The steps in order
+
+This map is the order of work for every feature and every change. Each line names one step, says what it does, names the skill that fits it, and names the rules to open for it. "Skill:" names the skill for the step: Claude starts an open skill itself; for a locked flow skill (rule K01) Claude says "type /name now" in one line; "none" means the step needs no skill. The map is a guide: a step that does not fit the project can be skipped on the owner's no, and Claude may suggest a better path (rule P27). Claude reads the map first, finds the current step in the project's live state file (rule P27), and opens only that step's rules. The start hook shows all three at the start of each chat. Rules that hold in every step: F10 (status line), F11 (state file), F12 (handoff), F05 (already decided?), A02 (questions on a page), F08 (honesty).
+
+0. **Project heading.** Name the project, its one goal, and its stages and phases. Skill: none. Rules: F22, F20, M03.
+1. **Goal.** Retell the owner's goal in your own words before any idea; the owner corrects it. Skill: `/my-workflow:in-your-own-words`. Rules: P27, P07.
+2. **Explore.** Look at the app, ideas, reference pictures and documents; write notes only. Skill: none. Rules: P27, F18.
+3. **Research.** Read outside sources only when the project cannot give the facts; save a cited notes file. Skill: `/my-workflow:research`. Rules: P27, K01.
+4. **Planning talk.** Talk the plan through with the owner, with a five-line "What I heard" after each round; set the size and the doors. Skill: none. Rules: A02, P02, P08, F18.
+5. **Grill.** Ask every open question on a question page until each one has an answer; the owner starts the grill skill. Skill: `/my-workflow:grill-with-docs` (the owner types it). Rules: K01, A02, F05, F06, P06, P10.
+6. **Read-back.** Read the settled change back once, in three layers; the owner's yes is the go. Skill: none. Rules: P07, N07, A04, P18, P08.
+7. **Spec.** The owner starts `/my-workflow:to-spec`; it writes the Change in progress box with its plan. Skill: `/my-workflow:to-spec` (the owner types it). Rules: P05, P06, P02, P09, N07, P01.
+8. **Tickets.** The owner starts `/my-workflow:to-tickets`; it cuts the spec into small slices. Skill: `/my-workflow:to-tickets` (the owner types it). Rules: P03, P04, A06.
+9. **Build.** The owner starts the build skill; builders make each ticket, tests first. Skill: `/my-workflow:implement-spec` (the owner types it; the build skill of rule P24 replaces it once built). Rules: P24, M01, M02, F17, F07, F11, F22, A01, P12, P13.
+10. **Review.** Check each ticket against its spec before it goes in. Skill: `/my-workflow:mp-code-review`. Rules: P15, P21, P12, P17, P03.
+11. **Owner's merge.** Run the merge checks, then the owner merges. Skill: `/my-workflow:pr`. Rules: A08, F13, G10, F19.
+12. **Release.** One deep review of the whole release; the owner switches it on. Skill: `/my-workflow:thermos`. Rules: P15, P16, P18, A01.
+13. **Owner's test and feedback.** The owner tests and sends the changes back as one batch, to step 2. Skill: `/my-workflow:triage` (the owner types it), then `/my-workflow:diagnosing-bugs` for a hard bug. Rules: A04, P14.
+14. **Look back.** The owner starts `/my-workflow:retro`; lessons become checks and rule changes on the owner's yes. Skill: `/my-workflow:retro` (the owner types it). Rules: P25, N01, G02, F21.
 
 ## Work in progress: tested once the book is live
 
@@ -493,6 +513,16 @@ _In force: from the merge of this rule book. Source: AUD:141 (D12); VEL 8._
 
 _In force: now. Source: CM:39._
 
+### [P27] The step map, the current step and explore
+
+**Rule (STE):** Follow the steps in "The steps in order", one step at a time. Keep one line `Current step: <number> <name>` in the project's live state file (rule F11). At the end of a step, move the line to the next step, push it, and tell the owner the new step in one line. If a step may not fit the project, ask 'Next step is X, do we need it?', skip it on a no, and log the skip. If a better path shows up, suggest it in one line; otherwise follow the map. Before work in a step, read that step's rules in full; do not read the other steps' rules unless a rule points to them. The grill comes before the spec: the questions settle the change, and `/my-workflow:to-spec` writes it after the read-back (rules P05 and P07). While the current step is 2 (Explore) or 3 (Research), write only notes, in the project's notes folder (`docs/notes/` when the project names no other). Do not change any other file. Write each idea for a change as a note. A change that the grill or the owner's feedback finds goes back to step 2 as one batch. A notes-only guard is added only if a test shows a file change outside the notes folder while exploring.
+
+**Reason:** the book holds the steps, but nothing told Claude their order or where the work stands. In the ARIA planning test (15 Dec) Claude skipped the explore step and went from exploring straight to the spec, without the grill. One map, one current-step line and one step's rules at a time keep Claude on the path without loading the whole book.
+
+**In plain words:** The rule book now starts with a map of 15 steps, from "Project heading" to "Look back". Your project's state file says which step you are on, for example "Current step: 2 Explore". At the start of every chat Claude sees the map, the step and only the rules for that step. When a step is done, Claude moves the line on and tells you. Each step names the skill that fits it, so you never have to remember skills; a big flow skill you type yourself when Claude names it. The map is a guide, not a cage: if a step may not fit, Claude asks "Next step is X, do we need it?" and skips it on your no. Example: an Obsidian notes project may not need tickets, so Claude asks before step 8. If Claude sees a better path, it says so in one line. While exploring, Claude only writes notes. Example: during exploring for a dark-mode button, Claude spots a typo in a code file; it writes "fix the typo in Settings" as a note and leaves the code alone.
+
+_In force: from the merge of this rule book (rule book version 1.1). The notes-only guard is left out on purpose until a test needs it. Source: owner, 15 Dec 2026, page "Rule book fix: three questions" (answer 2: a written rule now; answer 3: test, then version 1.1); owner, 16 Dec 2026, "grill first" (step map page, question 1); ARIA test log line 25 (explore, then outside research, then the grill), quoted in `docs/HANDOFF.md`; owner, 16 Dec 2026, by voice: a "Skill:" word on each step line, the skip question and the better-path line (`docs/questions/rule-book-fix-answers.md`, answer 4)._
+
 ## S5 Building
 
 ### [F11] Continuity
@@ -557,13 +587,13 @@ _In force: now (went ahead on 14 Dec under the two-way door rule; the owner can 
 
 ### [P24] The merged build skill
 
-**Rule (STE):** One merged build skill is decided: Matt's ticket graph with the "next ready ticket" frontier; our check and review on every ticket, not once at the end; pstack's four questions before any split (what must finish first, what can run side by side, what is shared, the smallest safe split; a small job may answer "one builder, no split"). The builder limit moves by measurement: it starts at three and goes up by one each time a phase ends with the tests green and no queue at the check. This limit changes the older owner setting "two lanes at most on this PC". Our safe clean-up replaces Matt's "clean up all worktrees" step. The in-depth design is shown to the owner before any edit. The design also covers the three agent-file gaps, night-test lessons 3 and 4 and the reviewer's scope question. The design is not made here.
+**Rule (STE):** One merged build skill is decided: Matt's ticket graph with the "next ready ticket" frontier; our check and review on every ticket, not once at the end; pstack's four questions before any split (what must finish first, what can run side by side, what is shared, the smallest safe split; a small job may answer "one builder, no split"). Role briefs (draft; advice, not fixed rules; no set count of helpers or levels). The product manager picks only the roles a project needs. (1) Product manager (Opus, the main chat, the guide on the step map): you own the whole product and talk with the owner. Understand the owner's goal, follow the route map, plan the work, and decide who does each part; job by job, do a piece yourself or hand it down. Keep your own context small: take short results, not details. Before work is called done, check it against what the owner asked for. (2) Area manager (Opus, one per area): brief in `agents/area-manager.md`; for a very big job it may split further. (3) Builder (Sonnet): brief in `agents/builder.md`. Each layer sends up only a short result. Each manager hands work down as a clear job card (the ticket), not a loose chat message. Every handoff can lose a detail, so add layers only for big jobs. Speed and good results come before token cost. These are the basics; any role may go beyond them whenever it gives the owner a better result (a builder only within its card). This replaces the older owner setting "two lanes at most on this PC". Our safe clean-up replaces Matt's "clean up all worktrees" step. The in-depth design is shown to the owner before any edit. The design also covers the three agent-file gaps, night-test lessons 3 and 4 and the reviewer's scope question. The design is not made here.
 
-**Reason:** one build skill means one way to build in every project; a check on each ticket finds a crack before more is built on it; the builder limit rises only on proof, so speed never costs accuracy.
+**Reason:** one build skill means one way to build in every project; a check on each ticket finds a crack before more is built on it; the manager fits the team to each job, and the check on each ticket keeps speed from costing accuracy.
 
-**In plain words:** One skill will run the whole build: it picks the next ready ticket, lets a few builders work side by side, and checks each ticket as it finishes. It starts with three builders and adds one only when the numbers show it is safe. It is decided but not designed yet.
+**In plain words:** One skill will run the whole build: it picks the next ready ticket, lets a few builders work side by side, and checks each ticket as it finishes. The main Opus in your one chat is the product manager: it talks with you and plans, and hands big parts to Opus managers, who run Sonnet builders and send back a short result. It decides each time; there is no fixed number. Example: it fixes a tangled sync change itself and gives three simple Tags tickets to builders. It is decided but not designed yet.
 
-_In force: decided; not built yet: the design starts after the owner's yes on its size (about 70,000 to 90,000 tokens). Until then each project keeps its own builder, manager and reviewer agents (README). Source: AUD:134 (D11); HO:121 item 2; PH._
+_In force: decided; not built yet: the design starts after the owner's yes on its size (about 70,000 to 90,000 tokens). Until then each project keeps its own builder, manager and reviewer agents (README). Source: AUD:134 (D11); HO:121 item 2; PH; owner, 16 Dec 2026, by voice: the manager-and-helpers advice replaces the builder limit; corrected the same day: Opus sub-managers, Sonnet builders (`docs/questions/rule-book-fix-answers.md`, answer 5)._
 
 ### [N10] Old advice is dropped or reworded
 
@@ -755,13 +785,13 @@ _In force: now (the reviewer checks against the spec; from the merge of this rul
 
 ### [M01] Roles
 
-**Rule (STE):** Builders are Sonnet at medium effort, one planned ticket each. No Haiku is used in the build. The manager and the reviewer are Opus at medium effort: it runs the build, drafts ordinary specs, reviews each ticket once (the code against the spec, the look against the picture, the Design and quality check) and takes over when Sonnet failed the same thing three times. The manager itself makes a change that is smaller than a ticket. A planned ticket still goes to a builder. The reviewer is never the writer of the change. Start a helper only when the reading is big and the answer is small, or when work can run side by side.
+**Rule (STE):** Builders are Sonnet at medium effort, one planned ticket each. No Haiku is used in the build. The manager and the reviewer are Opus at medium effort: it runs the build, drafts ordinary specs, reviews each ticket once (the code against the spec, the look against the picture, the Design and quality check) and takes over when Sonnet failed the same thing three times. The manager itself makes a change that is smaller than a ticket. Whether a ticket goes to a helper is the manager's judgement (the advice in rule P24). The reviewer is never the writer of the change.
 
 **Reason:** the stronger model plans and judges, where one mistake costs the most. Builders work on small tickets that each fit in one fresh window, which is where Anthropic found this split pays off. The writer never reviews its own change, because Claude judges its own work too kindly.
 
-**In plain words:** The cheaper model does the building. The stronger model manages and checks. The smallest model is not used for building. Example: in Learning Notes, a Sonnet builder writes the tag chip and Opus reviews it once against the spec and the picture. Example: a one-letter typo ("Exprot") on the Learning Notes Export button is fixed by the manager itself, and a reviewer who did not write the fix still checks it; the three Tags tickets still go to builders.
+**In plain words:** The cheaper model does the building. The stronger model manages and checks. The smallest model is not used for building. Example: in Learning Notes, a Sonnet builder writes the tag chip and Opus reviews it once against the spec and the picture. Example: a one-letter typo ("Exprot") on the Learning Notes Export button is fixed by the manager itself, and a reviewer who did not write the fix still checks it; the manager gives the three Tags tickets to builders, by its own judgement (rule P24).
 
-_In force: now. The tiny-fix and helper lines: from the merge of this rule book. Source: CM:21-22; owner, 15 Dec 2026, page "Rule book version 1 answers", card 8 (tiny fixes and helpers)._
+_In force: now. The tiny-fix and helper lines: from the merge of this rule book. Source: CM:21-22; owner, 15 Dec 2026, page "Rule book version 1 answers", card 8 (tiny fixes and helpers); owner, 16 Dec 2026, by voice (helpers are the manager's judgement, rule P24; builders stay Sonnet)._
 
 ### [M02] One escalation ladder: 3, 2, 1
 

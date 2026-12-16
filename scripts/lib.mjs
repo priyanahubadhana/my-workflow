@@ -1,8 +1,38 @@
 // Shared helpers for the guards: read the hook JSON, split shell commands into words,
 // and turn any path (Windows or POSIX, absolute or relative) into one comparable form.
 // From the video editor (branch workflow-setup, .claude/hooks/lib.mjs), owner's yes 14 Dec 2026.
-import { readFileSync } from 'node:fs'
-import { posix } from 'node:path'
+import { readFileSync, realpathSync } from 'node:fs'
+import { posix, win32 } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+// Is this module the script that node was started with? Use this, never a
+// string compare of import.meta.url with "file://" plus process.argv[1]: on
+// Windows argv[1] is C:\\...\\x.mjs and import.meta.url is file:///C:/.../x.mjs,
+// so that compare never matches and the hook silently does nothing (owner's
+// PC test, 17 Dec 2026).
+// Windows files often end lines with CRLF (a git checkout with autocrlf, or an
+// editor). Parse every text as LF so a line test never sees a stray \r.
+export const lf = (text) => String(text ?? '').replace(/\r\n?/g, '\n')
+
+export function isMain(
+  metaUrl,
+  argv1 = process.argv[1],
+  windows = process.platform === 'win32',
+) {
+  if (!argv1) return false
+  const path = windows ? win32 : posix
+  const norm = (p) => {
+    const r = path.resolve(p)
+    return windows ? r.toLowerCase() : r
+  }
+  const self = norm(fileURLToPath(metaUrl, { windows }))
+  if (self === norm(argv1)) return true
+  try {
+    return self === norm(realpathSync(argv1))
+  } catch {
+    return false
+  }
+}
 
 export function input() {
   try {

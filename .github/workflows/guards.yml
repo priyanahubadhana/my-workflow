@@ -34,6 +34,39 @@ jobs:
       - name: Prettier
         run: npx --yes prettier@3.8.1 --check .
 
+  # The owner works on Windows. A hook that only works on Linux fails there in
+  # silence (owner's PC test, 17 Dec 2026), so the same checks also run on a
+  # real Windows runner, and the hooks are started with a backslash path.
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 22
+      - name: Node tests (Windows)
+        shell: bash
+        run: node --test scripts/*.test.mjs
+      - name: Attack test (Windows)
+        shell: bash
+        run: node scripts/sandbox/attack-hooks.mjs
+      - name: Hooks print when started with a backslash path
+        shell: pwsh
+        run: |
+          $demo = Join-Path $env:RUNNER_TEMP 'step-map-demo'
+          Copy-Item -Recurse docs\tests\step-map-demo $demo
+          git -C $demo init -q
+          $hook = Join-Path $PWD 'scripts\step-map.mjs'
+          $out = (@{ cwd = $demo } | ConvertTo-Json -Compress | node $hook) -join "`n"
+          if ($out -notmatch 'The steps in order') { Write-Output $out; throw 'step-map printed no map' }
+          if ($out -notmatch 'Current step: not set') { Write-Output $out; throw 'step-map missed the not-set line' }
+          $check = Join-Path $PWD 'scripts\decision-check.mjs'
+          $out2 = (@{ prompt = 'Should we keep the lessons wiki?' } | ConvertTo-Json -Compress | node $check) -join "`n"
+          if ($out2 -notmatch 'Already decided') { Write-Output $out2; throw 'decision-check printed nothing' }
+          Write-Output 'step-map and decision-check both print on Windows'
+
   # The same replay as a project runs it, through the reusable workflow below.
   project-replay:
     if: github.event_name == 'pull_request'

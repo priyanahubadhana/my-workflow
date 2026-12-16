@@ -2,7 +2,7 @@
 // 16 Dec 2026, PRINCIPLES.md). Before Claude asks the owner a question or
 // proposes a decision, it also runs the decision check (owner, 14 Dec 2026);
 // a simple reply ("yes", "check it", "continue") gets only the every-reply line.
-import { input } from './lib.mjs'
+import { input, isMain } from './lib.mjs'
 
 export const EVERY_REPLY =
   'In every reply (my-workflow): say honestly what would help you get the best result or decision, ' +
@@ -41,7 +41,7 @@ export function decide(prompt) {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   const { prompt } = input()
   if (typeof prompt === 'string')
     process.stdout.write(JSON.stringify(decide(prompt)))
