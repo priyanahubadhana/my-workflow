@@ -110,19 +110,30 @@ for (const [name, files, want] of cases) {
   })
 }
 
-test('the push-guard-skip line in the head commit lets an approved picture change through', () => {
+test('the guard-change-approved line in the head commit lets an approved picture change through', () => {
   const r = repo()
   r.put({ 'docs/design/approved/cover.png': 'new' })
   r.commit(
-    'new cover\n\npush-guard-skip: the owner approved the new cover picture',
+    'new cover\n\nguard-change-approved: the owner approved the new cover picture',
   )
   const out = r.replay()
   assert.equal(out.status, 0, out.stdout + out.stderr)
 })
 
-test('the push-guard-skip line does not cover a weakened test', () => {
+test('the guard-change-approved line does not cover a weakened test', () => {
   const r = repo()
   r.put({ 'src/a.test.ts': null })
-  r.commit('drop\n\npush-guard-skip: the owner approved the new cover picture')
+  r.commit(
+    'drop\n\nguard-change-approved: the owner approved the new cover picture',
+  )
+  assert.equal(r.replay().status, 2)
+})
+
+test('the old push-guard-skip line no longer approves a guarded change (rule G14)', () => {
+  const r = repo()
+  r.put({ 'docs/design/approved/cover.png': 'new' })
+  r.commit(
+    'new cover\n\npush-guard-skip: the owner approved the new cover picture',
+  )
   assert.equal(r.replay().status, 2)
 })

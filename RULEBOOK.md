@@ -36,7 +36,6 @@ These parts of the book are written but not working yet. They are checked once t
 - [K01] How work skills are made name-only. Done when: the mechanism is chosen and set for the work skills.
 - [K02] `/explain`. Done when: the skill is in the plugin and on the work-skills menu.
 - [G11] Flag a changed test body. Done when: the hook flags it in the attack test.
-- [G14] The split skip marker. Done when: two markers exist and approving a guard change no longer skips the tests.
 - [I02] Project guards loaded by the plugin. Done when: the plugin runs a project's `.claude/guards/*.mjs` and a broken one fails loudly.
 - [I03] The attack test takes project cases. Done when: a project's extra cases run in the plugin's attack test.
 - [I04] Hand-edited skills shown at install. Done when: the install step diffs the skills and shows the hand-edited lines.
@@ -942,7 +941,7 @@ _In force: from the merge of this rule book (part of the hook of rule G12; not b
 
 ### [G13] A skip note is only words
 
-**Rule (STE):** A pull request that uses a `push-guard-skip:` line says so at the top of its description.
+**Rule (STE):** A pull request that uses a `push-guard-skip:` line or a `guard-change-approved:` line (rule G14) says so at the top of its description.
 
 **Reason:** a skip note is only text and lets a change pass a guard, so the owner must see it before the merge yes.
 
@@ -958,7 +957,7 @@ _In force: from the merge of this rule book. Source: MW #7 "Doubt"; OWN item 4._
 
 **In plain words:** One note should not open two doors. Saying "this guard change is approved" must not also mean "skip the tests". Example: in the video editor trial, the one skip line that would let the plugin install through would also have switched off the tests for that commit.
 
-_In force: the rule, from the merge of this rule book; the two marker names are not built yet. Source: VE1 B1; VE1 L2; MW #7 "Doubt"._
+_In force: the rule, from the merge of this rule book; the two markers are built (16 Dec 2026): `guard-change-approved:` approves a guard or picture change in the replay, and `push-guard-skip:` is read only by a project's own pre-push hook. Source: VE1 B1; VE1 L2; MW #7 "Doubt"._
 
 ### [G15] The secret scan
 

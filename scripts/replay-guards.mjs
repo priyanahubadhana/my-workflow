@@ -7,8 +7,10 @@
 //   node "<my-workflow>/scripts/replay-guards.mjs" <base> <head>
 // Exit 0: nothing would have been blocked. Exit 2: at least one file would have been.
 // The same exceptions as the live guards: a `test-guard-reason: <5+ words>` comment on the
-// line (test guard), or a `push-guard-skip: <approved reason, 5+ words>` line in the head
-// commit's message (rule guard only, the owner-approved skip line of the push guard).
+// line (test guard), or a `guard-change-approved: <approved reason, 5+ words>` line in the
+// head commit's message (rule guard only). Rule G14: this marker only approves a guard or
+// picture change; it never skips the tests. The old `push-guard-skip:` line no longer counts
+// here: it keeps only its pre-push meaning in each project.
 // From the video editor (branch workflow-setup, scripts/sandbox/replay-guards.mjs), settled
 // by lesson 2 and Point 6 (docs/VIDEO-EDITOR-LEARNINGS.md item 6). What changed: it also
 // replays the rule guard and deleted or renamed files, and runs against a clean copy of the
@@ -49,7 +51,7 @@ const changes = git('diff', '--no-renames', '--name-status', from, head)
     const [status, f] = l.split('\t')
     return { status: status[0], f }
   })
-const skipLine = /^push-guard-skip: ([^ ]+ ){4,}/m.test(
+const approvedLine = /^guard-change-approved: ([^ ]+ ){4,}/m.test(
   git('log', '-1', '--format=%B', head),
 )
 
@@ -86,8 +88,8 @@ try {
       const r = guard(name, input)
       if (r.status !== 2) continue
       const why = r.stderr.trim().split('\n')[0]
-      if (name === 'guard-rules.mjs' && skipLine) {
-        console.log(`SKIP   ${f} (push-guard-skip line)\n       ${why}`)
+      if (name === 'guard-rules.mjs' && approvedLine) {
+        console.log(`SKIP   ${f} (guard-change-approved line)\n       ${why}`)
         continue
       }
       bad++

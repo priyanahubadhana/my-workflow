@@ -41,7 +41,7 @@ The builder, phase-manager and reviewer agents are not in this draft. Learning N
        uses: priyanahubadhana/my-workflow/.github/workflows/replay-guards.yml@main
    ```
 
-   Then make "replay / replay" a required check in the project's "Lock main" ruleset. It fails when the change deletes, empties or weakens a test, raises a time limit (also through a constant, in that file or another), changes an approved picture, a guard file, the deny list or the `test` script. The ways through are the live guards' own: a `test-guard-reason: <at least 5 words>` comment on the line, or, for the rule guard only, a `push-guard-skip: <approved reason, at least 5 words>` line in the head commit's message. To run it by hand: `node <my-workflow>/scripts/replay-guards.mjs origin/main HEAD` from the project's root.
+   Then make "replay / replay" a required check in the project's "Lock main" ruleset. It fails when the change deletes, empties or weakens a test, raises a time limit (also through a constant, in that file or another), changes an approved picture, a guard file, the deny list or the `test` script. The ways through are the live guards' own: a `test-guard-reason: <at least 5 words>` comment on the line, or, for the rule guard only, a `guard-change-approved: <approved reason, at least 5 words>` line in the head commit's message. That line only approves the change; it never skips tests (rule G14). A project's own `.githooks/pre-push` reads only `push-guard-skip:` to skip its type check and tests, and must not read `guard-change-approved:`. To run it by hand: `node <my-workflow>/scripts/replay-guards.mjs origin/main HEAD` from the project's root.
 
 ## What stays in each project
 

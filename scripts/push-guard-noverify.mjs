@@ -131,6 +131,6 @@ function bad({ w, env }) {
 
 if (!commands(cmd).some(bad)) process.exit(0)
 process.stderr.write(
-  'Blocked: this would bypass the push guard. Fix what it reports. If an exception is approved, put a line "push-guard-skip: <approved reason, at least 5 words>" in the tip commit message instead.\n',
+  'Blocked: this would bypass the push guard. Fix what it reports. If the owner approved a change to a guard file or an approved picture, put a line "guard-change-approved: <approved reason, at least 5 words>" in the tip commit message; it never skips the tests. Only a project\'s own pre-push hook reads "push-guard-skip:", to skip its type check and tests.\n',
 )
 process.exit(2)

@@ -1,5 +1,10 @@
 # Changelog
 
+## Rule G14 built: the skip note split in two, 16 Dec 2026
+
+- Built from "Work in progress" (owner's message, 16 Dec: "go one by one and complete them"). Why: one `push-guard-skip:` line both let an approved guard change through the replay and made a project's pre-push hook skip the tests. What: `scripts/replay-guards.mjs` now accepts only a `guard-change-approved: <reason, 5+ words>` line in the head commit for a rule-guard block; the old line no longer counts there (new test). `scripts/push-guard-noverify.mjs` names both markers in its message. README: a project's `.githooks/pre-push` reads only `push-guard-skip:`. Rule G13 now names both markers (it follows from G14, rule F08).
+- Doubt: a pull request that is open today with a `push-guard-skip:` line for a guard change fails the replay after this merge; it needs the new line.
+
 ## Work in progress: five small items built, 16 Dec 2026
 
 - Built from the "Work in progress" list of `RULEBOOK.md` (owner's message, 16 Dec: "What are pending tasks? Let's do them first"). Each was decided earlier; the owner's merge of the book is the yes that starts it. Why: these five are small and live in this repository. What:
