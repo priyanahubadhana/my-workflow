@@ -2,7 +2,7 @@
 
 **What this is:** the one rule book for every project of the owner (Learning Notes, the video editor, the Skill Lab, the Obsidian project). It lives in `my-workflow`, the plugin that every project installs. The one rule book becomes version 1.0 of the plugin, and every project updates from it (AUD:190).
 
-**Where it comes from:** `docs/RULEBOOK-INVENTORY.md` lists 103 items. Each item is one rule here, with the same ID. Nothing else is in this book. `node scripts/check-rulebook.mjs` proves it: every ID is here exactly once.
+**Where it comes from:** `docs/RULEBOOK-INVENTORY.md` lists 104 items. Each item is one rule here, with the same ID. Nothing else is in this book. `node scripts/check-rulebook.mjs` proves it: every ID is here exactly once.
 
 ## How to read this book
 
@@ -18,7 +18,7 @@
 
 This map is the order of work for every feature and every change. Each line names one step, says what it does, names the skill that fits it, and names the rules to open for it. "Skill:" names the skill for the step: Claude starts an open skill itself; for a locked flow skill (rule K01) Claude says "type /name now" in one line; "none" means the step needs no skill. The map is a guide: a step that does not fit the project can be skipped on the owner's no, and Claude may suggest a better path (rule P27). Claude reads the map first, finds the current step in the project's live state file (rule P27), and opens only that step's rules. The start hook shows all three at the start of each chat. Rules that hold in every step: F10 (status line), F11 (state file), F12 (handoff), F05 (already decided?), A02 (questions on a page), F08 (honesty).
 
-0. **Project heading.** Name the project, its one goal, and its stages and phases. Skill: none. Rules: F22, F20, M03.
+0. **Project heading.** Name the project, its one goal, and its stages and phases. Skill: none. Rules: P28, F22, F20, M03.
 1. **Goal.** Retell the owner's goal in your own words before any idea; the owner corrects it. Skill: `/my-workflow:in-your-own-words`. Rules: P27, P07.
 2. **Explore.** Look at the app, ideas, reference pictures and documents; write notes only. Skill: none. Rules: P27, F18.
 3. **Research.** Read outside sources only when the project cannot give the facts; save a cited notes file. Skill: `/my-workflow:research`. Rules: P27, K01.
@@ -46,7 +46,7 @@ These parts of the book are written but not working yet. They are checked once t
 - [P05] Our own `/to-spec`. Done when: the plugin's `to-spec` writes the Change in progress box on our template.
 - [P06] The Change in progress box. Done when: the analyze check finds a spec by the box heading.
 - [P11] Seams kept on purpose. Done when: each project's listed seam has its code comment (the four skills carry the pointer line since 16 Dec).
-- [P23] The start-of-work check. Done when: a SessionStart hook in the plugin catches a broken repo state, stays quiet outside git, and loads the short core into every new chat.
+- [P23] The start-of-work check. Done when: a SessionStart hook in the plugin catches a broken repo state and loads the short core into every new chat.
 - [P24] The merged build skill. Done when: the design is shown to the owner and the skill is built.
 - [N01] Repeated findings become checks. Done when: the Learning Notes lint and count checks run and count down.
 - [K01] How work skills are made name-only. Done when: the mechanism is chosen and set for the work skills.
@@ -523,6 +523,16 @@ _In force: now. Source: CM:39._
 
 _In force: from the merge of this rule book (rule book version 1.1). The notes-only guard is left out on purpose until a test needs it. Source: owner, 15 Dec 2026, page "Rule book fix: three questions" (answer 2: a written rule now; answer 3: test, then version 1.1); owner, 16 Dec 2026, "grill first" (step map page, question 1); ARIA test log line 25 (explore, then outside research, then the grill), quoted in `docs/HANDOFF.md`; owner, 16 Dec 2026, by voice: a "Skill:" word on each step line, the skip question and the better-path line (`docs/questions/rule-book-fix-answers.md`, answer 4)._
 
+### [P28] One repository is one project; every chat says where it works
+
+**Rule (STE):** Every project has its own GitHub repository, and the repository is the project: there is no separate step to select a project. The project's `CLAUDE.md` has one line `Project: <name>`. At the start of each chat, the plugin reads that line, and Claude opens its first reply with "Working in <name>". A chat outside a project repository, or in a repository with no `Project:` line, is a scratch session: Claude opens with "Scratch session: save nothing" and does not commit, push or keep any file. If a chat holds more than one project repository, Claude says which one the work is about, or asks.
+
+**Reason:** a chat that does not know its project can save work in the wrong repository or mix two projects; one line in each project and one sentence at the start of each chat make the project visible to Claude and to the owner.
+
+**In plain words:** Each project is its own repository, and its `CLAUDE.md` says the project's name. Every chat starts by saying where it is, so you see at once if Claude is in the wrong place. Example: a chat in the ARIA repository starts "Working in ARIA". A chat opened in an empty folder starts "Scratch session: save nothing", and nothing from it is saved.
+
+_In force: now (built: the start-of-chat hook `scripts/step-map.mjs` and the `Project:` line in `templates/CLAUDE-lines.md`). Source: owner, 16 Dec 2026, folder layout Picks 2 and D (`docs/questions/rule-book-fix-answers.md`, answers 13 and 14); owner, 17 Dec 2026 IST, the go for this build._
+
 ## S5 Building
 
 ### [F11] Continuity
@@ -577,7 +587,7 @@ _In force: from the merge of this rule book. Source: AUD:136-138 (D20)._
 
 ### [P23] A start-of-work check
 
-**Rule (STE):** A check at the start of each session catches a broken repo state. It is a SessionStart hook in the plugin, so nobody has to remember it. It stays quiet outside a git folder. The same hook loads the short core of this book (rule F01) into every new chat.
+**Rule (STE):** A check at the start of each session catches a broken repo state. It is a SessionStart hook in the plugin, so nobody has to remember it. Outside a git folder it says only that the chat is a scratch session (rule P28). The same hook loads the short core of this book (rule F01) into every new chat.
 
 **Reason:** a broken repo that is found after work starts wastes that work; Learning Notes once had a broken link to main.
 

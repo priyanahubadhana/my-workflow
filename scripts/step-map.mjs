@@ -1,12 +1,16 @@
-// SessionStart hook (rule P27): shows the step map, the current step and only
-// that step's rules, so a new chat knows where the work stands and what to
-// read, without loading the whole rule book.
+// SessionStart hook (rules P28 and P27). First it names the project: the line
+// "Project: <name>" in the repository's CLAUDE.md, so the chat opens with
+// "Working in <name>". With no git folder, or no Project line, the chat is a
+// scratch session that saves nothing (rule P28). Then, for a project only, it
+// shows the step map, the current step and only that step's rules, so a new
+// chat knows where the work stands and what to read, without loading the
+// whole rule book.
 //
 // The map is the section "## The steps in order" of RULEBOOK.md. The current
 // step is the line "Current step: <number> <name>" in the project's live state
-// file (rule F11). The hook stays quiet outside a git folder (rule P23) and
-// never blocks the session: on any error it prints nothing.
-import { existsSync, readFileSync } from 'node:fs'
+// file (rule F11). The hook never blocks the session: on any error it prints
+// nothing.
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { input, isMain, lf } from './lib.mjs'
@@ -62,6 +66,51 @@ export function ruleText(text0, id) {
   return book.slice(start + 1, end).trim()
 }
 
+// Where a project keeps its CLAUDE.md, first match wins (both are read by
+// Claude Code).
+export const CLAUDE_FILES = ['CLAUDE.md', '.claude/CLAUDE.md']
+
+/** The name on the line "Project: <name>", or null when there is none. */
+export function projectName(claudeText) {
+  const m = lf(claudeText).match(/^[\s>*_-]*Project:[*_]*[ \t]*(.+)$/im)
+  if (!m) return null
+  const name = m[1].replace(/^[*_`\s]+|[*_`\s]+$/g, '')
+  if (!name || /^<.*>$/.test(name)) return null
+  return name
+}
+
+/** Reads the Project line of the CLAUDE.md in one folder. */
+export function projectOf(dir) {
+  for (const f of CLAUDE_FILES) {
+    const file = join(dir, f)
+    if (!existsSync(file)) continue
+    const name = projectName(readFileSync(file, 'utf8'))
+    if (name) return name
+  }
+  return null
+}
+
+/** Git folders one level down (a cloud chat can start above its repos). */
+function childRepos(dir) {
+  try {
+    return readdirSync(dir, { withFileTypes: true })
+      .filter((d) => d.isDirectory() && existsSync(join(dir, d.name, '.git')))
+      .map((d) => join(dir, d.name))
+  } catch {
+    return []
+  }
+}
+
+const say = (words) => `Open your first reply with "${words}".`
+
+function scratch(why) {
+  return [
+    'Scratch session: save nothing (rule P28).',
+    '',
+    `${why} ${say('Scratch session: save nothing')} In a scratch session do not commit, push or keep any file; answer in the chat only. To work on a project, the owner opens the chat in that project's repository, whose CLAUDE.md has the line "Project: <name>".`,
+  ].join('\n')
+}
+
 function findGitRoot(dir) {
   let at = dir
   for (;;) {
@@ -75,14 +124,40 @@ function findGitRoot(dir) {
 /** Builds the text the new chat sees, or null when the hook stays quiet. */
 export function build(cwd, text0) {
   const book = lf(text0)
-  const root = findGitRoot(cwd)
-  if (!root) return null
+  let root = findGitRoot(cwd)
+  if (!root) {
+    const projects = childRepos(cwd)
+      .map((dir) => ({ dir, name: projectOf(dir) }))
+      .filter((p) => p.name)
+    if (projects.length === 0)
+      return scratch(
+        'This chat is not in a project repository (no git folder).',
+      )
+    if (projects.length > 1) {
+      const list = projects.map((p) => p.name).join(', ')
+      return `This chat holds ${projects.length} project repositories: ${list}. One repository is one project (rule P28). In your first reply, say which one the owner's message is about ("Working in <name>"), or ask if it is not clear.`
+    }
+    root = projects[0].dir
+  }
+  const name = projectOf(root)
+  if (!name)
+    return scratch(
+      `The repository ${root} has no line "Project: <name>" in its CLAUDE.md.`,
+    )
+  const head = `Working in ${name} (the "Project:" line of CLAUDE.md, rule P28). ${say(`Working in ${name}`)}`
   const map = readMap(book)
-  if (!map || map.steps.length === 0) return null
+  if (!map || map.steps.length === 0) return head
   const stateFile = STATE_FILES.find((f) => existsSync(join(root, f)))
   const state = stateFile ? readFileSync(join(root, stateFile), 'utf8') : ''
   const step = currentStep(state, map.steps)
-  const out = ['Step map (my-workflow rule book, rule P27):', '', map.text, '']
+  const out = [
+    head,
+    '',
+    'Step map (my-workflow rule book, rule P27):',
+    '',
+    map.text,
+    '',
+  ]
   if (!step) {
     const where = stateFile ?? 'the live state file (for example docs/STATE.md)'
     out.push(

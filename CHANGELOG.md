@@ -1,5 +1,18 @@
 # Changelog
 
+## Rule P28 built: "Working in <name>" at the start of every chat, 17 Dec 2026 (build 4)
+
+- Owner's answers 13 and 14 of 16 Dec (`docs/questions/rule-book-fix-answers.md`: one GitHub repository per project, the repository is the project, a `Project: <name>` line in `CLAUDE.md`, every chat starts "Working in <name>", no project = a scratch session that saves nothing) and the owner's go for build 4 (17 Dec, about 02:36 IST). Why: a chat that does not know its project can save work in the wrong repository. What:
+  - `scripts/step-map.mjs` (the SessionStart hook of rule P27) reads `Project:` from `CLAUDE.md` or `.claude/CLAUDE.md` (plain, bold or list form; CRLF safe; the template blank `<name>` does not count) and opens with "Working in <name>", then the step map. With no git folder, or no Project line, it prints only the scratch line: "Scratch session: save nothing", no commit, push or kept file, and no step map. A chat started above its repositories (a cloud session) looks one folder down: one project is used; with several it names them and asks Claude to say which.
+  - Rule P28 in `RULEBOOK.md` (S4, after P27), on step 0 of the map; inventory row P28 (counts 58/46/0, total 104); README count.
+  - Rule P23: "stays quiet outside a git folder" becomes "outside a git folder it says only that the chat is a scratch session (rule P28)"; the rest of P23 stays not built.
+  - `templates/CLAUDE-lines.md`: the `Project: <name>` line and a Project line for every project's `CLAUDE.md`. The demo project `docs/tests/step-map-demo/` gets `Project: Demo notes page`. my-workflow gets its own short `CLAUDE.md` with `Project: my-workflow`, so work on the rule book is not a scratch session.
+  - Tests: `scripts/step-map.test.mjs` (13; the three cases, the line forms, CRLF, `.claude/CLAUDE.md`, a subfolder path, a chat above its repositories). The Windows CI job checks the "Working in" and scratch lines with backslash paths. Owner's PC test: `docs/tests/project-line-pass-list.md`.
+- Doubt: my-workflow's project name is "my-workflow" (the repository name), not "Universal Management Rulebook" (the chat project's name). One word to change.
+- Doubt: an existing project with no Project line yet (Learning Notes, the video editor) now opens as a scratch session until the line is added; adding it is part of moving a project onto the plugin (build 5, `/setup-project`).
+- Doubt: in a scratch session the step map is not shown, because the map is for project work.
+- Not done on purpose: build 5 (`/setup-project`, the seven-file layout) and the five skills that save files elsewhere.
+
 ## Decision record: the owner's note of 17 Dec 2026
 
 - Record only, nothing built (`docs/questions/rule-book-fix-answers.md`, answers 20 to 22 and one Doubt line). What: the rule book 1.1 PC re-test passed on Windows; the Obsidian repository is pushed; the auto-setup rules (a) to (f) for `/setup-project` (build 5); a Doubt line for the look back (the first reply proposed skipping several steps at once, not one at a time as rule P27 says).

@@ -62,6 +62,11 @@ jobs:
           $out = (@{ cwd = $demo } | ConvertTo-Json -Compress | node $hook) -join "`n"
           if ($out -notmatch 'The steps in order') { Write-Output $out; throw 'step-map printed no map' }
           if ($out -notmatch 'Current step: not set') { Write-Output $out; throw 'step-map missed the not-set line' }
+          if ($out -notmatch 'Working in Demo notes page') { Write-Output $out; throw 'step-map missed the Working in line' }
+          $none = Join-Path $env:RUNNER_TEMP 'no-project'
+          New-Item -ItemType Directory $none | Out-Null
+          $out3 = (@{ cwd = $none } | ConvertTo-Json -Compress | node $hook) -join "`n"
+          if ($out3 -notmatch 'Scratch session: save nothing') { Write-Output $out3; throw 'step-map missed the scratch line' }
           $check = Join-Path $PWD 'scripts\decision-check.mjs'
           $out2 = (@{ prompt = 'Should we keep the lessons wiki?' } | ConvertTo-Json -Compress | node $check) -join "`n"
           if ($out2 -notmatch 'Already decided') { Write-Output $out2; throw 'decision-check printed nothing' }
