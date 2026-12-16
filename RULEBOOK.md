@@ -1016,13 +1016,13 @@ _In force: now (went ahead on 14 Dec under the two-way door rule; the owner can 
 
 ### [I08] Permission rules stay in each project
 
-**Rule (STE):** A plugin cannot carry permission rules. The deny list and the ask list stay in each project's `.claude/settings.json`, started from the template.
+**Rule (STE):** A plugin cannot carry permission rules. The deny list and the ask list stay in each project's `.claude/settings.json`, "the safety lock (the settings file)". Copy it once from the template when the project starts. After that, the project's own file is the only list. Do not keep a second list in the user settings (`~/.claude/settings.json`).
 
 **Reason:** Claude Code does not let a plugin carry permission rules.
 
-**In plain words:** The plugin cannot bring the "never" and "ask first" lists with it; Claude Code does not allow that. So each project keeps its own lists. Example: the video editor copied the lists from `templates/project-settings.json` and merged them into its own.
+**In plain words:** The plugin cannot bring the "never" and "ask first" lists with it; Claude Code does not allow that. So each project keeps its own lists in its safety lock (the settings file), and that file is the only list that counts. There is no hidden master list on the computer, because two lists can disagree and you cannot see a hidden one. The cost: a better list later means updating each project. Example: the video editor copied the lists from `templates/project-settings.json` and merged them into its own.
 
-_In force: now (a platform fact, not a choice). Source: README "What stays in each project"; Anthropic plugin docs._
+_In force: now (a platform fact, not a choice); one list per project, no user-scope list: owner, 16 Dec 2026, by voice (`docs/questions/rule-book-fix-answers.md`, answer 15). Source: README "What stays in each project"; Anthropic plugin docs._
 
 ## S11 Installing the plugin and moving a project onto it
 
