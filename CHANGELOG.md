@@ -1,5 +1,14 @@
 # Changelog
 
+## Rule P29 built: the seven default files and `/setup-project`, 17 Dec 2026 (build 5)
+
+- What: every project starts with seven default files; `/my-workflow:setup-project` adds only the missing ones, following the owner's rules a) to f) (answer 22). Every other file gets one map line in `CLAUDE.md`.
+- Why: a plugin install runs no code, so the default files need a skill (answers 10, 15 and 22).
+- Files:
+  - Rule P29 in `RULEBOOK.md` (S4, after P28), on step 0 of the map; inventory row P29 (counts 59/46/0, total 105); `/setup-project` on the work-skills menu (49); README counts and install steps.
+  - `skills/setup-project/SKILL.md`, `scripts/setup-project.mjs` and its tests (LF and CRLF, a linked folder, a second run, the command line), the starters in `templates/project/`, and a map plus blank quality list and tool picks in `templates/CLAUDE-lines.md`.
+  - The Windows CI job runs the script with a backslash path; PC pass list `docs/tests/setup-project-pass-list.md`.
+
 ## Decision record: build 4 test and the project name, 17 Dec 2026
 
 - Record only (`docs/questions/rule-book-fix-answers.md`, answers 23 and 24): build 4 (rule P28) passed the owner's PC test on Windows; the project name stays "my-workflow".

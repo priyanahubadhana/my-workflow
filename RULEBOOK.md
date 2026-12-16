@@ -2,7 +2,7 @@
 
 **What this is:** the one rule book for every project of the owner (Learning Notes, the video editor, the Skill Lab, the Obsidian project). It lives in `my-workflow`, the plugin that every project installs. The one rule book becomes version 1.0 of the plugin, and every project updates from it (AUD:190).
 
-**Where it comes from:** `docs/RULEBOOK-INVENTORY.md` lists 104 items. Each item is one rule here, with the same ID. Nothing else is in this book. `node scripts/check-rulebook.mjs` proves it: every ID is here exactly once.
+**Where it comes from:** `docs/RULEBOOK-INVENTORY.md` lists 105 items. Each item is one rule here, with the same ID. Nothing else is in this book. `node scripts/check-rulebook.mjs` proves it: every ID is here exactly once.
 
 ## How to read this book
 
@@ -18,7 +18,7 @@
 
 This map is the order of work for every feature and every change. Each line names one step, says what it does, names the skill that fits it, and names the rules to open for it. "Skill:" names the skill for the step: Claude starts an open skill itself; for a locked flow skill (rule K01) Claude says "type /name now" in one line; "none" means the step needs no skill. The map is a guide: a step that does not fit the project can be skipped on the owner's no, and Claude may suggest a better path (rule P27). Claude reads the map first, finds the current step in the project's live state file (rule P27), and opens only that step's rules. The start hook shows all three at the start of each chat. Rules that hold in every step: F10 (status line), F11 (state file), F12 (handoff), F05 (already decided?), A02 (questions on a page), F08 (honesty).
 
-0. **Project heading.** Name the project, its one goal, and its stages and phases. Skill: none. Rules: P28, F22, F20, M03.
+0. **Project heading.** Name the project, its one goal, and its stages and phases. Skill: none. Rules: P28, P29, F22, F20, M03.
 1. **Goal.** Retell the owner's goal in your own words before any idea; the owner corrects it. Skill: `/my-workflow:in-your-own-words`. Rules: P27, P07.
 2. **Explore.** Look at the app, ideas, reference pictures and documents; write notes only. Skill: none. Rules: P27, F18.
 3. **Research.** Read outside sources only when the project cannot give the facts; save a cited notes file. Skill: `/my-workflow:research`. Rules: P27, K01.
@@ -533,6 +533,16 @@ _In force: from the merge of this rule book (rule book version 1.1). The notes-o
 
 _In force: now (built: the start-of-chat hook `scripts/step-map.mjs` and the `Project:` line in `templates/CLAUDE-lines.md`). Source: owner, 16 Dec 2026, folder layout Picks 2 and D (`docs/questions/rule-book-fix-answers.md`, answers 13 and 14); owner, 17 Dec 2026 IST, the go for this build._
 
+### [P29] Seven default files in every project; every other file has a map line
+
+**Rule (STE):** Every project starts with seven default files: `CLAUDE.md` (with the `Project:` line of rule P28 and the map), `README.md`, `CHANGELOG.md`, `docs/DECISIONS.md`, `docs/IDEAS.md`, `docs/STATE.md` and `.claude/settings.json`, the safety lock (the settings file) of rule I08. Make them with `/my-workflow:setup-project`. The skill runs without a question. It adds only missing files and never overwrites a file. It makes only the seven files, plus the `Project:` line in a `CLAUDE.md` that has none. It stays inside one project folder. It copies the safety lock from the plugin's starter and never links it. It leaves the quality list and the tool picks blank for the owner. It ends with one list: created, and skipped because it already existed. Every other file or folder gets one line in the map of `CLAUDE.md`, in the commit that adds it.
+
+**Reason:** a plugin install runs no code, so the default files need a skill; one fixed set and one map let Claude and the owner find every file without a search.
+
+**In plain words:** Every project gets the same seven files, so you always know where things are. You type `/setup-project`, and Claude makes only the files that are missing; it never changes a file you already have. Any other file gets one line in the map in `CLAUDE.md`. Example: in a new repository it makes all seven files; in Learning Notes it would make only the files that are missing and list the others as "skipped, because it already existed".
+
+_In force: now (built: the skill `/my-workflow:setup-project`, the script `scripts/setup-project.mjs` and the starters in `templates/`). Source: owner, 16 Dec 2026, folder layout Pick 1 and the settings answer E (`docs/questions/rule-book-fix-answers.md`, answers 10 and 15); owner, 17 Dec 2026 IST, the setup rules a) to f) (answer 22) and the go for build 5._
+
 ## S5 Building
 
 ### [F11] Continuity
@@ -842,7 +852,7 @@ _In force: now. Source: AUD:173._
 
 **In plain words:** You press the big buttons yourself (plan, build, look back). Once a big button is pressed, the manager may pick up any tool it needs, the ones the plan already listed. Example: you type `/implement` for the Tags colour filter; `/implement` calls `/tdd` to write the test first and the code review at the end, without getting stuck.
 
-**The work-skills menu** (48 skills: every plugin skill that does a job when it is called and is not one of the 8 flow skills in (1) or one of the helpers in (2); each line is the first sentence of the skill's own description):
+**The work-skills menu** (49 skills: every plugin skill that does a job when it is called and is not one of the 8 flow skills in (1) or one of the helpers in (2); each line is the first sentence of the skill's own description):
 
 - `/architect`: Sketch types, signatures, and module structure before code, then stay in the loop while implementation fills in.
 - `/arena`: Spawn N parallel candidates at the same task, pick a base, graft the strongest parts of the losers into it.
@@ -869,6 +879,7 @@ _In force: now. Source: AUD:173._
 - `/scaffold-exercises`: Create exercise directory structures with sections, problems, solutions, and explainers that pass linting.
 - `/setup-matt-pocock-skills`: Configure this repo for the engineering skills: set up its issue tracker, triage label vocabulary, and domain doc layout.
 - `/setup-pre-commit`: Set up Husky pre-commit hooks with lint-staged (Prettier), type checking, and tests in the current repo.
+- `/setup-project`: Set up a project repository with the seven default files and the "Project:" line, adding only what is missing.
 - `/setup-ts-deep-modules`: Wire dependency-cruiser into a TypeScript repo so each package is a deep module, with implementation hidden in subfolders and reachable only through its entry-point files.
 - `/sharpen`: Make a task deeper, not bigger, then rewrite the prompt.
 - `/software-factory`: Shared language for designing a software factory: the tasks it runs and the services it plugs into.

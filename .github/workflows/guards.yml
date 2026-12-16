@@ -71,6 +71,19 @@ jobs:
           $out2 = (@{ prompt = 'Should we keep the lessons wiki?' } | ConvertTo-Json -Compress | node $check) -join "`n"
           if ($out2 -notmatch 'Already decided') { Write-Output $out2; throw 'decision-check printed nothing' }
           Write-Output 'step-map and decision-check both print on Windows'
+          $proj = Join-Path $env:RUNNER_TEMP 'setup-demo'
+          New-Item -ItemType Directory $proj | Out-Null
+          git -C $proj init -q
+          Set-Content -Path (Join-Path $proj 'README.md') -Value 'mine'
+          $setup = Join-Path $PWD 'scripts\setup-project.mjs'
+          $out4 = (node $setup $proj --name 'Setup demo') -join "`n"
+          if ($LASTEXITCODE -ne 0) { Write-Output $out4; throw 'setup-project failed' }
+          if ($out4 -notmatch 'Skipped, because it already existed:\n- README.md') { Write-Output $out4; throw 'setup-project overwrote or missed README.md' }
+          if ((Get-Content (Join-Path $proj 'README.md') -Raw).Trim() -ne 'mine') { throw 'setup-project changed README.md' }
+          if (-not (Test-Path (Join-Path $proj '.claude\settings.json'))) { throw 'setup-project made no safety lock' }
+          $hello = (@{ cwd = $proj } | ConvertTo-Json -Compress | node $hook) -join "`n"
+          if ($hello -notmatch 'Working in Setup demo') { Write-Output $hello; throw 'the new CLAUDE.md has no Project line the hook can read' }
+          Write-Output 'setup-project works on Windows'
 
   # The same replay as a project runs it, through the reusable workflow below.
   project-replay:

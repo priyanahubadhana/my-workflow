@@ -45,3 +45,11 @@ Doubt (for the look back the owner starts): in the PC re-test, Claude's first re
 
 23. Build 4, rule P28, passed the PC test on Windows (owner, 17 Dec 2026, about 03:07 IST, control-panel note): the node line printed "Working in Demo notes page"; in `project-demo3` the first reply to "hi" opened "Working in Demo notes page"; in an empty folder (`scratch-test3`) it opened "Scratch session: save nothing." Pull requests 22 and 23 each had a CHANGELOG clash; the owner fixed both in the GitHub editor, keeping both sections. Pull request 23 is merged.
 24. Project name (owner's yes, same note): keep "my-workflow" as this repository's project name (one repository per project). This settles the build 4 Doubt line in `CHANGELOG.md` about the name.
+
+Doubts from build 5 (17 Dec 2026; decided by Claude inside the rules, for the look back the owner starts):
+
+- Doubt: `/setup-project` adds the `Project:` line to an existing `CLAUDE.md` that has none (under its first heading, keeping the file's line endings). Rule b) names the line; rule a) forbids overwriting. Read as: adding one line is not an overwrite. Nothing else in an existing file changes.
+- Doubt: a folder with no `.git` gets no files, because rule P28 says a chat outside a project repository saves nothing. The owner runs `git init` or clones first.
+- Doubt: the new `docs/STATE.md` starts at "Current step: 0 Project heading", because the step map says new work starts at step 0. P29 is listed on step 0's rules; the step's "Skill:" word stays "none".
+- Doubt: `my-workflow` itself has only four of the seven files (no `docs/DECISIONS.md`, `docs/IDEAS.md` or `docs/STATE.md`; its decisions live in this file). Not changed in build 5; running `/setup-project` here is the owner's call.
+- Doubt: on the owner's PC the skill tried to commit where git had no user name or email, and the commit failed (PC test, 17 Dec 2026, about 03:55 IST). The skill could check `git config user.name` and `user.email` first and tell the owner. No new rule.
