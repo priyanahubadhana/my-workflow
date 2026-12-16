@@ -7,6 +7,8 @@
 //   d) copy the safety lock from the plugin starter, never link it;
 //   e) project-only things (the quality list, tool picks) stay blank;
 //   f) end with one list: created, and skipped because it already existed.
+// Before the commit it checks that git has a user name and email (the build 5
+// PC test, 17 Dec 2026: the commit failed on a computer without them).
 //
 // Run: node scripts/setup-project.mjs [project folder] [--name <name>]
 // The folder defaults to the current one; the name to the folder's name.
@@ -33,6 +35,7 @@ import {
   isAbsolute,
 } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { execFileSync } from 'node:child_process'
 import { isMain, lf } from './lib.mjs'
 import { CLAUDE_FILES, projectName } from './step-map.mjs'
 
@@ -100,11 +103,28 @@ export function withProjectLine(text, name) {
   return [...lines.slice(0, h + 1), '', line, ...lines.slice(h + 1)].join(eol)
 }
 
+/** The git settings a commit needs that are not set for `dir` (rule P29). */
+export function missingIdentity(dir, env = process.env) {
+  return ['user.name', 'user.email'].filter((key) => {
+    try {
+      const out = execFileSync('git', ['config', '--get', key], {
+        cwd: dir,
+        env,
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+      })
+      return !out.trim()
+    } catch {
+      return true // not set, or git is missing: either way the commit fails
+    }
+  })
+}
+
 /**
  * Sets up `dir`. Returns { created, skipped, added, refused } (paths relative
  * to the folder), or { error } when the folder is not a project repository.
  */
-export function setupProject(dir, name) {
+export function setupProject(dir, name, env = process.env) {
   const root = resolve(dir)
   // Rule P28: one repository is one project; outside one, save nothing.
   if (!existsSync(join(root, '.git')))
@@ -167,6 +187,7 @@ export function setupProject(dir, name) {
       result.added.push(`Project: ${name} (in ${claudeAt})`)
     }
   }
+  result.identity = missingIdentity(root, env)
   return result
 }
 
@@ -188,6 +209,18 @@ export function report(r) {
       '',
       'Not made, because the path leads outside the project folder:',
       list(r.refused),
+    )
+  if (r.identity?.length)
+    out.push(
+      '',
+      'Do not commit yet: git has no ' +
+        r.identity.join(' or ') +
+        '. Run these once, with your own name and email, then commit:',
+      ...r.identity.map((k) =>
+        k === 'user.name'
+          ? '- git config --global user.name "Your Name"'
+          : '- git config --global user.email "you@example.com"',
+      ),
     )
   return out.join('\n')
 }

@@ -24,3 +24,12 @@ The seven default files (rule P29). Every other file or folder gets one line her
 - `.claude/settings.json`: the safety lock (the settings file), copied once from the plugin's starter (rule I08).
 
 Plain words: every project keeps one answer book. Before Claude asks you anything, it looks there first. Example: "how big may the first download be?" is already answered (320 KB), so Claude writes where it found the answer and does not ask you.
+
+## Map lines for folders that come later
+
+`/my-workflow:setup-project` does not copy this part. When a skill first makes one of these folders or files, it adds the line to the project's map, in the same commit (rule P29).
+
+- `docs/features/`: one page per feature; the spec is the "Change in progress" box at the top of the page (rules P05 and P06; `/my-workflow:to-spec` writes it).
+- `docs/notes/`: notes from exploring and research (rule P27; `/my-workflow:research` writes here).
+- `docs/questions/`: question pages for the owner and the saved answers (rules A02 and P26; `/my-workflow:to-questionnaire` writes here).
+- `GLOSSARY.md`: the project's word list (rule P06; `/my-workflow:domain-modeling` writes it).

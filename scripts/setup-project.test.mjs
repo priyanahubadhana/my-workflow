@@ -17,6 +17,7 @@ import { fileURLToPath } from 'node:url'
 import {
   DEFAULT_FILES,
   claudeStarter,
+  missingIdentity,
   report,
   setupProject,
   withProjectLine,
@@ -180,4 +181,43 @@ test('the script runs from the command line', () => {
     projectName(readFileSync(join(dir, 'CLAUDE.md'), 'utf8')),
     'Cli demo',
   )
+})
+
+// A git setup with only the given global settings (no system file, no home).
+function gitEnv(settings = '') {
+  const dir = mkdtempSync(join(tmpdir(), 'setup-git-'))
+  const global = join(dir, 'gitconfig')
+  writeFileSync(global, settings)
+  return {
+    ...process.env,
+    HOME: dir,
+    USERPROFILE: dir,
+    XDG_CONFIG_HOME: dir,
+    GIT_CONFIG_NOSYSTEM: '1',
+    GIT_CONFIG_GLOBAL: global,
+  }
+}
+
+test('no git user name or email: the list says do not commit and gives the commands', () => {
+  const dir = repo()
+  const r = setupProject(dir, 'Demo app', gitEnv())
+  assert.deepEqual(r.identity, ['user.name', 'user.email'])
+  const text = report(r)
+  assert.match(text, /Do not commit yet: git has no user\.name or user\.email/)
+  assert.match(text, /git config --global user\.name "Your Name"/)
+  assert.match(text, /git config --global user\.email "you@example\.com"/)
+})
+
+test('only the email missing: the list names only the email', () => {
+  const env = gitEnv('[user]\n\tname = Demo Owner\n')
+  assert.deepEqual(missingIdentity(repo(), env), ['user.email'])
+})
+
+test('name and email set: no warning in the list', () => {
+  const env = gitEnv(
+    '[user]\n\tname = Demo Owner\n\temail = demo@example.com\n',
+  )
+  const r = setupProject(repo(), 'Demo app', env)
+  assert.deepEqual(r.identity, [])
+  assert.doesNotMatch(report(r), /Do not commit yet/)
 })

@@ -1,13 +1,11 @@
 # ADR Format
 
-ADRs live in `docs/adr/` and use sequential numbering: `0001-slug.md`, `0002-slug.md`, etc.
-
-Create the `docs/adr/` directory lazily: only when the first ADR is needed.
+ADRs live in the project's one decision home, `docs/DECISIONS.md` (rule N08 of the my-workflow rule book), unless the map in `CLAUDE.md` names another file. Each ADR is one dated section in that file, numbered `ADR-0001`, `ADR-0002` and so on. Do not make a separate ADR folder.
 
 ## Template
 
 ```md
-# {Short title of the decision}
+## ADR-{NNNN} {Short title of the decision} ({YYYY-MM-DD})
 
 {1-3 sentences: what's the context, what did we decide, and why.}
 ```
@@ -23,11 +21,11 @@ Only include these when they add genuine value. Most ADRs won't need them.
 
 ## When a decision changes
 
-The code says _what_ the app does, and stays the source of truth for it. An ADR adds _why_. When the code moves on from an ADR, write a new ADR for the new decision, list the old approach in its Considered Options ("we did this, and dropped it, because..."), and delete the old ADR. Git keeps it. Also delete any ADR that fails the bar below.
+The code says _what_ the app does, and stays the source of truth for it. An ADR adds _why_. When the code moves on from an ADR, add a new ADR for the new decision, list the old approach in its Considered Options ("we did this, and dropped it, because..."), and add the line `Replaced by ADR-{NNNN}` under the old one. Keep the old entry: the decision home is the history.
 
 ## Numbering
 
-Scan `docs/adr/` for the highest existing number and increment by one.
+Scan `docs/DECISIONS.md` for the highest `ADR-` number and increment by one.
 
 ## When to offer an ADR
 

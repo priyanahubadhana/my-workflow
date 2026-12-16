@@ -1,5 +1,11 @@
 # Changelog
 
+## Five skills save in the right place, 17 Dec 2026
+
+- What: five skills that saved outside the project map now save where the rule book says: `/handoff` and `/claude-handoff` in `docs/STATE.md` (F12), `/domain-modeling` and `/grill-with-docs` in `docs/DECISIONS.md` (N08), `/to-spec` in the Change in progress box on `docs/features/<feature>.md` (P05, P06), `/research` in `docs/notes/` (P27), `/to-questionnaire` in `docs/questions/` (A02, P26). `/setup-project` now checks git's user name and email and says "Do not commit yet" with the two commands when one is missing.
+- Why: owner's yes, 17 Dec 2026 (answer 26); the build 5 PC test commit failed on a computer with no git user name or email.
+- Files: the skills above plus `skills/domain-modeling/ADR-FORMAT.md`, `skills/improve-codebase-architecture/SKILL.md`, `skills/setup-matt-pocock-skills/` (`SKILL.md`, `domain.md`, `issue-tracker-local.md`); `templates/CLAUDE-lines.md` (map lines for later folders); `scripts/setup-project.mjs` and 3 new tests; In force lines of F12, N08, P05, P26, P27, P29; answer 26 and 4 Doubt lines; PC pass list addition.
+
 ## Decision record: build 5 PC test, 17 Dec 2026
 
 - Record only (`docs/questions/rule-book-fix-answers.md`, answer 25): build 5 (rule P29, `/setup-project`) passed every item of the owner's PC pass list on Windows; pull request 25 is merged.

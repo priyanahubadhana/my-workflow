@@ -43,3 +43,11 @@ About 10 minutes on the owner's Windows PC, in PowerShell. It uses a fresh copy 
 Not a pass: any change to `README.md`, a file outside the test folder, or a question before the skill runs.
 
 Clean up afterwards: `Remove-Item -Recurse -Force C:\claude\setup-test, C:\claude\mw-build5`
+
+## Git name and email check (added 17 Dec 2026, answer 26)
+
+Only on a computer where `git config --global user.name` prints nothing (the build 5 test PC). Repeat steps 1 to 4 with the new plugin copy.
+
+- [ ] The list ends with "Do not commit yet: git has no user.name or user.email" and the two `git config --global` commands.
+- [ ] Claude shows the two commands and makes no commit.
+- [ ] After you run the two commands (with your own name and email), Claude commits once.
