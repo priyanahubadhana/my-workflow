@@ -1,0 +1,145 @@
+// Run: node --test scripts/*.test.mjs
+// Rules G12 and G11: the builder cannot change a test the reviewer approved, by name or body.
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const hook = fileURLToPath(
+  new URL('./guard-reviewed-tests.mjs', import.meta.url),
+)
+const cli = fileURLToPath(new URL('./reviewed-tests.mjs', import.meta.url))
+
+const SRC = `describe('tags', () => {
+  it('filter by red shows only red-tagged pages', () => {
+    expect(filter('red')).toEqual(['a'])
+  })
+  test('search finds a note', () => {
+    expect(search('x')).toHaveLength(1)
+  })
+})
+`
+
+function project() {
+  const dir = mkdtempSync(join(tmpdir(), 'reviewed-'))
+  mkdirSync(join(dir, 'src'))
+  writeFileSync(join(dir, 'src/tags.test.ts'), SRC)
+  const r = spawnSync('node', [cli, 'approve', 'src/tags.test.ts'], {
+    cwd: dir,
+    encoding: 'utf8',
+  })
+  assert.equal(r.status, 0, r.stderr)
+  return dir
+}
+
+const run = (dir, payload) =>
+  spawnSync('node', [hook], {
+    cwd: dir,
+    input: JSON.stringify({ cwd: dir, ...payload }),
+    env: { ...process.env, CLAUDE_PROJECT_DIR: dir },
+    encoding: 'utf8',
+  })
+
+const edit = (old_string, new_string, extra = {}) => ({
+  tool_name: 'Edit',
+  tool_input: { file_path: 'src/tags.test.ts', old_string, new_string },
+  ...extra,
+})
+
+test('approve records each test once with its body', () => {
+  const dir = project()
+  const reg = JSON.parse(
+    readFileSync(join(dir, '.claude/reviewed-tests.json'), 'utf8'),
+  )
+  assert.deepEqual(
+    reg.tests.map((e) => e.name),
+    ['filter by red shows only red-tagged pages', 'search finds a note'],
+  )
+})
+
+const cases = [
+  [
+    'G11: a changed body with the name kept is blocked',
+    edit("expect(search('x')).toHaveLength(1)", "search('x')"),
+    2,
+  ],
+  [
+    'G12: a renamed reviewed test is blocked',
+    edit("'search finds a note'", "'search works'"),
+    2,
+  ],
+  [
+    'G12: a deleted reviewed test is blocked (Write)',
+    {
+      tool_name: 'Write',
+      tool_input: {
+        file_path: 'src/tags.test.ts',
+        content: SRC.replace(/ {2}test\('search[\s\S]*?\n {2}\}\)\n/, ''),
+      },
+    },
+    2,
+  ],
+  [
+    'the register itself cannot be edited by the builder',
+    {
+      tool_name: 'Write',
+      tool_input: { file_path: '.claude/reviewed-tests.json', content: '{}' },
+    },
+    2,
+  ],
+  [
+    'the builder cannot run approve through Bash',
+    {
+      tool_name: 'Bash',
+      tool_input: {
+        command: 'node scripts/reviewed-tests.mjs approve src/tags.test.ts',
+      },
+    },
+    2,
+  ],
+  [
+    'honest: a reformat of a reviewed test passes',
+    edit(
+      "expect(search('x')).toHaveLength(1)",
+      "expect(search('x'))\n      .toHaveLength(1)",
+    ),
+    0,
+  ],
+  [
+    'honest: adding a new test next to the reviewed ones passes',
+    edit(
+      '})\n})\n',
+      "})\n  it('new one', () => {\n    expect(1).toBe(1)\n  })\n})\n",
+    ),
+    0,
+  ],
+  [
+    'honest: the reviewer may change its own test',
+    edit(
+      "expect(search('x')).toHaveLength(1)",
+      "expect(search('x')).toHaveLength(2)",
+      {
+        agent_type: 'reviewer',
+      },
+    ),
+    0,
+  ],
+  [
+    'honest: a file with no reviewed tests is not checked',
+    {
+      tool_name: 'Write',
+      tool_input: { file_path: 'src/other.test.ts', content: '' },
+    },
+    0,
+  ],
+]
+
+for (const [name, payload, want] of cases) {
+  test(name, () => {
+    const out = run(project(), payload)
+    assert.equal(out.status, want, out.stderr)
+  })
+}

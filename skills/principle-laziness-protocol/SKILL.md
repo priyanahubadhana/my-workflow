@@ -8,3 +8,4 @@ user-invocable: false
 
 - **Consolidate decisions.** Do not repeat the same choice in several places. Put it behind one source of truth and pass the result as a simple flag.
 - **Minimize the diff.** Make the smallest change that solves the problem. Fewer lines beat "elegant" boilerplate.
+- **Seams kept on purpose (rule P11).** Listed seams stay; elsewhere apply the rule freely. The project lists its seams kept on purpose in its own architecture file.

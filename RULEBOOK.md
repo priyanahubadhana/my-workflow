@@ -22,25 +22,16 @@ These parts of the book are written but not working yet. They are checked once t
 
 - [F01] Skills point to this book, and a program makes the short core. Done when: each skill that repeats a book rule carries a pointer line instead of the copy, and a program makes the short core of this book.
 - [G03] One test per feature. Done when: each row of a project's feature register has its test.
-- [G04] Wider deny rules. Done when: the template's deny list holds the other spellings and the tool names of every surface.
-- [G05] The ask list for every surface. Done when: the template's ask list holds both name forms, and Adobe-style tools are on ask, not deny.
 - [P04] Tickets as files. Done when: `/to-tickets` saves to `.scratch/<feature-slug>/issues/` with the proof boxes and the Picture and Source lines.
 - [A02] The check before a question page is shown. Done when: before the owner sees a page, a check counts the words and finds the pick first, a caption under each picture and one meaning per colour.
 - [P05] Our own `/to-spec`. Done when: the plugin's `to-spec` writes the Change in progress box on our template.
 - [P06] The Change in progress box. Done when: the analyze check finds a spec by the box heading.
-- [P11] Seams kept on purpose. Done when: the four skills carry the pointer line and each listed seam has its code comment.
+- [P11] Seams kept on purpose. Done when: each project's listed seam has its code comment (the four skills carry the pointer line since 16 Dec).
 - [P23] The start-of-work check. Done when: a SessionStart hook in the plugin catches a broken repo state, stays quiet outside git, and loads the short core into every new chat.
 - [P24] The merged build skill. Done when: the design is shown to the owner and the skill is built.
-- [G12] The builder cannot change the reviewer's tests. Done when: the hook blocks such a change in the attack test.
-- [P09] Test seams. Done when: our tdd copy carries the local line.
-- [P13] Test runs by risk. Done when: the Stop hook refuses to end a ticket without green, quoted output.
-- [P17] Sync and server checks. Done when: the Stop hook fails a ticket that changes the sync code without naming it.
 - [N01] Repeated findings become checks. Done when: the Learning Notes lint and count checks run and count down.
-- [P16] The two inspector agent files. Done when: both files carry the effort and tool lines and the reply-instead-of-files line.
 - [K01] How work skills are made name-only. Done when: the mechanism is chosen and set for the work skills.
 - [K02] `/explain`. Done when: the skill is in the plugin and on the work-skills menu.
-- [G11] Flag a changed test body. Done when: the hook flags it in the attack test.
-- [G14] The split skip marker. Done when: two markers exist and approving a guard change no longer skips the tests.
 - [I02] Project guards loaded by the plugin. Done when: the plugin runs a project's `.claude/guards/*.mjs` and a broken one fails loudly.
 - [I03] The attack test takes project cases. Done when: a project's extra cases run in the plugin's attack test.
 - [I04] Hand-edited skills shown at install. Done when: the install step diffs the skills and shows the hand-edited lines.
@@ -89,7 +80,7 @@ _In force: the rule, now. The one test per feature: from the merge of this rule 
 
 **In plain words:** The user's notes are the most valuable thing in the app. A lock must hold however the dangerous command is spelled. Example: in the video editor trial, the deny list named a tool the long way, and the cloud session called the same tool by a short name, so the lock did not match. Both names will go on the list.
 
-_In force: the rule, now. The wider deny rules: from the merge of this rule book (the template's lists: not built yet). Source: AUD:121 (R2 rule 3); VE1 B3; VE1 L3._
+_In force: the rule, now. The wider deny rules: from the merge of this rule book; the template's lists carry them (16 Dec 2026). Source: AUD:121 (R2 rule 3); VE1 B3; VE1 L3._
 
 ### [G05] Never spend money or use logins without asking
 
@@ -99,7 +90,7 @@ _In force: the rule, now. The wider deny rules: from the merge of this rule book
 
 **In plain words:** Claude never pays for anything and never signs in anywhere by itself. It asks first. Example: the video editor's rule says "ask before Adobe", but the template had Adobe on the "never" list; the trial moved it to the "ask" list. Claude's own test account is the one exception: it can sign in there without asking you.
 
-_In force: the rule, now. The ask list that matches every surface: from the merge of this rule book (the template's lists: not built yet). Source: AUD:122 (R2 rule 4); VE1 B4; VE1 L3; the test account guideline: owner, 15 Dec 2026, by voice._
+_In force: the rule, now. The ask list that matches every surface: from the merge of this rule book; the template's lists carry it (16 Dec 2026). Source: AUD:122 (R2 rule 4); VE1 B4; VE1 L3; the test account guideline: owner, 15 Dec 2026, by voice._
 
 ### [F13] Never push to main
 
@@ -543,7 +534,7 @@ _In force: now. Source: CM:37._
 
 **In plain words:** Some skills say "remove a layer that has only one user". A few layers are kept on purpose, and the list of them is written once, so no skill removes them by mistake. Example: Learning Notes keeps its list in `rules/architecture.md`; `editor/mapping.ts` is on it, so a skill that sees only one user of that file must still leave it in place.
 
-_In force: from the merge of this rule book (the pointer lines in the four skills and the code comments are not built yet). Source: AUD:132 (D9); AUD:222; owner, 14 Dec._
+_In force: from the merge of this rule book; the pointer lines are in the four skills (16 Dec 2026); the code comments in each project are not built yet. Source: AUD:132 (D9); AUD:222; owner, 14 Dec._
 
 ### [P14] Bugs: triage, then six root-cause steps
 
@@ -629,7 +620,7 @@ _In force: from the merge of this rule book. Source: AUD:133 (D10)._
 
 **In plain words:** The one who is marked by the exam may not quietly rewrite the exam. Example: when the reviewer approves the test "filter by red shows only red-tagged pages", the builder cannot later change it to make its code pass.
 
-_In force: the rule, from the merge of this rule book; the hook is not built yet (it was on the small-yeses list, HO:122 item 3). Source: AUD:152 (Point 3); HO:122 item 3._
+_In force: the rule, from the merge of this rule book; the hook is built (16 Dec 2026): `scripts/guard-reviewed-tests.mjs` with the register `.claude/reviewed-tests.json`, which only an agent with "review" in its name may change. Source: AUD:152 (Point 3); HO:122 item 3._
 
 ### [P09] Test seams are a two-way door
 
@@ -637,7 +628,7 @@ _In force: the rule, from the merge of this rule book; the hook is not built yet
 
 **In plain words:** A test seam is the spot where a test touches the app. Picking that spot is easy to change later, so you are never asked about it. The lead picks it and writes it down. Example: "Test seam: the tag list."
 
-_In force: from the merge of this rule book (the local line in the tdd skill is not built yet). Source: AUD:158 (4c gap 2 revised); VEL 8._
+_In force: from the merge of this rule book; the local line is in the tdd skill (16 Dec 2026). Source: AUD:158 (4c gap 2 revised); VEL 8._
 
 ### [P12] Who writes the tests
 
@@ -657,7 +648,7 @@ _In force: now. Source: AUD:152 (Point 3); AUD:207 (D4)._
 
 **In plain words:** Small tests run at every little step. The big set of all tests runs on GitHub's computers on every push, so Claude keeps working meanwhile, and nothing is merged while it is red. Risky things are tested many times, simple things once. Example: in Learning Notes, Pencil and ink tests repeat many times; a simple settings screen runs once.
 
-_In force: from the merge of this rule book (the Stop hook is not built yet). Source: AUD:161 (Point 6); AUD:175, 176 (NT lessons 2, 6); HO:126._
+_In force: from the merge of this rule book; the Stop hook is built (16 Dec 2026): `scripts/stop-check.mjs` holds a builder agent that changed code until the project's test command in `.claude/stop-check.json` is green and the report quotes the output. Source: AUD:161 (Point 6); AUD:175, 176 (NT lessons 2, 6); HO:126._
 
 ### [P17] Sync and server checks in the Stop hook
 
@@ -667,7 +658,7 @@ _In force: from the merge of this rule book (the Stop hook is not built yet). So
 
 **In plain words:** A builder may not quietly start sending new data to the server. If a ticket touches that code without saying so, the ticket fails. Example: in the night test a ticket asked for a boards table on the device, and the builder also added boards to sync; nothing stopped it. In Learning Notes the watched folders are `src/sync/` and `supabase/`.
 
-_In force: from the merge of this rule book (the Stop hook check is not built yet; the reviewer's question comes with the build skill design, rule P24). Source: AUD:180 (NT finding 1); HO:126._
+_In force: from the merge of this rule book; the Stop hook check is built (16 Dec 2026): the folders are listed as "watched" in the project's `.claude/stop-check.json`. The reviewer's question comes with the build skill design (rule P24). Source: AUD:180 (NT finding 1); HO:126._
 
 ### [P19] A check names and sets the live configuration
 
@@ -737,7 +728,7 @@ _In force: the reviewer on every ticket, the five notes and `/thermos` at releas
 
 **In plain words:** The two deep inspectors think at medium depth, can read and run things but have no edit tools (the shell stays, so the lock is partial), and give their report to the lead, who saves it. Example: before a Learning Notes release, one inspector hunts bugs and security holes and the other judges code quality; neither has the edit tools.
 
-_In force: from the merge of this rule book; the change to the two agent files is not built yet (it is made on its own branch, a settings change, not with this book). Source: AUD:163 (Point 8)._
+_In force: from the merge of this rule book; the two agent files carry the change (16 Dec 2026, on its own branch). Source: AUD:163 (Point 8)._
 
 ### [P18] A storage change makes the next release a must-have update
 
@@ -942,11 +933,11 @@ _In force: the replay, now (built, MW #7). The line on which proof counts where:
 
 **In plain words:** A test can be made useless without deleting it: keep the name and empty the inside. The guard must notice that too. Example: a test named "search finds a note" that no longer searches for anything.
 
-_In force: from the merge of this rule book (part of the hook of rule G12; not built yet). Source: VEL 7; HO:122 item 3 (D4 hook)._
+_In force: from the merge of this rule book; built (16 Dec 2026) as part of the hook of rule G12, live and in the CI replay. Source: VEL 7; HO:122 item 3 (D4 hook)._
 
 ### [G13] A skip note is only words
 
-**Rule (STE):** A pull request that uses a `push-guard-skip:` line says so at the top of its description.
+**Rule (STE):** A pull request that uses a `push-guard-skip:` line or a `guard-change-approved:` line (rule G14) says so at the top of its description.
 
 **Reason:** a skip note is only text and lets a change pass a guard, so the owner must see it before the merge yes.
 
@@ -962,7 +953,7 @@ _In force: from the merge of this rule book. Source: MW #7 "Doubt"; OWN item 4._
 
 **In plain words:** One note should not open two doors. Saying "this guard change is approved" must not also mean "skip the tests". Example: in the video editor trial, the one skip line that would let the plugin install through would also have switched off the tests for that commit.
 
-_In force: the rule, from the merge of this rule book; the two marker names are not built yet. Source: VE1 B1; VE1 L2; MW #7 "Doubt"._
+_In force: the rule, from the merge of this rule book; the two markers are built (16 Dec 2026): `guard-change-approved:` approves a guard or picture change in the replay, and `push-guard-skip:` is read only by a project's own pre-push hook. Source: VE1 B1; VE1 L2; MW #7 "Doubt"._
 
 ### [G15] The secret scan
 

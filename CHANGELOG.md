@@ -1,5 +1,36 @@
 # Changelog
 
+## Rules P13 and P17 built: the stop check, 16 Dec 2026
+
+- Built from "Work in progress" (owner's message, 16 Dec: "go one by one and complete them"). Why: no ticket may end without green tests and quoted output, and a builder may not quietly change the code that sends data to the server. What: `scripts/stop-check.mjs` on Stop and SubagentStop. It checks only a builder (an `agent_type` with "build" in it), and only when code changed against `origin/main` (or `main`), docs and `.scratch/` left out. The project's `.claude/stop-check.json` may give `"test"` (a command that must pass; its last 40 lines are shown on a failure, so the real build error is seen), `"watched"` (the server folders, for Learning Notes `src/sync/` and `supabase/`) and `"base"`. The builder's last message must quote test output in a code block with a pass line and no failure; a change in a watched folder must be named in that message or in a changed ticket file under `.scratch/<feature>/issues/`. Tests: `scripts/stop-check.test.mjs` (13).
+- Doubt: the check holds a builder once. When `stop_hook_active` is true it lets the builder stop, so a test that cannot pass never loops; the manager reads the reason in the builder's report.
+- Doubt: a project with no `"test"` in `.claude/stop-check.json` gets only the quoted-output check; each project adds its own command (rule P13: the related-tests run).
+
+## Rules G12 and G11 built: the reviewer's tests are locked, 16 Dec 2026
+
+- Built from "Work in progress" (owner's message, 16 Dec: "go one by one and complete them"). Why: a builder who can rewrite the exam can make a wrong result pass, and a test with its name kept and its inside emptied checks nothing. What:
+  - `scripts/reviewed-tests.mjs`: the register `.claude/reviewed-tests.json` (file, test name, a hash of the body with white space removed, so a reformat is no change) and the reviewer's command `approve <test file>...`.
+  - `scripts/guard-reviewed-tests.mjs` on Bash, Edit, Write and MultiEdit: outside a reviewer agent, it blocks a removed or renamed reviewed test, a changed body (G11), an edit of the register and a run of `approve`. Claude Code gives a hook the `agent_type` of the subagent it runs in (https://code.claude.com/docs/en/hooks, "Common input fields"); an `agent_type` with "review" in it is the reviewer. There is no reason comment: the way through is the reviewer's new look.
+  - The CI replay runs the new guard too (rule G11 prefers a clean checkout) and prints a NOTE line when a pull request changes the register.
+  - Tests: `scripts/guard-reviewed-tests.test.mjs` (10) and two replay cases.
+- Doubt: the main chat has no `agent_type`, so it counts as the builder; the owner re-approves by hand in a terminal, where hooks do not run. A Bash edit of a reviewed test with a `test-guard-reason:` comment is not caught live; the CI replay still catches it.
+- Doubt: in the CI replay a register change is shown, not blocked, because the replay cannot tell who made it.
+
+## Rule G14 built: the skip note split in two, 16 Dec 2026
+
+- Built from "Work in progress" (owner's message, 16 Dec: "go one by one and complete them"). Why: one `push-guard-skip:` line both let an approved guard change through the replay and made a project's pre-push hook skip the tests. What: `scripts/replay-guards.mjs` now accepts only a `guard-change-approved: <reason, 5+ words>` line in the head commit for a rule-guard block; the old line no longer counts there (new test). `scripts/push-guard-noverify.mjs` names both markers in its message. README: a project's `.githooks/pre-push` reads only `push-guard-skip:`. Rule G13 now names both markers (it follows from G14, rule F08).
+- Doubt: a pull request that is open today with a `push-guard-skip:` line for a guard change fails the replay after this merge; it needs the new line.
+
+## Work in progress: five small items built, 16 Dec 2026
+
+- Built from the "Work in progress" list of `RULEBOOK.md` (owner's message, 16 Dec: "What are pending tasks? Let's do them first"). Each was decided earlier; the owner's merge of the book is the yes that starts it. Why: these five are small and live in this repository. What:
+  - P09: the local line in `skills/tdd/SKILL.md`, under "Test only at pre-agreed seams".
+  - P16: both thermos inspector agent files get `effort: medium` and `disallowedTools: Edit, Write, NotebookEdit`; Bash stays; both rubrics stay whole; the report comes back as the reply; "default base `main`" is replaced by "the base is the line the task names".
+  - P11: the pointer line in `codebase-design`, `improve-codebase-architecture`, `principle-minimize-reader-load` and `principle-laziness-protocol`. The code comments are made in each project, so P11 stays in "Work in progress" for them.
+  - G04: the template's deny list adds the other spellings of `rm -rf` and the cloud tool names (`mcp__Gmail` next to `mcp__claude_ai_Gmail`, and so on).
+  - G05: Adobe moves from deny to ask; every ask entry is listed in both name forms.
+- Doubt: rule G04 gives `rm -r` as an example spelling to deny, but the attack test keeps `rm -r .scratch-out/e2e` as an honest command, so plain `rm -r *` is not on the deny list. The rule guard still blocks `rm -r` with a force flag in every spelling (attack test, 195 of 195).
+
 ## Rule I05 settled, 15 Dec 2026
 
 - Rule I05 is decided: both skill-name forms work for the owner; new text says the long name, `/my-workflow:tdd`; existing bare names stay (owner's yes, 15 Dec, by voice). Why: the owner's live test (15 Dec, signed-in Claude Code on the owner's computer, reported by voice) found that typing `/tdd` shows `my-workflow:tdd` and Enter runs it; Claude's own skill list has only the long names (read-only cloud check, ARIA test log line 18, where nobody typed `/tdd`). Changing the existing bare names would fix nothing and would make copied skills such as `ask-matt` drift from their source. What: `RULEBOOK.md` rule I05 rewritten (rule, reason, plain words, "In force" line) and removed from "Still open" in "Work in progress", the S11 pointer no longer says "open"; `docs/RULEBOOK-INVENTORY.md` row I05, the counts (Decided 56, Open 0) and the open-items list. No skill, agent or hook is changed.
