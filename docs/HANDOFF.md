@@ -8,7 +8,7 @@ Rewritten in place (rule F12). Last update: 16 Dec 2026.
 
 - Rule book 1.1 is built on branch `claude/project-thread-fgyqzf`, in one pull request that waits for the test and the owner's merge.
 - Built: the section "The steps in order" and rule P27 in `RULEBOOK.md`; the SessionStart hook `scripts/step-map.mjs` with its tests; the Steps line in `templates/CLAUDE-lines.md`; the test project `docs/tests/step-map-demo/` and `docs/tests/step-map-pass-list.md`.
-- Checks: node tests 41 of 41, attack test 195 of 195, rule book check PASS, guard replay 0 blocked, Prettier clean.
+- Checks: node tests 36 of 36, attack test 195 of 195, rule book check PASS, guard replay 0 blocked, Prettier clean.
 
 ## 2. What was decided
 
