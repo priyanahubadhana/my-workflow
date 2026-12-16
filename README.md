@@ -19,7 +19,7 @@ The builder, phase-manager and reviewer agents are not in this draft. Learning N
 
 ## Install in a project
 
-1. Copy `templates/project-settings.json` to the project's `.claude/settings.json` (merge by hand if one exists) and commit it. Everyone who opens the project is then offered the plugin at project scope.
+1. Copy `templates/project-settings.json` to the project's `.claude/settings.json`, the safety lock (the settings file), once (merge by hand if one exists) and commit it. After that, the project's own file is the only list (rule I08). Everyone who opens the project is then offered the plugin at project scope.
 2. Copy the lines in `templates/CLAUDE-lines.md` into the project's `CLAUDE.md` and name its decision home.
 3. Or install it by hand in Claude Code:
 
@@ -45,7 +45,7 @@ The builder, phase-manager and reviewer agents are not in this draft. Learning N
 
 ## What stays in each project
 
-A plugin cannot carry permission rules (Anthropic's plugin docs), so the deny and ask lists stay in each project's `.claude/settings.json`; the template above gives the starting list. Each project also keeps its own pieces:
+A plugin cannot carry permission rules (Anthropic's plugin docs), so the deny and ask lists stay in each project's `.claude/settings.json`, the safety lock (the settings file); the template above gives the starting list. There is no second list in `~/.claude/settings.json` (rule I08). Each project also keeps its own pieces:
 
 - its CLAUDE.md facts and rules;
 - its verification skill, made with `/my-workflow:create-verification-skill` and named `verify-app` (Learning Notes' `verify-app`; the video editor renames its `verify`);
