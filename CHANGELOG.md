@@ -1,5 +1,16 @@
 # Changelog
 
+## Rule P04 built: tickets saved as files, 16 Dec 2026
+
+- Built from "Work in progress" (owner, 16 Dec: "all picks" plus "only the link check for now"). Why: a ticket file lives with the code and travels with its branch, and pointers keep one true version of each picture and spec. What:
+  - `skills/to-tickets/SKILL.md`: always local files at `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, never GitHub issues (the tracker choice and the issue template are gone from our copy). The card gets `Picture:`, `Source:`, `Files:` (filled in by the manager at hand-out, rule P03), "The result you see", and pstack's three proof boxes (unit, live, perf). Never delete a ticket.
+  - `skills/setup-matt-pocock-skills/issue-tracker-local.md`: build tickets go `ready-for-agent` → `claimed` → `resolved` and are never deleted; the frontier skips resolved tickets.
+  - `skills/implement-spec/SKILL.md`: runs the link check first and at each hand-out, fills `Files:` and sets `claimed` at hand-out, and sets `resolved` when a ticket's work merges.
+  - `scripts/check-tickets.mjs`: the link check. For each open ticket it fails on a missing or broken `Picture:` or `Source:` path (`Picture: none (no screen change)` is allowed) and on a claimed ticket whose `Files:` is not filled in. Tests: `scripts/check-tickets.test.mjs` (9).
+- Doubt: tickets written before this change have no Picture or Source line, so the check fails on them until they get the lines or are resolved.
+- Doubt: a ticket's proof boxes are ticked by hand; nothing yet refuses "resolved" with an empty box. The owner chose to add that lock only if a test shows a false "done" (16 Dec).
+- Doubt: Matt's step "Quiz the user" on the breakdown stays as it is.
+
 ## Rules P13 and P17 built: the stop check, 16 Dec 2026
 
 - Built from "Work in progress" (owner's message, 16 Dec: "go one by one and complete them"). Why: no ticket may end without green tests and quoted output, and a builder may not quietly change the code that sends data to the server. What: `scripts/stop-check.mjs` on Stop and SubagentStop. It checks only a builder (an `agent_type` with "build" in it), and only when code changed against `origin/main` (or `main`), docs and `.scratch/` left out. The project's `.claude/stop-check.json` may give `"test"` (a command that must pass; its last 40 lines are shown on a failure, so the real build error is seen), `"watched"` (the server folders, for Learning Notes `src/sync/` and `supabase/`) and `"base"`. The builder's last message must quote test output in a code block with a pass line and no failure; a change in a watched folder must be named in that message or in a changed ticket file under `.scratch/<feature>/issues/`. Tests: `scripts/stop-check.test.mjs` (13).

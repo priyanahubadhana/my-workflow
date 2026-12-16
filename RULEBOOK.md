@@ -22,7 +22,6 @@ These parts of the book are written but not working yet. They are checked once t
 
 - [F01] Skills point to this book, and a program makes the short core. Done when: each skill that repeats a book rule carries a pointer line instead of the copy, and a program makes the short core of this book.
 - [G03] One test per feature. Done when: each row of a project's feature register has its test.
-- [P04] Tickets as files. Done when: `/to-tickets` saves to `.scratch/<feature-slug>/issues/` with the proof boxes and the Picture and Source lines.
 - [A02] The check before a question page is shown. Done when: before the owner sees a page, a check counts the words and finds the pick first, a caption under each picture and one meaning per colour.
 - [P05] Our own `/to-spec`. Done when: the plugin's `to-spec` writes the Change in progress box on our template.
 - [P06] The Change in progress box. Done when: the analyze check finds a spec by the box heading.
@@ -444,7 +443,7 @@ _In force: from the merge of this rule book (the labels on the Learning Notes ca
 
 **In plain words:** Each ticket is a small text file that lives with the code, so it always travels with the branch. It links to the picture and to the spec instead of copying them, and a finished ticket is kept, marked as done. Example: the first ticket of a tag colour filter is saved as `.scratch/tag-colour-filter/issues/01-tag-field.md`.
 
-_In force: now (decided 14 Dec; the skill edits are not built yet). Source: HO:126; owner, 14 Dec, by voice._
+_In force: now (decided 14 Dec; built 16 Dec 2026: `/to-tickets` saves only to `.scratch/<feature-slug>/issues/` with the Picture, Source and Files lines and the three proof boxes; `scripts/check-tickets.mjs` is the link check, run by `/to-tickets` and `/implement-spec`; until a project has the Change in progress box of rule P06, Source points to wherever its spec is today). Source: HO:126; owner, 14 Dec, by voice; owner, 16 Dec 2026, "all picks" plus "only the link check for now"._
 
 ### [P05] /to-spec is our own copy
 
