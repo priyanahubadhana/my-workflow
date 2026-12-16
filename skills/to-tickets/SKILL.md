@@ -1,6 +1,6 @@
 ---
 name: to-tickets
-description: Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker (edges as text in one file per ticket locally, or native blocking links on a real tracker).
+description: Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, saved as one file per ticket under .scratch/<feature-slug>/issues/ (rule P04 of the my-workflow rule book).
 disable-model-invocation: true
 ---
 
@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Break a plan, spec, or conversation into a set of **tickets**: tracer-bullet vertical slices, each declaring the tickets that **block** it.
 
-The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
+Tickets are always local files in the repo, never GitHub issues or another tracker (local change, rule P04 of the my-workflow rule book): a file always works, also in a cloud session that cannot reach GitHub, and it travels with the branch.
 
 ## Process
 
@@ -55,51 +55,51 @@ Ask the user:
 
 Iterate until the user approves the breakdown.
 
-### 5. Publish the tickets to the configured tracker
+### 5. Save the tickets as files
 
-Publish the approved tickets. **How** depends on the tracker `/setup-matt-pocock-skills` configured; the tickets are the same either way, only the shape of the blocking edges changes:
+Write one file per approved ticket under `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, numbered from `01` in dependency order (blockers first). Each file's "Blocked by" lists the numbers of the tickets it depends on. Use the template below: one ticket per file, never a single combined file. Never delete a ticket file: a finished ticket gets `Status: resolved` and stays as history.
 
-- **Local files** → write one file per ticket under `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, numbered from `01` in dependency order (blockers first). Each file's "Blocked by" lists the numbers/titles it depends on. Use the per-ticket file template below: one ticket per file, never a single combined file.
-- **A real issue tracker (GitHub, Linear, …)** → publish one issue per ticket in dependency order (blockers first) so each ticket's blocking edges can reference real identifiers. Use the platform's native blocking relationship where it has one; otherwise set each ticket's "Blocked by" to the blocking issues. If the source was an existing issue, make each ticket its sub-issue (tracker doc's operation). Apply the `ready-for-agent` triage label unless instructed otherwise; the tickets are agent-grabbable by construction.
+Work the **frontier**: any ticket that is not resolved and whose blockers are all resolved. For a purely linear chain that means top to bottom.
 
-Work the **frontier**: any ticket whose blockers are all done. For a purely linear chain that means top to bottom.
+Do NOT close or modify any parent issue or spec.
 
-Do NOT close or modify any parent issue.
+Fill the pointer lines (local change, rule P04):
+
+- **Picture:** the path of the approved picture this ticket builds, in the project's approved-pictures folder, or `none (no screen change)`. Point to it; never copy it.
+- **Source:** the path (with `#heading` when it helps) of the spec this ticket comes from: the feature's "Change in progress" box once the project has one (rule P06), else wherever the spec is today. Point to it; never copy it.
+- **Files:** leave it as written in the template. The manager fills in the exact files just before hand-out (rule P03); they are the builder's limit.
+
+After saving, run the link check from the project's root: `node <my-workflow>/scripts/check-tickets.mjs`. It fails on a Picture or Source path that does not exist, and on a claimed ticket with no Files.
 
 <local-ticket-template>
 
 # <NN>: <Ticket title>
 
+**Status:** ready-for-agent
+
+**Blocked by:** the numbers of the tickets that gate this one, or "None (can start immediately)".
+
+**Picture:** path of the approved picture, or none (no screen change)
+
+**Source:** path of the spec this ticket comes from
+
+**Files:** filled in by the manager at hand-out
+
 **What to build:** the end-to-end behaviour this ticket makes work, from the user's perspective, not a layer-by-layer implementation list.
 
-**Blocked by:** the numbers/titles of the tickets that gate this one, or "None (can start immediately)".
+**The result you see:** what a person sees on the real app when this ticket works.
 
-**Status:** ready-for-agent
+## Acceptance criteria
 
 - [ ] Acceptance criterion 1
 - [ ] Acceptance criterion 2
 
+## Proof
+
+- [ ] Unit: the tests that cover this ticket pass (tests alone are not proof).
+- [ ] Live: a named scenario on the real app, and its pass line.
+- [ ] Perf: the measure, the baseline, and the number that fails; or "none (no speed risk)".
+
 </local-ticket-template>
 
-<issue-template>
-
-## Parent (optional)
-
-The parent issue's title followed by its reference on the tracker.
-
-## What to build
-
-The end-to-end behaviour this ticket makes work, from the user's perspective, not layer-by-layer implementation.
-
-## Acceptance criteria
-
-- [ ] Criterion 1
-- [ ] Criterion 2
-
-## Blocked by
-
-- A reference to each blocking ticket, or "None (can start immediately)". Omit this section when blockers were set as native edges.
-
-</issue-template>
-
-In either form, avoid specific file paths or code snippets: they go stale fast. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
+Avoid specific file paths or code snippets in the ticket body: they go stale fast. The Picture, Source and Files lines are the exception: they are pointers that the link check keeps honest. A second exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.

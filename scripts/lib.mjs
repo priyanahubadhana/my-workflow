@@ -10,6 +10,10 @@ import { fileURLToPath } from 'node:url'
 // Windows argv[1] is C:\\...\\x.mjs and import.meta.url is file:///C:/.../x.mjs,
 // so that compare never matches and the hook silently does nothing (owner's
 // PC test, 17 Dec 2026).
+// Windows files often end lines with CRLF (a git checkout with autocrlf, or an
+// editor). Parse every text as LF so a line test never sees a stray \r.
+export const lf = (text) => String(text ?? '').replace(/\r\n?/g, '\n')
+
 export function isMain(
   metaUrl,
   argv1 = process.argv[1],

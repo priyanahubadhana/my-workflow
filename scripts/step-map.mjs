@@ -9,7 +9,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { input, isMain } from './lib.mjs'
+import { input, isMain, lf } from './lib.mjs'
 
 const BOOK = join(dirname(fileURLToPath(import.meta.url)), '..', 'RULEBOOK.md')
 
@@ -22,7 +22,8 @@ export const STATE_FILES = [
 ]
 
 /** Reads the map: the section text and its steps (number, name, rule IDs). */
-export function readMap(book) {
+export function readMap(text0) {
+  const book = lf(text0)
   const start = book.indexOf('\n## The steps in order\n')
   if (start < 0) return null
   const end = book.indexOf('\n## ', start + 1)
@@ -42,7 +43,7 @@ export function readMap(book) {
 
 /** Finds the current step from the state file's "Current step:" line. */
 export function currentStep(stateText, steps) {
-  const m = String(stateText ?? '').match(/^\W*Current step:\W*(.+)$/im)
+  const m = lf(stateText).match(/^\W*Current step:\W*(.+)$/im)
   if (!m) return null
   const said = m[1].trim().toLowerCase()
   const num = said.match(/^(\d+)/)
@@ -51,7 +52,8 @@ export function currentStep(stateText, steps) {
 }
 
 /** The full text of one rule, from its heading to the next heading. */
-export function ruleText(book, id) {
+export function ruleText(text0, id) {
+  const book = lf(text0)
   const head = `\n### [${id}] `
   const start = book.indexOf(head)
   if (start < 0) return null
@@ -71,7 +73,8 @@ function findGitRoot(dir) {
 }
 
 /** Builds the text the new chat sees, or null when the hook stays quiet. */
-export function build(cwd, book) {
+export function build(cwd, text0) {
+  const book = lf(text0)
   const root = findGitRoot(cwd)
   if (!root) return null
   const map = readMap(book)
