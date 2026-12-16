@@ -1,5 +1,15 @@
 # Changelog
 
+## Rules G12 and G11 built: the reviewer's tests are locked, 16 Dec 2026
+
+- Built from "Work in progress" (owner's message, 16 Dec: "go one by one and complete them"). Why: a builder who can rewrite the exam can make a wrong result pass, and a test with its name kept and its inside emptied checks nothing. What:
+  - `scripts/reviewed-tests.mjs`: the register `.claude/reviewed-tests.json` (file, test name, a hash of the body with white space removed, so a reformat is no change) and the reviewer's command `approve <test file>...`.
+  - `scripts/guard-reviewed-tests.mjs` on Bash, Edit, Write and MultiEdit: outside a reviewer agent, it blocks a removed or renamed reviewed test, a changed body (G11), an edit of the register and a run of `approve`. Claude Code gives a hook the `agent_type` of the subagent it runs in (https://code.claude.com/docs/en/hooks, "Common input fields"); an `agent_type` with "review" in it is the reviewer. There is no reason comment: the way through is the reviewer's new look.
+  - The CI replay runs the new guard too (rule G11 prefers a clean checkout) and prints a NOTE line when a pull request changes the register.
+  - Tests: `scripts/guard-reviewed-tests.test.mjs` (10) and two replay cases.
+- Doubt: the main chat has no `agent_type`, so it counts as the builder; the owner re-approves by hand in a terminal, where hooks do not run. A Bash edit of a reviewed test with a `test-guard-reason:` comment is not caught live; the CI replay still catches it.
+- Doubt: in the CI replay a register change is shown, not blocked, because the replay cannot tell who made it.
+
 ## Rule G14 built: the skip note split in two, 16 Dec 2026
 
 - Built from "Work in progress" (owner's message, 16 Dec: "go one by one and complete them"). Why: one `push-guard-skip:` line both let an approved guard change through the replay and made a project's pre-push hook skip the tests. What: `scripts/replay-guards.mjs` now accepts only a `guard-change-approved: <reason, 5+ words>` line in the head commit for a rule-guard block; the old line no longer counts there (new test). `scripts/push-guard-noverify.mjs` names both markers in its message. README: a project's `.githooks/pre-push` reads only `push-guard-skip:`. Rule G13 now names both markers (it follows from G14, rule F08).

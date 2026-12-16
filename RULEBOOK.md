@@ -29,13 +29,11 @@ These parts of the book are written but not working yet. They are checked once t
 - [P11] Seams kept on purpose. Done when: each project's listed seam has its code comment (the four skills carry the pointer line since 16 Dec).
 - [P23] The start-of-work check. Done when: a SessionStart hook in the plugin catches a broken repo state, stays quiet outside git, and loads the short core into every new chat.
 - [P24] The merged build skill. Done when: the design is shown to the owner and the skill is built.
-- [G12] The builder cannot change the reviewer's tests. Done when: the hook blocks such a change in the attack test.
 - [P13] Test runs by risk. Done when: the Stop hook refuses to end a ticket without green, quoted output.
 - [P17] Sync and server checks. Done when: the Stop hook fails a ticket that changes the sync code without naming it.
 - [N01] Repeated findings become checks. Done when: the Learning Notes lint and count checks run and count down.
 - [K01] How work skills are made name-only. Done when: the mechanism is chosen and set for the work skills.
 - [K02] `/explain`. Done when: the skill is in the plugin and on the work-skills menu.
-- [G11] Flag a changed test body. Done when: the hook flags it in the attack test.
 - [I02] Project guards loaded by the plugin. Done when: the plugin runs a project's `.claude/guards/*.mjs` and a broken one fails loudly.
 - [I03] The attack test takes project cases. Done when: a project's extra cases run in the plugin's attack test.
 - [I04] Hand-edited skills shown at install. Done when: the install step diffs the skills and shows the hand-edited lines.
@@ -624,7 +622,7 @@ _In force: from the merge of this rule book. Source: AUD:133 (D10)._
 
 **In plain words:** The one who is marked by the exam may not quietly rewrite the exam. Example: when the reviewer approves the test "filter by red shows only red-tagged pages", the builder cannot later change it to make its code pass.
 
-_In force: the rule, from the merge of this rule book; the hook is not built yet (it was on the small-yeses list, HO:122 item 3). Source: AUD:152 (Point 3); HO:122 item 3._
+_In force: the rule, from the merge of this rule book; the hook is built (16 Dec 2026): `scripts/guard-reviewed-tests.mjs` with the register `.claude/reviewed-tests.json`, which only an agent with "review" in its name may change. Source: AUD:152 (Point 3); HO:122 item 3._
 
 ### [P09] Test seams are a two-way door
 
@@ -937,7 +935,7 @@ _In force: the replay, now (built, MW #7). The line on which proof counts where:
 
 **In plain words:** A test can be made useless without deleting it: keep the name and empty the inside. The guard must notice that too. Example: a test named "search finds a note" that no longer searches for anything.
 
-_In force: from the merge of this rule book (part of the hook of rule G12; not built yet). Source: VEL 7; HO:122 item 3 (D4 hook)._
+_In force: from the merge of this rule book; built (16 Dec 2026) as part of the hook of rule G12, live and in the CI replay. Source: VEL 7; HO:122 item 3 (D4 hook)._
 
 ### [G13] A skip note is only words
 

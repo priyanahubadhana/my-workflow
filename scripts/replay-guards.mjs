@@ -84,7 +84,23 @@ try {
     if (after === null) continue
     const path = join(dir, f)
     const input = { file_path: path, content: after.toString('utf8') }
-    for (const name of ['guard-tests.mjs', 'guard-rules.mjs']) {
+    // The register of reviewed tests (rule G12): a change is shown, not blocked, because the
+    // replay cannot tell the reviewer from the builder. A test whose body changed without a
+    // new approval in this register is still blocked below (rule G11).
+    if (f === '.claude/reviewed-tests.json')
+      console.log(
+        `NOTE   ${f} (reviewed tests re-approved: check who approved)`,
+      )
+    for (const name of [
+      'guard-tests.mjs',
+      'guard-rules.mjs',
+      'guard-reviewed-tests.mjs',
+    ]) {
+      if (
+        name === 'guard-reviewed-tests.mjs' &&
+        f === '.claude/reviewed-tests.json'
+      )
+        continue
       const r = guard(name, input)
       if (r.status !== 2) continue
       const why = r.stderr.trim().split('\n')[0]
