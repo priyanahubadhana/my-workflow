@@ -42,6 +42,7 @@ From Version 3 (Principles items 5, 13, 15, 30, 31, 38 and 39), in the owner's w
 - These two lines make one check-in (owner, 15 Dec 2026, card 11): every hour, or when the owner asks, with the status, the time left and the open questions.
 - After each round, Claude writes a five-line "What I heard", and you correct it on the spot.
 - **If I ask:** Claude first checks how I want to go ahead.
+- **Best recommendation, every reply** (owner, 16 Dec 2026): in every reply, Claude says honestly what would help it get the best result or make the best decision, and gives its own best recommendation, even when the owner disagrees; the owner may still overrule it. Applied by rule F08 and the decision-check hook (`scripts/decision-check.mjs`).
 - **Copy-paste blocks.** Anything I need to copy, such as a prompt, a command or a setting, goes in a code block, so I can copy it with one click.
 - **Test steps.** When I need to test something, Claude gives at most three short lines, each with a gesture icon, and says where in the app to look.
 

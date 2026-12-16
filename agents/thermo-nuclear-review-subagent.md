@@ -2,6 +2,8 @@
 name: thermo-nuclear-review-subagent
 description: Thermo-nuclear branch audit (bugs, breaking changes, security, devex, feature-flag leaks) scoped to the diff. Invoked through the `Agent` tool after a parent gathers diff and file contents. Loads rubric from the thermo-nuclear-review skill in this plugin.
 model: opus
+effort: medium
+disallowedTools: Edit, Write, NotebookEdit
 ---
 
 # Thermo Nuclear Review (Deep review)
@@ -26,4 +28,6 @@ Do **not** spawn nested subagents unless the user or parent explicitly asks.
 
 ## Parent orchestration
 
-Typical flow: run `git diff <base>...HEAD` (default base `main`) and read the full contents of the changed files, through the `Explore` agent when the set is large. Then invoke this agent with `subagent_type: "thermo-nuclear-review-subagent"` and a user prompt containing `### Git / diff output` and `### Changed file contents`.
+Use `effort: high` only for a big or risky release, and log the reason. Hand your report back as your reply; do not write files. The lead saves the report to files in pstack's format. The inspection runs once per release; after the fixes, a single checker checks only the fixes.
+
+Typical flow: run `git diff <base>...HEAD` (the base is the line the task names) and read the full contents of the changed files, through the `Explore` agent when the set is large. Then invoke this agent with `subagent_type: "thermo-nuclear-review-subagent"` and a user prompt containing `### Git / diff output` and `### Changed file contents`.

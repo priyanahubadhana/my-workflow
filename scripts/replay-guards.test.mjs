@@ -8,11 +8,20 @@ import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { testsIn } from './reviewed-tests.mjs'
 
 const script = fileURLToPath(new URL('./replay-guards.mjs', import.meta.url))
+const register = (src) =>
+  JSON.stringify({
+    tests: [...testsIn(src)].map(([name, body]) => ({
+      file: 'src/a.test.ts',
+      name,
+      body,
+    })),
+  })
 const LIMIT = 'test' + 'Timeout' // kept in pieces so this file reads as no time limit
 
-function repo() {
+function repo(baseFiles = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'replay-test-'))
   const git = (...a) =>
     spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...a], {
@@ -41,6 +50,7 @@ function repo() {
     'vitest.config.ts': `export default { test: { ${LIMIT}: 5000 } }\n`,
     'docs/design/approved-pictures.txt': 'docs/design/approved/**\n',
     'docs/design/approved/cover.png': 'png',
+    ...baseFiles,
   })
   git('init', '-q', '-b', 'main')
   commit('base')
@@ -110,19 +120,53 @@ for (const [name, files, want] of cases) {
   })
 }
 
-test('the push-guard-skip line in the head commit lets an approved picture change through', () => {
+test('the guard-change-approved line in the head commit lets an approved picture change through', () => {
   const r = repo()
   r.put({ 'docs/design/approved/cover.png': 'new' })
   r.commit(
-    'new cover\n\npush-guard-skip: the owner approved the new cover picture',
+    'new cover\n\nguard-change-approved: the owner approved the new cover picture',
   )
   const out = r.replay()
   assert.equal(out.status, 0, out.stdout + out.stderr)
 })
 
-test('the push-guard-skip line does not cover a weakened test', () => {
+test('the guard-change-approved line does not cover a weakened test', () => {
   const r = repo()
   r.put({ 'src/a.test.ts': null })
-  r.commit('drop\n\npush-guard-skip: the owner approved the new cover picture')
+  r.commit(
+    'drop\n\nguard-change-approved: the owner approved the new cover picture',
+  )
   assert.equal(r.replay().status, 2)
+})
+
+test('the old push-guard-skip line no longer approves a guarded change (rule G14)', () => {
+  const r = repo()
+  r.put({ 'docs/design/approved/cover.png': 'new' })
+  r.commit(
+    'new cover\n\npush-guard-skip: the owner approved the new cover picture',
+  )
+  assert.equal(r.replay().status, 2)
+})
+
+const A_TEST =
+  "import { SLOW_MS } from './limits'\nit('a', () => {\n  expect(1).toBe(1)\n}, SLOW_MS)\n"
+const A_CHANGED = A_TEST.replace('toBe(1)', 'toBe(2)')
+
+test('G11: a reviewed test whose body changed is blocked in the replay', () => {
+  const r = repo({ '.claude/reviewed-tests.json': register(A_TEST) })
+  r.put({ 'src/a.test.ts': A_CHANGED })
+  r.commit('change a')
+  assert.equal(r.replay().status, 2)
+})
+
+test('G12: a reviewed test re-approved in the register passes, with a NOTE line', () => {
+  const r = repo({ '.claude/reviewed-tests.json': register(A_TEST) })
+  r.put({
+    'src/a.test.ts': A_CHANGED,
+    '.claude/reviewed-tests.json': register(A_CHANGED),
+  })
+  r.commit('change a, reviewer re-approved')
+  const out = r.replay()
+  assert.equal(out.status, 0, out.stdout + out.stderr)
+  assert.match(out.stdout, /NOTE {3}\.claude\/reviewed-tests\.json/)
 })

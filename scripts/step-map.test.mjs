@@ -6,7 +6,7 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { currentStep, readMap, ruleText } from './step-map.mjs'
+import { build, currentStep, readMap, ruleText } from './step-map.mjs'
 
 const script = fileURLToPath(new URL('./step-map.mjs', import.meta.url))
 const book = readFileSync(
@@ -61,6 +61,18 @@ test('with no current step, the chat is told to set one', () => {
   const out = run(project('# State\n'))
   assert.match(out, /Current step: not set/)
   assert.doesNotMatch(out, /### \[/)
+})
+
+// The owner's PC test of 17 Dec: a Windows checkout can turn every line end
+// into CRLF; the map must still be found, in the book and in the state file.
+test('a CRLF rule book and a CRLF state file still give the map', () => {
+  const crlf = (s) => s.replace(/\n/g, '\r\n')
+  assert.equal(readMap(crlf(book)).steps.length, 15)
+  const dir = project(crlf('# State\n\nCurrent step: 2 Explore\n'))
+  const out = build(dir, crlf(book))
+  assert.match(out, /Current step: 2 Explore \(from docs\/STATE\.md\)/)
+  assert.match(out, /### \[P27\] The step map/)
+  assert.doesNotMatch(out, /\r/)
 })
 
 test('quiet outside a git folder, and bad input never blocks', () => {

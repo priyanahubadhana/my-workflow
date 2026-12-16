@@ -11,9 +11,12 @@ const run = (prompt) =>
     input: JSON.stringify({ prompt }),
   }).toString()
 
-test('simple replies get nothing added', () => {
-  for (const p of ['yes', 'Yes, merge it', 'check it', 'continue', 'ok', ''])
-    assert.equal(run(p), '', p)
+test('simple replies get only the every-reply line', () => {
+  for (const p of ['yes', 'Yes, merge it', 'check it', 'continue', 'ok', '']) {
+    const ctx = JSON.parse(run(p)).hookSpecificOutput.additionalContext
+    assert.match(ctx, /best recommendation/, p)
+    assert.doesNotMatch(ctx, /Already decided/, p)
+  }
 })
 
 test('a question or a longer message gets the check', () => {
@@ -23,6 +26,10 @@ test('a question or a longer message gets the check', () => {
   ]) {
     const out = JSON.parse(run(p))
     assert.equal(out.hookSpecificOutput.hookEventName, 'UserPromptSubmit')
+    assert.match(
+      out.hookSpecificOutput.additionalContext,
+      /best recommendation/,
+    )
     assert.match(out.hookSpecificOutput.additionalContext, /Already decided/)
     assert.match(out.hookSpecificOutput.additionalContext, /Doubt:/)
   }
@@ -30,7 +37,10 @@ test('a question or a longer message gets the check', () => {
 
 test('a short question is not a simple reply', () => {
   assert.equal(isSimpleReply('why?'), false)
-  assert.notEqual(decide('which one?'), null)
+  assert.match(
+    decide('which one?').hookSpecificOutput.additionalContext,
+    /Already decided/,
+  )
 })
 
 test('bad input never blocks the prompt', () => {

@@ -30,7 +30,8 @@ test('a Windows path with spaces counts as the main script', () => {
 
 test('a POSIX path counts as the main script', () => {
   const argv1 = '/home/o/my-workflow/scripts/step-map.mjs'
-  assert.equal(isMain(pathToFileURL(argv1).href, argv1, false), true)
+  const url = pathToFileURL(argv1, { windows: false }).href
+  assert.equal(isMain(url, argv1, false), true)
 })
 
 test('another script is not the main script', () => {
