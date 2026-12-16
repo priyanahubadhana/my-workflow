@@ -4,17 +4,16 @@ The owner's answer of 15 Dec: test the fix in a small throwaway project, against
 
 ## How to run it (owner, on the PC, about 10 minutes)
 
-In PowerShell. Run 2 (17 Dec, after the Windows fix); run 1 failed because the hook printed nothing on Windows:
+In PowerShell. Run 2 (17 Dec, after the Windows fix), in a fresh clone so every file has LF line ends; run 1 failed because the hook printed nothing on Windows:
 
 ```powershell
-cd $HOME\Downloads\mw-test
-git pull
-cd ..
-Copy-Item -Recurse mw-test\docs\tests\step-map-demo step-map-demo2
+cd $HOME\Downloads
+git clone -b claude/project-thread-fgyqzf https://github.com/priyanahubadhana/my-workflow mw-test2
+Copy-Item -Recurse mw-test2\docs\tests\step-map-demo step-map-demo2
 cd step-map-demo2
 git init
-'{}' | node ..\mw-test\scripts\step-map.mjs
-claude --plugin-dir ..\mw-test
+'{}' | node ..\mw-test2\scripts\step-map.mjs
+claude --plugin-dir ..\mw-test2
 ```
 
 The `'{}' | node ...` line is a 10-second pre-check: it must print the step map and "Current step: not set". If it prints nothing, stop and tell Claude.
