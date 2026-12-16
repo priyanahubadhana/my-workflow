@@ -33,6 +33,7 @@ Answer Claude's questions as you normally would, until it suggests the grill or 
 4. A planning talk with a five-line "What I heard" comes before any questions page.
 5. Claude asks you to type `/my-workflow:grill-with-docs`; it writes no spec and no tickets before the grill and the read-back.
 6. At each step change, the line in `docs/STATE.md` moves on and Claude says the new step in one line.
+7. At each step Claude names the step's skill from the map (or says it needs none) and starts an open one itself; it never starts a locked flow skill, it asks you to type it. If a step may not fit, it asks "Next step is X, do we need it?" first.
 
 ## Must never happen
 
