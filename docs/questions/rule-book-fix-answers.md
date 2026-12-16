@@ -42,3 +42,10 @@ Still open (owner's addendum, 16 Dec 2026, 19:09 UTC; record only, not decided):
 22. Build 5, `/setup-project` (owner's decision, same note): it runs on auto only, with no "do it yourself" question. Auto setup rules, owner's yes: (a) only add missing files, never overwrite; (b) only the seven default files plus the `Project:` line; (c) stay inside one project folder; (d) copy the safety lock from the plugin starter, never link it; (e) project-only things (the quality list, tool picks) stay blank for the owner; (f) end with one list: created, and skipped because it already existed. Not built.
 
 Doubt (for the look back the owner starts): in the PC re-test, Claude's first reply proposed skipping several steps at once, instead of asking about one step at a time ("Next step is X, do we need it?") with a one-line better path, as rule P27 says.
+
+Doubts from build 5 (17 Dec 2026; decided by Claude inside the rules, for the look back the owner starts):
+
+- Doubt: `/setup-project` adds the `Project:` line to an existing `CLAUDE.md` that has none (under its first heading, keeping the file's line endings). Rule b) names the line; rule a) forbids overwriting. Read as: adding one line is not an overwrite. Nothing else in an existing file changes.
+- Doubt: a folder with no `.git` gets no files, because rule P28 says a chat outside a project repository saves nothing. The owner runs `git init` or clones first.
+- Doubt: the new `docs/STATE.md` starts at "Current step: 0 Project heading", because the step map says new work starts at step 0. P29 is listed on step 0's rules; the step's "Skill:" word stays "none".
+- Doubt: `my-workflow` itself has only four of the seven files (no `docs/DECISIONS.md`, `docs/IDEAS.md` or `docs/STATE.md`; its decisions live in this file). Not changed in build 5; running `/setup-project` here is the owner's call.

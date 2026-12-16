@@ -165,6 +165,6 @@ test('the real rule book passes against the real inventory', () => {
     readFileSync(join(root, 'docs', 'RULEBOOK-INVENTORY.md'), 'utf8'),
   )
   const book = readBook(readFileSync(join(root, 'RULEBOOK.md'), 'utf8'))
-  assert.equal(inventory.length, 104)
+  assert.equal(inventory.length, 105)
   assert.deepEqual(check(inventory, book), [])
 })

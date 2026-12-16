@@ -44,7 +44,9 @@ test('an empty repository gets all seven files and a Project line', () => {
   assert.equal(projectName(claude), 'Demo app')
   assert.match(claude, /## Map/)
   assert.match(claude, /`docs\/DECISIONS\.md`: the decision home/)
-  assert.doesNotMatch(claude, /<name>|<path>|<state path>/)
+  assert.doesNotMatch(claude, /<path>|<state path>|for example docs/)
+  assert.match(claude, /`Current step: <number> <name>`/)
+  assert.equal(claude.match(/<name>/g).length, 1)
   assert.match(readFileSync(join(dir, 'README.md'), 'utf8'), /^# Demo app/)
   assert.match(
     readFileSync(join(dir, 'docs/STATE.md'), 'utf8'),

@@ -24,7 +24,14 @@ import {
   writeFileSync,
   writeSync,
 } from 'node:fs'
-import { basename, dirname, join, relative, resolve, isAbsolute } from 'node:path'
+import {
+  basename,
+  dirname,
+  join,
+  relative,
+  resolve,
+  isAbsolute,
+} from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { isMain, lf } from './lib.mjs'
 import { CLAUDE_FILES, projectName } from './step-map.mjs'
@@ -53,11 +60,16 @@ export function claudeStarter(name, linesText) {
 }
 
 function fill(text, name, date = new Date().toISOString().slice(0, 10)) {
+  const step = '\u0000step\u0000' // "<number> <name>" is a step, not the project
   return text
+    .replaceAll('<number> <name>', step)
+    .replaceAll(' (for example docs/STATE.md)', '')
+    .replaceAll(', for example docs/DECISIONS.md', '')
     .replaceAll('<name>', name)
     .replaceAll('<state path>', 'docs/STATE.md')
     .replaceAll('<path>', 'docs/DECISIONS.md')
     .replaceAll('<date>', date)
+    .replaceAll(step, '<number> <name>')
 }
 
 // Is `file` inside `root`, also after following any linked folder on the way?
@@ -146,7 +158,11 @@ export function setupProject(dir, name) {
   if (claudeAt) {
     const file = join(root, claudeAt)
     const text = readFileSync(file, 'utf8')
-    if (!projectName(text) && inside(root, file) && !lstatSync(file).isSymbolicLink()) {
+    if (
+      !projectName(text) &&
+      inside(root, file) &&
+      !lstatSync(file).isSymbolicLink()
+    ) {
       writeFileSync(file, withProjectLine(text, name))
       result.added.push(`Project: ${name} (in ${claudeAt})`)
     }
@@ -157,7 +173,8 @@ export function setupProject(dir, name) {
 /** The one closing list (rule f). */
 export function report(r) {
   if (r.error) return r.error
-  const list = (xs) => (xs.length ? xs.map((x) => `- ${x}`).join('\n') : '- none')
+  const list = (xs) =>
+    xs.length ? xs.map((x) => `- ${x}`).join('\n') : '- none'
   const out = [
     'Created:',
     list(r.created),
@@ -167,7 +184,11 @@ export function report(r) {
   ]
   if (r.added.length) out.push('', 'Line added:', list(r.added))
   if (r.refused.length)
-    out.push('', 'Not made, because the path leads outside the project folder:', list(r.refused))
+    out.push(
+      '',
+      'Not made, because the path leads outside the project folder:',
+      list(r.refused),
+    )
   return out.join('\n')
 }
 

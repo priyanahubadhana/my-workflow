@@ -1,5 +1,14 @@
 # Changelog
 
+## Rule P29 built: the seven default files and `/setup-project`, 17 Dec 2026 (build 5)
+
+- What: every project starts with seven default files; `/my-workflow:setup-project` adds only the missing ones, following the owner's rules a) to f) (answer 22). Every other file gets one map line in `CLAUDE.md`.
+- Why: a plugin install runs no code, so the default files need a skill (answers 10, 15 and 22).
+- Files:
+  - Rule P29 in `RULEBOOK.md` (S4, after P28), on step 0 of the map; inventory row P29 (counts 59/46/0, total 105); `/setup-project` on the work-skills menu (49); README counts and install steps.
+  - `skills/setup-project/SKILL.md`, `scripts/setup-project.mjs` and its tests (LF and CRLF, a linked folder, a second run, the command line), the starters in `templates/project/`, and a map plus blank quality list and tool picks in `templates/CLAUDE-lines.md`.
+  - The Windows CI job runs the script with a backslash path; PC pass list `docs/tests/setup-project-pass-list.md`.
+
 ## Rule P28 built: "Working in <name>" at the start of every chat, 17 Dec 2026 (build 4)
 
 - Owner's answers 13 and 14 of 16 Dec (`docs/questions/rule-book-fix-answers.md`: one GitHub repository per project, the repository is the project, a `Project: <name>` line in `CLAUDE.md`, every chat starts "Working in <name>", no project = a scratch session that saves nothing) and the owner's go for build 4 (17 Dec, about 02:36 IST). Why: a chat that does not know its project can save work in the wrong repository. What:
