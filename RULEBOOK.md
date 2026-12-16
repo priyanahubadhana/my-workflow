@@ -29,8 +29,6 @@ These parts of the book are written but not working yet. They are checked once t
 - [P11] Seams kept on purpose. Done when: each project's listed seam has its code comment (the four skills carry the pointer line since 16 Dec).
 - [P23] The start-of-work check. Done when: a SessionStart hook in the plugin catches a broken repo state, stays quiet outside git, and loads the short core into every new chat.
 - [P24] The merged build skill. Done when: the design is shown to the owner and the skill is built.
-- [P13] Test runs by risk. Done when: the Stop hook refuses to end a ticket without green, quoted output.
-- [P17] Sync and server checks. Done when: the Stop hook fails a ticket that changes the sync code without naming it.
 - [N01] Repeated findings become checks. Done when: the Learning Notes lint and count checks run and count down.
 - [K01] How work skills are made name-only. Done when: the mechanism is chosen and set for the work skills.
 - [K02] `/explain`. Done when: the skill is in the plugin and on the work-skills menu.
@@ -650,7 +648,7 @@ _In force: now. Source: AUD:152 (Point 3); AUD:207 (D4)._
 
 **In plain words:** Small tests run at every little step. The big set of all tests runs on GitHub's computers on every push, so Claude keeps working meanwhile, and nothing is merged while it is red. Risky things are tested many times, simple things once. Example: in Learning Notes, Pencil and ink tests repeat many times; a simple settings screen runs once.
 
-_In force: from the merge of this rule book (the Stop hook is not built yet). Source: AUD:161 (Point 6); AUD:175, 176 (NT lessons 2, 6); HO:126._
+_In force: from the merge of this rule book; the Stop hook is built (16 Dec 2026): `scripts/stop-check.mjs` holds a builder agent that changed code until the project's test command in `.claude/stop-check.json` is green and the report quotes the output. Source: AUD:161 (Point 6); AUD:175, 176 (NT lessons 2, 6); HO:126._
 
 ### [P17] Sync and server checks in the Stop hook
 
@@ -660,7 +658,7 @@ _In force: from the merge of this rule book (the Stop hook is not built yet). So
 
 **In plain words:** A builder may not quietly start sending new data to the server. If a ticket touches that code without saying so, the ticket fails. Example: in the night test a ticket asked for a boards table on the device, and the builder also added boards to sync; nothing stopped it. In Learning Notes the watched folders are `src/sync/` and `supabase/`.
 
-_In force: from the merge of this rule book (the Stop hook check is not built yet; the reviewer's question comes with the build skill design, rule P24). Source: AUD:180 (NT finding 1); HO:126._
+_In force: from the merge of this rule book; the Stop hook check is built (16 Dec 2026): the folders are listed as "watched" in the project's `.claude/stop-check.json`. The reviewer's question comes with the build skill design (rule P24). Source: AUD:180 (NT finding 1); HO:126._
 
 ### [P19] A check names and sets the live configuration
 

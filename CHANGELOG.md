@@ -1,5 +1,11 @@
 # Changelog
 
+## Rules P13 and P17 built: the stop check, 16 Dec 2026
+
+- Built from "Work in progress" (owner's message, 16 Dec: "go one by one and complete them"). Why: no ticket may end without green tests and quoted output, and a builder may not quietly change the code that sends data to the server. What: `scripts/stop-check.mjs` on Stop and SubagentStop. It checks only a builder (an `agent_type` with "build" in it), and only when code changed against `origin/main` (or `main`), docs and `.scratch/` left out. The project's `.claude/stop-check.json` may give `"test"` (a command that must pass; its last 40 lines are shown on a failure, so the real build error is seen), `"watched"` (the server folders, for Learning Notes `src/sync/` and `supabase/`) and `"base"`. The builder's last message must quote test output in a code block with a pass line and no failure; a change in a watched folder must be named in that message or in a changed ticket file under `.scratch/<feature>/issues/`. Tests: `scripts/stop-check.test.mjs` (13).
+- Doubt: the check holds a builder once. When `stop_hook_active` is true it lets the builder stop, so a test that cannot pass never loops; the manager reads the reason in the builder's report.
+- Doubt: a project with no `"test"` in `.claude/stop-check.json` gets only the quoted-output check; each project adds its own command (rule P13: the related-tests run).
+
 ## Rules G12 and G11 built: the reviewer's tests are locked, 16 Dec 2026
 
 - Built from "Work in progress" (owner's message, 16 Dec: "go one by one and complete them"). Why: a builder who can rewrite the exam can make a wrong result pass, and a test with its name kept and its inside emptied checks nothing. What:
