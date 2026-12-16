@@ -1,5 +1,9 @@
 # Changelog
 
+## Decision record: build 5 PC test, 17 Dec 2026
+
+- Record only (`docs/questions/rule-book-fix-answers.md`, answer 25): build 5 (rule P29, `/setup-project`) passed every item of the owner's PC pass list on Windows; pull request 25 is merged.
+
 ## Rule P29 built: the seven default files and `/setup-project`, 17 Dec 2026 (build 5)
 
 - What: every project starts with seven default files; `/my-workflow:setup-project` adds only the missing ones, following the owner's rules a) to f) (answer 22). Every other file gets one map line in `CLAUDE.md`.
