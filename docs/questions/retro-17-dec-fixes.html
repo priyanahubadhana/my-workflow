@@ -477,7 +477,7 @@
         border: 1px solid var(--line);
         border-radius: 14px;
         padding: 12px 16px;
-        margin: 0 0 16px;
+        margin: 16px 0 0;
       }
       .ta p {
         margin: 0 0 6px;
@@ -911,7 +911,8 @@
             <path class="sw" d="M30,483 C120,491 200,477 245,485" />
           </svg>
           <figcaption>
-            Same map. Only how much of each rule it prints differs.
+            Today half of the build rules fall off the end; after, all of them
+            fit.
           </figcaption>
           <p class="legend">
             <span data-colour="p1">Blue: how it is today.</span>
@@ -919,6 +920,24 @@
             <span data-colour="p4">Green: what you get.</span>
           </p>
         </figure>
+
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> At the start of every chat, Claude gets a short
+            note: the list of work steps, plus the rules for the step we are in.
+            A chat keeps only the first 10,000 characters of that note. At the
+            Build step the note is 18,474 characters, so about half of the build
+            rules never reach Claude, and nobody is told.
+          </p>
+          <p data-today>
+            <b>Today:</b> The note copies every rule of the step in full.
+          </p>
+          <p data-after>
+            <b>After:</b> The note gives each rule's name and its first
+            sentence, and points to the rule book for the rest. A test fails if
+            the note ever grows past the limit.
+          </p>
+        </div>
 
         <p class="step"><span class="dot">2</span>Pick</p>
         <div class="qrow">
@@ -929,19 +948,9 @@
               <path d="M12 17h.01" /></svg
           ></span>
           <h2 id="q3h">
-            Shall the start-of-chat note show each rule in short, so nothing
-            gets cut off?
+            Shall the start note give each rule in short, so none falls off the
+            end?
           </h2>
-        </div>
-        <div class="ta" data-compare>
-          <p data-today>
-            <b>Today:</b> The start-of-chat note prints each rule in full. At
-            the Build step about half is cut off, with no warning.
-          </p>
-          <p data-after>
-            <b>After:</b> It prints each rule's first sentence, and a test keeps
-            it under the limit.
-          </p>
         </div>
         <!-- For a "decided before" card only:
         <div class="before" data-reopen>
@@ -960,8 +969,8 @@
               value="Yes: short form plus a size test"
               checked
             /><span
-              ><b>Yes, short form.</b> Each rule's first sentence, plus a size
-              test.<br /><span class="mine">My pick</span></span
+              ><b>Yes, short form.</b> The note fits, and a test keeps it that
+              way.<br /><span class="mine">My pick</span></span
             ></label
           >
           <label class="opt" for="q3c2"
@@ -970,7 +979,10 @@
               name="q3"
               id="q3c2"
               value="No: keep the full text"
-            /><span><b>No, keep it.</b> The end keeps getting cut.</span></label
+            /><span
+              ><b>No, keep it.</b> Half of the build rules keep falling
+              off.</span
+            ></label
           >
           <label class="opt" for="q3c3"
             ><input
@@ -1127,7 +1139,7 @@
             <path class="sw" d="M30,510 C120,518 200,504 245,512" />
           </svg>
           <figcaption>
-            The answers stay where they are. Only the signpost is new.
+            Same answers, same places. After, every chat is told where to look.
           </figcaption>
           <p class="legend">
             <span data-colour="p1">Blue: how it is today.</span>
@@ -1135,6 +1147,24 @@
             <span data-colour="p4">Green: what you get.</span>
           </p>
         </figure>
+
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> Claude must check your earlier answers before it
+            asks you anything. In this project no file tells Claude where those
+            answers are. The answer book (the file meant to hold your decisions)
+            is still empty, and your 36 answers sit in another file. From 14 to
+            17 Dec you were asked questions you had already answered.
+          </p>
+          <p data-today>
+            <b>Today:</b> Nothing points to your answers, so a chat may not find
+            them.
+          </p>
+          <p data-after>
+            <b>After:</b> One line in the project's main instructions file (the
+            file every chat reads first) names where your answers are.
+          </p>
+        </div>
 
         <p class="step"><span class="dot">2</span>Pick</p>
         <div class="qrow">
@@ -1145,19 +1175,9 @@
               <path d="M12 17h.01" /></svg
           ></span>
           <h2 id="q4h">
-            Shall I add one line that tells every chat here where your answers
-            are kept?
+            Shall I add the one line that tells every chat where your answers
+            are?
           </h2>
-        </div>
-        <div class="ta" data-compare>
-          <p data-today>
-            <b>Today:</b> No file tells a chat where your answers are, so chats
-            can ask you again.
-          </p>
-          <p data-after>
-            <b>After:</b> One line points to the answer book, the rule book and
-            your older answers.
-          </p>
         </div>
         <!-- For a "decided before" card only:
         <div class="before" data-reopen>
@@ -1176,8 +1196,10 @@
               value="Yes: add the line now"
               checked
             /><span
-              ><b>Yes, add it now.</b> Moving old answers stays a separate
-              job.<br /><span class="mine">My pick</span></span
+              ><b>Yes, add it now.</b> One line now. Moving your answers into
+              the answer book is a later job.<br /><span class="mine"
+                >My pick</span
+              ></span
             ></label
           >
           <label class="opt" for="q4c2"
@@ -1186,7 +1208,9 @@
               name="q4"
               id="q4c2"
               value="No: leave it"
-            /><span><b>No, leave it.</b> Chats keep guessing.</span></label
+            /><span
+              ><b>No, leave it.</b> Chats keep missing your answers.</span
+            ></label
           >
           <label class="opt" for="q4c3"
             ><input
@@ -1326,13 +1350,33 @@
             <text class="bt" x="455" y="401">waiting doubts</text>
             <path class="sw" d="M30,458 C120,466 200,452 245,460" />
           </svg>
-          <figcaption>Same doubt. Only who decides it differs.</figcaption>
+          <figcaption>
+            Same doubt. Today Claude decides it alone; after, you do.
+          </figcaption>
           <p class="legend">
             <span data-colour="p1">Blue: how it is today.</span>
             <span data-colour="p2">Yellow: my pick.</span>
             <span data-colour="p4">Green: what you get.</span>
           </p>
         </figure>
+
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> On 16 Dec you decided: when Claude is unsure
+            during a build and the doubt goes against one of your rules, that
+            part waits for you. The rule book still says the opposite: "nothing
+            else stops a build". Claude follows the rule book, not the chat, so
+            your decision is not followed.
+          </p>
+          <p data-today>
+            <b>Today:</b> Claude notes the doubt and carries on, even against
+            your rule.
+          </p>
+          <p data-after>
+            <b>After:</b> That one part waits for your answer; the rest of the
+            build goes on. When you come back you see only the waiting doubts.
+          </p>
+        </div>
 
         <p class="step"><span class="dot">2</span>Pick</p>
         <div class="qrow">
@@ -1343,19 +1387,9 @@
               <path d="M12 17h.01" /></svg
           ></span>
           <h2 id="q5h">
-            Shall I write your 16 Dec answer about doubts into the rule book
+            Shall I write your 16 Dec decision about doubts into the rule book
             now?
           </h2>
-        </div>
-        <div class="ta" data-compare>
-          <p data-today>
-            <b>Today:</b> The rule book says a doubt never stops anything:
-            Claude writes it down and carries on, even against a rule.
-          </p>
-          <p data-after>
-            <b>After:</b> A doubt against a rule holds only that ticket until
-            you answer; the rest goes on, as you said on 16 Dec.
-          </p>
         </div>
         <!-- For a "decided before" card only:
         <div class="before" data-reopen>
@@ -1374,15 +1408,15 @@
               value="Yes: write it in now"
               checked
             /><span
-              ><b>Yes, now.</b> Change the always-ask list, the doubt rule, one
-              line of the principles, and the reminder.<br /><span class="mine"
+              ><b>Yes, now.</b> Four places change to match your words.<br /><span
+                class="mine"
                 >My pick</span
               ></span
             ></label
           >
           <label class="opt" for="q5c2"
             ><input type="radio" name="q5" id="q5c2" value="Later" /><span
-              ><b>Later.</b> Keep the book as it is for now.</span
+              ><b>Later.</b> The book keeps saying the opposite for now.</span
             ></label
           >
           <label class="opt" for="q5c3"
@@ -1522,13 +1556,32 @@
             <path class="sw" d="M30,458 C120,466 200,452 245,460" />
           </svg>
           <figcaption>
-            Nothing is deleted. Dead pointers are mended or marked parked.
+            After, every rule in the book points to something that really runs.
           </figcaption>
           <p class="legend">
             <span data-colour="p1">Blue: how it is today.</span>
             <span data-colour="p2">Yellow: my pick.</span>
           </p>
         </figure>
+
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> Three rules say a check called "analyze" tests
+            each plan. Since the new build skill, no step runs that check, so
+            those three rules can never be followed. Also four to-dos are for
+            Learning Notes, which you put out of scope on 17 Dec, so they will
+            never be done.
+          </p>
+          <p data-today>
+            <b>Today:</b> The three rules point to a check that never runs; the
+            four to-dos stay open forever.
+          </p>
+          <p data-after>
+            <b>After:</b> The three rules point to the checks that do run today
+            (the reviewer and the ticket check). The four to-dos are marked set
+            aside on purpose. Nothing is deleted.
+          </p>
+        </div>
 
         <p class="step"><span class="dot">2</span>Pick</p>
         <div class="qrow">
@@ -1539,19 +1592,8 @@
               <path d="M12 17h.01" /></svg
           ></span>
           <h2 id="q6h">
-            Shall I mend the rule lines that point to things that will never
-            run?
+            Shall I mend the rules that point to a check that never runs?
           </h2>
-        </div>
-        <div class="ta" data-compare>
-          <p data-today>
-            <b>Today:</b> Three rules name a check that no step runs, and four
-            to-dos belong to an old app you put out of scope.
-          </p>
-          <p data-after>
-            <b>After:</b> The three rules name the checks that run today; the
-            four to-dos are marked parked.
-          </p>
         </div>
         <!-- For a "decided before" card only:
         <div class="before" data-reopen>
@@ -1570,11 +1612,8 @@
               value="Yes: mend and park"
               checked
             /><span
-              ><b>Yes, mend them.</b> Three rules point to the checks that run
-              today; four Learning Notes to-dos are marked parked.<br /><span
-                class="mine"
-                >My pick</span
-              ></span
+              ><b>Yes, mend them.</b> Three rules mended, four to-dos set
+              aside.<br /><span class="mine">My pick</span></span
             ></label
           >
           <label class="opt" for="q6c2"
@@ -1726,7 +1765,7 @@
             <path class="sw" d="M30,431 C120,439 200,425 245,433" />
           </svg>
           <figcaption>
-            The guard stays strict. It just stops misreading.
+            The guard stays as strict as before; it just stops misreading.
           </figcaption>
           <p class="legend">
             <span data-colour="p1">Blue: how it is today.</span>
@@ -1734,6 +1773,24 @@
             <span data-colour="p4">Green: what you get.</span>
           </p>
         </figure>
+
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> A safety guard checks each command Claude runs
+            and blocks risky ones. It misreads some harmless commands. Tonight
+            it blocked three: switching to the main branch while hiding error
+            messages, and twice writing a note that only mentioned the closed
+            archive (the file of old decisions).
+          </p>
+          <p data-today>
+            <b>Today:</b> The guard treats every word in a command as a file, so
+            harmless commands get blocked and Claude must find a way around.
+          </p>
+          <p data-after>
+            <b>After:</b> The guard skips the parts that are not files. New
+            tests prove it still blocks the real dangers.
+          </p>
+        </div>
 
         <p class="step"><span class="dot">2</span>Pick</p>
         <div class="qrow">
@@ -1744,19 +1801,9 @@
               <path d="M12 17h.01" /></svg
           ></span>
           <h2 id="q7h">
-            Shall the safety guard stop blocking harmless commands like the
-            three it blocked tonight?
+            Shall the safety guard stop blocking harmless commands like
+            tonight's three?
           </h2>
-        </div>
-        <div class="ta" data-compare>
-          <p data-today>
-            <b>Today:</b> The guard reads every word of a command as a file, so
-            it blocked three harmless commands tonight.
-          </p>
-          <p data-after>
-            <b>After:</b> The guard skips words that are not files, and tests
-            prove it still stops real dangers.
-          </p>
         </div>
         <!-- For a "decided before" card only:
         <div class="before" data-reopen>
@@ -1775,10 +1822,8 @@
               value="Yes: fix the guard"
               checked
             /><span
-              ><b>Yes, fix it.</b> One pull request of its own, with tests that
-              real dangers are still stopped.<br /><span class="mine"
-                >My pick</span
-              ></span
+              ><b>Yes, fix it.</b> One change of its own, with tests both
+              ways.<br /><span class="mine">My pick</span></span
             ></label
           >
           <label class="opt" for="q7c2"
@@ -1933,7 +1978,7 @@
             <path class="sw" d="M30,458 C120,466 200,452 245,460" />
           </svg>
           <figcaption>
-            Small housekeeping. Nothing about how we work changes.
+            Small housekeeping: the right step, and done notes marked done.
           </figcaption>
           <p class="legend">
             <span data-colour="p1">Blue: how it is today.</span>
@@ -1941,6 +1986,23 @@
             <span data-colour="p4">Green: what you get.</span>
           </p>
         </figure>
+
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> Each chat reads a "where are we" file to know
+            which work step we are in. Here it still says step 0, the very first
+            step, so this look-back chat was given the first step's rules. Also
+            three of my doubt notes are finished but still look open.
+          </p>
+          <p data-today>
+            <b>Today:</b> The "where are we" file says step 0; three finished
+            notes look open.
+          </p>
+          <p data-after>
+            <b>After:</b> It says step 14, Look back, and the three finished
+            notes are marked done.
+          </p>
+        </div>
 
         <p class="step"><span class="dot">2</span>Pick</p>
         <div class="qrow">
@@ -1951,19 +2013,8 @@
               <path d="M12 17h.01" /></svg
           ></span>
           <h2 id="q8h">
-            Shall I do the small tidy-ups: the real step in the state file and
-            closing finished doubt notes?
+            Shall I set the right step and mark the three finished notes done?
           </h2>
-        </div>
-        <div class="ta" data-compare>
-          <p data-today>
-            <b>Today:</b> The state file says step 0, so each chat loads the
-            wrong rules, and three finished notes still look open.
-          </p>
-          <p data-after>
-            <b>After:</b> The state file says Look back, and the three finished
-            notes are marked done.
-          </p>
         </div>
         <!-- For a "decided before" card only:
         <div class="before" data-reopen>
@@ -1982,10 +2033,8 @@
               value="Yes: tidy up"
               checked
             /><span
-              ><b>Yes, tidy up.</b> My other small decisions stay as they are;
-              the report lists them.<br /><span class="mine"
-                >My pick</span
-              ></span
+              ><b>Yes, tidy up.</b> My other small decisions stay as they
+              are.<br /><span class="mine">My pick</span></span
             ></label
           >
           <label class="opt" for="q8c2"
@@ -2136,13 +2185,32 @@
             <text class="nt" x="455" y="513">fails a card without</text>
             <path class="sw" d="M30,543 C120,551 200,537 245,545" />
           </svg>
-          <figcaption>This page already works this way.</figcaption>
+          <figcaption>This page already works the new way.</figcaption>
           <p class="legend">
             <span data-colour="p1">Blue: how it is today.</span>
             <span data-colour="p2">Yellow: my pick.</span>
             <span data-colour="p4">Green: what you get.</span>
           </p>
         </figure>
+
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> On tonight's first page you could not compare:
+            each card said what I want to change, but not what we have now or
+            why. The problem and its proof were two folds down, and words were
+            cut so hard to keep the card short that the meaning got lost.
+          </p>
+          <p data-today>
+            <b>Today:</b> Picture, then the question, then my pick. The problem
+            sits in a closed fold, and a card may have at most 150 words, a
+            limit I chose myself.
+          </p>
+          <p data-after>
+            <b>After:</b> Picture, then the problem with a real example, Today,
+            After, and only then the question and my pick, in plain words. Only
+            the method and the sources stay folded.
+          </p>
+        </div>
 
         <p class="step"><span class="dot">2</span>Pick</p>
         <div class="qrow">
@@ -2153,19 +2221,9 @@
               <path d="M12 17h.01" /></svg
           ></span>
           <h2 id="q9h">
-            Shall every card that proposes a change show two open lines, Today
-            and After?
+            Shall every card show the problem, Today and After before its
+            question?
           </h2>
-        </div>
-        <div class="ta" data-compare>
-          <p data-today>
-            <b>Today:</b> A card shows my pick in words. How it is today is only
-            a colour in the picture and a line in a closed fold.
-          </p>
-          <p data-after>
-            <b>After:</b> Two open lines, Today and After, and the picture puts
-            them side by side. The page check fails a card without them.
-          </p>
         </div>
         <!-- For a "decided before" card only:
         <div class="before" data-reopen>
@@ -2184,8 +2242,8 @@
               value="Yes: add Today and After to the skill and the check"
               checked
             /><span
-              ><b>Yes, add them.</b> The skill, its page and its check change
-              together.<br /><span class="mine">My pick</span></span
+              ><b>Yes, add them.</b> The question skill, its page and its check
+              change together.<br /><span class="mine">My pick</span></span
             ></label
           >
           <label class="opt" for="q9c2"
@@ -2195,7 +2253,7 @@
               id="q9c2"
               value="No: keep cards as they are"
             /><span
-              ><b>No, keep it.</b> Cards stay as on the first page.</span
+              ><b>No, keep it.</b> Cards stay short, as on the first page.</span
             ></label
           >
           <label class="opt" for="q9c3"
@@ -2208,8 +2266,8 @@
           >
         </fieldset>
         <p class="down" data-downside>
-          <b>One downside of my pick:</b> Each card gets about 30 more words, so
-          the word limit gets tighter.
+          <b>One downside of my pick:</b> Each card is longer: about 200 words
+          instead of 130, so the page takes longer to read.
         </p>
         <label class="lab" for="q9a">Anything to add?</label>
         <textarea id="q9a"></textarea>
@@ -2231,10 +2289,12 @@
               start-of-chat note, but how it is today was only blue boxes.
             </p>
             <p data-exact>
-              <b>Exact line.</b> In the question skill, add a Today line and an
-              After line under the question of each card that proposes a change,
-              and head the picture's two columns Today and After. The page check
-              fails such a card without both lines. A setup card is exempt.
+              <b>Exact line.</b> In the question skill, put these lines in the
+              open part of each card that proposes a change, after the picture
+              and before the question: the problem with a real example, Today,
+              After. Raise the word limit of the page check from 150 to 250 and
+              fail a change card without the three lines. Keep the method and
+              the sources folded.
             </p>
           </details>
           <details class="more">
@@ -2244,18 +2304,18 @@
               >Details for Claude (you can skip this)
             </summary>
             <p data-purpose>
-              <b>Why I ask.</b> A yes lets me change
-              skills/to-questionnaire/card-page.html, SKILL.md and
-              scripts/check-question-page.mjs (with tests) in one pull request.
-              Nothing changes before your yes.
+              <b>Why I ask.</b> A yes lets me change the question page template,
+              its skill text and its check (with tests), and rule A02's card
+              order, in one change. Nothing changes before your yes.
             </p>
             <p data-decided>
-              Already decided: PRINCIPLES.md:62, in part (a question's picture
-              shows every option) and docs/approved/question-card-sample.html:59
-              (the sample's picture heads its columns Today and My pick). No
-              rule asks for open Today and After lines (searched RULEBOOK.md A02
-              at :180, PRINCIPLES.md Pictures,
-              skills/to-questionnaire/SKILL.md).
+              Already decided: RULEBOOK.md:182 (rule A02, 15 Dec: card order
+              picture, question, options; "in your own words" stays folded;
+              short cards). This card asks again because of a real problem: you
+              could not compare or see why. The 150-word limit was Claude's call
+              (docs/questions/rule-book-fix-answers.md:113). Plain project words
+              are already required (RULEBOOK.md:182); the first page broke that
+              rule.
             </p>
             <p>
               <b>In your own words.</b> You decide by comparing. You cannot
