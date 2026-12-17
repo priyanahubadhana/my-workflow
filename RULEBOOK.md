@@ -255,7 +255,7 @@ _In force: from the merge of this rule book (until now the rule was only in the 
 
 **In plain words:** A page you click and answer on may be shown as an artifact. Everything you only read stays in the repo. If the two ever differ, the repo is right. Example: a questionnaire page is an artifact, and its saved copy sits in the repo next to your answers.
 
-_In force: from the merge of this rule book. Source: AUD:142 (D15); CM:66._
+_In force: from the merge of this rule book. Since 17 Dec 2026 `/my-workflow:to-questionnaire` saves in `docs/questions/` (owner, 17 Dec 2026, answer 26). Source: AUD:142 (D15); CM:66._
 
 ## S3 Decisions and lessons
 
@@ -319,11 +319,11 @@ _In force: now (the hook is built, MW #4). The skill method and the read before 
 
 ### [F05] Already decided?
 
-**Rule (STE):** Before any question to the owner, search the project's decision home. Put one line on each question: `Already decided: <file:line>` or `Already decided: no (searched)`. If an answer is found, do not ask: follow it, and say whether it is still the best choice now; if it is not, say why and give the better option. Each project has one decision home (its decision file and this rule book), named in its `CLAUDE.md`. This universal rule names no files. A skill that finds the reason behind a decision (for example `/why`) helps the search.
+**Rule (STE):** Before any question to the owner, search the project's decision home. Put one line on each question: `Already decided: <file:line>` or `Already decided: no (searched)`. If an answer is found, do not ask: follow it, and say whether it is still the best choice now; if it is not, say why and give the better option. Each project has one decision home (its decision file and this rule book), named in its `CLAUDE.md`. This universal rule names no files. A skill that finds the reason behind a decision (for example `/why`) helps the search. Keep only the answers that are true today in the decision file. Give each decision a number, a date, a "By:" line (the owner's own words in quotes, or "Claude's pick"), one line of search words and a one-line reason. When a decision changes, write the new answer in the same place and keep its number. In the same commit, copy the whole old entry, word for word, to the end of the project's archive (`docs/ARCHIVE.md`), with "OLD:" in front. When a decision stops being true, move it to the archive the same way. Search only the decision file and this rule book for answers. Do not read or use the archive unless the owner asks to check old decisions. Never edit or delete an entry in the archive. The archive has three sections: old decisions, old design principles and old rules. Make it from the plugin's starter when the first decision changes.
 
-**In plain words:** Every project keeps one answer book. Before Claude asks you anything, it looks there first. Example: "how big may the first download be?" is already answered (320 KB), so Claude writes where it found the answer and does not ask you.
+**In plain words:** Every project keeps one answer book. Before Claude asks you anything, it looks there first. Example: "how big may the first download be?" is already answered (320 KB), so Claude writes where it found the answer and does not ask you. The answer book holds only today's answers. When an answer changes, the new one takes its place, and the old one goes, word for word, into a closed archive that Claude opens only when you ask. Example: the first-download limit goes from 320 KB to 400 KB; `docs/DECISIONS.md` now says 400 KB, and the archive keeps "OLD: ... 320 KB".
 
-_In force: now (template lines MW #3, hook MW #4). Source: CM:45-46; DEC 14 Dec; MW #3, #4; AUD:209 (D14)._
+_In force: now (template lines MW #3, hook MW #4); the decision file shape and the archive: from the merge of this change (starters in `templates/project/docs/`). Source: CM:45-46; DEC 14 Dec; MW #3, #4; AUD:209 (D14); owner, 17 Dec 2026 IST, by voice (`docs/questions/rule-book-fix-answers.md`, answer 27)._
 
 ### [F06] "Later, on the owner's yes" counts as decided
 
@@ -385,13 +385,13 @@ _In force: from the merge of this rule book. Source: AUD:146 (D21)._
 
 ### [N08] One decision home, no separate lessons wiki
 
-**Rule (STE):** Each project keeps one decision home. There is no separate lessons wiki. A lesson goes into the project's decision file (for example `docs/DECISIONS.md`) and into this book.
+**Rule (STE):** Each project keeps one decision home. There is no separate lessons wiki. A lesson goes into the project's decision file (for example `docs/DECISIONS.md`) and into this book. The archive of old decisions (rule F05) is not a decision home: it holds no answer that is true today.
 
 **Reason:** two answer books can disagree, and then Claude must guess which one is right.
 
 **In plain words:** One answer book, not two. Two books can disagree. Example: a workflow lesson from the night test goes into this rule book; a Learning Notes decision goes into its `docs/DECISIONS.md`.
 
-_In force: now. Source: HO:123 item 4; AUD:209 (D14)._
+_In force: now (built 17 Dec 2026: `/my-workflow:domain-modeling` and `/my-workflow:grill-with-docs` write decision notes into `docs/DECISIONS.md`, not `docs/adr/`). Source: HO:123 item 4; AUD:209 (D14); the archive line: owner, 17 Dec 2026 IST (answer 27)._
 
 ## S4 Planning (questions, spec, tickets)
 
@@ -471,7 +471,7 @@ _In force: now (decided 14 Dec; built 16 Dec 2026: `/to-tickets` saves only to `
 
 **In plain words:** One skill writes the spec, always in the same shape, so every spec looks the same and nothing is forgotten. Example of a user line: "As a learner, I want to tag a page, so that I can find all my Premiere notes."
 
-_In force: now (decided 12 Dec; our copy is not built yet: the plugin's `to-spec` is still Matt's original). Source: AUD:153 (Point 4a)._
+_In force: now (decided 12 Dec; our copy is not built yet: the plugin's `to-spec` is still Matt's original, except that since 17 Dec 2026 it writes the Change in progress box on the feature's page in `docs/features/`, not an issue). Source: AUD:153 (Point 4a)._
 
 ### [P06] The spec is a "Change in progress" box
 
@@ -521,7 +521,7 @@ _In force: now. Source: CM:39._
 
 **In plain words:** The rule book now starts with a map of 15 steps, from "Project heading" to "Look back". Your project's state file says which step you are on, for example "Current step: 2 Explore". At the start of every chat Claude sees the map, the step and only the rules for that step. When a step is done, Claude moves the line on and tells you. Each step names the skill that fits it, so you never have to remember skills; a big flow skill you type yourself when Claude names it. The map is a guide, not a cage: if a step may not fit, Claude asks "Next step is X, do we need it?" and skips it on your no. Example: an Obsidian notes project may not need tickets, so Claude asks before step 8. If Claude sees a better path, it says so in one line. While exploring, Claude only writes notes. Example: during exploring for a dark-mode button, Claude spots a typo in a code file; it writes "fix the typo in Settings" as a note and leaves the code alone.
 
-_In force: from the merge of this rule book (rule book version 1.1). The notes-only guard is left out on purpose until a test needs it. Source: owner, 15 Dec 2026, page "Rule book fix: three questions" (answer 2: a written rule now; answer 3: test, then version 1.1); owner, 16 Dec 2026, "grill first" (step map page, question 1); ARIA test log line 25 (explore, then outside research, then the grill), quoted in `docs/HANDOFF.md`; owner, 16 Dec 2026, by voice: a "Skill:" word on each step line, the skip question and the better-path line (`docs/questions/rule-book-fix-answers.md`, answer 4)._
+_In force: from the merge of this rule book (rule book version 1.1). Since 17 Dec 2026 `/my-workflow:research` saves in `docs/notes/`. The notes-only guard is left out on purpose until a test needs it. Source: owner, 15 Dec 2026, page "Rule book fix: three questions" (answer 2: a written rule now; answer 3: test, then version 1.1); owner, 16 Dec 2026, "grill first" (step map page, question 1); ARIA test log line 25 (explore, then outside research, then the grill), quoted in `docs/HANDOFF.md`; owner, 16 Dec 2026, by voice: a "Skill:" word on each step line, the skip question and the better-path line (`docs/questions/rule-book-fix-answers.md`, answer 4)._
 
 ### [P28] One repository is one project; every chat says where it works
 
@@ -535,13 +535,13 @@ _In force: now (built: the start-of-chat hook `scripts/step-map.mjs` and the `Pr
 
 ### [P29] Seven default files in every project; every other file has a map line
 
-**Rule (STE):** Every project starts with seven default files: `CLAUDE.md` (with the `Project:` line of rule P28 and the map), `README.md`, `CHANGELOG.md`, `docs/DECISIONS.md`, `docs/IDEAS.md`, `docs/STATE.md` and `.claude/settings.json`, the safety lock (the settings file) of rule I08. Make them with `/my-workflow:setup-project`. The skill runs without a question. It adds only missing files and never overwrites a file. It makes only the seven files, plus the `Project:` line in a `CLAUDE.md` that has none. It stays inside one project folder. It copies the safety lock from the plugin's starter and never links it. It leaves the quality list and the tool picks blank for the owner. It ends with one list: created, and skipped because it already existed. Every other file or folder gets one line in the map of `CLAUDE.md`, in the commit that adds it.
+**Rule (STE):** Every project starts with seven default files: `CLAUDE.md` (with the `Project:` line of rule P28 and the map), `README.md`, `CHANGELOG.md`, `docs/DECISIONS.md`, `docs/IDEAS.md`, `docs/STATE.md` and `.claude/settings.json`, the safety lock (the settings file) of rule I08. Make them with `/my-workflow:setup-project`. The skill runs without a question. It adds only missing files and never overwrites a file. It makes only the seven files, plus the `Project:` line in a `CLAUDE.md` that has none. It stays inside one project folder. It copies the safety lock from the plugin's starter and never links it. It leaves the quality list and the tool picks blank for the owner. It ends with one list: created, and skipped because it already existed. Every other file or folder gets one line in the map of `CLAUDE.md`, in the commit that adds it. The archive `docs/ARCHIVE.md` (rule F05) is not a default file: a skill makes it when the first decision changes, with its map line.
 
 **Reason:** a plugin install runs no code, so the default files need a skill; one fixed set and one map let Claude and the owner find every file without a search.
 
 **In plain words:** Every project gets the same seven files, so you always know where things are. You type `/setup-project`, and Claude makes only the files that are missing; it never changes a file you already have. Any other file gets one line in the map in `CLAUDE.md`. Example: in a new repository it makes all seven files; in Learning Notes it would make only the files that are missing and list the others as "skipped, because it already existed".
 
-_In force: now (built: the skill `/my-workflow:setup-project`, the script `scripts/setup-project.mjs` and the starters in `templates/`). Source: owner, 16 Dec 2026, folder layout Pick 1 and the settings answer E (`docs/questions/rule-book-fix-answers.md`, answers 10 and 15); owner, 17 Dec 2026 IST, the setup rules a) to f) (answer 22) and the go for build 5._
+_In force: now (built: the skill `/my-workflow:setup-project`, the script `scripts/setup-project.mjs` and the starters in `templates/`; since 17 Dec 2026 the script checks git's user name and email before the commit, and `templates/CLAUDE-lines.md` holds the map lines for `docs/features/`, `docs/notes/`, `docs/questions/` and `GLOSSARY.md`). Source: owner, 16 Dec 2026, folder layout Pick 1 and the settings answer E (`docs/questions/rule-book-fix-answers.md`, answers 10 and 15); owner, 17 Dec 2026 IST, the setup rules a) to f) (answer 22) and the go for build 5._
 
 ## S5 Building
 
@@ -563,7 +563,7 @@ _In force: now. Source: CM:53._
 
 **In plain words:** When one chat hands work to the next, there is one note, in one known place, always the newest version. Example: `docs/questions/HANDOFF-conflicts-audit.md` in Learning Notes was rewritten in place after each chat of the audit. Each handoff note has the same six parts, so "what failed" and "what must not change" are never left out.
 
-_In force: now. Source: AUD:208 (D13, clash 8); owner, 15 Dec 2026, page "Rule book version 1 answers", card 14 (handoffs and the dropped list)._
+_In force: now (built 17 Dec 2026: `/my-workflow:handoff` and `/my-workflow:claude-handoff` rewrite `docs/STATE.md` in place, not a temp file). Source: AUD:208 (D13, clash 8); owner, 15 Dec 2026, page "Rule book version 1 answers", card 14 (handoffs and the dropped list)._
 
 ### [F19] Statuses are set by programs
 

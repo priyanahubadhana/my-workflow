@@ -1,6 +1,6 @@
 ---
 name: domain-modeling
-description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.
+description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing a decision note (ADR) in docs/DECISIONS.md.
 ---
 
 # Domain Modeling
@@ -15,9 +15,7 @@ Most repos have a single [bounded context](https://martinfowler.com/bliki/Bounde
 /
 ├── GLOSSARY.md
 ├── docs/
-│   └── adr/
-│       ├── 0001-event-sourced-orders.md
-│       └── 0002-postgres-for-write-model.md
+│   └── DECISIONS.md
 └── src/
 ```
 
@@ -27,17 +25,15 @@ If a `GLOSSARY-MAP.md` exists at the root, the repo has multiple contexts. The m
 /
 ├── GLOSSARY-MAP.md
 ├── docs/
-│   └── adr/                          ← system-wide decisions
+│   └── DECISIONS.md                  ← all decisions, one file
 ├── src/
 │   ├── ordering/
-│   │   ├── GLOSSARY.md
-│   │   └── docs/adr/                 ← context-specific decisions
+│   │   └── GLOSSARY.md
 │   └── billing/
-│       ├── GLOSSARY.md
-│       └── docs/adr/
+│       └── GLOSSARY.md
 ```
 
-Create files lazily: only when you have something to write. If no `GLOSSARY.md` exists, create one when the first term is resolved. If no `docs/adr/` exists, create it when the first ADR is needed.
+Create files lazily: only when you have something to write. If no `GLOSSARY.md` exists, create one when the first term is resolved. Decision notes (ADRs) go into the project's one decision home, `docs/DECISIONS.md` unless the map in `CLAUDE.md` names another, never into a separate ADR folder (rule N08 of the my-workflow rule book: one decision home). A new `GLOSSARY.md` gets one map line in `CLAUDE.md`, in the commit that adds it (rule P29).
 
 ## During the session
 
