@@ -499,6 +499,12 @@
       .who {
         color: var(--danger);
       }
+      .answered {
+        margin: 8px 0;
+        padding: 6px 12px;
+        border-radius: 10px;
+        background: #e3f1e0;
+      }
     </style>
   </head>
 
@@ -509,6 +515,10 @@
         <p class="status">Waiting on you</p>
       </div>
       <h1 class="title">The one final plan: every pending item</h1>
+      <p class="answered">
+        <b>Where you are:</b> questions 1 to 55 answered yes (18 Dec, about
+        05:25 and 05:30). Next: question 56.
+      </p>
       <div class="before" style="margin-top: 24px">
         <p>
           <b>How to read this page.</b> One card per pending item, grouped by
@@ -695,7 +705,10 @@
             Question 1: Fix E: the guard stops blocking safe commands
           </p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 1: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p>
             <b>Already decided:</b> The guard blocks only real dangers; a block
@@ -736,7 +749,13 @@
         <fieldset class="opts" aria-labelledby="q1h">
           <legend class="vh">Question 1: your choice</legend>
           <label class="opt big" for="q1c1"
-            ><input type="radio" name="q1" id="q1c1" value="Yes, do it." /><span
+            ><input
+              type="radio"
+              name="q1"
+              id="q1c1"
+              value="Yes, do it."
+              checked
+            /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
           >
@@ -795,6 +814,10 @@
             Question 2: Share the file-pattern matcher with the picture check
           </p>
         </div>
+        <p class="answered" data-answered>
+          <b>Question 2: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
 
         <div class="ta" data-compare>
           <p data-problem-now>
@@ -821,6 +844,7 @@
               name="q2"
               id="q2c1"
               value="Move it into the shared helper in this guard pull request."
+              checked
             /><span
               ><b>Move it into the shared helper in this guard pull request.</b
               ><br /><span class="mine">My pick</span></span
@@ -880,6 +904,10 @@
             Question 3: The guard rule says more than the guard does
           </p>
         </div>
+        <p class="answered" data-answered>
+          <b>Question 3: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
 
         <div class="ta" data-compare>
           <p data-problem-now>
@@ -906,6 +934,7 @@
               name="q3"
               id="q3c1"
               value="Reword the rule “never change an approved picture without asking” to what the guard covers today (pull request 3), and widen the guard in a later guard pull request"
+              checked
             /><span
               ><b
                 >Reword the rule “never change an approved picture without
@@ -970,6 +999,10 @@
             Question 4: The test guard inside a ticket worktree
           </p>
         </div>
+        <p class="answered" data-answered>
+          <b>Question 4: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
 
         <div class="ta" data-compare>
           <p data-problem-now>
@@ -994,6 +1027,7 @@
               name="q4"
               id="q4c1"
               value="Fix it now in pull request 1: the guard takes the project folder from the file's own place"
+              checked
             /><span
               ><b
                 >Fix it now in pull request 1: the guard takes the project
@@ -1061,7 +1095,10 @@
           >
           <p class="ctitle">Question 5: The settings starter: allow node</p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 5: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p>
             <b>Already decided:</b> One safety lock per project (answer E);
@@ -1090,7 +1127,13 @@
         <fieldset class="opts" aria-labelledby="q5h">
           <legend class="vh">Question 5: your choice</legend>
           <label class="opt big" for="q5c1"
-            ><input type="radio" name="q5" id="q5c1" value="Yes, do it." /><span
+            ><input
+              type="radio"
+              name="q5"
+              id="q5c1"
+              value="Yes, do it."
+              checked
+            /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
           >
@@ -1150,7 +1193,10 @@
             Question 6: Fix A: the start note fits in what a chat keeps
           </p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 6: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p>
             <b>Already decided:</b> The start-of-chat note gives Claude the
@@ -1183,7 +1229,13 @@
         <fieldset class="opts" aria-labelledby="q6h">
           <legend class="vh">Question 6: your choice</legend>
           <label class="opt big" for="q6c1"
-            ><input type="radio" name="q6" id="q6c1" value="Yes, do it." /><span
+            ><input
+              type="radio"
+              name="q6"
+              id="q6c1"
+              value="Yes, do it."
+              checked
+            /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
           >
@@ -1241,7 +1293,10 @@
             Question 7: The start note also says where the book is
           </p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 7: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p>
             <b>Already decided:</b> One principles file plus a short core that
@@ -1270,7 +1325,13 @@
         <fieldset class="opts" aria-labelledby="q7h">
           <legend class="vh">Question 7: your choice</legend>
           <label class="opt big" for="q7c1"
-            ><input type="radio" name="q7" id="q7c1" value="Yes, do it." /><span
+            ><input
+              type="radio"
+              name="q7"
+              id="q7c1"
+              value="Yes, do it."
+              checked
+            /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
           >
@@ -1326,7 +1387,10 @@
           >
           <p class="ctitle">Question 8: The status line reaches every chat</p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 8: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p><b>Already decided:</b> The status line is your rule.</p>
           <p>
@@ -1352,7 +1416,13 @@
         <fieldset class="opts" aria-labelledby="q8h">
           <legend class="vh">Question 8: your choice</legend>
           <label class="opt big" for="q8c1"
-            ><input type="radio" name="q8" id="q8c1" value="Yes, do it." /><span
+            ><input
+              type="radio"
+              name="q8"
+              id="q8c1"
+              value="Yes, do it."
+              checked
+            /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
           >
@@ -1407,7 +1477,10 @@
             Question 9: The steps rule says when to reload rules
           </p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 9: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p>
             <b>Already decided:</b> Your step map (the rule “the step map, the
@@ -1437,7 +1510,13 @@
         <fieldset class="opts" aria-labelledby="q9h">
           <legend class="vh">Question 9: your choice</legend>
           <label class="opt big" for="q9c1"
-            ><input type="radio" name="q9" id="q9c1" value="Yes, do it." /><span
+            ><input
+              type="radio"
+              name="q9"
+              id="q9c1"
+              value="Yes, do it."
+              checked
+            /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
           >
@@ -1491,7 +1570,10 @@
             note
           </p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 10: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p>
             <b>Already decided:</b> Moving the menu was not approved (15 Dec),
@@ -1525,6 +1607,7 @@
               name="q10"
               id="q10c1"
               value="Yes, do it."
+              checked
             /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
@@ -1583,7 +1666,10 @@
             Question 11: The principles file reaches every chat
           </p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 11: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p>
             <b>Already decided:</b> One principles file plus a short core (15
@@ -1616,6 +1702,7 @@
               name="q11"
               id="q11c1"
               value="Yes, do it."
+              checked
             /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
@@ -1674,7 +1761,10 @@
             Question 12: After a compact, the start line repeats
           </p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 12: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p>
             <b>Already decided:</b> The project line (the rule “one repository
@@ -1710,6 +1800,7 @@
               name="q12"
               id="q12c1"
               value="Yes, do it."
+              checked
             /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
@@ -1768,7 +1859,10 @@
             Question 13: Fix B: CLAUDE.md names the decision home
           </p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 13: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p>
             <b>Already decided:</b> Claude searches the decision home named in
@@ -1805,6 +1899,7 @@
               name="q13"
               id="q13c1"
               value="Yes, do it."
+              checked
             /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
@@ -1862,7 +1957,10 @@
             Question 14: Move the still-true answers into docs/DECISIONS.md
           </p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 14: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p>
             <b>Already decided:</b> docs/DECISIONS.md holds only the decisions
@@ -1904,6 +2002,7 @@
               name="q14"
               id="q14c1"
               value="Yes, do it."
+              checked
             /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
@@ -1965,7 +2064,10 @@
           >
           <p class="ctitle">Question 15: Fix C: answer 9 goes into the rules</p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 15: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p>
             <b>Already decided:</b> In building, Claude decides freely inside
@@ -2003,6 +2105,7 @@
               name="q15"
               id="q15c1"
               value="Yes, do it."
+              checked
             /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
@@ -2061,7 +2164,10 @@
             Question 16: Fix D: remove rule lines that point at nothing
           </p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 16: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p>
             <b>Already decided:</b> Old projects are not touched and their lines
@@ -2105,6 +2211,7 @@
               name="q16"
               id="q16c1"
               value="Yes, do it."
+              checked
             /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
@@ -2163,7 +2270,10 @@
             Question 17: Fix F: the state file and three finished Doubt lines
           </p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 17: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p>
             <b>Already decided:</b> The state file always says where the work is
@@ -2197,6 +2307,7 @@
               name="q17"
               id="q17c1"
               value="Yes, do it."
+              checked
             /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
@@ -2253,7 +2364,10 @@
             Question 18: Close the other Doubt lines with no change
           </p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 18: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p>
             <b>Already decided:</b> Each was decided by Claude inside the rules
@@ -2294,6 +2408,7 @@
               name="q18"
               id="q18c1"
               value="Yes, do it."
+              checked
             /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
@@ -2350,7 +2465,10 @@
             Question 19: The book's opening names old projects
           </p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 19: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p>
             <b>Already decided:</b> Old projects are out of scope (your standing
@@ -2386,6 +2504,7 @@
               name="q19"
               id="q19c1"
               value="Yes, do it."
+              checked
             /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
@@ -2442,6 +2561,10 @@
             Question 20: Forty-nine rules still say &quot;from the merge&quot;
           </p>
         </div>
+        <p class="answered" data-answered>
+          <b>Question 20: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
 
         <div class="ta" data-compare>
           <p data-problem-now>
@@ -2466,6 +2589,7 @@
               name="q20"
               id="q20c1"
               value="Yes: make this change."
+              checked
             /><span
               ><b>Yes: make this change.</b><br /><span class="mine"
                 >My pick</span
@@ -2527,7 +2651,10 @@
             Question 21: Step 13 and the feedback rule point to an issue tracker
           </p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 21: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p>
             <b>Already decided:</b> Tickets are local files only (the rule
@@ -2565,6 +2692,7 @@
               name="q21"
               id="q21c1"
               value="Yes, do it."
+              checked
             /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
@@ -2622,6 +2750,10 @@
             Question 22: The work-in-progress list is missing three items
           </p>
         </div>
+        <p class="answered" data-answered>
+          <b>Question 22: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
 
         <div class="ta" data-compare>
           <p data-problem-now>
@@ -2645,6 +2777,7 @@
               name="q22"
               id="q22c1"
               value="Fix the rules first (fix D)."
+              checked
             /><span
               ><b>Fix the rules first (fix D).</b><br /><span class="mine"
                 >My pick</span
@@ -2705,7 +2838,10 @@
             Question 23: The never-ever rule on features has no reason
           </p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 23: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p>
             <b>Already decided:</b> Every rule gives its reason (the rule “the
@@ -2739,6 +2875,7 @@
               name="q23"
               id="q23c1"
               value="Yes, do it."
+              checked
             /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
@@ -2795,6 +2932,10 @@
             Question 24: The connector rule names one app's tools
           </p>
         </div>
+        <p class="answered" data-answered>
+          <b>Question 24: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
 
         <div class="ta" data-compare>
           <p data-problem-now>
@@ -2817,6 +2958,7 @@
               name="q24"
               id="q24c1"
               value="Yes: make this change."
+              checked
             /><span
               ><b>Yes: make this change.</b><br /><span class="mine"
                 >My pick</span
@@ -2876,7 +3018,10 @@
             Question 25: The guard-lock rule hides one weak spot
           </p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 25: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p>
             <b>Already decided:</b> One safety lock per project (your answer E,
@@ -2910,6 +3055,7 @@
               name="q25"
               id="q25c1"
               value="Yes, do it."
+              checked
             /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
@@ -2965,7 +3111,10 @@
           >
           <p class="ctitle">Question 26: The honesty rule has no reason line</p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 26: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p>
             <b>Already decided:</b> The rule itself is yours (21 Nov); every
@@ -2997,6 +3146,7 @@
               name="q26"
               id="q26c1"
               value="Yes, do it."
+              checked
             /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
@@ -3047,7 +3197,10 @@
           >
           <p class="ctitle">Question 27: Thirteen rules have no reason line</p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 27: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p>
             <b>Already decided:</b> Every rule gives its reason (the rule “the
@@ -3083,6 +3236,7 @@
               name="q27"
               id="q27c1"
               value="Yes, do it."
+              checked
             /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
@@ -3139,7 +3293,10 @@
             Question 28: &quot;How you can help&quot; is said three times
           </p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 28: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p><b>Already decided:</b> Your rule (18 Nov, 14 Dec).</p>
           <p>
@@ -3170,6 +3327,7 @@
               name="q28"
               id="q28c1"
               value="Yes, do it."
+              checked
             /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
@@ -3221,7 +3379,10 @@
           >
           <p class="ctitle">Question 29: The old size rule is still printed</p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 29: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p>
             <b>Already decided:</b> The new rule replaced it at the 14 Dec
@@ -3257,6 +3418,7 @@
               name="q29"
               id="q29c1"
               value="Yes, do it."
+              checked
             /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
@@ -3314,7 +3476,10 @@
             Question 30: The skill-building method sits inside a rule
           </p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 30: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p>
             <b>Already decided:</b> You did not approve cutting the reminder
@@ -3348,6 +3513,7 @@
               name="q30"
               id="q30c1"
               value="Yes, do it."
+              checked
             /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
@@ -3403,7 +3569,10 @@
           >
           <p class="ctitle">Question 31: The decision rule does three jobs</p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 31: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p><b>Already decided:</b> Your answers 27 and 32.</p>
           <p>
@@ -3434,6 +3603,7 @@
               name="q31"
               id="q31c1"
               value="Yes, do it."
+              checked
             /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
@@ -3486,7 +3656,10 @@
           >
           <p class="ctitle">Question 32: The weekly card cannot run</p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 32: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p>
             <b>Already decided:</b> No weekly reminder; you start the look back
@@ -3520,6 +3693,7 @@
               name="q32"
               id="q32c1"
               value="Yes, do it."
+              checked
             /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
@@ -3577,7 +3751,10 @@
             Question 33: The correct skill and the look-back rule disagree
           </p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 33: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p>
             <b>Already decided:</b> Look back rule (the rule “a lesson change
@@ -3610,6 +3787,7 @@
               name="q33"
               id="q33c1"
               value="Yes, do it."
+              checked
             /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
@@ -3661,7 +3839,10 @@
           >
           <p class="ctitle">Question 34: The replan count has no home</p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 34: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p><b>Already decided:</b> Your replan rule.</p>
           <p>
@@ -3692,6 +3873,7 @@
               name="q34"
               id="q34c1"
               value="Yes, do it."
+              checked
             /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
@@ -3745,7 +3927,10 @@
             Question 35: The ticket rule says the format three times
           </p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 35: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p><b>Already decided:</b> Your ticket rules (14 Dec).</p>
           <p>
@@ -3777,6 +3962,7 @@
               name="q35"
               id="q35c1"
               value="Yes, do it."
+              checked
             /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
@@ -3828,7 +4014,10 @@
             Question 36: Two skills still talk about an issue tracker
           </p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 36: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p>
             <b>Already decided:</b> Tickets are local files (the rule “where
@@ -3860,6 +4049,7 @@
               name="q36"
               id="q36c1"
               value="Yes, do it."
+              checked
             /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
@@ -3916,7 +4106,10 @@
             Question 37: The to-spec rule still tells its build story
           </p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 37: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p><b>Already decided:</b> Answers 29 and 31.</p>
           <p>
@@ -3946,6 +4139,7 @@
               name="q37"
               id="q37c1"
               value="Yes, do it."
+              checked
             /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
@@ -3998,7 +4192,10 @@
             Question 38: Nobody folds the spec box after a merge
           </p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 38: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p><b>Already decided:</b> Answer 31 (the box has no status line).</p>
           <p>
@@ -4029,6 +4226,7 @@
               name="q38"
               id="q38c1"
               value="Yes, do it."
+              checked
             /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
@@ -4084,7 +4282,10 @@
           >
           <p class="ctitle">Question 39: Scratch chats keep no file</p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 39: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p>
             <b>Already decided:</b> Your answers 13 (16 Dec, every chat says
@@ -4116,6 +4317,7 @@
               name="q39"
               id="q39c1"
               value="Yes, keep it as it is."
+              checked
             /><span
               ><b>Yes, keep it as it is.</b><br /><span class="mine"
                 >My pick</span
@@ -4170,7 +4372,10 @@
           >
           <p class="ctitle">Question 40: Two optional starter files</p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 40: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p>
             <b>Already decided:</b> Seven default files (the rule “seven default
@@ -4204,6 +4409,7 @@
               name="q40"
               id="q40c1"
               value="Yes, do it."
+              checked
             /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
@@ -4257,7 +4463,10 @@
           >
           <p class="ctitle">Question 41: The handoff has two homes</p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 41: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p>
             <b>Already decided:</b> The handoff is docs/STATE.md (answer 26).
@@ -4289,6 +4498,7 @@
               name="q41"
               id="q41c1"
               value="Yes, do it."
+              checked
             /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
@@ -4345,7 +4555,10 @@
             Question 42: The main chat's brief lives only in a rule
           </p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 42: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p><b>Already decided:</b> Answers 6 and 17 (role briefs).</p>
           <p>
@@ -4377,6 +4590,7 @@
               name="q42"
               id="q42c1"
               value="Yes, do it."
+              checked
             /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
@@ -4430,7 +4644,10 @@
           >
           <p class="ctitle">Question 43: Three old lines said twice</p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 43: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p>
             <b>Already decided:</b> the rule “old advice is dropped or reworded”
@@ -4463,6 +4680,7 @@
               name="q43"
               id="q43c1"
               value="Yes, do it."
+              checked
             /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
@@ -4514,7 +4732,10 @@
           >
           <p class="ctitle">Question 44: The format rule names one tool</p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 44: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p><b>Already decided:</b> Your guideline: tools are examples.</p>
           <p>
@@ -4546,6 +4767,7 @@
               name="q44"
               id="q44c1"
               value="Yes, do it."
+              checked
             /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
@@ -4597,7 +4819,10 @@
           >
           <p class="ctitle">Question 45: The test rule repeats another rule</p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 45: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p>
             <b>Already decided:</b> the rule “stop the line” (from the Learning
@@ -4630,6 +4855,7 @@
               name="q45"
               id="q45c1"
               value="Yes, do it."
+              checked
             /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
@@ -4681,7 +4907,10 @@
           >
           <p class="ctitle">Question 46: The tdd skill asks you about seams</p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 46: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p>
             <b>Already decided:</b> Seams are a two-way door, Claude's call (16
@@ -4714,6 +4943,7 @@
               name="q46"
               id="q46c1"
               value="Yes, do it."
+              checked
             /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
@@ -4769,7 +4999,10 @@
             Question 47: The stop rule promises more than the hook does
           </p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 47: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p>
             <b>Already decided:</b> Holding once is on purpose, so a test that
@@ -4803,6 +5036,7 @@
               name="q47"
               id="q47c1"
               value="Yes, do it."
+              checked
             /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
@@ -4858,7 +5092,10 @@
             Question 48: The server rule: say when it applies
           </p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 48: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p>
             <b>Already decided:</b> the rule “sync and server checks in the stop
@@ -4890,6 +5127,7 @@
               name="q48"
               id="q48c1"
               value="Yes, do it."
+              checked
             /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
@@ -4944,7 +5182,10 @@
             Question 49: &quot;Risky tickets&quot; has no definition
           </p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 49: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p>
             <b>Already decided:</b> The rule is decided; the definition was left
@@ -4978,6 +5219,7 @@
               name="q49"
               id="q49c1"
               value="Yes, do it."
+              checked
             /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
@@ -5035,7 +5277,10 @@
             Question 50: The release rule still has finished to-dos
           </p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 50: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p>
             <b>Already decided:</b> the rule “the two inspector agent files”
@@ -5065,6 +5310,7 @@
               name="q50"
               id="q50c1"
               value="Yes, do it."
+              checked
             /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
@@ -5115,7 +5361,10 @@
           >
           <p class="ctitle">Question 51: The proof rule repeats the box rule</p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 51: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p>
             <b>Already decided:</b> the rule “check against the spec, not a
@@ -5147,6 +5396,7 @@
               name="q51"
               id="q51c1"
               value="Yes, do it."
+              checked
             /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
@@ -5200,7 +5450,10 @@
             Question 52: The strongest-model rule has no reason line
           </p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 52: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p>
             <b>Already decided:</b> the rule “fable only when the owner chooses
@@ -5230,6 +5483,7 @@
               name="q52"
               id="q52c1"
               value="Yes, do it."
+              checked
             /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
@@ -5284,6 +5538,10 @@
             Question 53: The skill count &quot;7&quot; versus &quot;8&quot;
           </p>
         </div>
+        <p class="answered" data-answered>
+          <b>Question 53: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
 
         <div class="ta" data-compare>
           <p data-problem-now>
@@ -5306,6 +5564,7 @@
               name="q53"
               id="q53c1"
               value="Yes: make this change."
+              checked
             /><span
               ><b>Yes: make this change.</b><br /><span class="mine"
                 >My pick</span
@@ -5363,7 +5622,10 @@
           >
           <p class="ctitle">Question 54: One old project's history in a rule</p>
         </div>
-
+        <p class="answered" data-answered>
+          <b>Question 54: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
         <div class="before" data-decided-open>
           <p><b>Already decided:</b> Old projects are out of scope (17 Dec).</p>
           <p>
@@ -5394,6 +5656,7 @@
               name="q54"
               id="q54c1"
               value="Yes, do it."
+              checked
             /><span
               ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
             ></label
@@ -5443,6 +5706,10 @@
           >
           <p class="ctitle">Question 55: The replay rule: reason and starter</p>
         </div>
+        <p class="answered" data-answered>
+          <b>Question 55: answered yes</b> (your pick, 18 Dec). Recorded only;
+          nothing is built before your one go.
+        </p>
 
         <div class="ta" data-compare>
           <p data-problem-now>
@@ -5465,6 +5732,7 @@
               name="q55"
               id="q55c1"
               value="A reason line and an optional replay starter in the templates."
+              checked
             /><span
               ><b
                 >A reason line and an optional replay starter in the
