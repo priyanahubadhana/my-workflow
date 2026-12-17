@@ -43,7 +43,6 @@ These parts of the book are written but not working yet. They are checked once t
 - [F01] Skills point to this book, and a program makes the short core. Done when: each skill that repeats a book rule carries a pointer line instead of the copy, and a program makes the short core of this book.
 - [G03] One test per feature. Done when: each row of a project's feature register has its test.
 - [A02] The check before a question page is shown. Done when: before the owner sees a page, a check counts the words and finds the pick first, a caption under each picture and one meaning per colour.
-- [P05] Our own `/to-spec`. Done when: the plugin's `to-spec` writes the Change in progress box on our template.
 - [P06] The Change in progress box. Done when: the analyze check finds a spec by the box heading.
 - [P11] Seams kept on purpose. Done when: each project's listed seam has its code comment (the four skills carry the pointer line since 16 Dec).
 - [P23] The start-of-work check. Done when: a SessionStart hook in the plugin catches a broken repo state and loads the short core into every new chat.
@@ -471,7 +470,7 @@ _In force: now (decided 14 Dec; built 16 Dec 2026: `/to-tickets` saves only to `
 
 **In plain words:** One skill writes the spec, always in the same shape, so every spec looks the same and nothing is forgotten. Example of a user line: "As a learner, I want to tag a page, so that I can find all my Premiere notes."
 
-_In force: now (decided 12 Dec; our copy is not built yet: the plugin's `to-spec` is still Matt's original, except that since 17 Dec 2026 it writes the Change in progress box on the feature's page in `docs/features/`, not an issue). Source: AUD:153 (Point 4a)._
+_In force: now (decided 12 Dec; built 17 Dec 2026: `skills/to-spec/SKILL.md` and the one blank form `skills/to-spec/CHANGE-IN-PROGRESS.md`, with the fold steps of rule P06). Source: AUD:153 (Point 4a); owner, 16 Dec 2026 (answer 7: one blank form, few headings, the quality list stays in each project, no tasks table, scenarios become proof lines); owner, 17 Dec 2026 IST, the go (answer 29)._
 
 ### [P06] The spec is a "Change in progress" box
 

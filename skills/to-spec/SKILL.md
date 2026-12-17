@@ -4,72 +4,34 @@ description: "Turn the current conversation into a spec and write it as the Chan
 disable-model-invocation: true
 ---
 
-This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
+This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know. It is our own copy of Matt Pocock's `/to-spec` (rule P05 of the my-workflow rule book): Matt's sections, plus Builds on, the Design and quality check and the security check from our template, plus pstack's proof lines. Use it after the owner's yes to the read-back (rule P07); the questions come first.
 
-Where the spec goes (local change, rules P05 and P06 of the my-workflow rule book): the spec is a "Change in progress" box at the top of the feature's own page, `docs/features/<feature-slug>.md` unless the map in `CLAUDE.md` names another folder. A new feature gets a new page. Do not post it to an issue tracker and do not write `.scratch/<feature-slug>/spec.md`. If `docs/features/` is new to the project, add its map line to `CLAUDE.md` in the same commit (rule P29).
+Where the spec goes (rules P05 and P06): the spec is a "Change in progress" box at the top of the feature's own page, `docs/features/<feature-slug>.md` unless the map in `CLAUDE.md` names another folder. A new feature gets a new page. Do not post it to an issue tracker and do not write `.scratch/<feature-slug>/spec.md`. If `docs/features/` is new to the project, add its map line to `CLAUDE.md` in the same commit (rule P29).
 
 ## Process
 
-1. Explore the repo to understand the current state of the codebase, if you haven't already. Use the project's domain glossary vocabulary throughout the spec, and respect any ADRs in the area you're touching.
+1. Explore the repo to understand the current state of the codebase, if you haven't already. Use the project's glossary words throughout the spec, and follow the decisions in `docs/DECISIONS.md` for the area you're touching. Do not open the archive of old decisions (rule F05).
 
-2. Sketch out the seams at which you're going to test the feature. Existing seams should be preferred to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better - the ideal number is one.
+2. Sketch the seams at which you're going to test the feature. Prefer existing seams to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better: the ideal number is one. Write them under "Test decisions". The owner already said yes to the change in the read-back, so do not stop to ask about seams.
 
-Check with the user that these seams match their expectations.
+3. Decide the door (rule P08). A two-way door is easy to undo: write `Went ahead, <date>. Rule: two-way door, see P08.` A one-way door is hard to undo: write the box only after the owner's "yes, add to file", with `Owner said yes, <date>.`
 
-3. Write the spec using the template below, under the heading `## Change in progress: <change name>` at the top of the feature's page, above the page's own text. There is one box per change; if the page already has a box for another change, add this one below it. Do not apply triage labels: `/to-tickets` cuts the box into tickets.
+4. Copy the blank form in [CHANGE-IN-PROGRESS.md](./CHANGE-IN-PROGRESS.md) to the top of the feature's page, above the page's own text, and fill every heading. There is one box per change; if the page already has a box for another change, add this one below it. Do not apply triage labels: `/to-tickets` cuts the box into tickets.
 
-<spec-template>
+How to fill it:
 
-## Problem Statement
+- **User lines:** a LONG, numbered list, in the form "As a <who>, I want <what>, so that <why>". Cover every part of the feature. Example: "As a mobile bank customer, I want to see the balance on my accounts, so that I can make better decisions about my spending."
+- **Build decisions:** the parts that will be built or changed, their interfaces, schema changes, API contracts, specific interactions, technical choices. No file paths or code, because they go out of date quickly. Exception: a snippet from a prototype that holds a decision more precisely than words (a state machine, a reducer, a schema, a type shape); trim it to the decision and say that it came from a prototype.
+- **Test decisions:** a good test checks only outside behaviour, not inner details. Name the parts that get tests and the similar tests that already exist.
+- **Proof lines:** the scenarios from the questions, with their names and the owner's words. 3 to 5 scenarios; at least one where something goes wrong. Each says what you will see in the real app and how it is proven (unit, live or perf), more than "the tests pass". There is no separate tasks table: the tickets are the only job list.
+- **Design and quality check:** point to the project's own quality list (named in `CLAUDE.md`) and check each item; do not copy the list (rule N07). Name the approved picture for a new or changed screen.
+- **Builds on:** the feature pages and tickets this change extends, or "none, checked on <date>".
 
-The problem that the user is facing, from the user's perspective.
+## When the change is done: the fold
 
-## Solution
+The fold is the last job of each change (rule P06), and the reviewer checks it.
 
-The solution to the problem, from the user's perspective.
-
-## User Stories
-
-A LONG, numbered list of user stories. Each user story should be in the format of:
-
-1. As an <actor>, I want a <feature>, so that <benefit>
-
-<user-story-example>
-1. As a mobile bank customer, I want to see balance on my accounts, so that I can make better informed decisions about my spending
-</user-story-example>
-
-This list of user stories should be extremely extensive and cover all aspects of the feature.
-
-## Implementation Decisions
-
-A list of implementation decisions that were made. This can include:
-
-- The modules that will be built/modified
-- The interfaces of those modules that will be modified
-- Technical clarifications from the developer
-- Architectural decisions
-- Schema changes
-- API contracts
-- Specific interactions
-
-Do NOT include specific file paths or code snippets. They may end up being outdated very quickly.
-
-Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it within the relevant decision and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
-
-## Testing Decisions
-
-A list of testing decisions that were made. Include:
-
-- A description of what makes a good test (only test external behavior, not implementation details)
-- Which modules will be tested
-- Prior art for the tests (i.e. similar types of tests in the codebase)
-
-## Out of Scope
-
-A description of the things that are out of scope for this spec.
-
-## Further Notes
-
-Any further notes about the feature.
-
-</spec-template>
+1. Write what is now true into the page's own text, in place, as a plain description of the feature. Drop what was only plan (the door line, the user lines, the test decisions).
+2. Keep the proof lines as the page's lasting list of what the feature does; the tests stay the lasting proof.
+3. Remove the box.
+4. Add one dated line to the history at the bottom of the page: "<date>: <change name>." Example: "12 Dec: colour filter added."
