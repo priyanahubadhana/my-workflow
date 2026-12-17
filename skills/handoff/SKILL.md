@@ -5,7 +5,9 @@ argument-hint: 'What will the next session be used for?'
 disable-model-invocation: true
 ---
 
-Write a handoff document summarising the current conversation so a fresh agent can continue the work. Save to the temporary directory of the user's OS (`$TMPDIR`, else `/tmp`; `%TEMP%` on Windows) - not the current workspace.
+Write a handoff document summarising the current conversation so a fresh agent can continue the work. Save it in the project's live state file, `docs/STATE.md` unless the map in `CLAUDE.md` names another (rule F12 of the my-workflow rule book). Rewrite the file in place, keep its `Current step:` line (rule P27), and push it. There is one handoff, never a second file.
+
+The handoff has six fixed parts (rule F12): where things stand, what was decided, what is open, what comes next, what failed, what must not change.
 
 Start the document with the date and time you wrote it, and tell the next agent that every claim was true then but may have moved on: check any state (branches, PRs, issues) before acting on it.
 

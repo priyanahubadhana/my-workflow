@@ -1,12 +1,12 @@
 ---
 name: to-spec
-description: "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed."
+description: "Turn the current conversation into a spec and write it as the Change in progress box on the feature's page in docs/features/: no interview, just synthesis of what you've already discussed."
 disable-model-invocation: true
 ---
 
 This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
 
-The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
+Where the spec goes (local change, rules P05 and P06 of the my-workflow rule book): the spec is a "Change in progress" box at the top of the feature's own page, `docs/features/<feature-slug>.md` unless the map in `CLAUDE.md` names another folder. A new feature gets a new page. Do not post it to an issue tracker and do not write `.scratch/<feature-slug>/spec.md`. If `docs/features/` is new to the project, add its map line to `CLAUDE.md` in the same commit (rule P29).
 
 ## Process
 
@@ -16,7 +16,7 @@ The issue tracker and triage label vocabulary should have been provided to you. 
 
 Check with the user that these seams match their expectations.
 
-3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
+3. Write the spec using the template below, under the heading `## Change in progress: <change name>` at the top of the feature's page, above the page's own text. There is one box per change; if the page already has a box for another change, add this one below it. Do not apply triage labels: `/to-tickets` cuts the box into tickets.
 
 <spec-template>
 

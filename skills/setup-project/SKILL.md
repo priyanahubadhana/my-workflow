@@ -31,7 +31,7 @@ The seven default files: `CLAUDE.md` (the `Project:` line and the map), `README.
    If `${CLAUDE_SKILL_DIR}` is not filled in, use the folder that holds this `SKILL.md`: the script is `../../scripts/setup-project.mjs` from it.
 
 4. Show the owner the script's list exactly as it printed it. Add nothing to the list.
-5. Commit only the files in the "Created" list, and `CLAUDE.md` if the list says a line was added. Use one commit, for example "Set up the seven default files (rule P29)". Do not push to main.
+5. If the list ends with "Do not commit yet", do not commit: show the owner the two `git config` commands from the list, and commit after the owner has run them. Otherwise commit only the files in the "Created" list, and `CLAUDE.md` if the list says a line was added. Use one commit, for example "Set up the seven default files (rule P29)". Do not push to main.
 6. Tell the owner in one line what is still blank for them: the quality list and the tool picks in `CLAUDE.md`, and the README's opening lines.
 
 ## Do not
