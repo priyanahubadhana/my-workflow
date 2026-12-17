@@ -1,5 +1,11 @@
 # Changelog
 
+## Rule A02 built: picture-first question cards in /to-questionnaire, 17 Dec 2026
+
+- What: `/my-workflow:to-questionnaire` gets the owner's card page: the HTML template `skills/to-questionnaire/card-page.html` (the approved sample card's look), the owner's two answers to the setup questions shown as ticked recommended answers, a purpose line and an "Already decided" line on each card, and a "decided before" card for a question asked again because of a real problem. The check before a page is shown is built: `scripts/check-question-page.mjs`. Matt's Markdown form stays for other people. The grill skills are unchanged.
+- Why: owner, 17 Dec 2026, by voice, go for this job (answer 36); the open Doubt under answer 26.
+- Files: `skills/to-questionnaire/SKILL.md`, `skills/to-questionnaire/card-page.html`, `skills/to-questionnaire/evals/evals.json`, `scripts/check-question-page.mjs`, `scripts/check-question-page.test.mjs`, `docs/tests/question-page-sample/` (sample page and picture), `RULEBOOK.md` (A02 In force line, "Work in progress"), `docs/questions/rule-book-fix-answers.md` (answer 36).
+
 ## Rule P24 built: the build skill, 17 Dec 2026
 
 - What: `/my-workflow:build` (`skills/build/SKILL.md`) builds a feature from its tickets: start checks, pstack's four questions, an integration branch, the frontier loop (a builder per ticket in a worktree made from the integration branch, the reviewer on every ticket, merge, `Status: resolved`), the whole-branch check, the safe clean-up and one pull request with one screenshot per screen ticket. New `agents/reviewer.md` (Opus, read-only: spec and standards axes with the scope question, files limit, every test, proof boxes, the look against the picture, `repeat` marks). `agents/builder.md` and `agents/area-manager.md` updated. `scripts/check-tickets.mjs` also checks that each ticket picture is on `docs/design/approved-pictures.txt` (6 new tests, Windows paths included). `/implement` and `/implement-spec` removed; pointers in `ask-matt` and `chief-of-staff` updated.
