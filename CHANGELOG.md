@@ -1,5 +1,11 @@
 # Changelog
 
+## Rule F05: the "Already decided?" check searches by meaning, 17 Dec 2026
+
+- What: rule F05 and the "Decision check" reminder now say: search by meaning, not only by rule ID or exact words; open every source that the matching rules and answers cite; a small detail that no answer names is Claude's call, decided and logged; ask the owner only what no rule or answer settles.
+- Why: owner, 17 Dec 2026, by voice (answer 32): "it has happened many times".
+- Files: `RULEBOOK.md` (F05), `scripts/decision-check.mjs`, `scripts/decision-check.test.mjs`, `docs/questions/rule-book-fix-answers.md` (answer 32).
+
 ## Decision record: `/to-spec` kept as it is, 17 Dec 2026
 
 - Record only (`docs/questions/rule-book-fix-answers.md`, answer 31): the owner keeps pull request 30 as it is, with no status line in the Change in progress box; the undo (pull request 32) is closed.
