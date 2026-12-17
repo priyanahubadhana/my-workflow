@@ -1,5 +1,11 @@
 # Changelog
 
+## Rule P24 built: the build skill, 17 Dec 2026
+
+- What: `/my-workflow:build` (`skills/build/SKILL.md`) builds a feature from its tickets: start checks, pstack's four questions, an integration branch, the frontier loop (a builder per ticket in a worktree made from the integration branch, the reviewer on every ticket, merge, `Status: resolved`), the whole-branch check, the safe clean-up and one pull request with one screenshot per screen ticket. New `agents/reviewer.md` (Opus, read-only: spec and standards axes with the scope question, files limit, every test, proof boxes, the look against the picture, `repeat` marks). `agents/builder.md` and `agents/area-manager.md` updated. `scripts/check-tickets.mjs` also checks that each ticket picture is on `docs/design/approved-pictures.txt` (6 new tests, Windows paths included). `/implement` and `/implement-spec` removed; pointers in `ask-matt` and `chief-of-staff` updated.
+- Why: owner, 17 Dec 2026, by voice: "Yes. Go, yes to all." (answer 33); rule P24, with the corrected design choices A to D.
+- Files: `skills/build/SKILL.md`, `agents/reviewer.md`, `agents/builder.md`, `agents/area-manager.md`, `scripts/check-tickets.mjs`, `scripts/check-tickets.test.mjs`, `skills/ask-matt/SKILL.md`, `skills/chief-of-staff/SKILL.md`, removed `skills/implement/` and `skills/implement-spec/`, `templates/CLAUDE-lines.md`, `RULEBOOK.md` (step 9, P04, P17, P24, K01, the K01 pointer in the video-editor rule), `docs/RULEBOOK-INVENTORY.md` (K01, P24), `README.md`, `docs/tests/build-skill-pass-list.md`, answer 33 with 8 Doubt lines.
+
 ## Rule F05: the "Already decided?" check searches by meaning, 17 Dec 2026
 
 - What: rule F05 and the "Decision check" reminder now say: search by meaning, not only by rule ID or exact words; open every source that the matching rules and answers cite; a small detail that no answer names is Claude's call, decided and logged; ask the owner only what no rule or answer settles.

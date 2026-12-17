@@ -14,9 +14,12 @@ function project(files) {
   const dir = mkdtempSync(join(tmpdir(), 'check-tickets-'))
   const base = {
     'docs/approved/tags.png': 'png',
+    'docs/design/approved-pictures.txt':
+      '# approved pictures\ndocs/approved/**\n',
     'docs/features/tags.md': '# Tags\n\n## Change in progress\n',
   }
   for (const [f, body] of Object.entries({ ...base, ...files })) {
+    if (body === null) continue
     mkdirSync(dirname(join(dir, f)), { recursive: true })
     writeFileSync(join(dir, f), body)
   }
@@ -103,4 +106,59 @@ test("Matt's plain form without bold is read too", () => {
   const bad = lines.map((l) => l.replace('tags.md', 'gone.md'))
   assert.equal(run(project({ [T]: ticket(lines) })).status, 0)
   assert.equal(run(project({ [T]: ticket(bad) })).status, 1)
+})
+
+// The picture lock (rule G06): a ticket's picture must be on the approved-pictures list,
+// so that the guard protects it (gap 3 of the build skill design, rule P24).
+const LIST = 'docs/design/approved-pictures.txt'
+
+test('a picture that is not on the approved list fails and names the fix', () => {
+  const r = run(
+    project({ [T]: ticket(GOOD), [LIST]: 'docs/approved/other.png\n' }),
+  )
+  assert.equal(r.status, 1)
+  assert.match(
+    r.stderr,
+    /docs\/approved\/tags\.png is not in docs\/design\/approved-pictures\.txt/,
+  )
+})
+
+test('a picture with no approved list at all fails', () => {
+  const r = run(project({ [T]: ticket(GOOD), [LIST]: null }))
+  assert.equal(r.status, 1)
+  assert.match(r.stderr, /approved-pictures\.txt is missing/)
+})
+
+test('Picture: none needs no approved list', () => {
+  const lines = GOOD.map((l) =>
+    l.startsWith('**Picture:**') ? '**Picture:** none (no screen change)' : l,
+  )
+  assert.equal(run(project({ [T]: ticket(lines), [LIST]: null })).status, 0)
+})
+
+test('a Windows path with backslashes and other letter case passes', () => {
+  const lines = GOOD.map((l) =>
+    l.replace('docs/approved/tags.png', 'docs\\approved\\tags.png'),
+  )
+  const r = run(
+    project({ [T]: ticket(lines), [LIST]: 'Docs/Approved/*.PNG\r\n' }),
+  )
+  assert.equal(r.status, 0, r.stderr)
+})
+
+test('a picture path written from the ticket folder is matched from the root', () => {
+  const lines = GOOD.map((l) =>
+    l.replace('docs/approved/tags.png', '../../../docs/approved/tags.png'),
+  )
+  const r = run(
+    project({ [T]: ticket(lines), [LIST]: 'docs/approved/tags.png\n' }),
+  )
+  assert.equal(r.status, 0, r.stderr)
+})
+
+test('a resolved ticket skips the picture lock too', () => {
+  const lines = GOOD.map((l) =>
+    l.startsWith('**Status:**') ? '**Status:** resolved' : l,
+  )
+  assert.equal(run(project({ [T]: ticket(lines), [LIST]: null })).status, 0)
 })
