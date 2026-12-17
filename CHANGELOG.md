@@ -1,5 +1,15 @@
 # Changelog
 
+## The archive lock: reading the archive needs the owner's yes, 17 Dec 2026
+
+- What: the rule guard (`scripts/guard-rules.mjs`) now also runs on Read, Grep and Glob (`hooks/hooks.json`). It blocks any read of `docs/ARCHIVE.md` (Read, Grep, Glob, and Bash commands that name it, for example `cat`, `grep`, `sed`, `head`, `git show`) unless the owner's latest message says "open the archive". It blocks every edit or rewrite of an existing archive; adding at the end with `>>` or `tee -a`, `git add` and `git commit` still work. The safety lock starter asks before a read: `Read(/docs/ARCHIVE.md)` in `templates/project-settings.json`. Rule I08 names both layers.
+- Why: owner, 17 Dec 2026 IST, by voice: "Let's add it to the lock" (answer 27, in pull request 27).
+- Files: `scripts/guard-rules.mjs`, `hooks/hooks.json`, `templates/project-settings.json`, `scripts/sandbox/attack-hooks.mjs` (16 attacks and 9 honest cases, Windows paths included; runs on Linux and Windows in CI), `RULEBOOK.md` (I08), `docs/tests/archive-lock-pass-list.md`.
+- Doubt: a Bash search of a whole folder (for example `grep -r KB docs`) does not name the archive, so the guard does not see it; the label at the top of the archive and the "OLD:" marks cover this gap.
+- Doubt: the guard matches any file named `ARCHIVE.md` in any folder, not only `docs/ARCHIVE.md`, so a moved archive stays locked too.
+- Doubt: the yes counts only in the owner's latest message, so each new message closes the archive again.
+- Doubt: heredoc lines are read as commands, so an append whose text names `ARCHIVE.md` is blocked; write the entry to a file first, then `>>` it.
+
 ## Decision record: build 5 PC test, 17 Dec 2026
 
 - Record only (`docs/questions/rule-book-fix-answers.md`, answer 25): build 5 (rule P29, `/setup-project`) passed every item of the owner's PC pass list on Windows; pull request 25 is merged.

@@ -8,6 +8,7 @@ import { readFileSync, existsSync } from 'node:fs'
 import { posix } from 'node:path'
 import {
   input,
+  lf,
   commands,
   git,
   norm,
@@ -176,6 +177,82 @@ function checkBash(w) {
   )
     fail('this changes the "test" script in package.json.')
 }
+
+// Rule 8: the archive (docs/ARCHIVE.md, rule F05) is closed. Reading it needs the owner's yes:
+// the owner's latest message says "open the archive". Nobody edits it: entries are only added
+// at the end (a ">>" append or "tee -a"), and a new archive may be written once from the starter.
+const ARCHIVE = /(^|[^\w.-])archive\.md(?![\w.-])/i
+const isArchive = (p) => ARCHIVE.test(String(p ?? '').replace(/\\/g, '/'))
+function ownerOpened() {
+  let lines = []
+  try {
+    lines = lf(readFileSync(d.transcript_path, 'utf8')).split('\n')
+  } catch {
+    return false
+  }
+  for (let i = lines.length - 1; i >= 0; i--) {
+    let e
+    try {
+      e = JSON.parse(lines[i])
+    } catch {
+      continue
+    }
+    if (e?.type !== 'user') continue
+    const c = e.message?.content
+    const parts = typeof c === 'string' ? [{ type: 'text', text: c }] : c || []
+    if (parts.some((x) => x?.type === 'tool_result')) continue
+    const text = parts
+      .filter((x) => x?.type === 'text')
+      .map((x) => x.text)
+      .join(' ')
+    if (!text.trim()) continue
+    return /\bopen the archive\b/i.test(text)
+  }
+  return false
+}
+const closed = () =>
+  fail(
+    'docs/ARCHIVE.md is the closed archive of old decisions (rule F05). Read it only when the owner\'s latest message says "open the archive".',
+  )
+const archiveArgs = (w) => {
+  // Words that name the archive, minus append targets (">> file", ">>file", "tee -a file").
+  const tee = posix.basename(String(w[0]).replace(/\\/g, '/')) === 'tee'
+  const append = tee && w.some((x) => /^(-a|--append)$/.test(x))
+  return w.filter((x, i) => {
+    if (!isArchive(x)) return false
+    if (/^>>/.test(x) || w[i - 1] === '>>') return false
+    if (append && i > 0 && !/^>/.test(x) && w[i - 1] !== '>') return false
+    return true
+  })
+}
+if (['Read', 'Grep', 'Glob'].includes(d.tool_name)) {
+  const named = [t.file_path, t.path, t.glob, t.pattern].filter(
+    (x) => x && (d.tool_name !== 'Grep' || x !== t.pattern),
+  )
+  if (named.some(isArchive) && !ownerOpened()) closed()
+  process.exit(0)
+}
+if (d.tool_name === 'Bash') {
+  for (const { w } of commands(t.command || '')) {
+    const g = git(w)
+    if (g && ['add', 'commit', 'status'].includes(g.sub)) continue
+    if (archiveArgs(w).length && !ownerOpened()) closed()
+  }
+}
+if (['Edit', 'MultiEdit'].includes(d.tool_name) && isArchive(t.file_path))
+  fail(
+    'docs/ARCHIVE.md is never edited (rule F05). Add an old entry at the end with a ">>" append.',
+  )
+if (
+  d.tool_name === 'Write' &&
+  isArchive(t.file_path) &&
+  [t.file_path, `${root}/${t.file_path}`, `${d.cwd}/${t.file_path}`].some((f) =>
+    existsSync(String(f)),
+  )
+)
+  fail(
+    'docs/ARCHIVE.md already exists and is never rewritten (rule F05). Add an old entry at the end with a ">>" append.',
+  )
 
 if (d.tool_name === 'Bash') {
   for (const { w } of commands(t.command || '')) if (w.length) checkBash(w)
