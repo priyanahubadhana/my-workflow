@@ -67,3 +67,7 @@ Doubts from build 5 (17 Dec 2026; decided by Claude inside the rules, for the lo
 - Doubt: every entry in `docs/DECISIONS.md` is numbered `D-0001`, and `/domain-modeling` writes its ADRs in the same shape, so the file has one numbering, not two (ADR- and D-).
 - Doubt: the archive starter is `templates/project/docs/ARCHIVE.md`. `/setup-project` does not copy it (rule P29 keeps seven files); `/domain-modeling` makes it when the first decision changes. No skill yet moves old design principles or old rules into it; Claude does that by rule F05 when the owner changes one.
 - Doubt: a `CHANGELOG.md` line "D-NNNN changed; the old version is in `docs/ARCHIVE.md`" records each move, so the change has a date in the log without a copy of the old words.
+
+28. Pull requests 27 and 28 merged (owner's yes, 17 Dec 2026): pull request 27 at about 06:17 IST (`main` 8ee4ef2), pull request 28 at about 06:19 IST (`main` 5bfcc20).
+
+- Doubt: pull request 28 (the archive lock) was merged without the PC test in `docs/tests/archive-lock-pass-list.md`, because the owner was not available. The owner's choice, relying on the 220 attack cases and the green Windows check. A cloud test was not possible: a cloud chat loads the plugin only when the project's settings file declares it, and my-workflow does not. If the lock blocks a normal file read, revert pull request 28. No new rule.
