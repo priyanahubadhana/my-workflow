@@ -1,5 +1,11 @@
 # Changelog
 
+## Rule P05 built: our own `/to-spec`, 17 Dec 2026
+
+- What: `/to-spec` writes our one blank Change in progress form (`skills/to-spec/CHANGE-IN-PROGRESS.md`): Matt's sections (problem, solution, user lines, build decisions, test decisions with the fewest and highest seams, out of scope, further notes), plus Builds on, the door line (rule P08), proof lines (3 to 5 named scenarios, one goes wrong, each with how it is proven), the Design and quality check that points to the project's own quality list, and the security check. The skill ends with the fold steps (rule P06). No tasks table; no seam question after the read-back.
+- Why: owner's go, 17 Dec 2026 (answer 29); rule P05 and answer 7.
+- Files: `skills/to-spec/SKILL.md`, new `skills/to-spec/CHANGE-IN-PROGRESS.md`, `RULEBOOK.md` (P05 In force; its work-in-progress line removed), answer 29 with 4 Doubt lines.
+
 ## The archive lock: reading the archive needs the owner's yes, 17 Dec 2026
 
 - What: the rule guard (`scripts/guard-rules.mjs`) now also runs on Read, Grep and Glob (`hooks/hooks.json`). It blocks any read of `docs/ARCHIVE.md` (Read, Grep, Glob, and Bash commands that name it, for example `cat`, `grep`, `sed`, `head`, `git show`) unless the owner's latest message says "open the archive". It blocks every edit or rewrite of an existing archive; adding at the end with `>>` or `tee -a`, `git add` and `git commit` still work. The safety lock starter asks before a read: `Read(/docs/ARCHIVE.md)` in `templates/project-settings.json`. Rule I08 names both layers.
