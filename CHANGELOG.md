@@ -3,8 +3,20 @@
 ## Rule P24 built: the build skill, 17 Dec 2026
 
 - What: `/my-workflow:build` (`skills/build/SKILL.md`) builds a feature from its tickets: start checks, pstack's four questions, an integration branch, the frontier loop (a builder per ticket in a worktree made from the integration branch, the reviewer on every ticket, merge, `Status: resolved`), the whole-branch check, the safe clean-up and one pull request with one screenshot per screen ticket. New `agents/reviewer.md` (Opus, read-only: spec and standards axes with the scope question, files limit, every test, proof boxes, the look against the picture, `repeat` marks). `agents/builder.md` and `agents/area-manager.md` updated. `scripts/check-tickets.mjs` also checks that each ticket picture is on `docs/design/approved-pictures.txt` (6 new tests, Windows paths included). `/implement` and `/implement-spec` removed; pointers in `ask-matt` and `chief-of-staff` updated.
-- Why: owner, 17 Dec 2026, by voice: "Yes. Go, yes to all." (answer 33); rule P24, with the corrected design choices A to D.
-- Files: `skills/build/SKILL.md`, `agents/reviewer.md`, `agents/builder.md`, `agents/area-manager.md`, `scripts/check-tickets.mjs`, `scripts/check-tickets.test.mjs`, `skills/ask-matt/SKILL.md`, `skills/chief-of-staff/SKILL.md`, removed `skills/implement/` and `skills/implement-spec/`, `templates/CLAUDE-lines.md`, `RULEBOOK.md` (step 9, P04, P17, P24, K01, the K01 pointer in the video-editor rule), `docs/RULEBOOK-INVENTORY.md` (K01, P24), `README.md`, `docs/tests/build-skill-pass-list.md`, answer 33 with 8 Doubt lines.
+- Why: owner, 17 Dec 2026, by voice: "Yes. Go, yes to all." (answer 35); rule P24, with the corrected design choices A to D.
+- Files: `skills/build/SKILL.md`, `agents/reviewer.md`, `agents/builder.md`, `agents/area-manager.md`, `scripts/check-tickets.mjs`, `scripts/check-tickets.test.mjs`, `skills/ask-matt/SKILL.md`, `skills/chief-of-staff/SKILL.md`, removed `skills/implement/` and `skills/implement-spec/`, `templates/CLAUDE-lines.md`, `RULEBOOK.md` (step 9, P04, P17, P24, K01, the K01 pointer in the video-editor rule), `docs/RULEBOOK-INVENTORY.md` (K01, P24), `README.md`, `docs/tests/build-skill-pass-list.md`, answer 35 with 9 Doubt lines.
+
+## Rule K01: no lock mechanism for the other work skills, 17 Dec 2026
+
+- What: K01's open item is closed. The mechanism is "none: the written menu rule": Claude suggests a work skill from the step map or the menu and runs it after the owner's yes. The 19 menu skills that kept the upstream lock flag are named; the owner types those. Its "Work in progress" line is removed.
+- Why: owner, 17 Dec 2026, by voice: "We don't need to lock it." (answer 34).
+- Files: `RULEBOOK.md` (K01 text and In force line, "Work in progress"), `docs/questions/rule-book-fix-answers.md` (answer 34).
+
+## Rule P29 on the plugin itself: my-workflow's own default files, 17 Dec 2026
+
+- What: `/setup-project` run on this repository. Created `docs/DECISIONS.md`, `docs/IDEAS.md`, `docs/STATE.md` and `.claude/settings.json` (the safety lock); skipped `CLAUDE.md`, `README.md` and `CHANGELOG.md`, which already existed.
+- Why: owner's go, 17 Dec 2026, "create them right now" (answer 33).
+- Files: the four new files, `docs/questions/rule-book-fix-answers.md` (answer 33 with 3 Doubt lines).
 
 ## Rule F05: the "Already decided?" check searches by meaning, 17 Dec 2026
 
