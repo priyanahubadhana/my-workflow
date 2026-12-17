@@ -32,6 +32,8 @@ test('a question or a longer message gets the check', () => {
     )
     assert.match(out.hookSpecificOutput.additionalContext, /Already decided/)
     assert.match(out.hookSpecificOutput.additionalContext, /Doubt:/)
+    assert.match(out.hookSpecificOutput.additionalContext, /by meaning/)
+    assert.match(out.hookSpecificOutput.additionalContext, /every source/)
   }
 })
 

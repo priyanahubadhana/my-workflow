@@ -11,7 +11,9 @@ export const EVERY_REPLY =
 export const CHECK =
   'Decision check (my-workflow): only when you are about to ask the owner a question or propose a decision, ' +
   'first (1) search the decision home named in CLAUDE.md and put "Already decided: <file:line>" or ' +
-  '"Already decided: no (searched)" on it; if found, follow it and say if it is still best; ' +
+  '"Already decided: no (searched)" on it; search by meaning, not only by rule ID or exact words, ' +
+  'and open every source the matching rules and answers cite; if found, follow it and say if it is still best; ' +
+  'a small detail no answer names is your call: decide it and log it; ask only what no rule or answer settles; ' +
   'an answer marked "later, on the owner\'s yes" is decided (only its timing is open), so never ask it again as new; ' +
   're-run this check on a questionnaire page made earlier before you show it; ' +
   "(2) compare our current way, Matt Pocock's, pstack's and Anthropic's (say when one has no rule); " +
