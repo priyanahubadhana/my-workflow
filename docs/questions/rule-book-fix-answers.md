@@ -78,4 +78,3 @@ Doubts from build 5 (17 Dec 2026; decided by Claude inside the rules, for the lo
 - Doubt: Matt's "check with the user that these seams match" is dropped; the read-back is the owner's yes (rule P07: two planning stops only), and the seams are written in the box for the reviewer.
 - Doubt: Matt's "Further notes" and our "On the iPad later" line: "Further notes" stays; "On the iPad later" is a Learning Notes line and is not in the universal form.
 - Doubt: the archive lock (answer 27) blocked one of Claude's own shell commands in this build, because the command's text named the archive file. As logged in the CHANGELOG, write such text with the file tools, not a shell heredoc.
-
