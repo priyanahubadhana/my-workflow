@@ -1,5 +1,11 @@
 # Changelog
 
+## Rule K01: no lock mechanism for the other work skills, 17 Dec 2026
+
+- What: K01's open item is closed. The mechanism is "none: the written menu rule": Claude suggests a work skill from the step map or the menu and runs it after the owner's yes. The 19 menu skills that kept the upstream lock flag are named; the owner types those. Its "Work in progress" line is removed.
+- Why: owner, 17 Dec 2026, by voice: "We don't need to lock it." (answer 34).
+- Files: `RULEBOOK.md` (K01 text and In force line, "Work in progress"), `docs/questions/rule-book-fix-answers.md` (answer 34).
+
 ## Rule P29 on the plugin itself: my-workflow's own default files, 17 Dec 2026
 
 - What: `/setup-project` run on this repository. Created `docs/DECISIONS.md`, `docs/IDEAS.md`, `docs/STATE.md` and `.claude/settings.json` (the safety lock); skipped `CLAUDE.md`, `README.md` and `CHANGELOG.md`, which already existed.
