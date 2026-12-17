@@ -10,6 +10,10 @@
 - Doubt: the yes counts only in the owner's latest message, so each new message closes the archive again.
 - Doubt: heredoc lines are read as commands, so an append whose text names `ARCHIVE.md` is blocked; write the entry to a file first, then `>>` it.
 
+## Decision record: the M01 cost test is dropped, 17 Dec 2026
+
+- Record only (`docs/questions/rule-book-fix-answers.md`, answer 30): the owner drops the M01 cost test; Sonnet builders stay (rule M01, answer 5). The "Still open" list under answer 16 is now empty.
+
 ## The decision file holds only today's answers; old ones go to a closed archive, 17 Dec 2026
 
 - What: `docs/DECISIONS.md` holds only the decisions that are true today, each numbered `D-NNNN` with a "By:" line, a "Search words:" line and a reason, rewritten in place when it changes. The whole old entry moves word for word to `docs/ARCHIVE.md` with "OLD:" in front. The archive starter has a closed label and three sections (old decisions, old design principles, old rules) and is made only when the first decision changes. This replaces the "Replaced by ADR-NNNN" way in this same pull request.
