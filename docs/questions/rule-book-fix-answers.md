@@ -71,3 +71,5 @@ Doubts from build 5 (17 Dec 2026; decided by Claude inside the rules, for the lo
 28. Pull requests 27 and 28 merged (owner's yes, 17 Dec 2026): pull request 27 at about 06:17 IST (`main` 8ee4ef2), pull request 28 at about 06:19 IST (`main` 5bfcc20).
 
 - Doubt: pull request 28 (the archive lock) was merged without the PC test in `docs/tests/archive-lock-pass-list.md`, because the owner was not available. The owner's choice, relying on the 220 attack cases and the green Windows check. A cloud test was not possible: a cloud chat loads the plugin only when the project's settings file declares it, and my-workflow does not. If the lock blocks a normal file read, revert pull request 28. No new rule.
+
+31. Pull request 30 (our own `/to-spec`, rule P05) is undone (owner, 17 Dec 2026, about 06:39 IST, typed to the control panel: "I didn't like that decision, I confirmed by mistake"). The go for it was the control panel's reading of "Let's move ahead"; the owner had not decided the `/to-spec` design. `/to-spec` is back as it was before pull request 30, and its design stays open until the owner decides it.

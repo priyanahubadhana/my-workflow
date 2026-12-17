@@ -1,5 +1,9 @@
 # Changelog
 
+## Undone: pull request 30 (`/to-spec`), 17 Dec 2026
+
+- Owner's request (`docs/questions/rule-book-fix-answers.md`, answer 31): pull request 30 was confirmed by mistake, so it is reverted. `/to-spec` is back as before; its design stays open.
+
 ## The archive lock: reading the archive needs the owner's yes, 17 Dec 2026
 
 - What: the rule guard (`scripts/guard-rules.mjs`) now also runs on Read, Grep and Glob (`hooks/hooks.json`). It blocks any read of `docs/ARCHIVE.md` (Read, Grep, Glob, and Bash commands that name it, for example `cat`, `grep`, `sed`, `head`, `git show`) unless the owner's latest message says "open the archive". It blocks every edit or rewrite of an existing archive; adding at the end with `>>` or `tee -a`, `git add` and `git commit` still work. The safety lock starter asks before a read: `Read(/docs/ARCHIVE.md)` in `templates/project-settings.json`. Rule I08 names both layers.
