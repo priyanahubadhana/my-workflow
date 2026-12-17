@@ -1,5 +1,11 @@
 # Changelog
 
+## Rule P29 on the plugin itself: my-workflow's own default files, 17 Dec 2026
+
+- What: `/setup-project` run on this repository. Created `docs/DECISIONS.md`, `docs/IDEAS.md`, `docs/STATE.md` and `.claude/settings.json` (the safety lock); skipped `CLAUDE.md`, `README.md` and `CHANGELOG.md`, which already existed.
+- Why: owner's go, 17 Dec 2026, "create them right now" (answer 33).
+- Files: the four new files, `docs/questions/rule-book-fix-answers.md` (answer 33 with 3 Doubt lines).
+
 ## Rule F05: the "Already decided?" check searches by meaning, 17 Dec 2026
 
 - What: rule F05 and the "Decision check" reminder now say: search by meaning, not only by rule ID or exact words; open every source that the matching rules and answers cite; a small detail that no answer names is Claude's call, decided and logged; ask the owner only what no rule or answer settles.
