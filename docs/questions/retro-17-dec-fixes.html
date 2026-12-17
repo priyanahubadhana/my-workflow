@@ -10,7 +10,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Seven fixes from the look back</title>
+    <title>Six fixes from the look back</title>
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@700&family=Nunito:wght@700&display=swap"
@@ -498,7 +498,7 @@
           >Waiting on you
         </p>
       </div>
-      <h1 class="title">Seven fixes from the look back</h1>
+      <h1 class="title">Six fixes from the look back</h1>
 
       <!-- One <section data-card> per question. Every card keeps the steps 1 Look and 2 Pick; 3 Send comes once, at the end. A "decided before" card adds data-kind="reopen" and the .before box. -->
       <section class="card" data-card id="q1">
@@ -923,14 +923,13 @@
 
         <div class="ta" data-compare>
           <p data-problem-now>
-            <b>The problem:</b> At the start of every chat, Claude gets a short
-            note: the list of work steps, plus the rules for the step we are in.
-            A chat keeps only the first 10,000 characters of that note. At the
-            Build step the note is 18,474 characters, so about half of the build
-            rules never reach Claude, and nobody is told.
+            <b>The problem:</b> At the Build step the start-of-chat note is
+            18,474 characters, but a chat keeps only 10,000, so about half of
+            the build rules never reach Claude.
           </p>
           <p data-today>
-            <b>Today:</b> The note copies every rule of the step in full.
+            <b>Today:</b> The note copies every rule of the step in full (the
+            start-of-chat note is what Claude reads first in every chat).
           </p>
           <p data-after>
             <b>After:</b> The note gives each rule's name and its first
@@ -1150,19 +1149,18 @@
 
         <div class="ta" data-compare>
           <p data-problem-now>
-            <b>The problem:</b> Claude must check your earlier answers before it
-            asks you anything. In this project no file tells Claude where those
-            answers are. The answer book (the file meant to hold your decisions)
-            is still empty, and your 36 answers sit in another file. From 14 to
-            17 Dec you were asked questions you had already answered.
+            <b>The problem:</b> No file tells a chat where your answers are
+            kept, so from 14 to 17 Dec you were asked questions you had already
+            answered.
           </p>
           <p data-today>
-            <b>Today:</b> Nothing points to your answers, so a chat may not find
-            them.
+            <b>Today:</b> Your answers sit in the rule book and in one answers
+            file; the answer book (the file meant for your decisions) is empty,
+            and nothing points to them.
           </p>
           <p data-after>
-            <b>After:</b> One line in the project's main instructions file (the
-            file every chat reads first) names where your answers are.
+            <b>After:</b> One line in the project's main instructions file,
+            which every chat reads first, names where your answers are.
           </p>
         </div>
 
@@ -1362,19 +1360,18 @@
 
         <div class="ta" data-compare>
           <p data-problem-now>
-            <b>The problem:</b> On 16 Dec you decided: when Claude is unsure
-            during a build and the doubt goes against one of your rules, that
-            part waits for you. The rule book still says the opposite: "nothing
-            else stops a build". Claude follows the rule book, not the chat, so
-            your decision is not followed.
+            <b>The problem:</b> On 16 Dec you decided that a doubt against your
+            rules waits for you, but the rule book still says "nothing else
+            stops a build", and Claude follows the book.
           </p>
           <p data-today>
-            <b>Today:</b> Claude notes the doubt and carries on, even against
-            your rule.
+            <b>Today:</b> Claude writes the doubt down and carries on, even when
+            it goes against your rule.
           </p>
           <p data-after>
-            <b>After:</b> That one part waits for your answer; the rest of the
-            build goes on. When you come back you see only the waiting doubts.
+            <b>After:</b> That one piece of work waits for your answer; the rest
+            of the build goes on. When you come back, you see only the waiting
+            doubts.
           </p>
         </div>
 
@@ -1566,11 +1563,9 @@
 
         <div class="ta" data-compare>
           <p data-problem-now>
-            <b>The problem:</b> Three rules say a check called "analyze" tests
-            each plan. Since the new build skill, no step runs that check, so
-            those three rules can never be followed. Also four to-dos are for
-            Learning Notes, which you put out of scope on 17 Dec, so they will
-            never be done.
+            <b>The problem:</b> Three rules name a plan check ("analyze") that
+            no step runs any more, and four to-dos are for Learning Notes, which
+            you put out of scope.
           </p>
           <p data-today>
             <b>Today:</b> The three rules point to a check that never runs; the
@@ -1776,15 +1771,13 @@
 
         <div class="ta" data-compare>
           <p data-problem-now>
-            <b>The problem:</b> A safety guard checks each command Claude runs
-            and blocks risky ones. It misreads some harmless commands. Tonight
-            it blocked three: switching to the main branch while hiding error
-            messages, and twice writing a note that only mentioned the closed
-            archive (the file of old decisions).
+            <b>The problem:</b> The safety guard blocked three harmless commands
+            tonight because it reads every word of a command as a file name.
           </p>
           <p data-today>
-            <b>Today:</b> The guard treats every word in a command as a file, so
-            harmless commands get blocked and Claude must find a way around.
+            <b>Today:</b> Harmless commands get blocked, for example switching
+            to the main branch while hiding error messages, and writing a note
+            that only mentions the closed archive (the file of old decisions).
           </p>
           <p data-after>
             <b>After:</b> The guard skips the parts that are not files. New
@@ -1989,14 +1982,12 @@
 
         <div class="ta" data-compare>
           <p data-problem-now>
-            <b>The problem:</b> Each chat reads a "where are we" file to know
-            which work step we are in. Here it still says step 0, the very first
-            step, so this look-back chat was given the first step's rules. Also
-            three of my doubt notes are finished but still look open.
+            <b>The problem:</b> The "where are we" file still says step 0, so
+            this look-back chat was given the first step's rules.
           </p>
           <p data-today>
-            <b>Today:</b> The "where are we" file says step 0; three finished
-            notes look open.
+            <b>Today:</b> The file says step 0, and three of my finished doubt
+            notes still look open.
           </p>
           <p data-after>
             <b>After:</b> It says step 14, Look back, and the three finished
@@ -2120,226 +2111,6 @@
               <li>
                 <b>Anthropic.</b> no rule on this in the docs I read. Cost:
                 under 5,000 tokens. Worry: none worth naming.
-              </li>
-            </ul>
-          </details>
-        </div>
-      </section>
-
-      <section class="card" data-card id="q9">
-        <p class="step"><span class="dot">1</span>Look</p>
-        <figure class="pic">
-          <svg viewBox="0 0 600 549" role="img" aria-labelledby="d9t d9d">
-            <title id="d9t">Comparing on a question card</title>
-            <desc id="d9d">
-              Today: a card shows my pick in words; how it is today is only a
-              colour in the picture and a line in a closed fold. After, my pick:
-              every card that proposes a change has an open Today line and After
-              line, and the picture puts the two side by side.
-            </desc>
-            <text class="ttl" x="22" y="36">Comparing on a question card</text>
-            <text class="hd" x="135" y="80">Today</text>
-            <path
-              class="bx p1"
-              d="M34,110.4 C100.4,107.7 180.0,107.8 238,107.3 Q250,108 249.7,120 C250.8,128.9 250.7,146.9 250,153 Q249.1,164.5 238,165 C180.2,165.2 99.6,164.0 32,165 Q20,165 20.3,153 C20.8,147.3 21.1,127.1 20.5,120 Q20,108 36,107 L51,108.5"
-            />
-            <text class="bt" x="135" y="148">My pick in words</text>
-            <path class="ar" d="M135,169 C135.5,178.8 135,182 135,184" />
-            <path class="ah" d="M140.5,183 L129.5,183 L135,192 Z" />
-            <path
-              class="bx p1"
-              d="M34,195.3 C100.9,194.5 181.7,195.7 238,195.6 Q250,195 250.6,207 C249.1,224.4 250.9,255.0 250,267 Q249.1,278.5 238,279 C179.8,279.9 101.5,279.6 32,279 Q20,279 20.3,267 C19.1,253.2 20.0,223.8 20.5,207 Q20,195 36,194 L51,195.5"
-            />
-            <text class="bt" x="135" y="233">Today: only a colour,</text>
-            <text class="bt" x="135" y="260">or in a closed fold</text>
-            <text class="nb" x="135" y="313">hard to compare</text>
-            <text class="hd" x="455" y="80">After: my pick</text>
-            <path
-              class="bx p2"
-              d="M354,110.4 C421.0,108.3 500.4,108.7 558,108.9 Q570,108 570.1,120 C569.1,128.6 570.7,147.0 570,153 Q568.9,164.5 558,165 C501.7,164.5 421.5,164.3 352,165 Q340,165 340.3,153 C341.0,148.5 339.8,128.0 340.5,120 Q340,108 356,107 L371,108.5"
-            />
-            <text class="bt" x="455" y="148">Today: one line</text>
-            <path class="ar" d="M455,169 C455.7,180.3 455,182 455,184" />
-            <path class="ah" d="M460.5,183 L449.5,183 L455,192 Z" />
-            <path
-              class="bx p2"
-              d="M354,196.5 C419.6,195.9 500.4,195.0 558,194.3 Q570,195 568.7,207 C570.8,215.2 570.5,235.1 570,240 Q568.2,251.5 558,252 C500.5,251.2 421.3,251.5 352,252 Q340,252 340.3,240 C338.8,234.5 339.1,215.0 340.5,207 Q340,195 356,194 L371,195.5"
-            />
-            <text class="bt" x="455" y="235">After: one line</text>
-            <path class="ar" d="M455,256 C457.1,266.0 455,269 455,271" />
-            <path class="ah" d="M460.5,270 L449.5,270 L455,279 Z" />
-            <path
-              class="bx p2"
-              d="M354,282.6 C419.7,281.1 500.3,281.6 558,281.4 Q570,282 568.7,294 C570.9,311.5 570.0,340.1 570,354 Q570.2,365.5 558,366 C501.2,366.6 421.0,366.8 352,366 Q340,366 340.3,354 C341.1,340.2 340.4,310.7 340.5,294 Q340,282 356,281 L371,282.5"
-            />
-            <text class="bt" x="455" y="320">Picture: the two</text>
-            <text class="bt" x="455" y="347">side by side</text>
-            <path class="ar" d="M455,370 C457.2,380.4 455,383 455,385" />
-            <path class="ah" d="M460.5,384 L449.5,384 L455,393 Z" />
-            <path
-              class="bx p4"
-              d="M354,398.6 C420.1,396.5 501.1,396.5 558,397.1 Q570,396 569.4,408 C570.0,414.9 569.1,435.1 570,441 Q568.1,452.5 558,453 C501.9,452.1 419.6,452.3 352,453 Q340,453 340.3,441 C340.6,436.3 340.0,416.0 340.5,408 Q340,396 356,395 L371,396.5"
-            />
-            <text class="bt" x="455" y="436">Easy to compare</text>
-            <text class="nt" x="455" y="487">the page check</text>
-            <text class="nt" x="455" y="513">fails a card without</text>
-            <path class="sw" d="M30,543 C120,551 200,537 245,545" />
-          </svg>
-          <figcaption>This page already works the new way.</figcaption>
-          <p class="legend">
-            <span data-colour="p1">Blue: how it is today.</span>
-            <span data-colour="p2">Yellow: my pick.</span>
-            <span data-colour="p4">Green: what you get.</span>
-          </p>
-        </figure>
-
-        <div class="ta" data-compare>
-          <p data-problem-now>
-            <b>The problem:</b> On tonight's first page you could not compare:
-            each card said what I want to change, but not what we have now or
-            why. The problem and its proof were two folds down, and words were
-            cut so hard to keep the card short that the meaning got lost.
-          </p>
-          <p data-today>
-            <b>Today:</b> Picture, then the question, then my pick. The problem
-            sits in a closed fold, and a card may have at most 150 words, a
-            limit I chose myself.
-          </p>
-          <p data-after>
-            <b>After:</b> Picture, then the problem with a real example, Today,
-            After, and only then the question and my pick, in plain words. Only
-            the method and the sources stay folded.
-          </p>
-        </div>
-
-        <p class="step"><span class="dot">2</span>Pick</p>
-        <div class="qrow">
-          <span class="blob" aria-hidden="true"
-            ><svg class="ic" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="10" />
-              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
-              <path d="M12 17h.01" /></svg
-          ></span>
-          <h2 id="q9h">
-            Shall every card show the problem, Today and After before its
-            question?
-          </h2>
-        </div>
-        <!-- For a "decided before" card only:
-        <div class="before" data-reopen>
-          <p><b>Decided before:</b> <span data-was>{{WHAT_WAS_DECIDED}}</span></p>
-          <p><b>Where:</b> <span data-where>{{WHERE_IN_PLAIN_WORDS}}</span></p>
-          <p><b>Why I ask again:</b> <span data-problem>{{THE_REAL_PROBLEM}}</span></p>
-        </div>
-        -->
-        <fieldset class="opts" aria-labelledby="q9h">
-          <legend class="vh">Your choice</legend>
-          <label class="opt big" for="q9c1"
-            ><input
-              type="radio"
-              name="q9"
-              id="q9c1"
-              value="Yes: add Today and After to the skill and the check"
-              checked
-            /><span
-              ><b>Yes, add them.</b> The question skill, its page and its check
-              change together.<br /><span class="mine">My pick</span></span
-            ></label
-          >
-          <label class="opt" for="q9c2"
-            ><input
-              type="radio"
-              name="q9"
-              id="q9c2"
-              value="No: keep cards as they are"
-            /><span
-              ><b>No, keep it.</b> Cards stay short, as on the first page.</span
-            ></label
-          >
-          <label class="opt" for="q9c3"
-            ><input
-              type="radio"
-              name="q9"
-              id="q9c3"
-              value="Something else (see my words)"
-            /><span><b>Something else.</b> Say it below.</span></label
-          >
-        </fieldset>
-        <p class="down" data-downside>
-          <b>One downside of my pick:</b> Each card is longer: about 200 words
-          instead of 130, so the page takes longer to read.
-        </p>
-        <label class="lab" for="q9a">Anything to add?</label>
-        <textarea id="q9a"></textarea>
-        <p class="hint">
-          Type, or use your keyboard&rsquo;s microphone. &ldquo;I don&rsquo;t
-          know&rdquo; is a fine answer.
-        </p>
-        <div class="folds">
-          <details class="explain">
-            <summary>
-              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="m6 9 6 6 6-6" /></svg
-              >Explain this
-            </summary>
-            <p data-simple>
-              <b>Simply.</b> To choose a new bike, you stand it next to your old
-              one. A card that shows only the new bike makes you guess what you
-              ride today. Example: tonight's first page showed my fix for the
-              start-of-chat note, but how it is today was only blue boxes.
-            </p>
-            <p data-exact>
-              <b>Exact line.</b> In the question skill, put these lines in the
-              open part of each card that proposes a change, after the picture
-              and before the question: the problem with a real example, Today,
-              After. Raise the word limit of the page check from 150 to 250 and
-              fail a change card without the three lines. Keep the method and
-              the sources folded.
-            </p>
-          </details>
-          <details class="more">
-            <summary>
-              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="m6 9 6 6 6-6" /></svg
-              >Details for Claude (you can skip this)
-            </summary>
-            <p data-purpose>
-              <b>Why I ask.</b> A yes lets me change the question page template,
-              its skill text and its check (with tests), and rule A02's card
-              order, in one change. Nothing changes before your yes.
-            </p>
-            <p data-decided>
-              Already decided: RULEBOOK.md:182 (rule A02, 15 Dec: card order
-              picture, question, options; "in your own words" stays folded;
-              short cards). This card asks again because of a real problem: you
-              could not compare or see why. The 150-word limit was Claude's call
-              (docs/questions/rule-book-fix-answers.md:113). Plain project words
-              are already required (RULEBOOK.md:182); the first page broke that
-              rule.
-            </p>
-            <p>
-              <b>In your own words.</b> You decide by comparing. You cannot
-              compare when you see only one side, and you did not know what the
-              current version was.
-            </p>
-            <ul>
-              <li>
-                <b>Our way today.</b> the approved sample heads its picture
-                Today and My pick, but neither the skill nor the check asks for
-                it, so the first page lost it.
-              </li>
-              <li>
-                <b>Matt.</b> his questionnaire template has a Context paragraph
-                and a per-question 'why this matters' line; no
-                today-versus-after line.
-              </li>
-              <li>
-                <b>pstack.</b> the correct skill: turn a repeated miss into a
-                check; the page check would fail a card without both lines.
-              </li>
-              <li>
-                <b>Anthropic.</b> no rule on question pages in the docs I read.
-                Cost: about 15,000 tokens. Worry: longer cards.
               </li>
             </ul>
           </details>
