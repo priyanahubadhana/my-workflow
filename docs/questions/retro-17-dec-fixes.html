@@ -1,0 +1,2083 @@
+<!doctype html>
+<!--
+  The card page for questions to the owner (rule A02). Copy this file to docs/questions/<slug>.html,
+  replace every {{PLACEHOLDER}}, and copy the <section data-card> block once per question (ids q1, q2, ...).
+  The look is copied from the approved sample card (docs/approved/question-card-sample.html):
+  Sketchbook, Day only. Do not add a Night look, and do not copy the design rules into the page.
+  Before the owner sees the page, run: node <my-workflow>/scripts/check-question-page.mjs <page>
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Six fixes from the look back</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@700&family=Nunito:wght@700&display=swap"
+    />
+    <style>
+      :root {
+        /* Sketchbook theme, Day only by the owner's choice (rule A02). Copied from the approved sample card. */
+        --paper: #fbf8f1;
+        --card: #fffaf3;
+        --line: #d0d6dc;
+        --edge: #7c818a;
+        --ink: #141c2b;
+        --detail: #2b3445;
+        --muted: #525e70;
+        --accent: #1d65a0;
+        --onaccent: #ffffff;
+        --soft: #dae7f3;
+        --paint: #c8963e;
+        --danger: #8b2a4c;
+        --due: #f08a3c;
+        --done: #2e7d4f;
+        --dtext: #3a3566;
+        --dglow: #fbf8ef;
+        --dink: #141c2b;
+        --p1: #cceafc;
+        --p2: #f5ecc6;
+        --p3: #eadcfc;
+        --p4: #d8e9cf;
+        --read: 'Atkinson Hyperlegible', system-ui, sans-serif;
+        --hand: 'Caveat', 'Patrick Hand', cursive;
+        --num: 'Nunito', system-ui, sans-serif;
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font: 16px/1.55 var(--read);
+        overflow-x: clip;
+      }
+      h1,
+      h2 {
+        font-family: var(--read);
+        font-weight: 700;
+        line-height: 1.15;
+        margin: 0;
+        text-wrap: balance;
+      }
+      .w {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 0 16px;
+      }
+      .ic {
+        width: 20px;
+        height: 20px;
+        flex: none;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.75;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      @media (min-width: 600px) {
+        .w {
+          padding: 0 24px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      .top {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 0 4px;
+      }
+      .tagline {
+        margin: 0;
+        font: 700 22px/1.1 var(--hand);
+        color: var(--dtext);
+      }
+      .status {
+        margin: 0;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        font-weight: 700;
+        font-size: 15px;
+      }
+      .status .ic {
+        color: var(--due);
+      }
+      .title {
+        font-size: clamp(26px, 6vw, 34px);
+        margin: 12px 0 0;
+      }
+      .card {
+        margin: 40px 0 0;
+        padding-top: 8px;
+        border-top: 1px solid var(--line);
+      }
+      .card:first-of-type {
+        border-top: 0;
+      }
+      .step {
+        margin: 24px 0 8px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        font: 700 24px/1 var(--hand);
+        color: var(--dtext);
+      }
+      .dot {
+        display: grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        background: var(--paint);
+        color: #141c2b;
+        border-radius: 52% 48% 55% 45%/48% 56% 44% 52%;
+        font: 700 22px/1 var(--hand);
+      }
+      .pic {
+        margin: 0;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+      }
+      .pic svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+      .pic svg text {
+        font-family: var(--hand);
+        font-weight: 700;
+        fill: var(--dtext);
+        paint-order: stroke;
+        stroke: var(--dglow);
+        stroke-width: 4px;
+        stroke-linejoin: round;
+      }
+      .ttl {
+        font-size: 32px;
+      }
+      .hd {
+        font-size: 30px;
+        text-anchor: middle;
+      }
+      .bt {
+        font-size: 27px;
+        text-anchor: middle;
+      }
+      .nt {
+        font-size: 24px;
+        text-anchor: middle;
+      }
+      .pic svg text.nb {
+        font-size: 22px;
+        text-anchor: middle;
+        fill: var(--danger);
+      }
+      .bx {
+        stroke: var(--dink);
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .p1 {
+        fill: var(--p1);
+      }
+      .p2 {
+        fill: var(--p2);
+      }
+      .p3 {
+        fill: var(--p3);
+      }
+      .p4 {
+        fill: var(--p4);
+      }
+      .ar {
+        fill: none;
+        stroke: var(--dink);
+        stroke-width: 1.8;
+        stroke-linecap: round;
+      }
+      .ah {
+        fill: var(--dink);
+        stroke: var(--dink);
+        stroke-width: 1;
+        stroke-linejoin: round;
+      }
+      .bad {
+        fill: none;
+        stroke: var(--danger);
+        stroke-width: 2.6;
+        stroke-linecap: round;
+      }
+      .badl {
+        fill: none;
+        stroke: var(--danger);
+        stroke-width: 1.8;
+        stroke-linecap: round;
+      }
+      .badh {
+        fill: var(--danger);
+        stroke: var(--danger);
+        stroke-width: 1;
+        stroke-linejoin: round;
+      }
+      .sw {
+        fill: none;
+        stroke: var(--paint);
+        stroke-width: 3.5;
+        stroke-linecap: round;
+      }
+      figcaption {
+        margin-top: 12px;
+        font-weight: 700;
+      }
+      .legend {
+        margin: 4px 0 0;
+        font-size: 15px;
+        color: var(--muted);
+      }
+      .legend span {
+        display: inline-block;
+        margin-right: 16px;
+      }
+      .qrow {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        margin: 0 0 16px;
+      }
+      .blob {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 52px;
+        height: 52px;
+        background: var(--paint);
+        color: #141c2b;
+        border-radius: 56% 44% 52% 48%/46% 54% 46% 54%;
+      }
+      .blob .ic {
+        width: 26px;
+        height: 26px;
+      }
+      .qrow h2 {
+        font-size: clamp(24px, 5.6vw, 30px);
+      }
+      .before {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--due);
+        border-radius: 14px;
+        padding: 12px 16px;
+        margin: 0 0 16px;
+      }
+      .before p {
+        margin: 0 0 4px;
+      }
+      .opts {
+        border: 0;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .vh {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      .opt {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        cursor: pointer;
+        min-height: 56px;
+      }
+      .opt.big {
+        grid-column: 1/-1;
+        font-size: 18px;
+      }
+      .opt:has(input:checked) {
+        background: var(--soft);
+        outline: 1.5px solid var(--accent);
+        border-color: transparent;
+        animation: pop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      @keyframes pop {
+        from {
+          transform: scale(0.93);
+        }
+        to {
+          transform: scale(1);
+        }
+      }
+      .opt input {
+        flex: none;
+        width: 22px;
+        height: 22px;
+        margin: 2px 0 0;
+        accent-color: var(--accent);
+      }
+      .opt b {
+        display: block;
+      }
+      .mine {
+        display: inline-block;
+        margin-top: 4px;
+        font: 700 20px/1 var(--hand);
+        color: var(--dtext);
+        background: var(--p2);
+        border-radius: 999px;
+        padding: 4px 12px;
+      }
+      .down {
+        margin: 16px 0;
+      }
+      .lab {
+        display: block;
+        font-weight: 700;
+        margin: 0 0 4px;
+      }
+      textarea {
+        display: block;
+        width: 100%;
+        min-height: 96px;
+        font: 16px/1.5 var(--read);
+        padding: 12px;
+        border: 1px solid var(--edge);
+        border-radius: 8px;
+        background: var(--card);
+        color: var(--ink);
+      }
+      .hint {
+        margin: 4px 0 16px;
+        font-size: 15px;
+        color: var(--muted);
+      }
+      .folds {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin: 16px 0 0;
+      }
+      details {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 0 16px;
+        font-size: 15px;
+        color: var(--detail);
+      }
+      summary {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        min-height: 44px;
+        cursor: pointer;
+        font-weight: 700;
+        color: var(--ink);
+        list-style: none;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      details[open] summary .ic {
+        transform: rotate(180deg);
+      }
+      details p,
+      details ul {
+        margin: 0 0 12px;
+      }
+      details ul {
+        padding-left: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .sendbox {
+        margin: 48px 0;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+      }
+      .send {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+      }
+      .main {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        font: 700 16px var(--read);
+        background: var(--accent);
+        color: var(--onaccent);
+        border: 0;
+        border-radius: 999px;
+        padding: 12px 24px;
+        min-height: 44px;
+        cursor: pointer;
+        transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .main:active {
+        transform: scale(0.93);
+        transition-duration: 0.06s;
+      }
+      #ok {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        font-weight: 700;
+      }
+      #ok .ic {
+        color: var(--done);
+      }
+      #out {
+        display: none;
+        white-space: pre-wrap;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 12px;
+        margin: 12px 0 0;
+        font: 15px/1.45 var(--read);
+      }
+      .help {
+        margin: 16px 0 0;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="w" data-question-page>
+      <div class="top">
+        <p class="tagline">my-workflow · look back, 17 Dec</p>
+        <p class="status">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" /></svg
+          >Waiting on you
+        </p>
+      </div>
+      <h1 class="title">Six fixes from the look back</h1>
+
+      <!-- One <section data-card> per question. Every card keeps the steps 1 Look and 2 Pick; 3 Send comes once, at the end. A "decided before" card adds data-kind="reopen" and the .before box. -->
+      <section class="card" data-card id="q1">
+        <p class="step"><span class="dot">1</span>Look</p>
+        <figure class="pic">
+          <svg viewBox="0 0 600 437" role="img" aria-labelledby="d1t d1d">
+            <title id="d1t">Who this page is for</title>
+            <desc id="d1d">
+              Option 1, my pick: the page is for you as before: plain words and
+              every fact on the card, so you decide well. Option 2: something
+              changed; you tell me and I redo the page.
+            </desc>
+            <text class="ttl" x="22" y="36">Who this page is for</text>
+            <text class="hd" x="135" y="80">1 My pick: as before</text>
+            <path
+              class="bx p2"
+              d="M34,109.5 C100.6,107.1 180.4,107.9 238,108.5 Q250,108 248.5,120 C250.9,137.6 249.8,166.3 250,180 Q249.9,191.5 238,192 C181.4,191.0 100.5,191.4 32,192 Q20,192 20.3,180 C20.4,166.0 20.1,137.4 20.5,120 Q20,108 36,107 L51,108.5"
+            />
+            <text class="bt" x="135" y="146">You: new to code,</text>
+            <text class="bt" x="135" y="173">sure of your reasons</text>
+            <path class="ar" d="M135,196 C135.2,205.4 135,209 135,211" />
+            <path class="ah" d="M140.5,210 L129.5,210 L135,219 Z" />
+            <path
+              class="bx p2"
+              d="M34,224.6 C101.6,221.1 180.9,223.1 238,221.8 Q250,222 249.3,234 C250.1,251.8 249.5,280.0 250,294 Q250.4,305.5 238,306 C180.9,305.4 100.6,305.6 32,306 Q20,306 20.3,294 C19.2,281.5 19.6,251.0 20.5,234 Q20,222 36,221 L51,222.5"
+            />
+            <text class="bt" x="135" y="260">Plain words,</text>
+            <text class="bt" x="135" y="287">all facts on the card</text>
+            <path class="ar" d="M135,310 C135.0,321.5 135,323 135,325" />
+            <path class="ah" d="M140.5,324 L129.5,324 L135,333 Z" />
+            <path
+              class="bx p4"
+              d="M34,336.9 C101.4,335.9 180.4,336.2 238,336.3 Q250,336 250.1,348 C250.4,355.1 249.3,375.8 250,381 Q248.2,392.5 238,393 C179.9,392.8 100.9,393.4 32,393 Q20,393 20.3,381 C21.1,375.5 19.9,355.9 20.5,348 Q20,336 36,335 L51,336.5"
+            />
+            <text class="bt" x="135" y="376">You decide well</text>
+            <text class="hd" x="455" y="80">2 Something else</text>
+            <path
+              class="bx p3"
+              d="M354,109.4 C421.3,107.9 500.9,107.4 558,107.9 Q570,108 570.1,120 C569.1,136.8 570.6,167.7 570,180 Q570.3,191.5 558,192 C502.0,192.9 421.1,192.3 352,192 Q340,192 340.3,180 C340.1,165.7 339.6,137.1 340.5,120 Q340,108 356,107 L371,108.5"
+            />
+            <text class="bt" x="455" y="146">You tell me</text>
+            <text class="bt" x="455" y="173">what changed</text>
+            <path class="ar" d="M455,196 C455.3,206.2 455,209 455,211" />
+            <path class="ah" d="M460.5,210 L449.5,210 L455,219 Z" />
+            <path
+              class="bx p3"
+              d="M354,223.9 C421.1,221.4 502.1,220.8 558,222.2 Q570,222 569.7,234 C569.9,241.0 571.2,261.8 570,267 Q570.1,278.5 558,279 C501.2,278.9 419.6,279.7 352,279 Q340,279 340.3,267 C341.0,261.3 338.9,241.1 340.5,234 Q340,222 356,221 L371,222.5"
+            />
+            <text class="bt" x="455" y="262">I redo the page</text>
+            <path class="sw" d="M30,431 C120,439 200,425 245,433" />
+          </svg>
+          <figcaption>Setup question 1 of 2: who reads these cards.</figcaption>
+          <p class="legend">
+            <span data-colour="p2">Yellow: my pick.</span>
+            <span data-colour="p3">Purple: the other choice.</span>
+            <span data-colour="p4">Green: what you get.</span>
+          </p>
+        </figure>
+
+        <p class="step"><span class="dot">2</span>Pick</p>
+        <div class="qrow">
+          <span class="blob" aria-hidden="true"
+            ><svg class="ic" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+              <path d="M12 17h.01" /></svg
+          ></span>
+          <h2 id="q1h">
+            Is this page for you, new to coding but sure of your own reasoning?
+          </h2>
+        </div>
+        <!-- For a "decided before" card only:
+        <div class="before" data-reopen>
+          <p><b>Decided before:</b> <span data-was>{{WHAT_WAS_DECIDED}}</span></p>
+          <p><b>Where:</b> <span data-where>{{WHERE_IN_PLAIN_WORDS}}</span></p>
+          <p><b>Why I ask again:</b> <span data-problem>{{THE_REAL_PROBLEM}}</span></p>
+        </div>
+        -->
+        <fieldset class="opts" aria-labelledby="q1h">
+          <legend class="vh">Your choice</legend>
+          <label class="opt big" for="q1c1"
+            ><input
+              type="radio"
+              name="q1"
+              id="q1c1"
+              value="Yes, as before"
+              checked
+            /><span
+              ><b>Yes, as before.</b> Plain words, every fact on the card, my
+              honest pick and its downside.<br /><span class="mine"
+                >My pick</span
+              ></span
+            ></label
+          >
+          <label class="opt" for="q1c2"
+            ><input
+              type="radio"
+              name="q1"
+              id="q1c2"
+              value="Something else (see my words)"
+            /><span><b>Something else.</b> Say it below.</span></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>One downside of my pick:</b> If your needs changed today, a quick
+          yes keeps the old way.
+        </p>
+        <label class="lab" for="q1a">Anything to add?</label>
+        <textarea id="q1a"></textarea>
+        <p class="hint">
+          Type, or use your keyboard&rsquo;s microphone. &ldquo;I don&rsquo;t
+          know&rdquo; is a fine answer.
+        </p>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> Before a teacher writes a test, she asks who will
+              take it. You told me on 17 Dec: you are new to coding, but you
+              decide well when you have the facts. So every card explains each
+              word and puts the facts in front of you.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> Write each card for the owner: plain words,
+              every fact needed on the card, Claude's pick with its one
+              downside.
+            </p>
+          </details>
+          <details class="more">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Details for Claude (you can skip this)
+            </summary>
+            <p data-purpose>
+              <b>Why I ask.</b> A yes keeps the tone and the amount of
+              explaining on the six cards below; a change makes me rewrite them
+              first.
+            </p>
+            <p data-decided>
+              Already decided: skills/to-questionnaire/SKILL.md:27 (your answer
+              of 17 Dec). The skill asks it again each time, with your answer
+              ticked, so you can change it.
+            </p>
+            <p>
+              <b>In your own words.</b> You want each page written for who you
+              are today, so the questions fit what you know.
+            </p>
+            <ul>
+              <li>
+                <b>Our way today.</b> the owner's answers in the skill, shown
+                ticked each time (built in pull request 37).
+              </li>
+              <li>
+                <b>Matt.</b> his to-questionnaire step 1 asks the recipient's
+                role, expertise and relationship in one exchange; we keep it and
+                pre-fill your answer.
+              </li>
+              <li>
+                <b>pstack.</b> no rule on question pages in the pstack skills I
+                read (correct, principle-never-block-on-the-human).
+              </li>
+              <li>
+                <b>Anthropic.</b> no rule on question pages; their prompting
+                advice says to give the model the reader's context, which this
+                question collects.
+              </li>
+            </ul>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card id="q2">
+        <p class="step"><span class="dot">1</span>Look</p>
+        <figure class="pic">
+          <svg viewBox="0 0 600 437" role="img" aria-labelledby="d2t d2d">
+            <title id="d2t">What you need back</title>
+            <desc id="d2d">
+              Option 1, my pick: only choices that no rule settles, each with a
+              purpose and checked first. Option 2: something else; you tell me.
+            </desc>
+            <text class="ttl" x="22" y="36">What you need back</text>
+            <text class="hd" x="135" y="80">1 My pick: as before</text>
+            <path
+              class="bx p2"
+              d="M34,110.0 C101.0,108.4 181.9,107.4 238,109.3 Q250,108 248.7,120 C248.9,136.4 248.9,166.9 250,180 Q250.0,191.5 238,192 C181.8,191.1 100.5,190.9 32,192 Q20,192 20.3,180 C19.5,166.8 19.0,137.1 20.5,120 Q20,108 36,107 L51,108.5"
+            />
+            <text class="bt" x="135" y="146">Only choices no</text>
+            <text class="bt" x="135" y="173">rule settles</text>
+            <path class="ar" d="M135,196 C135.4,206.0 135,209 135,211" />
+            <path class="ah" d="M140.5,210 L129.5,210 L135,219 Z" />
+            <path
+              class="bx p2"
+              d="M34,224.2 C99.6,221.2 179.8,222.3 238,221.5 Q250,222 249.3,234 C249.1,251.3 249.8,279.6 250,294 Q249.8,305.5 238,306 C180.9,306.6 100.1,307.0 32,306 Q20,306 20.3,294 C20.5,281.1 19.4,251.1 20.5,234 Q20,222 36,221 L51,222.5"
+            />
+            <text class="bt" x="135" y="260">Each with a purpose,</text>
+            <text class="bt" x="135" y="287">checked first</text>
+            <path class="ar" d="M135,310 C135.0,321.4 135,323 135,325" />
+            <path class="ah" d="M140.5,324 L129.5,324 L135,333 Z" />
+            <path
+              class="bx p4"
+              d="M34,336.5 C99.5,335.2 180.5,334.9 238,336.7 Q250,336 249.4,348 C249.7,356.0 251.0,376.0 250,381 Q249.0,392.5 238,393 C180.1,394.0 100.9,393.0 32,393 Q20,393 20.3,381 C21.0,376.3 19.9,357.1 20.5,348 Q20,336 36,335 L51,336.5"
+            />
+            <text class="bt" x="135" y="376">No repeat questions</text>
+            <text class="hd" x="455" y="80">2 Something else</text>
+            <path
+              class="bx p3"
+              d="M354,110.4 C420.3,108.0 501.5,108.7 558,109.5 Q570,108 569.6,120 C571.2,137.7 570.8,166.7 570,180 Q568.2,191.5 558,192 C502.1,192.1 420.9,191.7 352,192 Q340,192 340.3,180 C340.6,167.5 340.0,137.3 340.5,120 Q340,108 356,107 L371,108.5"
+            />
+            <text class="bt" x="455" y="146">You tell me</text>
+            <text class="bt" x="455" y="173">what you need</text>
+            <path class="ar" d="M455,196 C456.9,207.0 455,209 455,211" />
+            <path class="ah" d="M460.5,210 L449.5,210 L455,219 Z" />
+            <path
+              class="bx p3"
+              d="M354,222.4 C420.2,221.9 502.2,222.4 558,221.7 Q570,222 569.9,234 C569.2,241.2 570.1,261.5 570,267 Q568.1,278.5 558,279 C502.1,279.0 419.4,278.7 352,279 Q340,279 340.3,267 C339.2,262.3 339.4,242.5 340.5,234 Q340,222 356,221 L371,222.5"
+            />
+            <text class="bt" x="455" y="262">I redo the page</text>
+            <path class="sw" d="M30,431 C120,439 200,425 245,433" />
+          </svg>
+          <figcaption>
+            Setup question 2 of 2: what each card must give you.
+          </figcaption>
+          <p class="legend">
+            <span data-colour="p2">Yellow: my pick.</span>
+            <span data-colour="p3">Purple: the other choice.</span>
+            <span data-colour="p4">Green: what you get.</span>
+          </p>
+        </figure>
+
+        <p class="step"><span class="dot">2</span>Pick</p>
+        <div class="qrow">
+          <span class="blob" aria-hidden="true"
+            ><svg class="ic" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+              <path d="M12 17h.01" /></svg
+          ></span>
+          <h2 id="q2h">
+            Do you want back only choices that no rule settles, each with a
+            purpose?
+          </h2>
+        </div>
+        <!-- For a "decided before" card only:
+        <div class="before" data-reopen>
+          <p><b>Decided before:</b> <span data-was>{{WHAT_WAS_DECIDED}}</span></p>
+          <p><b>Where:</b> <span data-where>{{WHERE_IN_PLAIN_WORDS}}</span></p>
+          <p><b>Why I ask again:</b> <span data-problem>{{THE_REAL_PROBLEM}}</span></p>
+        </div>
+        -->
+        <fieldset class="opts" aria-labelledby="q2h">
+          <legend class="vh">Your choice</legend>
+          <label class="opt big" for="q2c1"
+            ><input
+              type="radio"
+              name="q2"
+              id="q2c1"
+              value="Yes, as before"
+              checked
+            /><span
+              ><b>Yes, as before.</b> Every card checked against your earlier
+              answers first; never a repeat.<br /><span class="mine"
+                >My pick</span
+              ></span
+            ></label
+          >
+          <label class="opt" for="q2c2"
+            ><input
+              type="radio"
+              name="q2"
+              id="q2c2"
+              value="Something else (see my words)"
+            /><span><b>Something else.</b> Say it below.</span></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>One downside of my pick:</b> A real problem with an old answer can
+          still bring it back, so a card may look like a repeat.
+        </p>
+        <label class="lab" for="q2a">Anything to add?</label>
+        <textarea id="q2a"></textarea>
+        <p class="hint">
+          Type, or use your keyboard&rsquo;s microphone. &ldquo;I don&rsquo;t
+          know&rdquo; is a fine answer.
+        </p>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> A good waiter asks only what the kitchen needs to
+              know. I checked each of the six fixes below against your earlier
+              answers; each card says if part of it is already decided, and asks
+              only for the go.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> Ask the owner only a choice that no rule or
+              answer settles. Give each card a purpose and an "Already decided"
+              line.
+            </p>
+          </details>
+          <details class="more">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Details for Claude (you can skip this)
+            </summary>
+            <p data-purpose>
+              <b>Why I ask.</b> A yes confirms that the six cards below ask only
+              for your go; a change tells me what else you want from them.
+            </p>
+            <p data-decided>
+              Already decided: skills/to-questionnaire/SKILL.md:35 (your answer
+              of 17 Dec), asked again each time with your answer ticked.
+            </p>
+            <p>
+              <b>In your own words.</b> You want questions that serve the goal,
+              never questions asked only to fill a page.
+            </p>
+            <ul>
+              <li>
+                <b>Our way today.</b> rule F05 (search first, RULEBOOK.md:317)
+                and your answer in the skill.
+              </li>
+              <li>
+                <b>Matt.</b> his step 2 asks what decisions the user must walk
+                away able to make; we keep it.
+              </li>
+              <li>
+                <b>pstack.</b> principle-never-block-on-the-human: do reversible
+                work, ask only for product direction; these six cards are rule
+                changes, which you approve (rule F02).
+              </li>
+              <li>
+                <b>Anthropic.</b> no rule on question pages in the docs I read.
+              </li>
+            </ul>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card id="q3">
+        <p class="step"><span class="dot">1</span>Look</p>
+        <figure class="pic">
+          <svg viewBox="0 0 600 489" role="img" aria-labelledby="d3t d3d">
+            <title id="d3t">What a new chat sees</title>
+            <desc id="d3d">
+              Today the start-of-chat note prints the map and every rule of the
+              step in full. At the Build step that is 18,474 characters, but a
+              chat keeps at most 10,000, so half is lost. Option 1, my pick:
+              print each rule's short form, with a test that keeps it under the
+              limit. Option 2: keep the full text.
+            </desc>
+            <text class="ttl" x="22" y="36">What a new chat sees</text>
+            <text class="hd" x="135" y="80">1 My pick: short</text>
+            <path
+              class="bx p2"
+              d="M34,109.0 C101.5,108.2 180.7,108.8 238,107.7 Q250,108 249.1,120 C249.8,138.3 250.2,165.8 250,180 Q248.4,191.5 238,192 C181.0,191.4 100.3,192.0 32,192 Q20,192 20.3,180 C19.6,165.7 18.9,138.0 20.5,120 Q20,108 36,107 L51,108.5"
+            />
+            <text class="bt" x="135" y="146">Map + each rule's</text>
+            <text class="bt" x="135" y="173">first sentence</text>
+            <path class="ar" d="M135,196 C135.9,206.6 135,209 135,211" />
+            <path class="ah" d="M140.5,210 L129.5,210 L135,219 Z" />
+            <path
+              class="bx p2"
+              d="M34,224.5 C99.6,221.8 180.3,221.7 238,221.4 Q250,222 248.6,234 C250.5,242.8 248.9,262.0 250,267 Q248.7,278.5 238,279 C180.6,278.4 101.1,279.0 32,279 Q20,279 20.3,267 C19.4,262.2 20.9,243.0 20.5,234 Q20,222 36,221 L51,222.5"
+            />
+            <text class="bt" x="135" y="262">Fits under the limit</text>
+            <path class="ar" d="M135,283 C135.7,294.6 135,296 135,298" />
+            <path class="ah" d="M140.5,297 L129.5,297 L135,306 Z" />
+            <path
+              class="bx p4"
+              d="M34,311.2 C100.3,308.0 180.3,308.1 238,310.0 Q250,309 249.7,321 C251.1,337.9 249.6,367.4 250,381 Q248.4,392.5 238,393 C182.0,393.3 101.2,393.5 32,393 Q20,393 20.3,381 C19.5,368.0 19.1,338.9 20.5,321 Q20,309 36,308 L51,309.5"
+            />
+            <text class="bt" x="135" y="347">Nothing is lost;</text>
+            <text class="bt" x="135" y="374">full rule in book</text>
+            <text class="nt" x="135" y="427">a test stops it</text>
+            <text class="nt" x="135" y="453">growing too big</text>
+            <text class="hd" x="455" y="80">2 Keep full text</text>
+            <path
+              class="bx p1"
+              d="M354,110.6 C420.8,107.6 500.6,108.1 558,108.7 Q570,108 568.6,120 C569.7,138.2 570.6,166.9 570,180 Q569.3,191.5 558,192 C501.3,191.7 419.5,191.1 352,192 Q340,192 340.3,180 C339.7,167.8 340.6,138.4 340.5,120 Q340,108 356,107 L371,108.5"
+            />
+            <text class="bt" x="455" y="146">Map + every rule</text>
+            <text class="bt" x="455" y="173">in full (today)</text>
+            <path class="ar" d="M455,196 C455.9,207.4 455,209 455,211" />
+            <path class="ah" d="M460.5,210 L449.5,210 L455,219 Z" />
+            <path
+              class="bx p1"
+              d="M354,223.4 C419.5,222.9 500.6,221.4 558,221.9 Q570,222 568.4,234 C569.6,251.0 571.1,281.6 570,294 Q569.5,305.5 558,306 C501.1,304.9 420.4,305.2 352,306 Q340,306 340.3,294 C340.0,280.3 339.4,251.5 340.5,234 Q340,222 356,221 L371,222.5"
+            />
+            <text class="bt" x="455" y="260">Build step: 18,474</text>
+            <text class="bt" x="455" y="287">characters</text>
+            <path class="ar" d="M455,310 C456.2,319.8 455,323 455,325" />
+            <path class="ah" d="M460.5,324 L449.5,324 L455,333 Z" />
+            <path
+              class="bx p1"
+              d="M354,337.7 C420.9,336.0 500.0,334.8 558,336.5 Q570,336 569.4,348 C568.8,356.2 569.0,374.9 570,381 Q568.7,392.5 558,393 C500.8,393.4 421.6,393.9 352,393 Q340,393 340.3,381 C339.2,374.7 340.8,357.1 340.5,348 Q340,336 356,335 L371,336.5"
+            />
+            <text class="bt" x="455" y="376">Chat keeps 10,000</text>
+            <text class="nb" x="455" y="427">about half of the</text>
+            <text class="nb" x="455" y="453">build rules lost</text>
+            <path class="sw" d="M30,483 C120,491 200,477 245,485" />
+          </svg>
+          <figcaption>
+            Same map. Only how much of each rule it prints differs.
+          </figcaption>
+          <p class="legend">
+            <span data-colour="p1">Blue: how it is today.</span>
+            <span data-colour="p2">Yellow: my pick.</span>
+            <span data-colour="p4">Green: what you get.</span>
+          </p>
+        </figure>
+
+        <p class="step"><span class="dot">2</span>Pick</p>
+        <div class="qrow">
+          <span class="blob" aria-hidden="true"
+            ><svg class="ic" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+              <path d="M12 17h.01" /></svg
+          ></span>
+          <h2 id="q3h">
+            Shall the start-of-chat note show each rule in short, so nothing
+            gets cut off?
+          </h2>
+        </div>
+        <!-- For a "decided before" card only:
+        <div class="before" data-reopen>
+          <p><b>Decided before:</b> <span data-was>{{WHAT_WAS_DECIDED}}</span></p>
+          <p><b>Where:</b> <span data-where>{{WHERE_IN_PLAIN_WORDS}}</span></p>
+          <p><b>Why I ask again:</b> <span data-problem>{{THE_REAL_PROBLEM}}</span></p>
+        </div>
+        -->
+        <fieldset class="opts" aria-labelledby="q3h">
+          <legend class="vh">Your choice</legend>
+          <label class="opt big" for="q3c1"
+            ><input
+              type="radio"
+              name="q3"
+              id="q3c1"
+              value="Yes: short form plus a size test"
+              checked
+            /><span
+              ><b>Yes, short form.</b> Each rule's first sentence, and a test
+              that fails if the note grows too big.<br /><span class="mine"
+                >My pick</span
+              ></span
+            ></label
+          >
+          <label class="opt" for="q3c2"
+            ><input
+              type="radio"
+              name="q3"
+              id="q3c2"
+              value="No: keep the full text"
+            /><span
+              ><b>No, keep it.</b> The full rules stay, and the end keeps
+              getting cut.</span
+            ></label
+          >
+          <label class="opt" for="q3c3"
+            ><input
+              type="radio"
+              name="q3"
+              id="q3c3"
+              value="Something else (see my words)"
+            /><span><b>Something else.</b> Say it below.</span></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>One downside of my pick:</b> Claude must open the rule book to read
+          a rule in full: one extra read per step.
+        </p>
+        <label class="lab" for="q3a">Anything to add?</label>
+        <textarea id="q3a"></textarea>
+        <p class="hint">
+          Type, or use your keyboard&rsquo;s microphone. &ldquo;I don&rsquo;t
+          know&rdquo; is a fine answer.
+        </p>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> Your school bag holds 10 books. On build day we
+              pack 18, so 8 fall out on the way and nobody notices. My fix packs
+              each book's cover and first page, and a bell rings if the bag gets
+              too full. Example: tonight's chat lost the end of the rule about
+              the strongest model.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> Change the start hook so that, for the current
+              step, it prints each rule's ID, title and first sentence only. Add
+              a test that fails when any step prints more than 9,500 characters.
+            </p>
+          </details>
+          <details class="more">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Details for Claude (you can skip this)
+            </summary>
+            <p data-purpose>
+              <b>Why I ask.</b> A yes lets me change scripts/step-map.mjs and
+              add the size test in one pull request; a no leaves the Build rules
+              half lost.
+            </p>
+            <p data-decided>
+              Already decided: no (searched). Rule P27 (RULEBOOK.md:512) says
+              read the step's rules in full before work; it does not say the
+              hook must print them in full. The short form keeps P27, because
+              Claude opens the book for the full text.
+            </p>
+            <p>
+              <b>In your own words.</b> You want every chat to know the rules of
+              the step it is in. Today the note is too long, so the chat
+              silently loses the second half, worst at the Build step (measured:
+              step 0 10,523, steps 4 and 7 about 12,270, step 9 18,474, step 14
+              8,330 characters).
+            </p>
+            <ul>
+              <li>
+                <b>Our way today.</b> scripts/step-map.mjs prints the full rule
+                text; no size check.
+              </li>
+              <li>
+                <b>Matt.</b> no start-of-chat hook in the Matt skills I read
+                (handoff, git-guardrails-claude-code).
+              </li>
+              <li>
+                <b>pstack.</b> the correct skill: make the mistake impossible
+                with a check, and prove the check fails on a real past mistake;
+                the size test fails on today's Build output.
+              </li>
+              <li>
+                <b>Anthropic.</b> the hooks reference: hook text over 10,000
+                characters is saved to a file and replaced by its path and a
+                preview of up to 2,000 characters; Claude is not asked to read
+                the file, so keep what Claude must always see within the cap.
+                Cost: about 20,000 tokens. Worry: a short form can lose a rule's
+                detail if Claude skips opening the book.
+              </li>
+            </ul>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card id="q4">
+        <p class="step"><span class="dot">1</span>Look</p>
+        <figure class="pic">
+          <svg viewBox="0 0 600 516" role="img" aria-labelledby="d4t d4d">
+            <title id="d4t">Where a chat looks for your answers</title>
+            <desc id="d4d">
+              Option 1, my pick: one line in this project's main notes file
+              names the answer book, the rule book and the file of older
+              answers, so a chat finds them. Option 2: no line, as today; a chat
+              guesses and may ask you again.
+            </desc>
+            <text class="ttl" x="22" y="36">
+              Where a chat looks for your answers
+            </text>
+            <text class="hd" x="135" y="80">1 My pick: add it</text>
+            <path
+              class="bx p2"
+              d="M34,110.3 C101.1,108.2 182.0,106.8 238,108.0 Q250,108 249.8,120 C249.0,137.7 249.7,166.3 250,180 Q250.3,191.5 238,192 C181.2,191.1 100.9,192.5 32,192 Q20,192 20.3,180 C18.8,166.2 19.1,137.0 20.5,120 Q20,108 36,107 L51,108.5"
+            />
+            <text class="bt" x="135" y="146">One line names where</text>
+            <text class="bt" x="135" y="173">your answers are</text>
+            <path class="ar" d="M135,196 C134.9,205.9 135,209 135,211" />
+            <path class="ah" d="M140.5,210 L129.5,210 L135,219 Z" />
+            <path
+              class="bx p2"
+              d="M34,223.5 C100.6,222.1 182.1,221.0 238,222.1 Q250,222 248.5,234 C249.1,250.6 249.6,279.9 250,294 Q248.8,305.5 238,306 C180.0,305.8 100.0,306.8 32,306 Q20,306 20.3,294 C19.9,280.8 20.9,251.8 20.5,234 Q20,222 36,221 L51,222.5"
+            />
+            <text class="bt" x="135" y="260">Chat looks there</text>
+            <text class="bt" x="135" y="287">first</text>
+            <path class="ar" d="M135,310 C135.7,321.1 135,323 135,325" />
+            <path class="ah" d="M140.5,324 L129.5,324 L135,333 Z" />
+            <path
+              class="bx p4"
+              d="M34,337.4 C99.9,336.7 180.4,336.3 238,336.3 Q250,336 249.4,348 C250.9,364.5 250.0,394.6 250,408 Q248.5,419.5 238,420 C181.7,420.5 99.8,420.5 32,420 Q20,420 20.3,408 C19.0,394.7 20.6,364.4 20.5,348 Q20,336 36,335 L51,336.5"
+            />
+            <text class="bt" x="135" y="374">Fewer repeat</text>
+            <text class="bt" x="135" y="401">questions</text>
+            <text class="nt" x="135" y="454">moving old answers</text>
+            <text class="nt" x="135" y="480">is a later job</text>
+            <text class="hd" x="455" y="80">2 No line</text>
+            <path
+              class="bx p1"
+              d="M354,109.3 C420.0,106.8 500.9,108.5 558,108.1 Q570,108 568.4,120 C570.0,127.8 570.1,146.7 570,153 Q569.9,164.5 558,165 C500.8,165.5 421.1,164.0 352,165 Q340,165 340.3,153 C341.1,148.6 341.0,127.3 340.5,120 Q340,108 356,107 L371,108.5"
+            />
+            <text class="bt" x="455" y="148">No line (today)</text>
+            <path class="ar" d="M455,169 C455.5,179.2 455,182 455,184" />
+            <path class="ah" d="M460.5,183 L449.5,183 L455,192 Z" />
+            <path
+              class="bx p1"
+              d="M354,197.5 C421.0,195.9 500.8,194.7 558,196.2 Q570,195 568.7,207 C570.7,224.6 570.2,253.4 570,267 Q569.5,278.5 558,279 C500.0,278.9 420.2,278.0 352,279 Q340,279 340.3,267 C340.0,253.2 338.8,225.5 340.5,207 Q340,195 356,194 L371,195.5"
+            />
+            <text class="bt" x="455" y="233">Answer book empty;</text>
+            <text class="bt" x="455" y="260">answers elsewhere</text>
+            <path class="ar" d="M455,283 C456.3,292.9 455,296 455,298" />
+            <path class="ah" d="M460.5,297 L449.5,297 L455,306 Z" />
+            <path
+              class="bx p1"
+              d="M354,309.9 C421.6,308.4 501.5,309.3 558,309.3 Q570,309 570.3,321 C569.0,328.1 568.8,349.5 570,354 Q570.1,365.5 558,366 C501.4,364.8 419.3,365.2 352,366 Q340,366 340.3,354 C339.5,350.1 338.8,327.8 340.5,321 Q340,309 356,308 L371,309.5"
+            />
+            <text class="bt" x="455" y="349">Chat guesses</text>
+            <text class="nb" x="455" y="400">you get asked</text>
+            <text class="nb" x="455" y="426">again</text>
+            <path class="sw" d="M30,510 C120,518 200,504 245,512" />
+          </svg>
+          <figcaption>
+            The answers stay where they are. Only the signpost is new.
+          </figcaption>
+          <p class="legend">
+            <span data-colour="p1">Blue: how it is today.</span>
+            <span data-colour="p2">Yellow: my pick.</span>
+            <span data-colour="p4">Green: what you get.</span>
+          </p>
+        </figure>
+
+        <p class="step"><span class="dot">2</span>Pick</p>
+        <div class="qrow">
+          <span class="blob" aria-hidden="true"
+            ><svg class="ic" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+              <path d="M12 17h.01" /></svg
+          ></span>
+          <h2 id="q4h">
+            Shall I add one line that tells every chat here where your answers
+            are kept?
+          </h2>
+        </div>
+        <!-- For a "decided before" card only:
+        <div class="before" data-reopen>
+          <p><b>Decided before:</b> <span data-was>{{WHAT_WAS_DECIDED}}</span></p>
+          <p><b>Where:</b> <span data-where>{{WHERE_IN_PLAIN_WORDS}}</span></p>
+          <p><b>Why I ask again:</b> <span data-problem>{{THE_REAL_PROBLEM}}</span></p>
+        </div>
+        -->
+        <fieldset class="opts" aria-labelledby="q4h">
+          <legend class="vh">Your choice</legend>
+          <label class="opt big" for="q4c1"
+            ><input
+              type="radio"
+              name="q4"
+              id="q4c1"
+              value="Yes: add the line now"
+              checked
+            /><span
+              ><b>Yes, add it now.</b> Moving your old answers into the answer
+              book stays a separate job, on its own yes.<br /><span class="mine"
+                >My pick</span
+              ></span
+            ></label
+          >
+          <label class="opt" for="q4c2"
+            ><input
+              type="radio"
+              name="q4"
+              id="q4c2"
+              value="No: leave it"
+            /><span
+              ><b>No, leave it.</b> Chats here keep guessing where your answers
+              are.</span
+            ></label
+          >
+          <label class="opt" for="q4c3"
+            ><input
+              type="radio"
+              name="q4"
+              id="q4c3"
+              value="Something else (see my words)"
+            /><span><b>Something else.</b> Say it below.</span></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>One downside of my pick:</b> Until the old answers are moved, a
+          chat searches two places, not one.
+        </p>
+        <label class="lab" for="q4a">Anything to add?</label>
+        <textarea id="q4a"></textarea>
+        <p class="hint">
+          Type, or use your keyboard&rsquo;s microphone. &ldquo;I don&rsquo;t
+          know&rdquo; is a fine answer.
+        </p>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> A library with no sign at the door makes you ask
+              the librarian every time. One sign saying "answers are on shelf 3"
+              saves the question. Example: from 14 to 17 Dec you were asked
+              questions you had already answered; here, no file said where the
+              answers were.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> Add one line to CLAUDE.md: the decision home is
+              docs/DECISIONS.md and RULEBOOK.md; the earlier owner answers they
+              cite are in docs/questions/rule-book-fix-answers.md.
+            </p>
+          </details>
+          <details class="more">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Details for Claude (you can skip this)
+            </summary>
+            <p data-purpose>
+              <b>Why I ask.</b> A yes lets me add the one CLAUDE.md line, copied
+              from the starter line in templates/CLAUDE-lines.md:10.
+            </p>
+            <p data-decided>
+              Already decided: RULEBOOK.md:319 (rule F05: each project names its
+              decision home in its CLAUDE.md). Only the go to do it in
+              my-workflow is asked here; it was never done (Doubt,
+              rule-book-fix-answers.md:90).
+            </p>
+            <p>
+              <b>In your own words.</b> You want decided questions never to come
+              back. The hook says to search the home named in CLAUDE.md, and
+              my-workflow names none, while docs/DECISIONS.md is still the empty
+              starter.
+            </p>
+            <ul>
+              <li>
+                <b>Our way today.</b> rule F05 plus the starter line;
+                my-workflow's own CLAUDE.md lacks it.
+              </li>
+              <li>
+                <b>Matt.</b> domain-modeling writes decision notes into one
+                decisions file; he names it once and the skills look there.
+              </li>
+              <li>
+                <b>pstack.</b> the why skill answers from commits and pull
+                requests; no decision-file rule.
+              </li>
+              <li>
+                <b>Anthropic.</b> the memory docs say CLAUDE.md is loaded into
+                every chat, so a pointer there is read every time. Cost: under
+                5,000 tokens. Worry: two places to search until the later move.
+              </li>
+            </ul>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card id="q5">
+        <p class="step"><span class="dot">1</span>Look</p>
+        <figure class="pic">
+          <svg viewBox="0 0 600 464" role="img" aria-labelledby="d5t d5d">
+            <title id="d5t">When a doubt meets a rule</title>
+            <desc id="d5d">
+              Option 1, my pick: write your 16 Dec answer into the rule book: a
+              doubt that goes against a rule waits for you, the other tickets go
+              on, and you see only those waiting doubts. Option 2: leave the
+              book as it is: Claude logs the doubt and carries on.
+            </desc>
+            <text class="ttl" x="22" y="36">When a doubt meets a rule</text>
+            <text class="hd" x="135" y="80">1 My pick: yours</text>
+            <path
+              class="bx p2"
+              d="M34,108.8 C100.7,108.3 180.1,107.4 238,108.4 Q250,108 248.5,120 C250.0,136.3 250.2,167.3 250,180 Q249.7,191.5 238,192 C182.1,191.5 101.4,192.4 32,192 Q20,192 20.3,180 C20.5,165.6 19.1,137.0 20.5,120 Q20,108 36,107 L51,108.5"
+            />
+            <text class="bt" x="135" y="146">Doubt goes against</text>
+            <text class="bt" x="135" y="173">a rule</text>
+            <path class="ar" d="M135,196 C136.0,207.1 135,209 135,211" />
+            <path class="ah" d="M140.5,210 L129.5,210 L135,219 Z" />
+            <path
+              class="bx p2"
+              d="M34,223.7 C101.2,223.1 181.9,221.3 238,221.7 Q250,222 249.9,234 C249.5,252.1 249.6,280.5 250,294 Q248.6,305.5 238,306 C180.5,307.0 101.6,304.8 32,306 Q20,306 20.3,294 C19.6,280.4 20.8,252.6 20.5,234 Q20,222 36,221 L51,222.5"
+            />
+            <text class="bt" x="135" y="260">That ticket waits;</text>
+            <text class="bt" x="135" y="287">others go on</text>
+            <path class="ar" d="M135,310 C136.6,319.8 135,323 135,325" />
+            <path class="ah" d="M140.5,324 L129.5,324 L135,333 Z" />
+            <path
+              class="bx p4"
+              d="M34,337.1 C101.0,336.1 181.8,336.1 238,336.0 Q250,336 250.2,348 C250.6,366.2 250.6,395.2 250,408 Q249.4,419.5 238,420 C179.9,420.7 101.7,419.1 32,420 Q20,420 20.3,408 C19.9,394.7 19.7,364.6 20.5,348 Q20,336 36,335 L51,336.5"
+            />
+            <text class="bt" x="135" y="374">You see only the</text>
+            <text class="bt" x="135" y="401">waiting doubts</text>
+            <text class="hd" x="455" y="80">2 Book as today</text>
+            <path
+              class="bx p1"
+              d="M354,109.2 C419.9,107.4 500.2,107.2 558,107.7 Q570,108 569.0,120 C570.0,137.0 569.1,167.2 570,180 Q568.4,191.5 558,192 C500.0,191.2 419.5,192.2 352,192 Q340,192 340.3,180 C339.6,166.8 339.0,137.6 340.5,120 Q340,108 356,107 L371,108.5"
+            />
+            <text class="bt" x="455" y="146">Doubt goes against</text>
+            <text class="bt" x="455" y="173">a rule</text>
+            <path class="ar" d="M455,196 C456.8,207.6 455,209 455,211" />
+            <path class="ah" d="M460.5,210 L449.5,210 L455,219 Z" />
+            <path
+              class="bx p1"
+              d="M354,223.3 C420.5,222.3 500.2,223.0 558,222.6 Q570,222 568.9,234 C570.0,250.4 569.1,281.1 570,294 Q569.6,305.5 558,306 C500.3,306.7 421.0,306.9 352,306 Q340,306 340.3,294 C339.7,281.2 340.2,252.0 340.5,234 Q340,222 356,221 L371,222.5"
+            />
+            <text class="bt" x="455" y="260">Claude logs it and</text>
+            <text class="bt" x="455" y="287">carries on</text>
+            <text class="nb" x="455" y="340">your 16 Dec answer</text>
+            <text class="nb" x="455" y="366">is not followed</text>
+            <path class="sw" d="M30,458 C120,466 200,452 245,460" />
+          </svg>
+          <figcaption>Same doubt. Only who decides it differs.</figcaption>
+          <p class="legend">
+            <span data-colour="p1">Blue: how it is today.</span>
+            <span data-colour="p2">Yellow: my pick.</span>
+            <span data-colour="p4">Green: what you get.</span>
+          </p>
+        </figure>
+
+        <p class="step"><span class="dot">2</span>Pick</p>
+        <div class="qrow">
+          <span class="blob" aria-hidden="true"
+            ><svg class="ic" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+              <path d="M12 17h.01" /></svg
+          ></span>
+          <h2 id="q5h">
+            Shall I write your 16 Dec answer about doubts into the rule book
+            now?
+          </h2>
+        </div>
+        <!-- For a "decided before" card only:
+        <div class="before" data-reopen>
+          <p><b>Decided before:</b> <span data-was>{{WHAT_WAS_DECIDED}}</span></p>
+          <p><b>Where:</b> <span data-where>{{WHERE_IN_PLAIN_WORDS}}</span></p>
+          <p><b>Why I ask again:</b> <span data-problem>{{THE_REAL_PROBLEM}}</span></p>
+        </div>
+        -->
+        <fieldset class="opts" aria-labelledby="q5h">
+          <legend class="vh">Your choice</legend>
+          <label class="opt big" for="q5c1"
+            ><input
+              type="radio"
+              name="q5"
+              id="q5c1"
+              value="Yes: write it in now"
+              checked
+            /><span
+              ><b>Yes, now.</b> Change the always-ask list, the doubt rule, one
+              line of the principles, and the reminder.<br /><span class="mine"
+                >My pick</span
+              ></span
+            ></label
+          >
+          <label class="opt" for="q5c2"
+            ><input type="radio" name="q5" id="q5c2" value="Later" /><span
+              ><b>Later.</b> Keep the book as it is for now.</span
+            ></label
+          >
+          <label class="opt" for="q5c3"
+            ><input
+              type="radio"
+              name="q5"
+              id="q5c3"
+              value="Something else (see my words)"
+            /><span><b>Something else.</b> Say it below.</span></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>One downside of my pick:</b> One ticket can wait hours for you
+          while the rest of the build goes on.
+        </p>
+        <label class="lab" for="q5a">Anything to add?</label>
+        <textarea id="q5a"></textarea>
+        <p class="hint">
+          Type, or use your keyboard&rsquo;s microphone. &ldquo;I don&rsquo;t
+          know&rdquo; is a fine answer.
+        </p>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> You told the builders: if a plan says one thing and
+              you think another, put that one brick aside and ask me; keep
+              laying the others. But the instruction sheet still says "never
+              stop, just note it". The builders read the sheet, not your words.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> Change rules A01 and F07, PRINCIPLES.md line 41
+              and the reminder in scripts/decision-check.mjs to say: a doubt
+              that goes against a rule, or that no rule settles, waits for the
+              owner's approval; the rest of the build continues.
+            </p>
+          </details>
+          <details class="more">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Details for Claude (you can skip this)
+            </summary>
+            <p data-purpose>
+              <b>Why I ask.</b> A yes lets me make the rule book match your
+              answer; today the book says the opposite (RULEBOOK.md:173, "There
+              are no other stops").
+            </p>
+            <p data-decided>
+              Already decided: docs/questions/rule-book-fix-answers.md:24
+              (answer 9, 16 Dec); only its timing was left on your yes.
+            </p>
+            <p>
+              <b>In your own words.</b> You want to stay in charge of doubts
+              that touch your rules, without the whole build stopping for them.
+            </p>
+            <ul>
+              <li>
+                <b>Our way today.</b> rules A01 and F07 say a doubt never stops
+                a build; answer 9 changes that for doubts against a rule.
+              </li>
+              <li>
+                <b>Matt.</b> no rule on doubts during a build in the Matt skills
+                I read (handoff, domain-modeling).
+              </li>
+              <li>
+                <b>pstack.</b> principle-never-block-on-the-human: execution
+                should not block, product direction comes from the human; your
+                answer keeps both.
+              </li>
+              <li>
+                <b>Anthropic.</b> no rule on this in the docs I read. Cost:
+                about 10,000 tokens. Worry: a waiting doubt can hold one ticket
+                for hours.
+              </li>
+            </ul>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card id="q6">
+        <p class="step"><span class="dot">1</span>Look</p>
+        <figure class="pic">
+          <svg viewBox="0 0 600 464" role="img" aria-labelledby="d6t d6d">
+            <title id="d6t">Rule lines that can never run</title>
+            <desc id="d6d">
+              Option 1, my pick: three rules that name an analyze check, which
+              no step runs any more, point to the reviewer and the ticket check
+              instead; four Learning Notes to-dos are marked parked. Option 2:
+              leave them; rules nobody can follow stay in the book.
+            </desc>
+            <text class="ttl" x="22" y="36">Rule lines that can never run</text>
+            <text class="hd" x="135" y="80">1 My pick: tidy</text>
+            <path
+              class="bx p2"
+              d="M34,110.5 C101.0,107.8 181.9,108.5 238,109.0 Q250,108 250.6,120 C248.8,136.4 250.3,167.9 250,180 Q250.4,191.5 238,192 C180.4,190.9 101.2,191.5 32,192 Q20,192 20.3,180 C20.4,167.8 19.0,136.7 20.5,120 Q20,108 36,107 L51,108.5"
+            />
+            <text class="bt" x="135" y="146">3 rules name a</text>
+            <text class="bt" x="135" y="173">check nobody runs</text>
+            <path class="ar" d="M135,196 C136.7,205.6 135,209 135,211" />
+            <path class="ah" d="M140.5,210 L129.5,210 L135,219 Z" />
+            <path
+              class="bx p2"
+              d="M34,222.6 C101.3,222.7 181.7,221.9 238,222.6 Q250,222 249.9,234 C249.0,252.0 249.2,279.9 250,294 Q250.0,305.5 238,306 C181.4,304.8 99.8,306.3 32,306 Q20,306 20.3,294 C19.1,280.3 19.8,252.4 20.5,234 Q20,222 36,221 L51,222.5"
+            />
+            <text class="bt" x="135" y="260">Point to the reviewer</text>
+            <text class="bt" x="135" y="287">and ticket check</text>
+            <path class="ar" d="M135,310 C136.1,320.5 135,323 135,325" />
+            <path class="ah" d="M140.5,324 L129.5,324 L135,333 Z" />
+            <path
+              class="bx p2"
+              d="M34,338.1 C100.1,335.5 180.1,335.1 238,335.7 Q250,336 249.3,348 C249.5,365.6 248.8,394.1 250,408 Q250.3,419.5 238,420 C180.7,419.8 100.9,420.9 32,420 Q20,420 20.3,408 C19.3,393.9 21.1,364.4 20.5,348 Q20,336 36,335 L51,336.5"
+            />
+            <text class="bt" x="135" y="374">4 old-app to-dos</text>
+            <text class="bt" x="135" y="401">marked parked</text>
+            <text class="hd" x="455" y="80">2 Leave them</text>
+            <path
+              class="bx p1"
+              d="M354,110.3 C419.5,107.8 500.1,108.2 558,108.8 Q570,108 569.3,120 C571.0,136.6 569.2,166.8 570,180 Q569.0,191.5 558,192 C501.7,192.6 421.2,192.5 352,192 Q340,192 340.3,180 C339.0,167.4 339.5,138.4 340.5,120 Q340,108 356,107 L371,108.5"
+            />
+            <text class="bt" x="455" y="146">3 rules name a</text>
+            <text class="bt" x="455" y="173">check nobody runs</text>
+            <path class="ar" d="M455,196 C456.3,207.6 455,209 455,211" />
+            <path class="ah" d="M460.5,210 L449.5,210 L455,219 Z" />
+            <path
+              class="bx p1"
+              d="M354,223.9 C421.5,221.2 501.6,220.9 558,222.1 Q570,222 569.7,234 C569.6,252.3 570.2,280.3 570,294 Q568.4,305.5 558,306 C500.1,305.5 420.8,306.5 352,306 Q340,306 340.3,294 C340.7,281.4 340.5,250.5 340.5,234 Q340,222 356,221 L371,222.5"
+            />
+            <text class="bt" x="455" y="260">4 old-app to-dos</text>
+            <text class="bt" x="455" y="287">never done</text>
+            <text class="nb" x="455" y="340">rules nobody</text>
+            <text class="nb" x="455" y="366">can follow</text>
+            <path class="sw" d="M30,458 C120,466 200,452 245,460" />
+          </svg>
+          <figcaption>
+            Nothing is deleted. Dead pointers are mended or marked parked.
+          </figcaption>
+          <p class="legend">
+            <span data-colour="p1">Blue: how it is today.</span>
+            <span data-colour="p2">Yellow: my pick.</span>
+          </p>
+        </figure>
+
+        <p class="step"><span class="dot">2</span>Pick</p>
+        <div class="qrow">
+          <span class="blob" aria-hidden="true"
+            ><svg class="ic" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+              <path d="M12 17h.01" /></svg
+          ></span>
+          <h2 id="q6h">
+            Shall I mend the rule lines that point to things that will never
+            run?
+          </h2>
+        </div>
+        <!-- For a "decided before" card only:
+        <div class="before" data-reopen>
+          <p><b>Decided before:</b> <span data-was>{{WHAT_WAS_DECIDED}}</span></p>
+          <p><b>Where:</b> <span data-where>{{WHERE_IN_PLAIN_WORDS}}</span></p>
+          <p><b>Why I ask again:</b> <span data-problem>{{THE_REAL_PROBLEM}}</span></p>
+        </div>
+        -->
+        <fieldset class="opts" aria-labelledby="q6h">
+          <legend class="vh">Your choice</legend>
+          <label class="opt big" for="q6c1"
+            ><input
+              type="radio"
+              name="q6"
+              id="q6c1"
+              value="Yes: mend and park"
+              checked
+            /><span
+              ><b>Yes, mend them.</b> Three rules point to the checks that run
+              today; four Learning Notes to-dos are marked parked.<br /><span
+                class="mine"
+                >My pick</span
+              ></span
+            ></label
+          >
+          <label class="opt" for="q6c2"
+            ><input
+              type="radio"
+              name="q6"
+              id="q6c2"
+              value="No: leave them"
+            /><span><b>No, leave them.</b> They stay as they are.</span></label
+          >
+          <label class="opt" for="q6c3"
+            ><input
+              type="radio"
+              name="q6"
+              id="q6c3"
+              value="Something else (see my words)"
+            /><span><b>Something else.</b> Say it below.</span></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>One downside of my pick:</b> Rule wording changes in several
+          places, and the ticket check needs one small new test.
+        </p>
+        <label class="lab" for="q6a">Anything to add?</label>
+        <textarea id="q6a"></textarea>
+        <p class="hint">
+          Type, or use your keyboard&rsquo;s microphone. &ldquo;I don&rsquo;t
+          know&rdquo; is a fine answer.
+        </p>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> A road sign points to a bridge that was taken down.
+              Drivers follow it and get stuck. I would turn the sign to the new
+              bridge. Example: a rule says a spec fails the "analyze check", but
+              since the new build skill no step runs that check.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> In rules P06, F18 and F19, name the reviewer
+              and scripts/check-tickets.mjs instead of the analyze check. Mark
+              N01, N02, N03 and N05 in the work-in-progress list as parked by
+              the owner's scope rule of 17 Dec.
+            </p>
+          </details>
+          <details class="more">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Details for Claude (you can skip this)
+            </summary>
+            <p data-purpose>
+              <b>Why I ask.</b> A yes lets me fix rules P06 (RULEBOOK.md:481),
+              F18 (:399), F19 (:567) and the work-in-progress list in one pull
+              request.
+            </p>
+            <p data-decided>
+              Already decided: docs/questions/rule-book-fix-answers.md:65, in
+              part (answer 27, point 6: old projects are not touched), which is
+              why the four Learning Notes items can never be built. The analyze
+              check: no (searched).
+            </p>
+            <p>
+              <b>In your own words.</b> You want a rule book where every rule
+              can be followed today. These lines point to a step the route map
+              and the build skill replaced.
+            </p>
+            <ul>
+              <li>
+                <b>Our way today.</b> the reviewer (agents/reviewer.md) checks
+                each ticket against its spec box; no step runs an analyze check.
+              </li>
+              <li>
+                <b>Matt.</b> his own ADR way said to delete an old decision and
+                let git keep it; we keep old text in the archive instead (answer
+                27).
+              </li>
+              <li>
+                <b>pstack.</b> principle-subtract-before-you-add: remove dead
+                references first, then build on the simpler base.
+              </li>
+              <li>
+                <b>Anthropic.</b> the memory docs say outdated, clashing
+                instructions make Claude pick one arbitrarily, so remove them.
+                Cost: about 20,000 tokens. Worry: a wording slip in a rule.
+              </li>
+            </ul>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card id="q7">
+        <p class="step"><span class="dot">1</span>Look</p>
+        <figure class="pic">
+          <svg viewBox="0 0 600 437" role="img" aria-labelledby="d7t d7d">
+            <title id="d7t">The safety guard and harmless commands</title>
+            <desc id="d7d">
+              Option 1, my pick: the guard skips the parts of a command that are
+              not files, like where an error message goes or the text of a note,
+              with tests both ways. Option 2: leave it; it keeps blocking
+              harmless commands.
+            </desc>
+            <text class="ttl" x="22" y="36">
+              The safety guard and harmless commands
+            </text>
+            <text class="hd" x="135" y="80">1 My pick: fix it</text>
+            <path
+              class="bx p2"
+              d="M34,110.4 C100.5,108.7 180.8,108.2 238,107.7 Q250,108 250.3,120 C249.5,137.9 250.1,165.8 250,180 Q249.9,191.5 238,192 C182.0,191.8 101.3,191.8 32,192 Q20,192 20.3,180 C20.3,166.2 19.9,136.6 20.5,120 Q20,108 36,107 L51,108.5"
+            />
+            <text class="bt" x="135" y="146">Guard skips parts</text>
+            <text class="bt" x="135" y="173">that are not files</text>
+            <path class="ar" d="M135,196 C136.0,206.3 135,209 135,211" />
+            <path class="ah" d="M140.5,210 L129.5,210 L135,219 Z" />
+            <path
+              class="bx p2"
+              d="M34,223.4 C101.6,222.6 182.0,220.9 238,223.3 Q250,222 250.6,234 C249.2,241.0 248.8,262.6 250,267 Q248.1,278.5 238,279 C180.9,278.5 101.6,279.6 32,279 Q20,279 20.3,267 C19.0,261.5 19.5,242.2 20.5,234 Q20,222 36,221 L51,222.5"
+            />
+            <text class="bt" x="135" y="262">Tests both ways</text>
+            <path class="ar" d="M135,283 C136.1,293.5 135,296 135,298" />
+            <path class="ah" d="M140.5,297 L129.5,297 L135,306 Z" />
+            <path
+              class="bx p4"
+              d="M34,310.0 C99.4,309.6 181.0,308.4 238,309.6 Q250,309 249.9,321 C250.1,337.8 249.4,367.5 250,381 Q248.6,392.5 238,393 C181.3,392.1 99.4,392.3 32,393 Q20,393 20.3,381 C19.5,368.9 19.9,337.6 20.5,321 Q20,309 36,308 L51,309.5"
+            />
+            <text class="bt" x="135" y="347">Real dangers still</text>
+            <text class="bt" x="135" y="374">stopped</text>
+            <text class="hd" x="455" y="80">2 Leave it</text>
+            <path
+              class="bx p1"
+              d="M354,109.4 C421.0,107.5 502.2,107.9 558,109.7 Q570,108 570.5,120 C569.1,137.9 570.4,165.7 570,180 Q570.1,191.5 558,192 C501.4,192.5 421.5,191.6 352,192 Q340,192 340.3,180 C340.1,166.1 339.0,138.3 340.5,120 Q340,108 356,107 L371,108.5"
+            />
+            <text class="bt" x="455" y="146">Guard reads every</text>
+            <text class="bt" x="455" y="173">word as a file</text>
+            <path class="ar" d="M455,196 C455.3,206.1 455,209 455,211" />
+            <path class="ah" d="M460.5,210 L449.5,210 L455,219 Z" />
+            <path
+              class="bx p1"
+              d="M354,222.8 C420.1,222.0 502.0,223.1 558,221.3 Q570,222 569.3,234 C570.1,250.8 569.2,280.7 570,294 Q569.6,305.5 558,306 C501.0,305.2 420.8,307.1 352,306 Q340,306 340.3,294 C339.0,281.1 340.8,251.6 340.5,234 Q340,222 356,221 L371,222.5"
+            />
+            <text class="bt" x="455" y="260">Blocked 3 harmless</text>
+            <text class="bt" x="455" y="287">commands tonight</text>
+            <text class="nb" x="455" y="340">Claude works</text>
+            <text class="nb" x="455" y="366">around it</text>
+            <path class="sw" d="M30,431 C120,439 200,425 245,433" />
+          </svg>
+          <figcaption>
+            The guard stays strict. It just stops misreading.
+          </figcaption>
+          <p class="legend">
+            <span data-colour="p1">Blue: how it is today.</span>
+            <span data-colour="p2">Yellow: my pick.</span>
+            <span data-colour="p4">Green: what you get.</span>
+          </p>
+        </figure>
+
+        <p class="step"><span class="dot">2</span>Pick</p>
+        <div class="qrow">
+          <span class="blob" aria-hidden="true"
+            ><svg class="ic" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+              <path d="M12 17h.01" /></svg
+          ></span>
+          <h2 id="q7h">
+            Shall the safety guard stop blocking harmless commands like the
+            three it blocked tonight?
+          </h2>
+        </div>
+        <!-- For a "decided before" card only:
+        <div class="before" data-reopen>
+          <p><b>Decided before:</b> <span data-was>{{WHAT_WAS_DECIDED}}</span></p>
+          <p><b>Where:</b> <span data-where>{{WHERE_IN_PLAIN_WORDS}}</span></p>
+          <p><b>Why I ask again:</b> <span data-problem>{{THE_REAL_PROBLEM}}</span></p>
+        </div>
+        -->
+        <fieldset class="opts" aria-labelledby="q7h">
+          <legend class="vh">Your choice</legend>
+          <label class="opt big" for="q7c1"
+            ><input
+              type="radio"
+              name="q7"
+              id="q7c1"
+              value="Yes: fix the guard"
+              checked
+            /><span
+              ><b>Yes, fix it.</b> One pull request of its own, with tests that
+              real dangers are still stopped.<br /><span class="mine"
+                >My pick</span
+              ></span
+            ></label
+          >
+          <label class="opt" for="q7c2"
+            ><input
+              type="radio"
+              name="q7"
+              id="q7c2"
+              value="No: leave it"
+            /><span
+              ><b>No, leave it.</b> Claude keeps working around it.</span
+            ></label
+          >
+          <label class="opt" for="q7c3"
+            ><input
+              type="radio"
+              name="q7"
+              id="q7c3"
+              value="Something else (see my words)"
+            /><span><b>Something else.</b> Say it below.</span></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>One downside of my pick:</b> If done badly, a real file overwrite
+          could slip through; tests both ways guard against that.
+        </p>
+        <label class="lab" for="q7a">Anything to add?</label>
+        <textarea id="q7a"></textarea>
+        <p class="hint">
+          Type, or use your keyboard&rsquo;s microphone. &ldquo;I don&rsquo;t
+          know&rdquo; is a fine answer.
+        </p>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> A guard dog barks at the mail carrier because he
+              holds paper, like a burglar might. We teach it what paper means,
+              and test that it still barks at a real burglar. Example: tonight
+              it blocked writing this report because the report mentioned the
+              closed archive.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> Before the guard checks a command, drop output
+              redirections and the text of a heredoc. Add attack cases: git
+              checkout -- file is still blocked; git checkout main with a
+              redirection passes.
+            </p>
+          </details>
+          <details class="more">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Details for Claude (you can skip this)
+            </summary>
+            <p data-purpose>
+              <b>Why I ask.</b> A yes is the approval the guard files need (they
+              are locked, RULEBOOK.md:132); I make one separate pull request for
+              scripts/guard-rules.mjs and its attack cases.
+            </p>
+            <p data-decided>
+              Already decided: no (searched). The guard files are locked and
+              change only in a pull request you approve (rule G07,
+              RULEBOOK.md:132; the approval line of rule G14).
+            </p>
+            <p>
+              <b>In your own words.</b> You want the guard to stop real damage
+              and never get in the way of normal work. Three times tonight it
+              blocked harmless commands (a branch switch with 2>/dev/null, and
+              two notes that named the archive).
+            </p>
+            <ul>
+              <li>
+                <b>Our way today.</b> scripts/guard-rules.mjs counts a
+                redirection as a file name and reads heredoc text as a command.
+              </li>
+              <li>
+                <b>Matt.</b> git-guardrails-claude-code blocks by plain text
+                patterns (grep); it would misread the same way, so his way gives
+                no fix.
+              </li>
+              <li>
+                <b>pstack.</b> the correct skill: prove each check fails on a
+                real past mistake; the three blocked commands become test cases.
+              </li>
+              <li>
+                <b>Anthropic.</b> the hooks reference: a PreToolUse hook gets
+                the command as text and decides allow or block; parsing it well
+                is the hook's job. Cost: about 25,000 tokens. Worry: a parser
+                change can open a hole.
+              </li>
+            </ul>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card id="q8">
+        <p class="step"><span class="dot">1</span>Look</p>
+        <figure class="pic">
+          <svg viewBox="0 0 600 464" role="img" aria-labelledby="d8t d8d">
+            <title id="d8t">Two small tidy-ups</title>
+            <desc id="d8d">
+              Option 1, my pick: the state file shows the real step, Look back,
+              and the finished doubt notes are marked done; the rest of my small
+              decisions stay. Option 2: leave both; each chat loads step 0's
+              rules.
+            </desc>
+            <text class="ttl" x="22" y="36">Two small tidy-ups</text>
+            <text class="hd" x="135" y="80">1 My pick: tidy</text>
+            <path
+              class="bx p2"
+              d="M34,108.4 C100.8,107.1 180.4,108.5 238,107.6 Q250,108 250.1,120 C250.0,138.5 250.9,166.6 250,180 Q248.2,191.5 238,192 C180.0,193.0 101.4,192.8 32,192 Q20,192 20.3,180 C19.7,167.5 19.9,136.8 20.5,120 Q20,108 36,107 L51,108.5"
+            />
+            <text class="bt" x="135" y="146">State file says</text>
+            <text class="bt" x="135" y="173">the real step</text>
+            <path class="ar" d="M135,196 C135.3,206.3 135,209 135,211" />
+            <path class="ah" d="M140.5,210 L129.5,210 L135,219 Z" />
+            <path
+              class="bx p2"
+              d="M34,224.4 C100.8,221.1 181.6,221.6 238,221.3 Q250,222 248.9,234 C250.9,251.3 250.8,281.0 250,294 Q250.2,305.5 238,306 C181.8,306.9 101.2,306.6 32,306 Q20,306 20.3,294 C19.4,280.8 21.2,250.2 20.5,234 Q20,222 36,221 L51,222.5"
+            />
+            <text class="bt" x="135" y="260">Finished doubt notes</text>
+            <text class="bt" x="135" y="287">marked done</text>
+            <path class="ar" d="M135,310 C135.9,321.5 135,323 135,325" />
+            <path class="ah" d="M140.5,324 L129.5,324 L135,333 Z" />
+            <path
+              class="bx p4"
+              d="M34,337.9 C99.5,334.8 181.2,336.6 238,336.8 Q250,336 248.8,348 C251.1,364.8 251.0,393.8 250,408 Q248.5,419.5 238,420 C180.2,420.0 99.3,419.6 32,420 Q20,420 20.3,408 C20.5,393.7 20.9,364.3 20.5,348 Q20,336 36,335 L51,336.5"
+            />
+            <text class="bt" x="135" y="374">Chat loads the</text>
+            <text class="bt" x="135" y="401">right rules</text>
+            <text class="hd" x="455" y="80">2 Leave them</text>
+            <path
+              class="bx p1"
+              d="M354,109.9 C419.8,109.1 500.7,108.5 558,109.5 Q570,108 569.6,120 C570.8,136.8 570.2,168.0 570,180 Q569.0,191.5 558,192 C502.1,192.2 421.3,190.9 352,192 Q340,192 340.3,180 C338.9,167.8 339.4,138.0 340.5,120 Q340,108 356,107 L371,108.5"
+            />
+            <text class="bt" x="455" y="146">State file stuck</text>
+            <text class="bt" x="455" y="173">at step 0</text>
+            <path class="ar" d="M455,196 C455.1,205.3 455,209 455,211" />
+            <path class="ah" d="M460.5,210 L449.5,210 L455,219 Z" />
+            <path
+              class="bx p1"
+              d="M354,222.7 C421.1,222.6 501.5,221.6 558,223.4 Q570,222 570.1,234 C569.4,252.1 570.6,281.8 570,294 Q570.3,305.5 558,306 C500.0,306.6 421.1,305.3 352,306 Q340,306 340.3,294 C339.2,281.0 340.1,251.5 340.5,234 Q340,222 356,221 L371,222.5"
+            />
+            <text class="bt" x="455" y="260">Wrong rules</text>
+            <text class="bt" x="455" y="287">loaded</text>
+            <text class="nb" x="455" y="340">old notes look</text>
+            <text class="nb" x="455" y="366">still open</text>
+            <path class="sw" d="M30,458 C120,466 200,452 245,460" />
+          </svg>
+          <figcaption>
+            Small housekeeping. Nothing about how we work changes.
+          </figcaption>
+          <p class="legend">
+            <span data-colour="p1">Blue: how it is today.</span>
+            <span data-colour="p2">Yellow: my pick.</span>
+            <span data-colour="p4">Green: what you get.</span>
+          </p>
+        </figure>
+
+        <p class="step"><span class="dot">2</span>Pick</p>
+        <div class="qrow">
+          <span class="blob" aria-hidden="true"
+            ><svg class="ic" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+              <path d="M12 17h.01" /></svg
+          ></span>
+          <h2 id="q8h">
+            Shall I do the small tidy-ups: the real step in the state file and
+            closing finished doubt notes?
+          </h2>
+        </div>
+        <!-- For a "decided before" card only:
+        <div class="before" data-reopen>
+          <p><b>Decided before:</b> <span data-was>{{WHAT_WAS_DECIDED}}</span></p>
+          <p><b>Where:</b> <span data-where>{{WHERE_IN_PLAIN_WORDS}}</span></p>
+          <p><b>Why I ask again:</b> <span data-problem>{{THE_REAL_PROBLEM}}</span></p>
+        </div>
+        -->
+        <fieldset class="opts" aria-labelledby="q8h">
+          <legend class="vh">Your choice</legend>
+          <label class="opt big" for="q8c1"
+            ><input
+              type="radio"
+              name="q8"
+              id="q8c1"
+              value="Yes: tidy up"
+              checked
+            /><span
+              ><b>Yes, tidy up.</b> My other small decisions stay as they are;
+              the report lists them.<br /><span class="mine"
+                >My pick</span
+              ></span
+            ></label
+          >
+          <label class="opt" for="q8c2"
+            ><input
+              type="radio"
+              name="q8"
+              id="q8c2"
+              value="No: leave them"
+            /><span><b>No, leave them.</b> Nothing changes.</span></label
+          >
+          <label class="opt" for="q8c3"
+            ><input
+              type="radio"
+              name="q8"
+              id="q8c3"
+              value="Something else (see my words)"
+            /><span><b>Something else.</b> Say it below.</span></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>One downside of my pick:</b> Someone must keep the step line true
+          each time work moves on.
+        </p>
+        <label class="lab" for="q8a">Anything to add?</label>
+        <textarea id="q8a"></textarea>
+        <p class="hint">
+          Type, or use your keyboard&rsquo;s microphone. &ldquo;I don&rsquo;t
+          know&rdquo; is a fine answer.
+        </p>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> The page marker in your book still sits on page 1
+              though you are reading the last chapter, so each time you open it
+              you start at the wrong place. I move the marker, and tick off the
+              to-dos that are already done.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> Set docs/STATE.md to "Current step: 14 Look
+              back". Mark the Doubt lines at rule-book-fix-answers.md lines 55,
+              73 and 97 as done. Keep the other Doubt lines as decided.
+            </p>
+          </details>
+          <details class="more">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Details for Claude (you can skip this)
+            </summary>
+            <p data-purpose>
+              <b>Why I ask.</b> A yes lets me fix docs/STATE.md and mark three
+              finished Doubt lines (lines 55, 73, 97) in the same pull request
+              as the rule fixes.
+            </p>
+            <p data-decided>
+              Already decided: RULEBOOK.md:544 (rule F11: keep the one live
+              state file current at all times); Doubt lines wait for a look back
+              you start (rule-book-fix-answers.md:24).
+            </p>
+            <p>
+              <b>In your own words.</b> You want the state file to say where the
+              work really is, and the open list to show only what is really
+              open.
+            </p>
+            <ul>
+              <li>
+                <b>Our way today.</b> docs/STATE.md was made by the setup skill
+                at step 0 and never moved (Doubt, line 92).
+              </li>
+              <li>
+                <b>Matt.</b> his handoff skill writes where the work stands for
+                the next agent; we keep that in docs/STATE.md (answer 26).
+              </li>
+              <li>
+                <b>pstack.</b> no rule on state files in the pstack skills I
+                read.
+              </li>
+              <li>
+                <b>Anthropic.</b> no rule on this in the docs I read. Cost:
+                under 5,000 tokens. Worry: none worth naming.
+              </li>
+            </ul>
+          </details>
+        </div>
+      </section>
+
+      <section class="sendbox" aria-labelledby="sendh">
+        <p class="step" id="sendh"><span class="dot">3</span>Send</p>
+        <div class="send">
+          <button class="main" id="cp" type="button">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="8" y="8" width="14" height="14" rx="2" />
+              <path
+                d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+              /></svg
+            >Copy my answers
+          </button>
+          <span id="ok" role="status"></span>
+        </div>
+        <pre id="out"></pre>
+        <p class="help" data-help>
+          How you can help: press Copy my answers and paste them in the chat, or
+          just say "yes to all". If you have 10 minutes at your PC, the Windows
+          half of the archive-lock test is the one check only you can run.
+        </p>
+      </section>
+    </main>
+
+    <script>
+      {
+        const key = 'question-page:' + location.pathname
+        const cards = [...document.querySelectorAll('[data-card]')]
+        const boxes = cards.map((c) => c.querySelector('textarea'))
+        try {
+          const saved = JSON.parse(localStorage.getItem(key) || '{}')
+          boxes.forEach((b) => (b.value = saved[b.id] || ''))
+        } catch (e) {}
+        const save = () => {
+          try {
+            localStorage.setItem(
+              key,
+              JSON.stringify(
+                Object.fromEntries(boxes.map((b) => [b.id, b.value])),
+              ),
+            )
+          } catch (e) {}
+        }
+        boxes.forEach((b) => b.addEventListener('input', save))
+        const tick =
+          '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
+        document.getElementById('cp').addEventListener('click', async () => {
+          const lines = cards.map((c, i) => {
+            const q = c.querySelector('h2').textContent.trim()
+            const r = c.querySelector('input[type="radio"]:checked')
+            const t = c.querySelector('textarea').value.trim()
+            return `${i + 1}. ${q}: ${r ? r.value : '(none)'}${t ? ' | My words: ' + t : ''}`
+          })
+          const txt = document.title + '\n' + lines.join('\n')
+          const out = document.getElementById('out')
+          const ok = document.getElementById('ok')
+          out.textContent = txt
+          out.style.display = 'block'
+          try {
+            await navigator.clipboard.writeText(txt)
+            ok.innerHTML = tick + 'Copied. Paste it into the chat.'
+          } catch (e) {
+            ok.textContent = 'Select the text below and copy it.'
+          }
+        })
+      }
+    </script>
+  </body>
+</html>
