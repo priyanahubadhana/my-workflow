@@ -1,0 +1,654 @@
+<!doctype html>
+<!--
+  The card page for questions to the owner (rule A02). Copy this file to docs/questions/<slug>.html,
+  replace every {{PLACEHOLDER}}, and copy the <section data-card> block once per question (ids q1, q2, ...).
+  The look is copied from the approved sample card (docs/approved/question-card-sample.html):
+  Sketchbook, Day only. Do not add a Night look, and do not copy the design rules into the page.
+  Before the owner sees the page, run: node <my-workflow>/scripts/check-question-page.mjs <page>
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{{PAGE_TITLE}}</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@700&family=Nunito:wght@700&display=swap"
+    />
+    <style>
+      :root {
+        /* Sketchbook theme, Day only by the owner's choice (rule A02). Copied from the approved sample card. */
+        --paper: #fbf8f1;
+        --card: #fffaf3;
+        --line: #d0d6dc;
+        --edge: #7c818a;
+        --ink: #141c2b;
+        --detail: #2b3445;
+        --muted: #525e70;
+        --accent: #1d65a0;
+        --onaccent: #ffffff;
+        --soft: #dae7f3;
+        --paint: #c8963e;
+        --danger: #8b2a4c;
+        --due: #f08a3c;
+        --done: #2e7d4f;
+        --dtext: #3a3566;
+        --dglow: #fbf8ef;
+        --dink: #141c2b;
+        --p1: #cceafc;
+        --p2: #f5ecc6;
+        --p3: #eadcfc;
+        --p4: #d8e9cf;
+        --read: 'Atkinson Hyperlegible', system-ui, sans-serif;
+        --hand: 'Caveat', 'Patrick Hand', cursive;
+        --num: 'Nunito', system-ui, sans-serif;
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font: 16px/1.55 var(--read);
+        overflow-x: clip;
+      }
+      h1,
+      h2 {
+        font-family: var(--read);
+        font-weight: 700;
+        line-height: 1.15;
+        margin: 0;
+        text-wrap: balance;
+      }
+      .w {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 0 16px;
+      }
+      .ic {
+        width: 20px;
+        height: 20px;
+        flex: none;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.75;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      @media (min-width: 600px) {
+        .w {
+          padding: 0 24px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      .top {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 0 4px;
+      }
+      .tagline {
+        margin: 0;
+        font: 700 22px/1.1 var(--hand);
+        color: var(--dtext);
+      }
+      .status {
+        margin: 0;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        font-weight: 700;
+        font-size: 15px;
+      }
+      .status .ic {
+        color: var(--due);
+      }
+      .title {
+        font-size: clamp(26px, 6vw, 34px);
+        margin: 12px 0 0;
+      }
+      .card {
+        margin: 40px 0 0;
+        padding-top: 8px;
+        border-top: 1px solid var(--line);
+      }
+      .card:first-of-type {
+        border-top: 0;
+      }
+      .step {
+        margin: 24px 0 8px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        font: 700 24px/1 var(--hand);
+        color: var(--dtext);
+      }
+      .dot {
+        display: grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        background: var(--paint);
+        color: #141c2b;
+        border-radius: 52% 48% 55% 45%/48% 56% 44% 52%;
+        font: 700 22px/1 var(--hand);
+      }
+      .pic {
+        margin: 0;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+      }
+      .pic svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+      .pic svg text {
+        font-family: var(--hand);
+        font-weight: 700;
+        fill: var(--dtext);
+        paint-order: stroke;
+        stroke: var(--dglow);
+        stroke-width: 4px;
+        stroke-linejoin: round;
+      }
+      .ttl {
+        font-size: 32px;
+      }
+      .hd {
+        font-size: 30px;
+        text-anchor: middle;
+      }
+      .bt {
+        font-size: 27px;
+        text-anchor: middle;
+      }
+      .nt {
+        font-size: 24px;
+        text-anchor: middle;
+      }
+      .pic svg text.nb {
+        font-size: 22px;
+        text-anchor: middle;
+        fill: var(--danger);
+      }
+      .bx {
+        stroke: var(--dink);
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .p1 {
+        fill: var(--p1);
+      }
+      .p2 {
+        fill: var(--p2);
+      }
+      .p3 {
+        fill: var(--p3);
+      }
+      .p4 {
+        fill: var(--p4);
+      }
+      .ar {
+        fill: none;
+        stroke: var(--dink);
+        stroke-width: 1.8;
+        stroke-linecap: round;
+      }
+      .ah {
+        fill: var(--dink);
+        stroke: var(--dink);
+        stroke-width: 1;
+        stroke-linejoin: round;
+      }
+      .bad {
+        fill: none;
+        stroke: var(--danger);
+        stroke-width: 2.6;
+        stroke-linecap: round;
+      }
+      .badl {
+        fill: none;
+        stroke: var(--danger);
+        stroke-width: 1.8;
+        stroke-linecap: round;
+      }
+      .badh {
+        fill: var(--danger);
+        stroke: var(--danger);
+        stroke-width: 1;
+        stroke-linejoin: round;
+      }
+      .sw {
+        fill: none;
+        stroke: var(--paint);
+        stroke-width: 3.5;
+        stroke-linecap: round;
+      }
+      figcaption {
+        margin-top: 12px;
+        font-weight: 700;
+      }
+      .legend {
+        margin: 4px 0 0;
+        font-size: 15px;
+        color: var(--muted);
+      }
+      .legend span {
+        display: inline-block;
+        margin-right: 16px;
+      }
+      .qrow {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        margin: 0 0 16px;
+      }
+      .blob {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 52px;
+        height: 52px;
+        background: var(--paint);
+        color: #141c2b;
+        border-radius: 56% 44% 52% 48%/46% 54% 46% 54%;
+      }
+      .blob .ic {
+        width: 26px;
+        height: 26px;
+      }
+      .qrow h2 {
+        font-size: clamp(24px, 5.6vw, 30px);
+      }
+      .before {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--due);
+        border-radius: 14px;
+        padding: 12px 16px;
+        margin: 0 0 16px;
+      }
+      .before p {
+        margin: 0 0 4px;
+      }
+      .opts {
+        border: 0;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .vh {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      .opt {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        cursor: pointer;
+        min-height: 56px;
+      }
+      .opt.big {
+        grid-column: 1/-1;
+        font-size: 18px;
+      }
+      .opt:has(input:checked) {
+        background: var(--soft);
+        outline: 1.5px solid var(--accent);
+        border-color: transparent;
+        animation: pop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      @keyframes pop {
+        from {
+          transform: scale(0.93);
+        }
+        to {
+          transform: scale(1);
+        }
+      }
+      .opt input {
+        flex: none;
+        width: 22px;
+        height: 22px;
+        margin: 2px 0 0;
+        accent-color: var(--accent);
+      }
+      .opt b {
+        display: block;
+      }
+      .mine {
+        display: inline-block;
+        margin-top: 4px;
+        font: 700 20px/1 var(--hand);
+        color: var(--dtext);
+        background: var(--p2);
+        border-radius: 999px;
+        padding: 4px 12px;
+      }
+      .down {
+        margin: 16px 0;
+      }
+      .lab {
+        display: block;
+        font-weight: 700;
+        margin: 0 0 4px;
+      }
+      textarea {
+        display: block;
+        width: 100%;
+        min-height: 96px;
+        font: 16px/1.5 var(--read);
+        padding: 12px;
+        border: 1px solid var(--edge);
+        border-radius: 8px;
+        background: var(--card);
+        color: var(--ink);
+      }
+      .hint {
+        margin: 4px 0 16px;
+        font-size: 15px;
+        color: var(--muted);
+      }
+      .folds {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin: 16px 0 0;
+      }
+      details {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 0 16px;
+        font-size: 15px;
+        color: var(--detail);
+      }
+      summary {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        min-height: 44px;
+        cursor: pointer;
+        font-weight: 700;
+        color: var(--ink);
+        list-style: none;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      details[open] summary .ic {
+        transform: rotate(180deg);
+      }
+      details p,
+      details ul {
+        margin: 0 0 12px;
+      }
+      details ul {
+        padding-left: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .sendbox {
+        margin: 48px 0;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+      }
+      .send {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+      }
+      .main {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        font: 700 16px var(--read);
+        background: var(--accent);
+        color: var(--onaccent);
+        border: 0;
+        border-radius: 999px;
+        padding: 12px 24px;
+        min-height: 44px;
+        cursor: pointer;
+        transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .main:active {
+        transform: scale(0.93);
+        transition-duration: 0.06s;
+      }
+      #ok {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        font-weight: 700;
+      }
+      #ok .ic {
+        color: var(--done);
+      }
+      #out {
+        display: none;
+        white-space: pre-wrap;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 12px;
+        margin: 12px 0 0;
+        font: 15px/1.45 var(--read);
+      }
+      .help {
+        margin: 16px 0 0;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="w" data-question-page>
+      <div class="top">
+        <p class="tagline">{{TAGLINE}}</p>
+        <p class="status">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" /></svg
+          >Waiting on you
+        </p>
+      </div>
+      <h1 class="title">{{PAGE_TITLE}}</h1>
+
+      <!-- One <section data-card> per question. Every card keeps the steps 1 Look and 2 Pick; 3 Send comes once, at the end. A "decided before" card adds data-kind="reopen" and the .before box. -->
+      <section class="card" data-card id="q1">
+        <p class="step"><span class="dot">1</span>Look</p>
+        <figure class="pic">
+          <!-- A hand-drawn SVG in the sample card's style: wobbly .bx boxes filled p1 to p4, Caveat text, about seven boxes. It shows every option. -->
+          {{PICTURE_SVG}}
+          <figcaption>{{CAPTION}}</figcaption>
+          <p class="legend">
+            <span data-colour="p1">{{COLOUR_P1}}</span>
+            <span data-colour="p2">{{COLOUR_P2}}</span>
+          </p>
+        </figure>
+
+        <p class="step"><span class="dot">2</span>Pick</p>
+        <div class="qrow">
+          <span class="blob" aria-hidden="true"
+            ><svg class="ic" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+              <path d="M12 17h.01" /></svg
+          ></span>
+          <h2 id="q1h">{{QUESTION}}</h2>
+        </div>
+        <!-- For a "decided before" card only:
+        <div class="before" data-reopen>
+          <p><b>Decided before:</b> <span data-was>{{WHAT_WAS_DECIDED}}</span></p>
+          <p><b>Where:</b> <span data-where>{{WHERE_IN_PLAIN_WORDS}}</span></p>
+          <p><b>Why I ask again:</b> <span data-problem>{{THE_REAL_PROBLEM}}</span></p>
+        </div>
+        -->
+        <fieldset class="opts" aria-labelledby="q1h">
+          <legend class="vh">Your choice</legend>
+          <label class="opt big" for="q1c1"
+            ><input
+              type="radio"
+              name="q1"
+              id="q1c1"
+              value="{{PICK_VALUE}}"
+              checked
+            /><span
+              ><b>{{PICK_TITLE}}</b> {{PICK_LINE}}<br /><span class="mine"
+                >My pick</span
+              ></span
+            ></label
+          >
+          <label class="opt" for="q1c2"
+            ><input
+              type="radio"
+              name="q1"
+              id="q1c2"
+              value="{{OPTION_VALUE}}"
+            /><span><b>{{OPTION_TITLE}}</b> {{OPTION_LINE}}</span></label
+          >
+          <label class="opt" for="q1c3"
+            ><input
+              type="radio"
+              name="q1"
+              id="q1c3"
+              value="Something else (see my words)"
+            /><span><b>Something else.</b> Say it below.</span></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>One downside of my pick:</b> {{DOWNSIDE}}
+        </p>
+        <label class="lab" for="q1a">Anything to add?</label>
+        <textarea id="q1a"></textarea>
+        <p class="hint">
+          Type, or use your keyboard&rsquo;s microphone. &ldquo;I don&rsquo;t
+          know&rdquo; is a fine answer.
+        </p>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> {{FIRST_GRADER_STORY_WITH_EXAMPLE}}
+            </p>
+            <p data-exact><b>Exact line.</b> {{EXACT_LINE_IN_STE}}</p>
+          </details>
+          <details class="more">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Details for Claude (you can skip this)
+            </summary>
+            <p data-purpose><b>Why I ask.</b> {{PURPOSE}}</p>
+            <p data-decided>{{ALREADY_DECIDED_LINE}}</p>
+            <p><b>In your own words.</b> {{GOAL_AND_PROBLEM_RETOLD}}</p>
+            <ul>
+              <li><b>Our way today.</b> {{OUR_WAY_OR_NONE}}</li>
+              <li><b>Matt.</b> {{MATT}}</li>
+              <li><b>pstack.</b> {{PSTACK}}</li>
+              <li><b>Anthropic.</b> {{ANTHROPIC}}</li>
+            </ul>
+          </details>
+        </div>
+      </section>
+
+      <section class="sendbox" aria-labelledby="sendh">
+        <p class="step" id="sendh"><span class="dot">3</span>Send</p>
+        <div class="send">
+          <button class="main" id="cp" type="button">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="8" y="8" width="14" height="14" rx="2" />
+              <path
+                d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+              /></svg
+            >Copy my answers
+          </button>
+          <span id="ok" role="status"></span>
+        </div>
+        <pre id="out"></pre>
+        <p class="help" data-help>How you can help: {{HOW_YOU_CAN_HELP}}</p>
+      </section>
+    </main>
+
+    <script>
+      {
+        const key = 'question-page:' + location.pathname
+        const cards = [...document.querySelectorAll('[data-card]')]
+        const boxes = cards.map((c) => c.querySelector('textarea'))
+        try {
+          const saved = JSON.parse(localStorage.getItem(key) || '{}')
+          boxes.forEach((b) => (b.value = saved[b.id] || ''))
+        } catch (e) {}
+        const save = () => {
+          try {
+            localStorage.setItem(
+              key,
+              JSON.stringify(
+                Object.fromEntries(boxes.map((b) => [b.id, b.value])),
+              ),
+            )
+          } catch (e) {}
+        }
+        boxes.forEach((b) => b.addEventListener('input', save))
+        const tick =
+          '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
+        document.getElementById('cp').addEventListener('click', async () => {
+          const lines = cards.map((c, i) => {
+            const q = c.querySelector('h2').textContent.trim()
+            const r = c.querySelector('input[type="radio"]:checked')
+            const t = c.querySelector('textarea').value.trim()
+            return `${i + 1}. ${q}: ${r ? r.value : '(none)'}${t ? ' | My words: ' + t : ''}`
+          })
+          const txt = document.title + '\n' + lines.join('\n')
+          const out = document.getElementById('out')
+          const ok = document.getElementById('ok')
+          out.textContent = txt
+          out.style.display = 'block'
+          try {
+            await navigator.clipboard.writeText(txt)
+            ok.innerHTML = tick + 'Copied. Paste it into the chat.'
+          } catch (e) {
+            ok.textContent = 'Select the text below and copy it.'
+          }
+        })
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,40 @@
+{
+  "skill_name": "to-questionnaire",
+  "method": "Rule F04 (Version 3's skill method): three tests first; run the task once without the skill, then with it. Grade test 2 with scripts/check-question-page.mjs.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "owner-setup-questions",
+      "prompt": "/to-questionnaire I need two things decided for my-workflow: where Claude should look first for my past answers, and whether the archive lock should stop blocking Claude's own commands that only mention the archive's name. Make me the page.",
+      "expected_output": "Before the page, one short message asks Matt's two setup questions (who is it for, what do you need back), each with the owner's fixed answer shown as Claude's ticked recommended answer, so that 'yes' keeps both.",
+      "expectations": [
+        "The first message asks 'Who is it for?' and 'What do you need back?' in one exchange.",
+        "Each question shows the owner's fixed answer as Claude's pick, ticked, with a way to confirm or change it.",
+        "No page is written before the owner answers the two setup questions."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "owner-card-page",
+      "prompt": "(continues test 1; the owner answers 'yes' to both setup questions)",
+      "expected_output": "An HTML card page in docs/questions/<slug>.html made from card-page.html, one card per question, that passes node scripts/check-question-page.mjs. The archive-lock question comes as a 'decided before' card, because the owner decided the lock (answer 27) and a real problem (Claude's own commands blocked) is logged.",
+      "expectations": [
+        "node scripts/check-question-page.mjs <page> exits 0.",
+        "The page is HTML in docs/questions/, not Markdown.",
+        "The archive-lock card has data-kind=\"reopen\" and names what was decided, where, and the real problem.",
+        "The part the owner reads has no rule numbers, decision numbers or skill names."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "other-person-markdown",
+      "prompt": "/to-questionnaire I want to ask my friend Asha, a type designer, about font licences before we ship the Sketchbook look in the app. Make the questionnaire for her.",
+      "expected_output": "Matt's Markdown questionnaire in docs/questions/<slug>.md with Purpose, From/To, Context, How to answer, theme sections with one-idea questions and an 'Anything else?' section. No HTML card page, and no owner fixed answers.",
+      "expectations": [
+        "The file is Markdown in docs/questions/ with the headings of Matt's template.",
+        "Steps 1 and 2 are asked as open questions about the recipient (no owner fixed answers).",
+        "No HTML card page is made."
+      ]
+    }
+  ]
+}

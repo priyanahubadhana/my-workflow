@@ -42,7 +42,6 @@ These parts of the book are written but not working yet. They are checked once t
 
 - [F01] Skills point to this book, and a program makes the short core. Done when: each skill that repeats a book rule carries a pointer line instead of the copy, and a program makes the short core of this book.
 - [G03] One test per feature. Done when: each row of a project's feature register has its test.
-- [A02] The check before a question page is shown. Done when: before the owner sees a page, a check counts the words and finds the pick first, a caption under each picture and one meaning per colour.
 - [P06] The Change in progress box. Done when: the analyze check finds a spec by the box heading.
 - [P11] Seams kept on purpose. Done when: each project's listed seam has its code comment (the four skills carry the pointer line since 16 Dec).
 - [P23] The start-of-work check. Done when: a SessionStart hook in the plugin catches a broken repo state and loads the short core into every new chat.
@@ -186,7 +185,7 @@ _In force: from the merge of this rule book. Source: AUD:145 (D19); AUD:160 (Poi
 
 **In plain words:** Instead of asking you one thing after another in chat, Claude makes one page with all the questions. Each question has a simple story, a picture, the choices and Claude's pick already ticked, and a box where you speak or type your answer. Example: the two "last questions" of the audit came on one page, `last-two-questions.html`, and your answers were copied into the repo the same day. Since 15 Dec each card is short: a hand-drawn picture first, one plain question, two to four choices with Claude's pick first, and a closed "Explain this" fold for the simple story and the exact line. Example: the approved sample card (who fixes a one-letter typo such as "Exprot" on the Export button) has about 130 words to read instead of 300 to 440.
 
-_In force: from the merge of this rule book. The check before a page is shown is not built yet. Source: AUD:165-167 (Point 10); CM:48; VEL 10; owner, 15 Dec 2026, page "Rule book version 1 answers", card 2 (short cards, picture first) and by voice (plain words on a card; the "Explain this" fold; the Sketchbook look, Day only)._
+_In force: from the merge of this rule book. Since 17 Dec 2026 `/my-workflow:to-questionnaire` makes the card page from `skills/to-questionnaire/card-page.html`, asks its two setup questions with the owner's answers as the recommended answers, and runs the check before a page is shown (`scripts/check-question-page.mjs`: the word count, the pick first, a caption under each picture, one meaning per colour, plus a purpose line, an "Already decided" line and, for a question asked again, the real problem) (owner, 17 Dec 2026, answer 36). Source: AUD:165-167 (Point 10); CM:48; VEL 10; owner, 15 Dec 2026, page "Rule book version 1 answers", card 2 (short cards, picture first) and by voice (plain words on a card; the "Explain this" fold; the Sketchbook look, Day only)._
 
 ### [A03] When the owner is away or says "you decide"
 
