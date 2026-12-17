@@ -71,10 +71,3 @@ Doubts from build 5 (17 Dec 2026; decided by Claude inside the rules, for the lo
 28. Pull requests 27 and 28 merged (owner's yes, 17 Dec 2026): pull request 27 at about 06:17 IST (`main` 8ee4ef2), pull request 28 at about 06:19 IST (`main` 5bfcc20).
 
 - Doubt: pull request 28 (the archive lock) was merged without the PC test in `docs/tests/archive-lock-pass-list.md`, because the owner was not available. The owner's choice, relying on the 220 attack cases and the green Windows check. A cloud test was not possible: a cloud chat loads the plugin only when the project's settings file declares it, and my-workflow does not. If the lock blocks a normal file read, revert pull request 28. No new rule.
-
-29. Our own `/to-spec` (owner's go, 17 Dec 2026, about 06:22 IST, by voice, "Let's move ahead"; rule P05). Built from rules P05, P06, P07, P08, N07 and answer 7: one blank Change in progress form in the plugin (`skills/to-spec/CHANGE-IN-PROGRESS.md`) with Matt's sections, Builds on, the door line, proof lines (3 to 5 named scenarios, one goes wrong, each with how it is proven), the Design and quality check that points to the project's own list, and the security check; the fold steps at the end of the skill.
-
-- Doubt: our old template (Learning Notes `docs/features/_TEMPLATE.md`) was not read again, because the owner put old projects out of scope; the headings come from the rule book lines that name what the template gave (P05, P07, answer 7).
-- Doubt: Matt's "check with the user that these seams match" is dropped; the read-back is the owner's yes (rule P07: two planning stops only), and the seams are written in the box for the reviewer.
-- Doubt: Matt's "Further notes" and our "On the iPad later" line: "Further notes" stays; "On the iPad later" is a Learning Notes line and is not in the universal form.
-- Doubt: the archive lock (answer 27) blocked one of Claude's own shell commands in this build, because the command's text named the archive file. As logged in the CHANGELOG, write such text with the file tools, not a shell heredoc.
