@@ -1,5 +1,9 @@
 # Changelog
 
+## Decision record: `/to-spec` kept as it is, 17 Dec 2026
+
+- Record only (`docs/questions/rule-book-fix-answers.md`, answer 31): the owner keeps pull request 30 as it is, with no status line in the Change in progress box; the undo (pull request 32) is closed.
+
 ## Rule P05 built: our own `/to-spec`, 17 Dec 2026
 
 - What: `/to-spec` writes our one blank Change in progress form (`skills/to-spec/CHANGE-IN-PROGRESS.md`): Matt's sections (problem, solution, user lines, build decisions, test decisions with the fewest and highest seams, out of scope, further notes), plus Builds on, the door line (rule P08), proof lines (3 to 5 named scenarios, one goes wrong, each with how it is proven), the Design and quality check that points to the project's own quality list, and the security check. The skill ends with the fold steps (rule P06). No tasks table; no seam question after the read-back.
