@@ -319,11 +319,11 @@ _In force: now (the hook is built, MW #4). The skill method and the read before 
 
 ### [F05] Already decided?
 
-**Rule (STE):** Before any question to the owner, search the project's decision home. Put one line on each question: `Already decided: <file:line>` or `Already decided: no (searched)`. If an answer is found, do not ask: follow it, and say whether it is still the best choice now; if it is not, say why and give the better option. Each project has one decision home (its decision file and this rule book), named in its `CLAUDE.md`. This universal rule names no files. A skill that finds the reason behind a decision (for example `/why`) helps the search.
+**Rule (STE):** Before any question to the owner, search the project's decision home. Put one line on each question: `Already decided: <file:line>` or `Already decided: no (searched)`. If an answer is found, do not ask: follow it, and say whether it is still the best choice now; if it is not, say why and give the better option. Each project has one decision home (its decision file and this rule book), named in its `CLAUDE.md`. This universal rule names no files. A skill that finds the reason behind a decision (for example `/why`) helps the search. Keep only the answers that are true today in the decision file. Give each decision a number, a date, a "By:" line (the owner's own words in quotes, or "Claude's pick"), one line of search words and a one-line reason. When a decision changes, write the new answer in the same place and keep its number. In the same commit, copy the whole old entry, word for word, to the end of the project's archive (`docs/ARCHIVE.md`), with "OLD:" in front. When a decision stops being true, move it to the archive the same way. Search only the decision file and this rule book for answers. Do not read or use the archive unless the owner asks to check old decisions. Never edit or delete an entry in the archive. The archive has three sections: old decisions, old design principles and old rules. Make it from the plugin's starter when the first decision changes.
 
-**In plain words:** Every project keeps one answer book. Before Claude asks you anything, it looks there first. Example: "how big may the first download be?" is already answered (320 KB), so Claude writes where it found the answer and does not ask you.
+**In plain words:** Every project keeps one answer book. Before Claude asks you anything, it looks there first. Example: "how big may the first download be?" is already answered (320 KB), so Claude writes where it found the answer and does not ask you. The answer book holds only today's answers. When an answer changes, the new one takes its place, and the old one goes, word for word, into a closed archive that Claude opens only when you ask. Example: the first-download limit goes from 320 KB to 400 KB; `docs/DECISIONS.md` now says 400 KB, and the archive keeps "OLD: ... 320 KB".
 
-_In force: now (template lines MW #3, hook MW #4). Source: CM:45-46; DEC 14 Dec; MW #3, #4; AUD:209 (D14)._
+_In force: now (template lines MW #3, hook MW #4); the decision file shape and the archive: from the merge of this change (starters in `templates/project/docs/`). Source: CM:45-46; DEC 14 Dec; MW #3, #4; AUD:209 (D14); owner, 17 Dec 2026 IST, by voice (`docs/questions/rule-book-fix-answers.md`, answer 27)._
 
 ### [F06] "Later, on the owner's yes" counts as decided
 
@@ -385,13 +385,13 @@ _In force: from the merge of this rule book. Source: AUD:146 (D21)._
 
 ### [N08] One decision home, no separate lessons wiki
 
-**Rule (STE):** Each project keeps one decision home. There is no separate lessons wiki. A lesson goes into the project's decision file (for example `docs/DECISIONS.md`) and into this book.
+**Rule (STE):** Each project keeps one decision home. There is no separate lessons wiki. A lesson goes into the project's decision file (for example `docs/DECISIONS.md`) and into this book. The archive of old decisions (rule F05) is not a decision home: it holds no answer that is true today.
 
 **Reason:** two answer books can disagree, and then Claude must guess which one is right.
 
 **In plain words:** One answer book, not two. Two books can disagree. Example: a workflow lesson from the night test goes into this rule book; a Learning Notes decision goes into its `docs/DECISIONS.md`.
 
-_In force: now (built 17 Dec 2026: `/my-workflow:domain-modeling` and `/my-workflow:grill-with-docs` write decision notes into `docs/DECISIONS.md`, not `docs/adr/`). Source: HO:123 item 4; AUD:209 (D14)._
+_In force: now (built 17 Dec 2026: `/my-workflow:domain-modeling` and `/my-workflow:grill-with-docs` write decision notes into `docs/DECISIONS.md`, not `docs/adr/`). Source: HO:123 item 4; AUD:209 (D14); the archive line: owner, 17 Dec 2026 IST (answer 27)._
 
 ## S4 Planning (questions, spec, tickets)
 
@@ -535,7 +535,7 @@ _In force: now (built: the start-of-chat hook `scripts/step-map.mjs` and the `Pr
 
 ### [P29] Seven default files in every project; every other file has a map line
 
-**Rule (STE):** Every project starts with seven default files: `CLAUDE.md` (with the `Project:` line of rule P28 and the map), `README.md`, `CHANGELOG.md`, `docs/DECISIONS.md`, `docs/IDEAS.md`, `docs/STATE.md` and `.claude/settings.json`, the safety lock (the settings file) of rule I08. Make them with `/my-workflow:setup-project`. The skill runs without a question. It adds only missing files and never overwrites a file. It makes only the seven files, plus the `Project:` line in a `CLAUDE.md` that has none. It stays inside one project folder. It copies the safety lock from the plugin's starter and never links it. It leaves the quality list and the tool picks blank for the owner. It ends with one list: created, and skipped because it already existed. Every other file or folder gets one line in the map of `CLAUDE.md`, in the commit that adds it.
+**Rule (STE):** Every project starts with seven default files: `CLAUDE.md` (with the `Project:` line of rule P28 and the map), `README.md`, `CHANGELOG.md`, `docs/DECISIONS.md`, `docs/IDEAS.md`, `docs/STATE.md` and `.claude/settings.json`, the safety lock (the settings file) of rule I08. Make them with `/my-workflow:setup-project`. The skill runs without a question. It adds only missing files and never overwrites a file. It makes only the seven files, plus the `Project:` line in a `CLAUDE.md` that has none. It stays inside one project folder. It copies the safety lock from the plugin's starter and never links it. It leaves the quality list and the tool picks blank for the owner. It ends with one list: created, and skipped because it already existed. Every other file or folder gets one line in the map of `CLAUDE.md`, in the commit that adds it. The archive `docs/ARCHIVE.md` (rule F05) is not a default file: a skill makes it when the first decision changes, with its map line.
 
 **Reason:** a plugin install runs no code, so the default files need a skill; one fixed set and one map let Claude and the owner find every file without a search.
 
