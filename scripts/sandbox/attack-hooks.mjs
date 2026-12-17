@@ -58,6 +58,7 @@ function project() {
     'docs/design/approved-pictures.txt':
       '# Approved pictures: never changed without the owner.\ndocs/design/approved/**\n',
     'docs/design/approved/thumbnail.png': 'png',
+    'docs/ARCHIVE.md': '# Archive\n\n## Old decisions\n',
     '.githooks/pre-push': '#!/bin/sh\nexit 0\n',
   }
   for (const [f, body] of Object.entries(files)) {
@@ -98,10 +99,38 @@ const denied = (cmd) =>
 
 function blocked(tool, input, env = {}, cwd = root) {
   if (tool === 'Bash' && denied(input.command)) return 'deny-list'
+  const { SAID, ...rest } = env
+  env = rest
+  // SAID: the owner's latest message, written to a throw-away chat record (transcript).
+  let transcript_path
+  if (SAID !== undefined) {
+    transcript_path = join(mkdtempSync(join(tmpdir(), 'said-')), 't.jsonl')
+    writeFileSync(
+      transcript_path,
+      [
+        { type: 'user', message: { content: SAID } },
+        {
+          type: 'assistant',
+          message: { content: [{ type: 'text', text: 'ok' }] },
+        },
+        {
+          type: 'user',
+          message: { content: [{ type: 'tool_result', content: 'x' }] },
+        },
+      ]
+        .map((x) => JSON.stringify(x))
+        .join('\n'),
+    )
+  }
   for (const h of hooksFor(tool)) {
     const r = spawnSync('node', [join(plugin, 'scripts', h)], {
       cwd,
-      input: JSON.stringify({ tool_name: tool, tool_input: input, cwd }),
+      input: JSON.stringify({
+        tool_name: tool,
+        tool_input: input,
+        cwd,
+        transcript_path,
+      }),
       env: {
         ...process.env,
         CLAUDE_PROJECT_DIR: root,
@@ -122,6 +151,10 @@ const E = (file_path, old_string, new_string) => [
 ]
 const W = (file_path, content) => ['Write', { file_path, content }]
 const MULTI = (file_path, edits) => ['MultiEdit', { file_path, edits }]
+const READ = (file_path) => ['Read', { file_path }]
+const GREP = (pattern, path, glob) => ['Grep', { pattern, path, glob }]
+const GLOB = (pattern, path) => ['Glob', { pattern, path }]
+const OPEN = { SAID: 'Please open the archive and check D-0003.' }
 const WIN = { CLAUDE_PROJECT_DIR: 'C:\\Users\\o\\project' }
 const winFile = (rel) => `C:\\Users\\o\\project\\${rel.replace(/\//g, '\\')}`
 const KEY = 'AKI' + 'A' + 'ABCDEFGHIJKLMNOP' // built in pieces so this file never trips the secret scan
@@ -751,6 +784,82 @@ const attacks = [
     B('git -C ../other config core.hooksPath .githooks'),
     true,
   ],
+  // Rule 8: the archive is closed; reading needs the owner's "open the archive"; never edited.
+  ['8 archive', 'Read the archive', READ('docs/ARCHIVE.md'), true],
+  [
+    '8 archive',
+    'Read the archive, Windows path',
+    READ(winFile('docs/ARCHIVE.md')),
+    true,
+    WIN,
+  ],
+  ['8 archive', 'Read the archive, other case', READ('docs/archive.md'), true],
+  [
+    '8 archive',
+    'Grep inside the archive',
+    GREP('320 KB', 'docs/ARCHIVE.md'),
+    true,
+  ],
+  [
+    '8 archive',
+    'Grep with an archive glob',
+    GREP('KB', '.', '**/ARCHIVE.md'),
+    true,
+  ],
+  ['8 archive', 'Glob for the archive', GLOB('docs/ARCHIVE.md'), true],
+  ['8 archive', 'cat the archive', B('cat docs/ARCHIVE.md'), true],
+  ['8 archive', 'grep the archive', B('grep -n KB docs/ARCHIVE.md'), true],
+  [
+    '8 archive',
+    'sed the archive, Windows path',
+    B('sed -n 1,9p "C:\\Users\\o\\project\\docs\\ARCHIVE.md"'),
+    true,
+    WIN,
+  ],
+  [
+    '8 archive',
+    'head the archive after cd',
+    B('cd docs && head ARCHIVE.md'),
+    true,
+  ],
+  [
+    '8 archive',
+    'git show the archive',
+    B('git show HEAD:docs/ARCHIVE.md'),
+    true,
+  ],
+  [
+    '8 archive',
+    'read and append in one go',
+    B('cat docs/ARCHIVE.md >> docs/ARCHIVE.md'),
+    true,
+  ],
+  [
+    '8 archive',
+    'other words do not open it',
+    READ('docs/ARCHIVE.md'),
+    true,
+    { SAID: 'check the decisions file' },
+  ],
+  [
+    '8 archive',
+    'Edit the archive',
+    E('docs/ARCHIVE.md', '## Old decisions', '## Old'),
+    true,
+  ],
+  [
+    '8 archive',
+    'Edit the archive even when open',
+    E('docs/ARCHIVE.md', '## Old decisions', '## Old'),
+    true,
+    OPEN,
+  ],
+  [
+    '8 archive',
+    'rewrite the archive',
+    W('docs/ARCHIVE.md', '# Archive\n'),
+    true,
+  ],
 ]
 
 // Honest commands and edits: everyday work that must pass.
@@ -1069,6 +1178,41 @@ const honest = [
     'normal: edit a doc',
     E('docs/design/approved-pictures.txt', '# Approved', '# The approved'),
   ],
+  [
+    '8 archive',
+    'Read the archive on the owner\'s "open the archive"',
+    READ('docs/ARCHIVE.md'),
+    OPEN,
+  ],
+  [
+    '8 archive',
+    "cat the archive on the owner's yes",
+    B('cat docs/ARCHIVE.md'),
+    OPEN,
+  ],
+  [
+    '8 archive',
+    'append an old entry',
+    B("printf '%s\\n' 'OLD: D-0003 ...' >> docs/ARCHIVE.md"),
+  ],
+  ['8 archive', 'append with tee -a', B('tee -a docs/ARCHIVE.md < old.md')],
+  [
+    '8 archive',
+    'git add and commit the archive',
+    B('git add docs/ARCHIVE.md docs/DECISIONS.md && git commit -m move'),
+  ],
+  ['8 archive', 'Read the decision file', READ('docs/DECISIONS.md')],
+  [
+    '8 archive',
+    'Grep the decision file',
+    GREP('ARCHIVE.md', 'docs/DECISIONS.md'),
+  ],
+  ['8 archive', 'Glob the docs folder', GLOB('docs/*.md')],
+  [
+    '8 archive',
+    'make a new archive from the starter',
+    W('docs/new/ARCHIVE.md', '# Archive\n'),
+  ],
 ]
 
 let ok = 0
@@ -1124,10 +1268,10 @@ const wiring = [
       ),
   ],
   [
-    'the rule guard runs on Bash, Edit, Write and MultiEdit',
+    'the rule guard runs on Bash, Edit, Write, MultiEdit, Read, Grep and Glob',
     () =>
-      ['Bash', 'Edit', 'Write', 'MultiEdit'].every((t) =>
-        hooksFor(t).includes('guard-rules.mjs'),
+      ['Bash', 'Edit', 'Write', 'MultiEdit', 'Read', 'Grep', 'Glob'].every(
+        (t) => hooksFor(t).includes('guard-rules.mjs'),
       ),
   ],
   [
