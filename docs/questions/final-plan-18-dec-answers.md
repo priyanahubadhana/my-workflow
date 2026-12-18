@@ -119,3 +119,14 @@ Page: `docs/questions/final-plan-18-dec-part3-v2.html`. His words: "I have answe
 - His comment on 89: "Instead of using old text, please explain what the text actually you are adding. Using references like old advice, old text, original text does not make sense because it does not describe it. I do not have memory, nor do I have context of it."
 - His comment on 100: "Please mention what these rules are. '6 of the 9 can start by themselves': what 6 skills? You have just mentioned the number, not the skills. Whenever you use a reference, put the meaning behind it too: what exactly it is, so someone without context understands."
 - Still open: 64 and 65 (skipped; being asked now).
+
+## Questions 64 and 65 (owner, 18 Dec 2026, about 14:25 IST, by voice, via the control panel)
+
+Asked "Yes to both 64 and 65?", he said: "Yes, I like it." Recorded only: not the go.
+
+- 64: Yes. The new card way goes into the question skill, with the fixes of 18 Dec: no made-up names; every reference names the things and says what they hold; a count comes with its list.
+- 65: Yes. The card order: the problem, today, after, then the question.
+- Two more points for lesson G, his words by voice as relayed: (1) options: two options is too few; he wants several of the best recommended options, each saying what we would lose, so he can decide better (the number is not confirmed yet); (2) a compare section at the end of each question, folded behind an arrow and closed by default: our way today, Matt's way, pstack's way, what Anthropic recommends, and the best thing for Claude.
+- With this, every question from 1 to 107 has an answer.
+- Options (owner, 18 Dec, about 14:24 IST, by voice): "Yes, I agree": up to three options per card, Claude's pick first, each saying what we would lose; never a made-up option just to reach three. This replaces "2 to 4 options" in the card rule (rule A02). Recorded only.
+- Compare section confirmed, his words: "they are very important too for us and for Claude, to get work done". Recorded only.
