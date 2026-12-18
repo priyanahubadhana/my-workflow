@@ -1,0 +1,10 @@
+# Approved pictures (rule G06 of the my-workflow rule book). Optional starter: copy it to
+# docs/design/approved-pictures.txt when the project gets its first approved picture.
+#
+# One path or glob per line, from the project's root, with forward slashes, for example:
+#   docs/design/approved/side-bar.png
+#   docs/design/approved/*.png
+# Case is ignored. A line that starts with # is a note.
+#
+# The rule guard blocks a change made with the Edit, Write or MultiEdit tool to a listed path
+# without the owner's yes. A change made with a shell command is seen by the guard replay at merge.

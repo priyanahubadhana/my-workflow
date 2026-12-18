@@ -5,7 +5,7 @@ description: Set up a project repository with the seven default files and the "P
 
 # Set up a project (rule P29)
 
-A plugin install runs no code, so this skill makes the project's default files. It runs on auto: do not ask the owner "do it yourself or shall I?" (owner, answer 22, 17 Dec 2026).
+A plugin install runs no code, so this skill makes the project's default files. It runs on auto: do not ask the owner "do it yourself or shall I?" (owner, D-0015 (answer 22), 17 Dec 2026).
 
 The owner's rules for this skill:
 
