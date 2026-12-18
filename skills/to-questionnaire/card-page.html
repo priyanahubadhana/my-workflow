@@ -1,9 +1,11 @@
 <!doctype html>
 <!--
   The card page for questions to the owner (rule A02). Copy this file to docs/questions/<slug>.html,
-  replace every {{PLACEHOLDER}}, and copy the <section data-card> block once per question (ids q1, q2, ...).
+  replace every {{PLACEHOLDER}} ({{N}} is the question's own number), and copy the
+  <section data-card> block once per question (ids q<N>).
   The look is copied from the approved sample card (docs/approved/question-card-sample.html):
   Sketchbook, Day only. Do not add a Night look, and do not copy the design rules into the page.
+  The card order and the blocks follow lesson G (owner, 18 Dec 2026): see skills/to-questionnaire/SKILL.md.
   Before the owner sees the page, run: node <my-workflow>/scripts/check-question-page.mjs <page>
 -->
 <html lang="en">
@@ -472,6 +474,42 @@
         margin: 16px 0 0;
         font-weight: 700;
       }
+      .ta {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 12px 16px;
+        margin: 16px 0;
+      }
+      .ta p {
+        margin: 0 0 6px;
+      }
+      .ta p:last-child {
+        margin: 0;
+      }
+      .ta ul {
+        margin: 4px 0 0;
+        padding-left: 20px;
+      }
+      .card > h2 {
+        margin: 0 0 16px;
+      }
+      .ctitle {
+        margin: 0;
+        font-weight: 700;
+      }
+      .blob.num {
+        font: 700 30px/1 var(--hand);
+      }
+      .who {
+        color: var(--danger);
+      }
+      .lose {
+        display: block;
+        margin-top: 6px;
+        font-size: 15px;
+        color: var(--muted);
+      }
     </style>
   </head>
   <body>
@@ -486,12 +524,44 @@
         </p>
       </div>
       <h1 class="title">{{PAGE_TITLE}}</h1>
+      <div class="before" style="margin-top: 24px">
+        <p data-format>
+          <b>The format of this page.</b> The approved question card: the card
+          rule in the rule book and the approved sample card
+          (docs/approved/question-card-sample.html), with the card order of 18
+          Dec 2026. {{FORMAT_CHANGES_OR_NONE}}
+        </p>
+        <p>
+          <b>How to read a card.</b> A card with a &quot;decided before&quot;
+          box only asks for your go; it never asks the decision again. Every
+          other card is a real choice: my pick is first and ticked, and each
+          choice says what we would lose. &quot;Explain this&quot; and
+          &quot;Compare the ways&quot; are closed; open them when you want.
+        </p>
+      </div>
 
-      <!-- One <section data-card> per question. Every card keeps the steps 1 Look and 2 Pick; 3 Send comes once, at the end. A "decided before" card adds data-kind="reopen" and the .before box. -->
-      <section class="card" data-card id="q1">
-        <p class="step"><span class="dot">1</span>Look</p>
+      <!--
+        One <section data-card> per question, id q<N> where N is the question's own number.
+        Every block carries "Question N". Card kinds:
+          data-kind="choice"  a real choice (this block);
+          data-kind="go"      a decided item: add the "decided before" box (below) and only the
+                              two options "Yes, do it." and "Not now." (below); never a reopen option;
+          data-kind="reopen"  a decided question that a real problem brings back: the box with
+                              data-reopen and data-problem, then a real choice;
+          data-kind="setup"   a setup question: replace the problem, today and after with the
+                              side-by-side box (below).
+        data-ask: the copy button copies this card. A sample card has no data-ask and says so:
+          <p class="who" data-sample>Shown only as an example; nothing to answer, and the copy button skips it.</p>
+      -->
+      <section class="card" data-card data-kind="choice" data-ask id="q{{N}}">
+        <div class="qrow">
+          <span class="blob num" aria-hidden="true">{{N}}</span>
+          <p class="ctitle">Question {{N}}: {{SHORT_TITLE}}</p>
+        </div>
+
+        <p class="step"><span class="dot">{{N}}</span>Question {{N}}: look</p>
         <figure class="pic">
-          <!-- A hand-drawn SVG in the sample card's style: wobbly .bx boxes filled p1 to p4, Caveat text, about seven boxes. It shows every option. -->
+          <!-- A hand-drawn SVG of this question's own thing, in the sample card's style: wobbly .bx boxes filled p1 to p4, Caveat text, about seven boxes. It shows every option. -->
           {{PICTURE_SVG}}
           <figcaption>{{CAPTION}}</figcaption>
           <p class="legend">
@@ -500,60 +570,81 @@
           </p>
         </figure>
 
-        <p class="step"><span class="dot">2</span>Pick</p>
-        <div class="qrow">
-          <span class="blob" aria-hidden="true"
-            ><svg class="ic" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="10" />
-              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
-              <path d="M12 17h.01" /></svg
-          ></span>
-          <h2 id="q1h">{{QUESTION}}</h2>
+        <div class="ta" data-words>
+          <p><b>Question {{N}}: the words first.</b></p>
+          <ul>
+            <li><b>{{REAL_NAME}}</b>: {{WHAT_IT_IS_AND_WHAT_IT_HOLDS}}</li>
+          </ul>
         </div>
-        <!-- For a "decided before" card only:
-        <div class="before" data-reopen>
-          <p><b>Decided before:</b> <span data-was>{{WHAT_WAS_DECIDED}}</span></p>
-          <p><b>Where:</b> <span data-where>{{WHERE_IN_PLAIN_WORDS}}</span></p>
-          <p><b>Why I ask again:</b> <span data-problem>{{THE_REAL_PROBLEM}}</span></p>
+
+        <!-- For a go card only (data-kind="go"):
+        <p class="lab">Question {{N}}: decided before</p>
+        <div class="before" data-decided-open>
+          <p><b>Already decided:</b> <span data-was>{{WHAT_WAS_DECIDED}}</span></p>
+          <p><b>When and where:</b> <span data-where>{{WHEN_AND_WHERE_IN_PLAIN_WORDS}}</span></p>
+          <p><b>Why it comes up now:</b> {{WHY_NOW}}</p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+        For a reopen card, the same box with data-reopen in place of data-decided-open,
+        "Why I ask again:" and <span data-problem>{{THE_REAL_PROBLEM}}</span>.
+        -->
+
+        <p class="lab">Question {{N}}: the problem, today and after</p>
+        <div class="ta">
+          <p data-problem-now><b>The problem:</b> {{THE_PROBLEM}}</p>
+          <p data-today><b>Today:</b> {{TODAY}}</p>
+          <p data-after><b>After:</b> {{AFTER}}</p>
+        </div>
+        <!-- For a setup card, in place of the problem, today and after:
+        <p class="lab">Question {{N}}: the skill's default and your answer</p>
+        <div class="ta side">
+          <p data-default><b>The skill's own default:</b> {{SKILL_DEFAULT}}</p>
+          <p data-yours><b>Your answer ({{DATE}}):</b> {{OWNER_ANSWER}}</p>
         </div>
         -->
-        <fieldset class="opts" aria-labelledby="q1h">
-          <legend class="vh">Your choice</legend>
-          <label class="opt big" for="q1c1"
+
+        <p class="step"><span class="dot">{{N}}</span>Question {{N}}: pick</p>
+        <h2 id="q{{N}}h">Question {{N}}: {{QUESTION}}</h2>
+        <fieldset class="opts" aria-labelledby="q{{N}}h">
+          <legend class="vh">Question {{N}}: your choice</legend>
+          <label class="opt big" for="q{{N}}c1"
             ><input
               type="radio"
-              name="q1"
-              id="q1c1"
+              name="q{{N}}"
+              id="q{{N}}c1"
               value="{{PICK_VALUE}}"
               checked
             /><span
               ><b>{{PICK_TITLE}}</b> {{PICK_LINE}}<br /><span class="mine"
                 >My pick</span
+              ><span class="lose" data-lose
+                >What we would lose: {{PICK_LOSS}}</span
               ></span
             ></label
           >
-          <label class="opt" for="q1c2"
+          <label class="opt" for="q{{N}}c2"
             ><input
               type="radio"
-              name="q1"
-              id="q1c2"
+              name="q{{N}}"
+              id="q{{N}}c2"
               value="{{OPTION_VALUE}}"
-            /><span><b>{{OPTION_TITLE}}</b> {{OPTION_LINE}}</span></label
+            /><span
+              ><b>{{OPTION_TITLE}}</b> {{OPTION_LINE}}<span
+                class="lose"
+                data-lose
+                >What we would lose: {{OPTION_LOSS}}</span
+              ></span
+            ></label
           >
-          <label class="opt" for="q1c3"
-            ><input
-              type="radio"
-              name="q1"
-              id="q1c3"
-              value="Something else (see my words)"
-            /><span><b>Something else.</b> Say it below.</span></label
-          >
+          <!-- A third option only when a real third way exists; never a made-up one.
+          For a go card the two options are exactly:
+          value="Yes, do it." (checked, My pick) and value="Not now." ("Keep it for later; the decision stays as it is."),
+          each with its "What we would lose" line. -->
         </fieldset>
-        <p class="down" data-downside>
-          <b>One downside of my pick:</b> {{DOWNSIDE}}
-        </p>
-        <label class="lab" for="q1a">Anything to add?</label>
-        <textarea id="q1a"></textarea>
+        <label class="lab" for="q{{N}}a"
+          >Anything to add to question {{N}}?</label
+        >
+        <textarea id="q{{N}}a"></textarea>
         <p class="hint">
           Type, or use your keyboard&rsquo;s microphone. &ldquo;I don&rsquo;t
           know&rdquo; is a fine answer.
@@ -563,34 +654,54 @@
             <summary>
               <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m6 9 6 6 6-6" /></svg
-              >Explain this
+              >Explain this: question {{N}}
             </summary>
             <p data-simple>
-              <b>Simply.</b> {{FIRST_GRADER_STORY_WITH_EXAMPLE}}
+              <b>Simply.</b> {{EVERYDAY_COMPARISON_THEN_THE_REAL_THING}}
             </p>
             <p data-exact><b>Exact line.</b> {{EXACT_LINE_IN_STE}}</p>
+          </details>
+          <details class="ways" data-ways>
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Compare the ways: question {{N}}
+            </summary>
+            <ul>
+              <li data-way="ours">
+                <b>Our way today.</b> {{READ_WHAT_AND_WHAT_IT_SAYS}}
+              </li>
+              <li data-way="matt">
+                <b>Matt.</b> {{READ_WHAT_OR_NOT_READ_BECAUSE}}
+              </li>
+              <li data-way="pstack">
+                <b>pstack.</b> {{READ_WHAT_OR_NOT_READ_BECAUSE}}
+              </li>
+              <li data-way="anthropic">
+                <b>Anthropic.</b> {{READ_WHAT_OR_NOT_READ_BECAUSE}}
+              </li>
+              <li data-way="best">
+                <b>Best for Claude.</b> {{BEST_FOR_CLAUDE}}
+              </li>
+            </ul>
           </details>
           <details class="more">
             <summary>
               <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m6 9 6 6 6-6" /></svg
-              >Details for Claude (you can skip this)
+              >Question {{N}}: details for Claude (you can skip this)
             </summary>
             <p data-purpose><b>Why I ask.</b> {{PURPOSE}}</p>
             <p data-decided>{{ALREADY_DECIDED_LINE}}</p>
             <p><b>In your own words.</b> {{GOAL_AND_PROBLEM_RETOLD}}</p>
-            <ul>
-              <li><b>Our way today.</b> {{OUR_WAY_OR_NONE}}</li>
-              <li><b>Matt.</b> {{MATT}}</li>
-              <li><b>pstack.</b> {{PSTACK}}</li>
-              <li><b>Anthropic.</b> {{ANTHROPIC}}</li>
-            </ul>
           </details>
         </div>
       </section>
 
       <section class="sendbox" aria-labelledby="sendh">
-        <p class="step" id="sendh"><span class="dot">3</span>Send</p>
+        <p class="step" id="sendh">
+          <span class="dot">&#10003;</span>Send all your answers
+        </p>
         <div class="send">
           <button class="main" id="cp" type="button">
             <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
@@ -610,7 +721,7 @@
     <script>
       {
         const key = 'question-page:' + location.pathname
-        const cards = [...document.querySelectorAll('[data-card]')]
+        const cards = [...document.querySelectorAll('[data-card][data-ask]')]
         const boxes = cards.map((c) => c.querySelector('textarea'))
         try {
           const saved = JSON.parse(localStorage.getItem(key) || '{}')
@@ -630,11 +741,11 @@
         const tick =
           '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
         document.getElementById('cp').addEventListener('click', async () => {
-          const lines = cards.map((c, i) => {
+          const lines = cards.map((c) => {
             const q = c.querySelector('h2').textContent.trim()
             const r = c.querySelector('input[type="radio"]:checked')
             const t = c.querySelector('textarea').value.trim()
-            return `${i + 1}. ${q}: ${r ? r.value : '(none)'}${t ? ' | My words: ' + t : ''}`
+            return `${q}: ${r ? r.value : '(none)'}${t ? ' | My words: ' + t : ''}`
           })
           const txt = document.title + '\n' + lines.join('\n')
           const out = document.getElementById('out')
