@@ -1,0 +1,5136 @@
+<!doctype html>
+<!--
+  The card page for questions to the owner (rule A02). Copy this file to docs/questions/<slug>.html,
+  replace every {{PLACEHOLDER}}, and copy the <section data-card> block once per question (ids q1, q2, ...).
+  The look is copied from the approved sample card (docs/approved/question-card-sample.html):
+  Sketchbook, Day only. Do not add a Night look, and do not copy the design rules into the page.
+  Before the owner sees the page, run: node <my-workflow>/scripts/check-question-page.mjs <page>
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The one final plan: every pending item</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@700&family=Nunito:wght@700&display=swap"
+    />
+    <style>
+      :root {
+        /* Sketchbook theme, Day only by the owner's choice (rule A02). Copied from the approved sample card. */
+        --paper: #fbf8f1;
+        --card: #fffaf3;
+        --line: #d0d6dc;
+        --edge: #7c818a;
+        --ink: #141c2b;
+        --detail: #2b3445;
+        --muted: #525e70;
+        --accent: #1d65a0;
+        --onaccent: #ffffff;
+        --soft: #dae7f3;
+        --paint: #c8963e;
+        --danger: #8b2a4c;
+        --due: #f08a3c;
+        --done: #2e7d4f;
+        --dtext: #3a3566;
+        --dglow: #fbf8ef;
+        --dink: #141c2b;
+        --p1: #cceafc;
+        --p2: #f5ecc6;
+        --p3: #eadcfc;
+        --p4: #d8e9cf;
+        --read: 'Atkinson Hyperlegible', system-ui, sans-serif;
+        --hand: 'Caveat', 'Patrick Hand', cursive;
+        --num: 'Nunito', system-ui, sans-serif;
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font: 16px/1.55 var(--read);
+        overflow-x: clip;
+      }
+      h1,
+      h2 {
+        font-family: var(--read);
+        font-weight: 700;
+        line-height: 1.15;
+        margin: 0;
+        text-wrap: balance;
+      }
+      .w {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 0 16px;
+      }
+      .ic {
+        width: 20px;
+        height: 20px;
+        flex: none;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.75;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      @media (min-width: 600px) {
+        .w {
+          padding: 0 24px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      .top {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 0 4px;
+      }
+      .tagline {
+        margin: 0;
+        font: 700 22px/1.1 var(--hand);
+        color: var(--dtext);
+      }
+      .status {
+        margin: 0;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        font-weight: 700;
+        font-size: 15px;
+      }
+      .status .ic {
+        color: var(--due);
+      }
+      .title {
+        font-size: clamp(26px, 6vw, 34px);
+        margin: 12px 0 0;
+      }
+      .card {
+        margin: 40px 0 0;
+        padding-top: 8px;
+        border-top: 1px solid var(--line);
+      }
+      .card:first-of-type {
+        border-top: 0;
+      }
+      .step {
+        margin: 24px 0 8px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        font: 700 24px/1 var(--hand);
+        color: var(--dtext);
+      }
+      .dot {
+        display: grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        background: var(--paint);
+        color: #141c2b;
+        border-radius: 52% 48% 55% 45%/48% 56% 44% 52%;
+        font: 700 22px/1 var(--hand);
+      }
+      .pic {
+        margin: 0;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+      }
+      .pic svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+      .pic svg text {
+        font-family: var(--hand);
+        font-weight: 700;
+        fill: var(--dtext);
+        paint-order: stroke;
+        stroke: var(--dglow);
+        stroke-width: 4px;
+        stroke-linejoin: round;
+      }
+      .ttl {
+        font-size: 32px;
+      }
+      .hd {
+        font-size: 30px;
+        text-anchor: middle;
+      }
+      .bt {
+        font-size: 27px;
+        text-anchor: middle;
+      }
+      .nt {
+        font-size: 24px;
+        text-anchor: middle;
+      }
+      .pic svg text.nb {
+        font-size: 22px;
+        text-anchor: middle;
+        fill: var(--danger);
+      }
+      .bx {
+        stroke: var(--dink);
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .p1 {
+        fill: var(--p1);
+      }
+      .p2 {
+        fill: var(--p2);
+      }
+      .p3 {
+        fill: var(--p3);
+      }
+      .p4 {
+        fill: var(--p4);
+      }
+      .ar {
+        fill: none;
+        stroke: var(--dink);
+        stroke-width: 1.8;
+        stroke-linecap: round;
+      }
+      .ah {
+        fill: var(--dink);
+        stroke: var(--dink);
+        stroke-width: 1;
+        stroke-linejoin: round;
+      }
+      .bad {
+        fill: none;
+        stroke: var(--danger);
+        stroke-width: 2.6;
+        stroke-linecap: round;
+      }
+      .badl {
+        fill: none;
+        stroke: var(--danger);
+        stroke-width: 1.8;
+        stroke-linecap: round;
+      }
+      .badh {
+        fill: var(--danger);
+        stroke: var(--danger);
+        stroke-width: 1;
+        stroke-linejoin: round;
+      }
+      .sw {
+        fill: none;
+        stroke: var(--paint);
+        stroke-width: 3.5;
+        stroke-linecap: round;
+      }
+      figcaption {
+        margin-top: 12px;
+        font-weight: 700;
+      }
+      .legend {
+        margin: 4px 0 0;
+        font-size: 15px;
+        color: var(--muted);
+      }
+      .legend span {
+        display: inline-block;
+        margin-right: 16px;
+      }
+      .qrow {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        margin: 0 0 16px;
+      }
+      .blob {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 52px;
+        height: 52px;
+        background: var(--paint);
+        color: #141c2b;
+        border-radius: 56% 44% 52% 48%/46% 54% 46% 54%;
+      }
+      .blob .ic {
+        width: 26px;
+        height: 26px;
+      }
+      .qrow h2 {
+        font-size: clamp(24px, 5.6vw, 30px);
+      }
+      .before {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--due);
+        border-radius: 14px;
+        padding: 12px 16px;
+        margin: 0 0 16px;
+      }
+      .before p {
+        margin: 0 0 4px;
+      }
+      .opts {
+        border: 0;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .vh {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      .opt {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        cursor: pointer;
+        min-height: 56px;
+      }
+      .opt.big {
+        grid-column: 1/-1;
+        font-size: 18px;
+      }
+      .opt:has(input:checked) {
+        background: var(--soft);
+        outline: 1.5px solid var(--accent);
+        border-color: transparent;
+        animation: pop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      @keyframes pop {
+        from {
+          transform: scale(0.93);
+        }
+        to {
+          transform: scale(1);
+        }
+      }
+      .opt input {
+        flex: none;
+        width: 22px;
+        height: 22px;
+        margin: 2px 0 0;
+        accent-color: var(--accent);
+      }
+      .opt b {
+        display: block;
+      }
+      .mine {
+        display: inline-block;
+        margin-top: 4px;
+        font: 700 20px/1 var(--hand);
+        color: var(--dtext);
+        background: var(--p2);
+        border-radius: 999px;
+        padding: 4px 12px;
+      }
+      .down {
+        margin: 16px 0;
+      }
+      .lab {
+        display: block;
+        font-weight: 700;
+        margin: 0 0 4px;
+      }
+      textarea {
+        display: block;
+        width: 100%;
+        min-height: 96px;
+        font: 16px/1.5 var(--read);
+        padding: 12px;
+        border: 1px solid var(--edge);
+        border-radius: 8px;
+        background: var(--card);
+        color: var(--ink);
+      }
+      .hint {
+        margin: 4px 0 16px;
+        font-size: 15px;
+        color: var(--muted);
+      }
+      .folds {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin: 16px 0 0;
+      }
+      details {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 0 16px;
+        font-size: 15px;
+        color: var(--detail);
+      }
+      summary {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        min-height: 44px;
+        cursor: pointer;
+        font-weight: 700;
+        color: var(--ink);
+        list-style: none;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      details[open] summary .ic {
+        transform: rotate(180deg);
+      }
+      details p,
+      details ul {
+        margin: 0 0 12px;
+      }
+      details ul {
+        padding-left: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .sendbox {
+        margin: 48px 0;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+      }
+      .send {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+      }
+      .main {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        font: 700 16px var(--read);
+        background: var(--accent);
+        color: var(--onaccent);
+        border: 0;
+        border-radius: 999px;
+        padding: 12px 24px;
+        min-height: 44px;
+        cursor: pointer;
+        transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .main:active {
+        transform: scale(0.93);
+        transition-duration: 0.06s;
+      }
+      #ok {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        font-weight: 700;
+      }
+      #ok .ic {
+        color: var(--done);
+      }
+      #out {
+        display: none;
+        white-space: pre-wrap;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 12px;
+        margin: 12px 0 0;
+        font: 15px/1.45 var(--read);
+      }
+      .help {
+        margin: 16px 0 0;
+        font-weight: 700;
+      }
+      .ta {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 12px 16px;
+        margin: 16px 0 0;
+      }
+      .ta p {
+        margin: 0 0 6px;
+      }
+      .ta p:last-child {
+        margin: 0;
+      }
+      .grp {
+        margin: 48px 0 4px;
+        font: 700 28px/1.2 var(--hand);
+      }
+      .grpnote {
+        margin: 0 0 8px;
+      }
+      .ctitle {
+        margin: 0;
+        font-weight: 700;
+      }
+      .who {
+        color: var(--danger);
+      }
+      .answered {
+        margin: 8px 0;
+        padding: 6px 12px;
+        border-radius: 10px;
+        background: #e3f1e0;
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="w" data-question-page>
+      <div class="top">
+        <p class="tagline">my-workflow · the one final plan, 18 Dec</p>
+        <p class="status">Waiting on you</p>
+      </div>
+      <h1 class="title">The one final plan: every pending item</h1>
+      <p class="answered">
+        <b>Part 2.</b> Questions 1 to 55 are answered (yes, 18 Dec, about 05:25
+        and 05:30) and recorded in docs/questions/final-plan-18-dec-answers.md.
+        This page holds questions 56 to 106, with their first numbers.
+      </p>
+      <div class="before" style="margin-top: 24px">
+        <p>
+          <b>How to read this page.</b> One card per pending item, grouped by
+          the pull request it goes in. Nothing is approved: every card waits for
+          your answer, even the decided ones. A card with an "Already decided"
+          box only asks for your go; it never asks the decision again. A card
+          without that box is a real choice: my pick is first, with its one
+          downside. "Only you can do this" marks the items that need your hands
+          or your PC. No pictures on this page, by your choice of 18 Dec, 01:47;
+          the picture-first rule is unchanged.
+        </p>
+        <p>
+          <b>Where the list comes from.</b> The six fixes A to F, lesson G,
+          every improvement in verdicts.md (one card each, or folded into the
+          fix that already covers it, which the card names), the "later" items,
+          the PC tests of pull requests 28 and 36, every open Doubt line in the
+          answers file, docs/STATE.md, every project thread still waiting on
+          you, and the open pull requests (there are none: 21, 30 and 37 are
+          merged).
+        </p>
+      </div>
+      <details class="explain" style="margin-top: 16px">
+        <summary>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" /></svg
+          >Contradictions I found and how each is settled (17)
+        </summary>
+        <p>
+          <b>How I checked.</b> Each card against the rule book, PRINCIPLES.md,
+          the answers file (1 to 36), D1 to D7 and your answers in this
+          project's notes, by meaning; then every pair of cards that change the
+          same file or rule, both ways.
+        </p>
+        <ol>
+          <li>
+            <b
+              >Your answer A (16 Dec, no answer book that logs everything) and
+              moving the answers into docs/DECISIONS.md.</b
+            >
+            Settled by answer 27 (17 Dec, later): that file holds only what is
+            true today, not a log. No clash left.
+          </li>
+          <li>
+            <b
+              >Fix B (name the decision home) and rule F05 (search only
+              docs/DECISIONS.md, which is empty).</b
+            >
+            Both go in pull request 3 together with the move of the answers, so
+            the named home is never empty.
+          </li>
+          <li>
+            <b
+              >A05 "stays in the dropped table" (my first pick) and answer 27
+              (old rules go to the one archive, marked OLD:).</b
+            >
+            Answer 27 wins: A05's text goes to the archive; the dropped table
+            keeps one line.
+          </li>
+          <li>
+            <b
+              >The answers file after the move and answer 27 (one archive
+              only).</b
+            >
+            The whole answers file goes into the archive marked OLD:, so there
+            is no second place for old answers.
+          </li>
+          <li>
+            <b
+              >Lesson G's card order and rule A02's written order
+              (RULEBOOK.md:182).</b
+            >
+            Your words of 17 Dec change A02 in pull request 4, only after your
+            answer that version 6 worked (question in group 4).
+          </li>
+          <li>
+            <b>No word limit and "cards must be short" (15 Dec).</b> Your words
+            of 17 Dec, 23:53: few words, but never at the cost of meaning; the
+            check reports the count only.
+          </li>
+          <li>
+            <b>This page without pictures and the picture-first rule.</b> Your
+            one-time choice for this page; no rule changes.
+          </li>
+          <li>
+            <b
+              >Go cards with two options and "the picture shows every option"
+              (15 Dec).</b
+            >
+            On a go card the two options are "today" and "after", and the
+            picture (on normal pages) shows both.
+          </li>
+          <li>
+            <b
+              >Fix C changes the decision-check wording, and you did not approve
+              cutting that text (15 Dec).</b
+            >
+            Fix C changes words only and does not shorten it; the verdict card
+            that would cut it says "keep as it is".
+          </li>
+          <li>
+            <b
+              >Fix A shortens the start note, and rule P27 says read the step's
+              rules in full.</b
+            >
+            The note names the book's place; Claude opens the full rules from
+            there; P27's wording says so in pull request 2.
+          </li>
+          <li>
+            <b
+              >Verdicts that say "move to that project" and the standing rule
+              that old projects are not touched (D1).</b
+            >
+            Those items stay in the book, marked parked (section 12 card).
+          </li>
+          <li>
+            <b
+              >Verdicts that say "switch a skill off" and answer 34 (no new
+              locks).</b
+            >
+            A "Not for the build workflow" note instead of a lock (Spec Kit asks
+            you this as a real choice).
+          </li>
+          <li>
+            <b
+              >Verdicts that say "merge skills" and rule F15 (no skill
+              dropped).</b
+            >
+            No merge; K02 already plans /explain.
+          </li>
+          <li>
+            <b
+              >domain-modeling reads the archive to find the next number, and
+              the archive lock (answers 27, 28).</b
+            >
+            It takes the number from docs/DECISIONS.md instead (skills card).
+          </li>
+          <li>
+            <b
+              >"Move the 9 Obsidian notes" (16 Dec) and "do not touch old
+              projects" (17 Dec).</b
+            >
+            The later rule wins unless you say otherwise (a card for you).
+          </li>
+          <li>
+            <b
+              >The folder-layout thread's proposal to put the safety list in
+              your user settings and your answer E (one list per project).</b
+            >
+            Answer E wins; it is built. The thread closes (a card).
+          </li>
+          <li>
+            <b
+              >"The guard always alone" and three items that touch guard files
+              (the file-pattern helper, the worktree folder, the settings
+              starter).</b
+            >
+            All three move into pull request 1, so no other pull request touches
+            a guard file.
+          </li>
+        </ol>
+        <p>
+          <b>Inside the plan, checked both ways:</b> no card undoes another; the
+          pull requests touch different files except RULEBOOK.md (pull requests
+          2, 3 and 4 change different rules, so they merge in order 1, 2, 3, 4,
+          5).
+        </p>
+      </details>
+
+      <h2 class="grp">Pull request 3: the rule book catch-up</h2>
+      <p class="grpnote">
+        Decided things that were never written in, old lines, missing reasons. 8
+        items left.
+      </p>
+
+      <section class="card" data-card data-kind="go" id="q56">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >56</span
+          >
+          <p class="ctitle">
+            Question 56: A built item still written as a to-do
+          </p>
+        </div>
+
+        <div class="before" data-decided-open>
+          <p>
+            <b>Already decided:</b> the rule “the skip note is split in two”;
+            the two markers were built on 16 Dec (VE1 B1, VE1 L2).
+          </p>
+          <p><b>When and where:</b> RULEBOOK.md line 994.</p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> The split skip-note rule is written as a to-do
+            though it is built.
+          </p>
+          <p data-today><b>Today:</b> Looks unfinished.</p>
+          <p data-after><b>After:</b> Reworded to what is true now.</p>
+          <p><b>Goes in:</b> Pull request 3 (the rule book)</p>
+        </div>
+        <h2 id="q56h">Question 56: Do this in its pull request?</h2>
+        <fieldset class="opts" aria-labelledby="q56h">
+          <legend class="vh">Question 56: your choice</legend>
+          <label class="opt big" for="q56c1"
+            ><input
+              type="radio"
+              name="q56"
+              id="q56c1"
+              value="Yes, do it."
+            /><span
+              ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
+            ></label
+          >
+          <label class="opt" for="q56c2"
+            ><input type="radio" name="q56" id="q56c2" value="Not now." /><span
+              ><b>Not now.</b> Keep it for a later pull request; the decision
+              stays as it is.</span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 56, one downside of my pick:</b> None.
+        </p>
+        <label class="lab" for="q56a">Anything to add to question 56?</label>
+        <textarea id="q56a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 56
+            </summary>
+            <p data-simple><b>Simply.</b> Cross it off.</p>
+            <p data-exact>
+              <b>Exact line.</b> Today: miss, <code>:994</code>. Fit: reword to
+              the current state.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> The decision is made; your answer settles only
+              whether this goes in now.
+            </p>
+            <p data-decided>
+              Already decided: Rule G14; the two markers were built on 16 Dec
+              (VE1 B1, VE1 L2).
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="go" id="q57">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >57</span
+          >
+          <p class="ctitle">
+            Question 57: The safety lock: say what it really does
+          </p>
+        </div>
+
+        <div class="before" data-decided-open>
+          <p>
+            <b>Already decided:</b> One safety lock per project, copied from the
+            plugin (answer E).
+          </p>
+          <p>
+            <b>When and where:</b> Where it was decided: Answers E (one safety
+            list per project, copied from the plugin template). The full row is
+            under Explain this.
+          </p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> The rule claims more than the lock file does,
+            and the starter carries your own connectors and one language's
+            tools.
+          </p>
+          <p data-today>
+            <b>Today:</b> Every new project gets your connectors.
+          </p>
+          <p data-after>
+            <b>After:</b> The claim matches the code; your connectors become a
+            comment of examples.
+          </p>
+          <p><b>Goes in:</b> Pull request 3 (the rule book)</p>
+        </div>
+        <h2 id="q57h">Question 57: Do this in its pull request?</h2>
+        <fieldset class="opts" aria-labelledby="q57h">
+          <legend class="vh">Question 57: your choice</legend>
+          <label class="opt big" for="q57c1"
+            ><input
+              type="radio"
+              name="q57"
+              id="q57c1"
+              value="Yes, do it."
+            /><span
+              ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
+            ></label
+          >
+          <label class="opt" for="q57c2"
+            ><input type="radio" name="q57" id="q57c2" value="Not now." /><span
+              ><b>Not now.</b> Keep it for a later pull request; the decision
+              stays as it is.</span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 57, one downside of my pick:</b> Each new project must add
+          its own connectors.
+        </p>
+        <label class="lab" for="q57a">Anything to add to question 57?</label>
+        <textarea id="q57a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 57
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> The new tenant gets the old tenant's keys; I give a
+              blank key ring with examples.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> Today: part, <code>:1034</code>;
+              <code>templates/project-settings.json</code>. Fit: reword the lock
+              claim; move the owner's connectors out of the universal starter
+              into a comment of examples.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> The decision is made; your answer settles only
+              whether this goes in now.
+            </p>
+            <p data-decided>
+              Already decided: One safety lock per project, copied from the
+              plugin (answer E).
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="go" id="q58">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >58</span
+          >
+          <p class="ctitle">
+            Question 58: &quot;Becomes version 1.0&quot; is old
+          </p>
+        </div>
+
+        <div class="before" data-decided-open>
+          <p>
+            <b>Already decided:</b> the rule “the rule book lives in
+            my-workflow” (AUD:190); rule book version 1 merged on 15 Dec and 1.1
+            on 16 Dec.
+          </p>
+          <p><b>When and where:</b> RULEBOOK.md line 1050.</p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> The install rule still says the book
+            &quot;becomes version 1.0&quot;.
+          </p>
+          <p data-today><b>Today:</b> Old wording.</p>
+          <p data-after><b>After:</b> The current version line.</p>
+          <p><b>Goes in:</b> Pull request 3 (the rule book)</p>
+        </div>
+        <h2 id="q58h">Question 58: Do this in its pull request?</h2>
+        <fieldset class="opts" aria-labelledby="q58h">
+          <legend class="vh">Question 58: your choice</legend>
+          <label class="opt big" for="q58c1"
+            ><input
+              type="radio"
+              name="q58"
+              id="q58c1"
+              value="Yes, do it."
+            /><span
+              ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
+            ></label
+          >
+          <label class="opt" for="q58c2"
+            ><input type="radio" name="q58" id="q58c2" value="Not now." /><span
+              ><b>Not now.</b> Keep it for a later pull request; the decision
+              stays as it is.</span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 58, one downside of my pick:</b> None.
+        </p>
+        <label class="lab" for="q58a">Anything to add to question 58?</label>
+        <textarea id="q58a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 58
+            </summary>
+            <p data-simple><b>Simply.</b> Update the label.</p>
+            <p data-exact>
+              <b>Exact line.</b> Today: miss, <code>:1050</code>. Fit: reword to
+              the current version line.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> The decision is made; your answer settles only
+              whether this goes in now.
+            </p>
+            <p data-decided>
+              Already decided: Rule F02 (AUD:190); rule book version 1 merged on
+              15 Dec and 1.1 on 16 Dec.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="go" id="q59">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >59</span
+          >
+          <p class="ctitle">Question 59: The old-project pieces of the book</p>
+        </div>
+
+        <div class="before" data-decided-open>
+          <p>
+            <b>Already decided:</b> Old projects are not touched; nothing moves
+            into them.
+          </p>
+          <p>
+            <b>When and where:</b> Where it was decided: old projects are not
+            touched (17 Dec) forbids moving them into old projects. The full row
+            is under Explain this.
+          </p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> Section 12 holds pieces for old projects.
+          </p>
+          <p data-today><b>Today:</b> About 70 lines Claude never needs.</p>
+          <p data-after>
+            <b>After:</b> They stay where they are, marked &quot;parked: old
+            projects are out of scope (17 Dec)&quot;.
+          </p>
+          <p><b>Goes in:</b> Pull request 3 (the rule book)</p>
+        </div>
+        <h2 id="q59h">Question 59: Do this in its pull request?</h2>
+        <fieldset class="opts" aria-labelledby="q59h">
+          <legend class="vh">Question 59: your choice</legend>
+          <label class="opt big" for="q59c1"
+            ><input
+              type="radio"
+              name="q59"
+              id="q59c1"
+              value="Yes, do it."
+            /><span
+              ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
+            ></label
+          >
+          <label class="opt" for="q59c2"
+            ><input type="radio" name="q59" id="q59c2" value="Not now." /><span
+              ><b>Not now.</b> Keep it for a later pull request; the decision
+              stays as it is.</span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 59, one downside of my pick:</b> About 70 lines Claude
+          never needs stay in the book.
+        </p>
+        <label class="lab" for="q59a">Anything to add to question 59?</label>
+        <textarea id="q59a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 59
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> Old boxes stay in the attic with a label.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> Today: part: the section heading already says
+              &quot;stay in each project, not universal&quot;
+              (<code>:1100</code>). Fit: leave them in S12; mark the section
+              &quot;parked: old projects are out of scope (17 Dec)&quot;, the
+              same words as fix D.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> The decision is made; your answer settles only
+              whether this goes in now.
+            </p>
+            <p data-decided>
+              Already decided: Old projects are not touched; nothing moves into
+              them.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="choice" id="q60">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >60</span
+          >
+          <p class="ctitle">Question 60: The skill count in the inventory</p>
+        </div>
+
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> The inventory says &quot;91 skills&quot; and
+            &quot;Matt 40&quot;; the plugin has 93, 38 from Matt.
+          </p>
+          <p data-today><b>Today:</b> Wrong numbers.</p>
+          <p data-after><b>After:</b> Recount once and correct the line.</p>
+          <p><b>Goes in:</b> Pull request 3 (the rule book)</p>
+        </div>
+        <h2 id="q60h">Question 60: Which way?</h2>
+        <fieldset class="opts" aria-labelledby="q60h">
+          <legend class="vh">Question 60: your choice</legend>
+          <label class="opt big" for="q60c1"
+            ><input
+              type="radio"
+              name="q60"
+              id="q60c1"
+              value="Yes: make this change."
+            /><span
+              ><b>Yes: make this change.</b><br /><span class="mine"
+                >My pick</span
+              ></span
+            ></label
+          >
+          <label class="opt" for="q60c2"
+            ><input
+              type="radio"
+              name="q60"
+              id="q60c2"
+              value="Leave it as it is."
+            /><span><b>Leave it as it is.</b></span></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 60, one downside of my pick:</b> None.
+        </p>
+        <label class="lab" for="q60a">Anything to add to question 60?</label>
+        <textarea id="q60a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 60
+            </summary>
+            <p data-simple><b>Simply.</b> Count the books again.</p>
+            <p data-exact>
+              <b>Exact line.</b> Today: miss,
+              <code>docs/RULEBOOK-INVENTORY.md:171</code> (&quot;Matt 40&quot;,
+              &quot;91 skills&quot;; the plugin has 93). Fit: recount once and
+              correct the inventory line.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> No rule or earlier answer settles this, so it is
+              your choice.
+            </p>
+            <p data-decided>
+              Already decided: no (searched the rule book, PRINCIPLES.md, the
+              answers file and D1 to D7, by meaning).
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="choice" id="q61">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >61</span
+          >
+          <p class="ctitle">Question 61: The README is out of date</p>
+        </div>
+
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> The README says the helper agents are &quot;not
+            in this draft&quot;; they exist.
+          </p>
+          <p data-today><b>Today:</b> Wrong.</p>
+          <p data-after><b>After:</b> Reworded.</p>
+          <p><b>Goes in:</b> Pull request 3 (the rule book)</p>
+        </div>
+        <h2 id="q61h">Question 61: Which way?</h2>
+        <fieldset class="opts" aria-labelledby="q61h">
+          <legend class="vh">Question 61: your choice</legend>
+          <label class="opt big" for="q61c1"
+            ><input
+              type="radio"
+              name="q61"
+              id="q61c1"
+              value="Yes: make this change."
+            /><span
+              ><b>Yes: make this change.</b><br /><span class="mine"
+                >My pick</span
+              ></span
+            ></label
+          >
+          <label class="opt" for="q61c2"
+            ><input
+              type="radio"
+              name="q61"
+              id="q61c2"
+              value="Leave it as it is."
+            /><span><b>Leave it as it is.</b></span></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 61, one downside of my pick:</b> None.
+        </p>
+        <label class="lab" for="q61a">Anything to add to question 61?</label>
+        <textarea id="q61a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 61
+            </summary>
+            <p data-simple><b>Simply.</b> Fix one sentence.</p>
+            <p data-exact>
+              <b>Exact line.</b> Today: miss, <code>README.md:18</code>. Fit:
+              reword.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> No rule or earlier answer settles this, so it is
+              your choice.
+            </p>
+            <p data-decided>
+              Already decided: no (searched the rule book, PRINCIPLES.md, the
+              answers file and D1 to D7, by meaning).
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="go" id="q62">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >62</span
+          >
+          <p class="ctitle">Question 62: The decision-check reminder stays</p>
+        </div>
+
+        <div class="before" data-decided-open>
+          <p>
+            <b>Already decided:</b> You did not approve cutting it (15 Dec).
+          </p>
+          <p>
+            <b>When and where:</b> Where it was decided: not approved on 15 Dec.
+            The full row is under Explain this.
+          </p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> The reminder adds about 1,300 characters to
+            every message.
+          </p>
+          <p data-today><b>Today:</b> As it is.</p>
+          <p data-after><b>After:</b> No change.</p>
+          <p><b>Goes in:</b> Pull request 3 (the rule book)</p>
+        </div>
+        <h2 id="q62h">Question 62: Keep this as it is?</h2>
+        <fieldset class="opts" aria-labelledby="q62h">
+          <legend class="vh">Question 62: your choice</legend>
+          <label class="opt big" for="q62c1"
+            ><input
+              type="radio"
+              name="q62"
+              id="q62c1"
+              value="Yes, keep it as it is."
+            /><span
+              ><b>Yes, keep it as it is.</b><br /><span class="mine"
+                >My pick</span
+              ></span
+            ></label
+          >
+          <label class="opt" for="q62c2"
+            ><input
+              type="radio"
+              name="q62"
+              id="q62c2"
+              value="Not now: look at it later."
+            /><span><b>Not now: look at it later.</b></span></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 62, one downside of my pick:</b> The cost stays.
+        </p>
+        <label class="lab" for="q62a">Anything to add to question 62?</label>
+        <textarea id="q62a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 62
+            </summary>
+            <p data-simple><b>Simply.</b> Already as you want.</p>
+            <p data-exact>
+              <b>Exact line.</b> Today: do, by decision. Fit: no change.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> The decision is made; your answer settles only
+              whether this goes in now.
+            </p>
+            <p data-decided>
+              Already decided: You did not approve cutting it (15 Dec).
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="go" id="q63">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >63</span
+          >
+          <p class="ctitle">Question 63: Three new checks for the rule book</p>
+        </div>
+
+        <div class="before" data-decided-open>
+          <p>
+            <b>Already decided:</b> A repeated finding becomes a check (the rule
+            “a repeated mechanical review finding becomes a check”).
+          </p>
+          <p>
+            <b>When and where:</b> Where it was decided: the rule “a repeated
+            mechanical review finding becomes a check” (a repeated finding
+            becomes a check). The full row is under Explain this.
+          </p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> Nothing checks reason lines, old &quot;from the
+            merge&quot; lines, or that a named script exists.
+          </p>
+          <p data-today><b>Today:</b> The same mistakes can return.</p>
+          <p data-after><b>After:</b> Three tests in the rule-book check.</p>
+          <p><b>Goes in:</b> Pull request 3 (the rule book)</p>
+        </div>
+        <h2 id="q63h">Question 63: Do this in its pull request?</h2>
+        <fieldset class="opts" aria-labelledby="q63h">
+          <legend class="vh">Question 63: your choice</legend>
+          <label class="opt big" for="q63c1"
+            ><input
+              type="radio"
+              name="q63"
+              id="q63c1"
+              value="Yes, do it."
+            /><span
+              ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
+            ></label
+          >
+          <label class="opt" for="q63c2"
+            ><input type="radio" name="q63" id="q63c2" value="Not now." /><span
+              ><b>Not now.</b> Keep it for a later pull request; the decision
+              stays as it is.</span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 63, one downside of my pick:</b> The checker grows.
+        </p>
+        <label class="lab" for="q63a">Anything to add to question 63?</label>
+        <textarea id="q63a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 63
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> A spell-checker for the three mistakes we keep
+              making.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> Today: part. Fit: add three tests: Reason line
+              present (behaviour rules), no &quot;from the merge of this rule
+              book&quot;, every named <code>scripts/*.mjs</code> exists.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> The decision is made; your answer settles only
+              whether this goes in now.
+            </p>
+            <p data-decided>
+              Already decided: A repeated finding becomes a check (rule N01).
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <h2 class="grp">
+        Pull request 4: lesson G (the question skill, its card page and its
+        check)
+      </h2>
+      <p class="grpnote">12 items.</p>
+
+      <section class="card" data-card data-kind="choice" id="q64">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >64</span
+          >
+          <p class="ctitle">
+            Question 64: Did the six-fix page (version 6) work for you?
+          </p>
+        </div>
+
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> You said &quot;First test it using this; if it
+            works, then we add it&quot; (17 Dec, 23:54). Lesson G changes the
+            skill only after that test passes, and you have not said yet.
+          </p>
+          <p data-today>
+            <b>Today:</b> The skill still makes the old cards; only the page was
+            made by hand.
+          </p>
+          <p data-after>
+            <b>After:</b> With a yes, pull request 4 puts lesson G into the
+            skill, its card page and its check.
+          </p>
+          <p><b>Goes in:</b> Pull request 4 (lesson G)</p>
+        </div>
+        <h2 id="q64h">Question 64: Which way?</h2>
+        <fieldset class="opts" aria-labelledby="q64h">
+          <legend class="vh">Question 64: your choice</legend>
+          <label class="opt big" for="q64c1"
+            ><input
+              type="radio"
+              name="q64"
+              id="q64c1"
+              value="Yes, it works: put lesson G into the skill."
+            /><span
+              ><b>Yes, it works: put lesson G into the skill.</b><br /><span
+                class="mine"
+                >My pick</span
+              ></span
+            ></label
+          >
+          <label class="opt" for="q64c2"
+            ><input
+              type="radio"
+              name="q64"
+              id="q64c2"
+              value="Not yet: say what still fails in the box."
+            /><span
+              ><b>Not yet: say what still fails in the box.</b></span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 64, one downside of my pick:</b> If version 6 still has a
+          fault you have not seen, the skill copies it.
+        </p>
+        <label class="lab" for="q64a">Anything to add to question 64?</label>
+        <textarea id="q64a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 64
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> We baked one cake by hand to test the new recipe.
+              If it tasted right, we write the recipe down.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> docs/questions/retro-17-dec-fixes.html, version
+              6 (commit 9d0b43c).
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> No rule or earlier answer settles this, so it is
+              your choice.
+            </p>
+            <p data-decided>
+              Already decided: no (searched the rule book, PRINCIPLES.md, the
+              answers file and D1 to D7, by meaning).
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="go" id="q65">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >65</span
+          >
+          <p class="ctitle">
+            Question 65: Card order: picture, problem, today, after, question,
+            pick
+          </p>
+        </div>
+
+        <div class="before" data-decided-open>
+          <p>
+            <b>Already decided:</b> Your words, 17 Dec, about 23:49 and 23:52:
+            the problem with a real example comes first in the open part, then
+            Today and After, then the question and the pick with its downside;
+            only the method and sources stay folded.
+          </p>
+          <p>
+            <b>When and where:</b> Lesson G, the look back report; it changes
+            the order written in the rule “questions come on a questionnaire
+            page” (RULEBOOK.md:182).
+          </p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> The card hid the problem and asked the question
+            first, so you could not compare.
+          </p>
+          <p data-today>
+            <b>Today:</b> the rule “questions come on a questionnaire page” and
+            the skill put the question before the problem.
+          </p>
+          <p data-after>
+            <b>After:</b> the rule “questions come on a questionnaire page”, the
+            skill and the card page use your order; the check fails a card
+            without Problem, Today and After.
+          </p>
+          <p><b>Goes in:</b> Pull request 4 (lesson G)</p>
+        </div>
+        <h2 id="q65h">Question 65: Do this in its pull request?</h2>
+        <fieldset class="opts" aria-labelledby="q65h">
+          <legend class="vh">Question 65: your choice</legend>
+          <label class="opt big" for="q65c1"
+            ><input
+              type="radio"
+              name="q65"
+              id="q65c1"
+              value="Yes, do it."
+            /><span
+              ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
+            ></label
+          >
+          <label class="opt" for="q65c2"
+            ><input type="radio" name="q65" id="q65c2" value="Not now." /><span
+              ><b>Not now.</b> Keep it for a later pull request; the decision
+              stays as it is.</span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 65, one downside of my pick:</b> Cards get longer.
+        </p>
+        <label class="lab" for="q65a">Anything to add to question 65?</label>
+        <textarea id="q65a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 65
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> First show what is broken, then how it looks now
+              and after, then ask.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> RULEBOOK.md:182 (A02),
+              skills/to-questionnaire/SKILL.md, card-page.html,
+              scripts/check-question-page.mjs.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> The decision is made; your answer settles only
+              whether this goes in now.
+            </p>
+            <p data-decided>
+              Already decided: Your words, 17 Dec, about 23:49 and 23:52: the
+              problem with a real example comes first in the open part, then
+              Today and After, then the question and the pick with its downside;
+              only the method and sources stay folded.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="go" id="q66">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >66</span
+          >
+          <p class="ctitle">Question 66: No word limit on a card</p>
+        </div>
+
+        <div class="before" data-decided-open>
+          <p>
+            <b>Already decided:</b> Your words, 17 Dec, 23:53: &quot;It was just
+            meant to be: do not use a lot of words. But if it decreases the
+            meaning, it is of no use.&quot;
+          </p>
+          <p>
+            <b>When and where:</b> Lesson G; the 150-word limit was my own call
+            (Doubt line :113).
+          </p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> The 150-word check made me cut words until the
+            meaning was gone.
+          </p>
+          <p data-today>
+            <b>Today:</b> The check fails any card over 150 words.
+          </p>
+          <p data-after>
+            <b>After:</b> The check only reports the word count; few words, but
+            never at the cost of meaning.
+          </p>
+          <p><b>Goes in:</b> Pull request 4 (lesson G)</p>
+        </div>
+        <h2 id="q66h">Question 66: Do this in its pull request?</h2>
+        <fieldset class="opts" aria-labelledby="q66h">
+          <legend class="vh">Question 66: your choice</legend>
+          <label class="opt big" for="q66c1"
+            ><input
+              type="radio"
+              name="q66"
+              id="q66c1"
+              value="Yes, do it."
+            /><span
+              ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
+            ></label
+          >
+          <label class="opt" for="q66c2"
+            ><input type="radio" name="q66" id="q66c2" value="Not now." /><span
+              ><b>Not now.</b> Keep it for a later pull request; the decision
+              stays as it is.</span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 66, one downside of my pick:</b> Nothing stops a card from
+          growing long.
+        </p>
+        <label class="lab" for="q66a">Anything to add to question 66?</label>
+        <textarea id="q66a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 66
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> Write short, but never so short that it stops
+              making sense.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> scripts/check-question-page.mjs WORD_LIMIT; its
+              test; Doubt :113 closed.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> The decision is made; your answer settles only
+              whether this goes in now.
+            </p>
+            <p data-decided>
+              Already decided: Your words, 17 Dec, 23:53: &quot;It was just
+              meant to be: do not use a lot of words. But if it decreases the
+              meaning, it is of no use.&quot;
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="go" id="q67">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >67</span
+          >
+          <p class="ctitle">Question 67: Each picture draws its own question</p>
+        </div>
+
+        <div class="before" data-decided-open>
+          <p>
+            <b>Already decided:</b> Your words, 18 Dec, about 01:00: a picture
+            &quot;should justify the purpose of the question&quot;, not one
+            stock layout; Today versus After only where it truly helps.
+            PRINCIPLES.md line 53 already says the picture fits the question.
+          </p>
+          <p><b>When and where:</b> Lesson G; PRINCIPLES.md:53.</p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> Version 4 used one two-column layout on every
+            card.
+          </p>
+          <p data-today>
+            <b>Today:</b> The card page offers one stock drawing.
+          </p>
+          <p data-after>
+            <b>After:</b> The skill tells Claude to draw the real thing each
+            question is about; the check fails a page where two cards have the
+            same drawing.
+          </p>
+          <p><b>Goes in:</b> Pull request 4 (lesson G)</p>
+        </div>
+        <h2 id="q67h">Question 67: Do this in its pull request?</h2>
+        <fieldset class="opts" aria-labelledby="q67h">
+          <legend class="vh">Question 67: your choice</legend>
+          <label class="opt big" for="q67c1"
+            ><input
+              type="radio"
+              name="q67"
+              id="q67c1"
+              value="Yes, do it."
+            /><span
+              ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
+            ></label
+          >
+          <label class="opt" for="q67c2"
+            ><input type="radio" name="q67" id="q67c2" value="Not now." /><span
+              ><b>Not now.</b> Keep it for a later pull request; the decision
+              stays as it is.</span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 67, one downside of my pick:</b> Each drawing takes more
+          of Claude's time.
+        </p>
+        <label class="lab" for="q67a">Anything to add to question 67?</label>
+        <textarea id="q67a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 67
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> Each question gets its own picture, like a recipe
+              card showing that dish, not the same plate every time.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> skills/to-questionnaire/SKILL.md;
+              scripts/check-question-page.mjs (same-drawing test).
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> The decision is made; your answer settles only
+              whether this goes in now.
+            </p>
+            <p data-decided>
+              Already decided: Your words, 18 Dec, about 01:00: a picture
+              &quot;should justify the purpose of the question&quot;, not one
+              stock layout; Today versus After only where it truly helps.
+              PRINCIPLES.md line 53 already says the picture fits the question.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="go" id="q68">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >68</span
+          >
+          <p class="ctitle">
+            Question 68: The question's own number on every block
+          </p>
+        </div>
+
+        <div class="before" data-decided-open>
+          <p>
+            <b>Already decided:</b> Your words, 18 Dec, about 01:00: the number
+            must carry through picture, choices, answer box and &quot;Explain
+            this&quot;; no fixed &quot;1 Look / 2 Pick&quot; marks.
+          </p>
+          <p><b>When and where:</b> Lesson G.</p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> Every card said &quot;1&quot; and &quot;2&quot;,
+            so the numbers did not match the questions.
+          </p>
+          <p data-today>
+            <b>Today:</b> The check demands the &quot;1 Look, 2 Pick&quot;
+            marks.
+          </p>
+          <p data-after>
+            <b>After:</b> The card page and the check use &quot;Question N&quot;
+            on every block.
+          </p>
+          <p><b>Goes in:</b> Pull request 4 (lesson G)</p>
+        </div>
+        <h2 id="q68h">Question 68: Do this in its pull request?</h2>
+        <fieldset class="opts" aria-labelledby="q68h">
+          <legend class="vh">Question 68: your choice</legend>
+          <label class="opt big" for="q68c1"
+            ><input
+              type="radio"
+              name="q68"
+              id="q68c1"
+              value="Yes, do it."
+            /><span
+              ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
+            ></label
+          >
+          <label class="opt" for="q68c2"
+            ><input type="radio" name="q68" id="q68c2" value="Not now." /><span
+              ><b>Not now.</b> Keep it for a later pull request; the decision
+              stays as it is.</span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 68, one downside of my pick:</b> None worth naming.
+        </p>
+        <label class="lab" for="q68a">Anything to add to question 68?</label>
+        <textarea id="q68a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 68
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> Every page of question 4 says &quot;4&quot;, so you
+              never lose your place.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> card-page.html;
+              scripts/check-question-page.mjs.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> The decision is made; your answer settles only
+              whether this goes in now.
+            </p>
+            <p data-decided>
+              Already decided: Your words, 18 Dec, about 01:00: the number must
+              carry through picture, choices, answer box and &quot;Explain
+              this&quot;; no fixed &quot;1 Look / 2 Pick&quot; marks.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="go" id="q69">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >69</span
+          >
+          <p class="ctitle">Question 69: Decided items become go cards</p>
+        </div>
+
+        <div class="before" data-decided-open>
+          <p>
+            <b>Already decided:</b> Your words, 18 Dec, about 01:15: a decided
+            item is dropped or shown as &quot;Already decided: what, when,
+            where. Only your go is open&quot;, with no option that reopens it;
+            the skill runs the already-decided check on every card before you
+            see it.
+          </p>
+          <p>
+            <b>When and where:</b> Lesson G; the rule “already decided?” (search
+            by meaning, answer 32).
+          </p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> The page asked you again what you had already
+            decided.
+          </p>
+          <p data-today>
+            <b>Today:</b> The skill has only question cards and &quot;decided
+            before&quot; cards.
+          </p>
+          <p data-after>
+            <b>After:</b> A third kind, the go card, with &quot;Yes, do it&quot;
+            and &quot;Not now&quot;; the check fails a card that names a
+            decision but offers a new choice.
+          </p>
+          <p><b>Goes in:</b> Pull request 4 (lesson G)</p>
+        </div>
+        <h2 id="q69h">Question 69: Do this in its pull request?</h2>
+        <fieldset class="opts" aria-labelledby="q69h">
+          <legend class="vh">Question 69: your choice</legend>
+          <label class="opt big" for="q69c1"
+            ><input
+              type="radio"
+              name="q69"
+              id="q69c1"
+              value="Yes, do it."
+            /><span
+              ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
+            ></label
+          >
+          <label class="opt" for="q69c2"
+            ><input type="radio" name="q69" id="q69c2" value="Not now." /><span
+              ><b>Not now.</b> Keep it for a later pull request; the decision
+              stays as it is.</span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 69, one downside of my pick:</b> If my check misses a
+          decision, the card still asks it fresh.
+        </p>
+        <label class="lab" for="q69a">Anything to add to question 69?</label>
+        <textarea id="q69a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 69
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> If you already said what to cook, I do not ask
+              again; I only ask &quot;cook it now?&quot;.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> card-page.html (data-kind=&quot;go&quot;);
+              scripts/check-question-page.mjs; skills/to-questionnaire/SKILL.md.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> The decision is made; your answer settles only
+              whether this goes in now.
+            </p>
+            <p data-decided>
+              Already decided: Your words, 18 Dec, about 01:15: a decided item
+              is dropped or shown as &quot;Already decided: what, when, where.
+              Only your go is open&quot;, with no option that reopens it; the
+              skill runs the already-decided check on every card before you see
+              it.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="go" id="q70">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >70</span
+          >
+          <p class="ctitle">
+            Question 70: Setup cards show the skill's default next to your
+            answer
+          </p>
+        </div>
+
+        <div class="before" data-decided-open>
+          <p>
+            <b>Already decided:</b> Your words, 17 Dec, about 23:56: the two
+            setup questions draw Matt's shipped default next to your ticked
+            answer, so you can compare. Your answers stay asked each time
+            (answer 36).
+          </p>
+          <p><b>When and where:</b> Lesson G; answer 36.</p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> The setup cards showed only your answer, with
+            nothing to compare.
+          </p>
+          <p data-today><b>Today:</b> The skill shows your answer alone.</p>
+          <p data-after>
+            <b>After:</b> Each setup card shows both side by side.
+          </p>
+          <p><b>Goes in:</b> Pull request 4 (lesson G)</p>
+        </div>
+        <h2 id="q70h">Question 70: Do this in its pull request?</h2>
+        <fieldset class="opts" aria-labelledby="q70h">
+          <legend class="vh">Question 70: your choice</legend>
+          <label class="opt big" for="q70c1"
+            ><input
+              type="radio"
+              name="q70"
+              id="q70c1"
+              value="Yes, do it."
+            /><span
+              ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
+            ></label
+          >
+          <label class="opt" for="q70c2"
+            ><input type="radio" name="q70" id="q70c2" value="Not now." /><span
+              ><b>Not now.</b> Keep it for a later pull request; the decision
+              stays as it is.</span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 70, one downside of my pick:</b> Two more lines on every
+          page.
+        </p>
+        <label class="lab" for="q70a">Anything to add to question 70?</label>
+        <textarea id="q70a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 70
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> Show the shop's standard size next to your size, so
+              you can see the difference.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> skills/to-questionnaire/SKILL.md, the owner
+              mode.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> The decision is made; your answer settles only
+              whether this goes in now.
+            </p>
+            <p data-decided>
+              Already decided: Your words, 17 Dec, about 23:56: the two setup
+              questions draw Matt's shipped default next to your ticked answer,
+              so you can compare. Your answers stay asked each time (answer 36).
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="choice" id="q71">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >71</span
+          >
+          <p class="ctitle">
+            Question 71: The skill reads Matt, pstack and Anthropic before it
+            writes &quot;no rule found&quot;
+          </p>
+        </div>
+
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> In the first run the skill wrote &quot;no rule
+            found&quot; for all three without reading them (Doubt line :118).
+          </p>
+          <p data-today>
+            <b>Today:</b> The skill says to read them, but nothing checks it.
+          </p>
+          <p data-after>
+            <b>After:</b> Each card's source line must name the file or page
+            that was read, or say &quot;not read, because …&quot;.
+          </p>
+          <p><b>Goes in:</b> Pull request 4 (lesson G)</p>
+        </div>
+        <h2 id="q71h">Question 71: Which way?</h2>
+        <fieldset class="opts" aria-labelledby="q71h">
+          <legend class="vh">Question 71: your choice</legend>
+          <label class="opt big" for="q71c1"
+            ><input
+              type="radio"
+              name="q71"
+              id="q71c1"
+              value="Yes: the source line names what was read."
+            /><span
+              ><b>Yes: the source line names what was read.</b><br /><span
+                class="mine"
+                >My pick</span
+              ></span
+            ></label
+          >
+          <label class="opt" for="q71c2"
+            ><input
+              type="radio"
+              name="q71"
+              id="q71c2"
+              value="Leave it as a written step."
+            /><span><b>Leave it as a written step.</b></span></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 71, one downside of my pick:</b> The check cannot prove
+          that the file was really read, only that it was named.
+        </p>
+        <label class="lab" for="q71a">Anything to add to question 71?</label>
+        <textarea id="q71a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 71
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> Instead of &quot;I looked, nothing there&quot;, say
+              which shelf you looked on.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> rule-book-fix-answers.md:118;
+              scripts/check-question-page.mjs.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> No rule or earlier answer settles this, so it is
+              your choice.
+            </p>
+            <p data-decided>
+              Already decided: no (searched the rule book, PRINCIPLES.md, the
+              answers file and D1 to D7, by meaning).
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="go" id="q72">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >72</span
+          >
+          <p class="ctitle">
+            Question 72: The 26-point &quot;how to ask you&quot; list goes into
+            the skill
+          </p>
+        </div>
+
+        <div class="before" data-decided-open>
+          <p>
+            <b>Already decided:</b> You said the 26-point list of how to ask you
+            looks right (18 Dec, about 00:07).
+          </p>
+          <p><b>When and where:</b> The look back thread, 18 Dec.</p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> The list lives only in a chat message; the next
+            chat does not see it.
+          </p>
+          <p data-today><b>Today:</b> Not in any file.</p>
+          <p data-after>
+            <b>After:</b> One reference file beside the question skill, with its
+            sources.
+          </p>
+          <p><b>Goes in:</b> Pull request 4 (lesson G)</p>
+        </div>
+        <h2 id="q72h">Question 72: Do this in its pull request?</h2>
+        <fieldset class="opts" aria-labelledby="q72h">
+          <legend class="vh">Question 72: your choice</legend>
+          <label class="opt big" for="q72c1"
+            ><input
+              type="radio"
+              name="q72"
+              id="q72c1"
+              value="Yes, do it."
+            /><span
+              ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
+            ></label
+          >
+          <label class="opt" for="q72c2"
+            ><input type="radio" name="q72" id="q72c2" value="Not now." /><span
+              ><b>Not now.</b> Keep it for a later pull request; the decision
+              stays as it is.</span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 72, one downside of my pick:</b> The skill gets longer to
+          read.
+        </p>
+        <label class="lab" for="q72a">Anything to add to question 72?</label>
+        <textarea id="q72a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 72
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> Your list of how you like to be asked goes into the
+              recipe book, not a sticky note.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> skills/to-questionnaire/HOW-TO-ASK.md (new),
+              one pointer line in SKILL.md.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> The decision is made; your answer settles only
+              whether this goes in now.
+            </p>
+            <p data-decided>
+              Already decided: You said the 26-point list of how to ask you
+              looks right (18 Dec, about 00:07).
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="go" id="q73">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >73</span
+          >
+          <p class="ctitle">Question 73: Close the question-card Doubt lines</p>
+        </div>
+
+        <div class="before" data-decided-open>
+          <p>
+            <b>Already decided:</b> Answer 36 and your lesson G words settle
+            them: the word limit is gone (:113); setup questions in chat (:114),
+            the template markers (:115), colours (:116) and the second fold
+            (:117) stay; :118 is the card above; :119 drawings are judged by you
+            on the page.
+          </p>
+          <p><b>When and where:</b> rule-book-fix-answers.md:113-119.</p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> Seven open lines from the question-card build.
+          </p>
+          <p data-today><b>Today:</b> Open.</p>
+          <p data-after>
+            <b>After:</b> Each marked kept, replaced or done, with the reason.
+          </p>
+          <p><b>Goes in:</b> Pull request 4 (lesson G)</p>
+        </div>
+        <h2 id="q73h">Question 73: Do this in its pull request?</h2>
+        <fieldset class="opts" aria-labelledby="q73h">
+          <legend class="vh">Question 73: your choice</legend>
+          <label class="opt big" for="q73c1"
+            ><input
+              type="radio"
+              name="q73"
+              id="q73c1"
+              value="Yes, do it."
+            /><span
+              ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
+            ></label
+          >
+          <label class="opt" for="q73c2"
+            ><input type="radio" name="q73" id="q73c2" value="Not now." /><span
+              ><b>Not now.</b> Keep it for a later pull request; the decision
+              stays as it is.</span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 73, one downside of my pick:</b> None worth naming.
+        </p>
+        <label class="lab" for="q73a">Anything to add to question 73?</label>
+        <textarea id="q73a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 73
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> Tick off the notes that are answered.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> rule-book-fix-answers.md:113-119.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> The decision is made; your answer settles only
+              whether this goes in now.
+            </p>
+            <p data-decided>
+              Already decided: Answer 36 and your lesson G words settle them:
+              the word limit is gone (:113); setup questions in chat (:114), the
+              template markers (:115), colours (:116) and the second fold (:117)
+              stay; :118 is the card above; :119 drawings are judged by you on
+              the page.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="go" id="q74">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >74</span
+          >
+          <p class="ctitle">Question 74: Step 5 names only the grill skill</p>
+        </div>
+
+        <div class="before" data-decided-open>
+          <p>
+            <b>Already decided:</b> Questions to you go on a page (the rule
+            “questions come on a questionnaire page”); lesson G is the page.
+          </p>
+          <p>
+            <b>When and where:</b> Where it was decided: the rule “questions
+            come on a questionnaire page” (questions go on a page); lesson G.
+            The full row is under Explain this.
+          </p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> Step 5 (grill) names the chat grill skill, but
+            questions to you now go on a question page.
+          </p>
+          <p data-today>
+            <b>Today:</b> Claude may grill you in chat instead of a page.
+          </p>
+          <p data-after>
+            <b>After:</b> Step 5 also names the question skill, after lesson G
+            is in.
+          </p>
+          <p><b>Goes in:</b> Pull request 4 (lesson G)</p>
+        </div>
+        <h2 id="q74h">Question 74: Do this in its pull request?</h2>
+        <fieldset class="opts" aria-labelledby="q74h">
+          <legend class="vh">Question 74: your choice</legend>
+          <label class="opt big" for="q74c1"
+            ><input
+              type="radio"
+              name="q74"
+              id="q74c1"
+              value="Yes, do it."
+            /><span
+              ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
+            ></label
+          >
+          <label class="opt" for="q74c2"
+            ><input type="radio" name="q74" id="q74c2" value="Not now." /><span
+              ><b>Not now.</b> Keep it for a later pull request; the decision
+              stays as it is.</span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 74, one downside of my pick:</b> Step 5 gets two skills to
+          choose from.
+        </p>
+        <label class="lab" for="q74a">Anything to add to question 74?</label>
+        <textarea id="q74a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 74
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> The step says &quot;ask out loud&quot;, but you
+              asked for a written form. I add the form.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> Today: part, <code>:23</code>. Fit: add the
+              question skill to step 5's Skill line, beside the grill.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> The decision is made; your answer settles only
+              whether this goes in now.
+            </p>
+            <p data-decided>
+              Already decided: Questions to you go on a page (rule A02); lesson
+              G is the page.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="go" id="q75">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >75</span
+          >
+          <p class="ctitle">Question 75: The asking rule is said twice</p>
+        </div>
+
+        <div class="before" data-decided-open>
+          <p>
+            <b>Already decided:</b> Your rule of 15 Dec; lesson G changes the
+            card.
+          </p>
+          <p>
+            <b>When and where:</b> Where it was decided: the rule “questions
+            come on a questionnaire page” decided 15 Dec; lesson G changes the
+            card. The full row is under Explain this.
+          </p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> The rule on how to ask you is about 500 words
+            and repeats the question skill.
+          </p>
+          <p data-today><b>Today:</b> Two places to keep the same.</p>
+          <p data-after>
+            <b>After:</b> The rule keeps what to do; the skill keeps how.
+          </p>
+          <p><b>Goes in:</b> Pull request 4 (lesson G)</p>
+        </div>
+        <h2 id="q75h">Question 75: Do this in its pull request?</h2>
+        <fieldset class="opts" aria-labelledby="q75h">
+          <legend class="vh">Question 75: your choice</legend>
+          <label class="opt big" for="q75c1"
+            ><input
+              type="radio"
+              name="q75"
+              id="q75c1"
+              value="Yes, do it."
+            /><span
+              ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
+            ></label
+          >
+          <label class="opt" for="q75c2"
+            ><input type="radio" name="q75" id="q75c2" value="Not now." /><span
+              ><b>Not now.</b> Keep it for a later pull request; the decision
+              stays as it is.</span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 75, one downside of my pick:</b> The rule reads thinner.
+        </p>
+        <label class="lab" for="q75a">Anything to add to question 75?</label>
+        <textarea id="q75a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 75
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> One recipe written in two books; I keep it in one
+              and point to it.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> Today: part, <code>:180</code>. Fit: keep the
+              &quot;what&quot; in A02, point to the skill for the
+              &quot;how&quot;.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> The decision is made; your answer settles only
+              whether this goes in now.
+            </p>
+            <p data-decided>
+              Already decided: Your rule of 15 Dec; lesson G changes the card.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <h2 class="grp">Pull request 5: the skills sweep</h2>
+      <p class="grpnote">
+        Small local lines and descriptions inside the skills; no skill is
+        dropped. 24 items.
+      </p>
+
+      <section class="card" data-card data-kind="go" id="q76">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >76</span
+          >
+          <p class="ctitle">Question 76: Five near-twin skills: no merge</p>
+        </div>
+
+        <div class="before" data-decided-open>
+          <p>
+            <b>Already decided:</b> No skill is dropped; the plugin keeps its
+            own copy (the rule “never change a claude code built-in” and the
+            work-skills menu). /explain will be made from teach and wait-what
+            (the rule “our own /explain and verify-app”, not built yet).
+            claude-handoff and grill-me keep their upstream lock (answer 34).
+          </p>
+          <p>
+            <b>When and where:</b> RULEBOOK.md:835 (the rule “never change a
+            claude code built-in”), :907 (the rule “our own /explain and
+            verify-app”), answer 34 (:94).
+          </p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> The audit says claude-handoff, grill-me,
+            setup-matt-pocock-skills, teach and wait-what nearly repeat other
+            skills.
+          </p>
+          <p data-today><b>Today:</b> All five are on the menu.</p>
+          <p data-after>
+            <b>After:</b> No change now; teach and wait-what fold into /explain
+            when the rule “our own /explain and verify-app” is built.
+          </p>
+          <p><b>Goes in:</b> Pull request 5 (the skills)</p>
+        </div>
+        <h2 id="q76h">Question 76: Do this in its pull request?</h2>
+        <fieldset class="opts" aria-labelledby="q76h">
+          <legend class="vh">Question 76: your choice</legend>
+          <label class="opt big" for="q76c1"
+            ><input
+              type="radio"
+              name="q76"
+              id="q76c1"
+              value="Yes, do it."
+            /><span
+              ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
+            ></label
+          >
+          <label class="opt" for="q76c2"
+            ><input type="radio" name="q76" id="q76c2" value="Not now." /><span
+              ><b>Not now.</b> Keep it for a later pull request; the decision
+              stays as it is.</span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 76, one downside of my pick:</b> Near-twins stay on the
+          menu until then.
+        </p>
+        <label class="lab" for="q76a">Anything to add to question 76?</label>
+        <textarea id="q76a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 76
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> Two tools that do almost the same job stay in the
+              box for now; the planned new tool will replace two of them.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> verdicts.md, skills marked &quot;merge&quot;.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> The decision is made; your answer settles only
+              whether this goes in now.
+            </p>
+            <p data-decided>
+              Already decided: No skill is dropped; the plugin keeps its own
+              copy (rule F15 and the work-skills menu). /explain will be made
+              from teach and wait-what (rule K02, not built yet). claude-handoff
+              and grill-me keep their upstream lock (answer 34).
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="go" id="q77">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >77</span
+          >
+          <p class="ctitle">
+            Question 77: Eighteen skills: a &quot;Not for the build
+            workflow&quot; note
+          </p>
+        </div>
+
+        <div class="before" data-decided-open>
+          <p>
+            <b>Already decided:</b> No skill is dropped (the rule “never change
+            a claude code built-in”); no new locks (answer 34); the menu stays
+            inside the rule “only the 7 flow skills are locked” (moving it was
+            not approved, 15 Dec).
+          </p>
+          <p>
+            <b>When and where:</b> RULEBOOK.md:835, :845; answer 34; pull
+            request 11 record.
+          </p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> The audit says 18 skills do not belong to the
+            build workflow: git-guardrails-claude-code, loop-me,
+            migrate-to-shoehorn, perfect-docs, scaffold-exercises,
+            setup-pre-commit, setup-ts-deep-modules, software-factory, seven
+            Spec Kit skills, writing-beats, writing-fragments and writing-shape.
+          </p>
+          <p data-today>
+            <b>Today:</b> Claude may suggest them like any other skill.
+          </p>
+          <p data-after>
+            <b>After:</b> One short note under the menu names them, so Claude
+            never suggests them; the files stay. setup-pre-commit and
+            git-guardrails-claude-code get a warning line: they would take over
+            the hooks the push guard uses, or block every push.
+          </p>
+          <p><b>Goes in:</b> Pull request 5 (the skills)</p>
+        </div>
+        <h2 id="q77h">Question 77: Do this in its pull request?</h2>
+        <fieldset class="opts" aria-labelledby="q77h">
+          <legend class="vh">Question 77: your choice</legend>
+          <label class="opt big" for="q77c1"
+            ><input
+              type="radio"
+              name="q77"
+              id="q77c1"
+              value="Yes, do it."
+            /><span
+              ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
+            ></label
+          >
+          <label class="opt" for="q77c2"
+            ><input type="radio" name="q77" id="q77c2" value="Not now." /><span
+              ><b>Not now.</b> Keep it for a later pull request; the decision
+              stays as it is.</span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 77, one downside of my pick:</b> The ones that can start
+          by themselves still cost their one-line description in every chat.
+        </p>
+        <label class="lab" for="q77a">Anything to add to question 77?</label>
+        <textarea id="q77a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 77
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> Tools for other jobs stay on the shelf with a label
+              &quot;not for this job&quot;.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> RULEBOOK.md K01 menu; skills/setup-pre-commit,
+              skills/git-guardrails-claude-code.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> The decision is made; your answer settles only
+              whether this goes in now.
+            </p>
+            <p data-decided>
+              Already decided: No skill is dropped (F15); no new locks (answer
+              34); the menu stays inside rule K01 (moving it was not approved,
+              15 Dec).
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="go" id="q78">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >78</span
+          >
+          <p class="ctitle">Question 78: The reviewer agent file</p>
+        </div>
+
+        <div class="before" data-decided-open>
+          <p>
+            <b>Already decided:</b> The role briefs (the rule “the merged build
+            skill”).
+          </p>
+          <p>
+            <b>When and where:</b> Where it was decided: the rule “the merged
+            build skill”. The full row is under Explain this.
+          </p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> The reviewer file uses bare rule numbers and a
+            path placeholder it never defines.
+          </p>
+          <p data-today><b>Today:</b> The reviewer may not find the rules.</p>
+          <p data-after>
+            <b>After:</b> Titles beside the numbers; the path defined once.
+          </p>
+          <p><b>Goes in:</b> Pull request 5 (the skills)</p>
+        </div>
+        <h2 id="q78h">Question 78: Do this in its pull request?</h2>
+        <fieldset class="opts" aria-labelledby="q78h">
+          <legend class="vh">Question 78: your choice</legend>
+          <label class="opt big" for="q78c1"
+            ><input
+              type="radio"
+              name="q78"
+              id="q78c1"
+              value="Yes, do it."
+            /><span
+              ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
+            ></label
+          >
+          <label class="opt" for="q78c2"
+            ><input type="radio" name="q78" id="q78c2" value="Not now." /><span
+              ><b>Not now.</b> Keep it for a later pull request; the decision
+              stays as it is.</span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 78, one downside of my pick:</b> None worth naming.
+        </p>
+        <label class="lab" for="q78a">Anything to add to question 78?</label>
+        <textarea id="q78a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 78
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> Give the checker names, not only numbers.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> Today: part. Fit: add one-line titles beside
+              IDs; define <code>&lt;my-workflow&gt;</code> once.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> The decision is made; your answer settles only
+              whether this goes in now.
+            </p>
+            <p data-decided>Already decided: The role briefs (rule P24).</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="go" id="q79">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >79</span
+          >
+          <p class="ctitle">Question 79: ask-matt</p>
+        </div>
+
+        <div class="before" data-decided-open>
+          <p>
+            <b>Already decided:</b> No skill dropped; the plugin keeps its own
+            copy.
+          </p>
+          <p>
+            <b>When and where:</b> Where it was decided: no skill is dropped.
+            The full row is under Explain this.
+          </p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> It suggests a 150k plan and wayfinder, which our
+            step map does not use.
+          </p>
+          <p data-today><b>Today:</b> Two routes.</p>
+          <p data-after>
+            <b>After:</b> Local line: the step map in the rule book wins.
+          </p>
+          <p><b>Goes in:</b> Pull request 5 (the skills)</p>
+        </div>
+        <h2 id="q79h">Question 79: Do this in its pull request?</h2>
+        <fieldset class="opts" aria-labelledby="q79h">
+          <legend class="vh">Question 79: your choice</legend>
+          <label class="opt big" for="q79c1"
+            ><input
+              type="radio"
+              name="q79"
+              id="q79c1"
+              value="Yes, do it."
+            /><span
+              ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
+            ></label
+          >
+          <label class="opt" for="q79c2"
+            ><input type="radio" name="q79" id="q79c2" value="Not now." /><span
+              ><b>Not now.</b> Keep it for a later pull request; the decision
+              stays as it is.</span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 79, one downside of my pick:</b> Drift from Matt.
+        </p>
+        <label class="lab" for="q79a">Anything to add to question 79?</label>
+        <textarea id="q79a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 79
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> The guide tells it is our map that counts.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> Today: miss, <code>:38</code> (150k),
+              <code>:50</code> (wayfinder). Fit: local line: &quot;the step map
+              in the rule book wins&quot;.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> The decision is made; your answer settles only
+              whether this goes in now.
+            </p>
+            <p data-decided>
+              Already decided: No skill dropped; the plugin keeps its own copy.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="go" id="q80">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >80</span
+          >
+          <p class="ctitle">Question 80: benchmark-checklist</p>
+        </div>
+
+        <div class="before" data-decided-open>
+          <p><b>Already decided:</b> No skill dropped.</p>
+          <p>
+            <b>When and where:</b> Where it was decided: no skill is dropped.
+            The full row is under Explain this.
+          </p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> It points to two playbooks we do not ship.
+          </p>
+          <p data-today><b>Today:</b> Dead links.</p>
+          <p data-after>
+            <b>After:</b> Mark them &quot;not shipped, skip&quot;.
+          </p>
+          <p><b>Goes in:</b> Pull request 5 (the skills)</p>
+        </div>
+        <h2 id="q80h">Question 80: Do this in its pull request?</h2>
+        <fieldset class="opts" aria-labelledby="q80h">
+          <legend class="vh">Question 80: your choice</legend>
+          <label class="opt big" for="q80c1"
+            ><input
+              type="radio"
+              name="q80"
+              id="q80c1"
+              value="Yes, do it."
+            /><span
+              ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
+            ></label
+          >
+          <label class="opt" for="q80c2"
+            ><input type="radio" name="q80" id="q80c2" value="Not now." /><span
+              ><b>Not now.</b> Keep it for a later pull request; the decision
+              stays as it is.</span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 80, one downside of my pick:</b> None.
+        </p>
+        <label class="lab" for="q80a">Anything to add to question 80?</label>
+        <textarea id="q80a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 80
+            </summary>
+            <p data-simple><b>Simply.</b> Cross out missing pages.</p>
+            <p data-exact>
+              <b>Exact line.</b> Today: miss, <code>:39-40</code>. Fit: mark the
+              two playbooks &quot;not shipped, skip&quot;.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> The decision is made; your answer settles only
+              whether this goes in now.
+            </p>
+            <p data-decided>Already decided: No skill dropped.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="go" id="q81">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >81</span
+          >
+          <p class="ctitle">Question 81: build</p>
+        </div>
+
+        <div class="before" data-decided-open>
+          <p><b>Already decided:</b> The build skill (answer 35).</p>
+          <p>
+            <b>When and where:</b> Where it was decided: Answers 35. The full
+            row is under Explain this.
+          </p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> It uses an undefined path word and bare rule
+            numbers, and misses the box fold.
+          </p>
+          <p data-today><b>Today:</b> Unclear for the main chat.</p>
+          <p data-after>
+            <b>After:</b> The path defined once, titles beside numbers, the fold
+            step added.
+          </p>
+          <p><b>Goes in:</b> Pull request 5 (the skills)</p>
+        </div>
+        <h2 id="q81h">Question 81: Do this in its pull request?</h2>
+        <fieldset class="opts" aria-labelledby="q81h">
+          <legend class="vh">Question 81: your choice</legend>
+          <label class="opt big" for="q81c1"
+            ><input
+              type="radio"
+              name="q81"
+              id="q81c1"
+              value="Yes, do it."
+            /><span
+              ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
+            ></label
+          >
+          <label class="opt" for="q81c2"
+            ><input type="radio" name="q81" id="q81c2" value="Not now." /><span
+              ><b>Not now.</b> Keep it for a later pull request; the decision
+              stays as it is.</span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 81, one downside of my pick:</b> None.
+        </p>
+        <label class="lab" for="q81a">Anything to add to question 81?</label>
+        <textarea id="q81a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 81
+            </summary>
+            <p data-simple><b>Simply.</b> Clean up the build recipe.</p>
+            <p data-exact>
+              <b>Exact line.</b> Today: part,
+              <code>:32</code> (<code>&lt;my-workflow&gt;</code>). Fit: define
+              the path once; titles beside IDs; add the fold step (P06 row).
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> The decision is made; your answer settles only
+              whether this goes in now.
+            </p>
+            <p data-decided>Already decided: The build skill (answer 35).</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="go" id="q82">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >82</span
+          >
+          <p class="ctitle">Question 82: create-verification-skill</p>
+        </div>
+
+        <div class="before" data-decided-open>
+          <p><b>Already decided:</b> Old projects are out of scope.</p>
+          <p>
+            <b>When and where:</b> Where it was decided: old projects are not
+            touched (17 Dec). The full row is under Explain this.
+          </p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> Its local line names an old project.
+          </p>
+          <p data-today><b>Today:</b> Old-project text.</p>
+          <p data-after><b>After:</b> The names removed.</p>
+          <p><b>Goes in:</b> Pull request 5 (the skills)</p>
+        </div>
+        <h2 id="q82h">Question 82: Do this in its pull request?</h2>
+        <fieldset class="opts" aria-labelledby="q82h">
+          <legend class="vh">Question 82: your choice</legend>
+          <label class="opt big" for="q82c1"
+            ><input
+              type="radio"
+              name="q82"
+              id="q82c1"
+              value="Yes, do it."
+            /><span
+              ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
+            ></label
+          >
+          <label class="opt" for="q82c2"
+            ><input type="radio" name="q82" id="q82c2" value="Not now." /><span
+              ><b>Not now.</b> Keep it for a later pull request; the decision
+              stays as it is.</span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 82, one downside of my pick:</b> None.
+        </p>
+        <label class="lab" for="q82a">Anything to add to question 82?</label>
+        <textarea id="q82a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 82
+            </summary>
+            <p data-simple><b>Simply.</b> Remove an old address.</p>
+            <p data-exact>
+              <b>Exact line.</b> Today: miss, <code>:6</code>. Fit: remove the
+              old project's names from the local line.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> The decision is made; your answer settles only
+              whether this goes in now.
+            </p>
+            <p data-decided>Already decided: Old projects are out of scope.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="choice" id="q83">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >83</span
+          >
+          <p class="ctitle">Question 83: deslop</p>
+        </div>
+
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> It points to &quot;the driver skill&quot;, which
+            a project may not have.
+          </p>
+          <p data-today><b>Today:</b> A dead pointer.</p>
+          <p data-after>
+            <b>After:</b> &quot;The project's verify skill, if any&quot;.
+          </p>
+          <p><b>Goes in:</b> Pull request 5 (the skills)</p>
+        </div>
+        <h2 id="q83h">Question 83: Which way?</h2>
+        <fieldset class="opts" aria-labelledby="q83h">
+          <legend class="vh">Question 83: your choice</legend>
+          <label class="opt big" for="q83c1"
+            ><input
+              type="radio"
+              name="q83"
+              id="q83c1"
+              value="Yes: make this change."
+            /><span
+              ><b>Yes: make this change.</b><br /><span class="mine"
+                >My pick</span
+              ></span
+            ></label
+          >
+          <label class="opt" for="q83c2"
+            ><input
+              type="radio"
+              name="q83"
+              id="q83c2"
+              value="Leave it as it is."
+            /><span><b>Leave it as it is.</b></span></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 83, one downside of my pick:</b> None.
+        </p>
+        <label class="lab" for="q83a">Anything to add to question 83?</label>
+        <textarea id="q83a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 83
+            </summary>
+            <p data-simple><b>Simply.</b> Point to what exists.</p>
+            <p data-exact>
+              <b>Exact line.</b> Today: miss, <code>:22</code>. Fit: &quot;the
+              driver skill&quot; → &quot;the project's verify skill, if
+              any&quot;.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> No rule or earlier answer settles this, so it is
+              your choice.
+            </p>
+            <p data-decided>
+              Already decided: no (searched the rule book, PRINCIPLES.md, the
+              answers file and D1 to D7, by meaning).
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="go" id="q84">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >84</span
+          >
+          <p class="ctitle">
+            Question 84: domain-modeling numbers without the archive
+          </p>
+        </div>
+
+        <div class="before" data-decided-open>
+          <p>
+            <b>Already decided:</b> The archive stays closed (answers 27, 28).
+          </p>
+          <p>
+            <b>When and where:</b> Where it was decided: Answers 27 (archive
+            closed) and the lock (Answers 28). The full row is under Explain
+            this.
+          </p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> To find the next decision number, it reads the
+            closed archive.
+          </p>
+          <p data-today><b>Today:</b> It needs a file it may not open.</p>
+          <p data-after>
+            <b>After:</b> The number comes from docs/DECISIONS.md, with one
+            &quot;Next number&quot; line at its top.
+          </p>
+          <p><b>Goes in:</b> Pull request 5 (the skills)</p>
+        </div>
+        <h2 id="q84h">Question 84: Do this in its pull request?</h2>
+        <fieldset class="opts" aria-labelledby="q84h">
+          <legend class="vh">Question 84: your choice</legend>
+          <label class="opt big" for="q84c1"
+            ><input
+              type="radio"
+              name="q84"
+              id="q84c1"
+              value="Yes, do it."
+            /><span
+              ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
+            ></label
+          >
+          <label class="opt" for="q84c2"
+            ><input type="radio" name="q84" id="q84c2" value="Not now." /><span
+              ><b>Not now.</b> Keep it for a later pull request; the decision
+              stays as it is.</span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 84, one downside of my pick:</b> One line to keep true.
+        </p>
+        <label class="lab" for="q84a">Anything to add to question 84?</label>
+        <textarea id="q84a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 84
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> Take the next ticket number from the counter, not
+              from the locked cupboard.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> Today: miss,
+              <code>ADR-FORMAT.md:37</code> scans the closed archive for the
+              highest number. Fit: number from
+              <code>docs/DECISIONS.md</code> plus one counter line &quot;Next
+              number: D-NNNN&quot; at its top.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> The decision is made; your answer settles only
+              whether this goes in now.
+            </p>
+            <p data-decided>
+              Already decided: The archive stays closed (answers 27, 28).
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="go" id="q85">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >85</span
+          >
+          <p class="ctitle">Question 85: handoff</p>
+        </div>
+
+        <div class="before" data-decided-open>
+          <p>
+            <b>Already decided:</b> The handoff lives in docs/STATE.md (answer
+            26).
+          </p>
+          <p>
+            <b>When and where:</b> Where it was decided: Answers 26, the rule
+            “handoffs”. The full row is under Explain this.
+          </p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> It pushes without naming the branch and adds a
+            seventh part.
+          </p>
+          <p data-today><b>Today:</b> Unclear push; one extra part.</p>
+          <p data-after>
+            <b>After:</b> The branch named; &quot;suggested skills&quot; folded
+            into the six parts.
+          </p>
+          <p><b>Goes in:</b> Pull request 5 (the skills)</p>
+        </div>
+        <h2 id="q85h">Question 85: Do this in its pull request?</h2>
+        <fieldset class="opts" aria-labelledby="q85h">
+          <legend class="vh">Question 85: your choice</legend>
+          <label class="opt big" for="q85c1"
+            ><input
+              type="radio"
+              name="q85"
+              id="q85c1"
+              value="Yes, do it."
+            /><span
+              ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
+            ></label
+          >
+          <label class="opt" for="q85c2"
+            ><input type="radio" name="q85" id="q85c2" value="Not now." /><span
+              ><b>Not now.</b> Keep it for a later pull request; the decision
+              stays as it is.</span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 85, one downside of my pick:</b> None.
+        </p>
+        <label class="lab" for="q85a">Anything to add to question 85?</label>
+        <textarea id="q85a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 85
+            </summary>
+            <p data-simple><b>Simply.</b> Say where the note goes.</p>
+            <p data-exact>
+              <b>Exact line.</b> Today: part, <code>:14</code> (seventh part),
+              &quot;push it&quot;. Fit: name the branch; fold &quot;suggested
+              skills&quot; into F12's six parts.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> The decision is made; your answer settles only
+              whether this goes in now.
+            </p>
+            <p data-decided>
+              Already decided: The handoff lives in docs/STATE.md (answer 26).
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="go" id="q86">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >86</span
+          >
+          <p class="ctitle">Question 86: in-your-own-words</p>
+        </div>
+
+        <div class="before" data-decided-open>
+          <p>
+            <b>Already decided:</b> The read-back rule (the rule “the read-back
+            replaces the confirm sheet”).
+          </p>
+          <p>
+            <b>When and where:</b> Where it was decided: the rule “the read-back
+            replaces the confirm sheet”. The full row is under Explain this.
+          </p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> It is one sentence; our read-back has three
+            layers.
+          </p>
+          <p data-today>
+            <b>Today:</b> The read-back step has no skill that does it.
+          </p>
+          <p data-after>
+            <b>After:</b> The three layers added as its read-back mode.
+          </p>
+          <p><b>Goes in:</b> Pull request 5 (the skills)</p>
+        </div>
+        <h2 id="q86h">Question 86: Do this in its pull request?</h2>
+        <fieldset class="opts" aria-labelledby="q86h">
+          <legend class="vh">Question 86: your choice</legend>
+          <label class="opt big" for="q86c1"
+            ><input
+              type="radio"
+              name="q86"
+              id="q86c1"
+              value="Yes, do it."
+            /><span
+              ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
+            ></label
+          >
+          <label class="opt" for="q86c2"
+            ><input type="radio" name="q86" id="q86c2" value="Not now." /><span
+              ><b>Not now.</b> Keep it for a later pull request; the decision
+              stays as it is.</span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 86, one downside of my pick:</b> The skill grows.
+        </p>
+        <label class="lab" for="q86a">Anything to add to question 86?</label>
+        <textarea id="q86a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 86
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> Teach the retelling skill our three-layer way.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> Today: part: one sentence; P07's read-back is
+              not in it. Fit: add P07's three layers as the read-back mode.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> The decision is made; your answer settles only
+              whether this goes in now.
+            </p>
+            <p data-decided>Already decided: The read-back rule (P07).</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="go" id="q87">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >87</span
+          >
+          <p class="ctitle">Question 87: mp-code-review</p>
+        </div>
+
+        <div class="before" data-decided-open>
+          <p>
+            <b>Already decided:</b> Tickets are local files (the rule “where
+            tickets are saved”).
+          </p>
+          <p>
+            <b>When and where:</b> Where it was decided: the rule “where tickets
+            are saved”. The full row is under Explain this.
+          </p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> It talks about issues and CODING_STANDARDS,
+            which we do not use.
+          </p>
+          <p data-today><b>Today:</b> The review looks for the wrong things.</p>
+          <p data-after>
+            <b>After:</b> Local lines: tickets, and the project's quality list.
+          </p>
+          <p><b>Goes in:</b> Pull request 5 (the skills)</p>
+        </div>
+        <h2 id="q87h">Question 87: Do this in its pull request?</h2>
+        <fieldset class="opts" aria-labelledby="q87h">
+          <legend class="vh">Question 87: your choice</legend>
+          <label class="opt big" for="q87c1"
+            ><input
+              type="radio"
+              name="q87"
+              id="q87c1"
+              value="Yes, do it."
+            /><span
+              ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
+            ></label
+          >
+          <label class="opt" for="q87c2"
+            ><input type="radio" name="q87" id="q87c2" value="Not now." /><span
+              ><b>Not now.</b> Keep it for a later pull request; the decision
+              stays as it is.</span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 87, one downside of my pick:</b> None.
+        </p>
+        <label class="lab" for="q87a">Anything to add to question 87?</label>
+        <textarea id="q87a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 87
+            </summary>
+            <p data-simple><b>Simply.</b> Give the reviewer our checklist.</p>
+            <p data-exact>
+              <b>Exact line.</b> Today: miss, <code>:13</code>,
+              <code>:36</code>, LOCAL-CHANGES pointer. Fit: local lines: tickets
+              not issues; the project's quality list instead of
+              CODING_STANDARDS.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> The decision is made; your answer settles only
+              whether this goes in now.
+            </p>
+            <p data-decided>Already decided: Tickets are local files (P04).</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="choice" id="q88">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >88</span
+          >
+          <p class="ctitle">Question 88: pr</p>
+        </div>
+
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> Its description says nothing useful.
+          </p>
+          <p data-today><b>Today:</b> Claude may not pick it when needed.</p>
+          <p data-after>
+            <b>After:</b> A real description of what it does and when.
+          </p>
+          <p><b>Goes in:</b> Pull request 5 (the skills)</p>
+        </div>
+        <h2 id="q88h">Question 88: Which way?</h2>
+        <fieldset class="opts" aria-labelledby="q88h">
+          <legend class="vh">Question 88: your choice</legend>
+          <label class="opt big" for="q88c1"
+            ><input
+              type="radio"
+              name="q88"
+              id="q88c1"
+              value="Yes: make this change."
+            /><span
+              ><b>Yes: make this change.</b><br /><span class="mine"
+                >My pick</span
+              ></span
+            ></label
+          >
+          <label class="opt" for="q88c2"
+            ><input
+              type="radio"
+              name="q88"
+              id="q88c2"
+              value="Leave it as it is."
+            /><span><b>Leave it as it is.</b></span></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 88, one downside of my pick:</b> None.
+        </p>
+        <label class="lab" for="q88a">Anything to add to question 88?</label>
+        <textarea id="q88a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 88
+            </summary>
+            <p data-simple><b>Simply.</b> Write a real label on the tool.</p>
+            <p data-exact>
+              <b>Exact line.</b> Today: miss, <code>:3</code>. Fit: a real
+              description (what and when).
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> No rule or earlier answer settles this, so it is
+              your choice.
+            </p>
+            <p data-decided>
+              Already decided: no (searched the rule book, PRINCIPLES.md, the
+              answers file and D1 to D7, by meaning).
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="go" id="q89">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >89</span
+          >
+          <p class="ctitle">
+            Question 89: Three principle skills read like cut pieces
+          </p>
+        </div>
+
+        <div class="before" data-decided-open>
+          <p><b>Already decided:</b> No skill dropped; our own copy.</p>
+          <p>
+            <b>When and where:</b> Where it was decided: no skill is dropped;
+            the rule “old advice is dropped or reworded”. The full row is under
+            Explain this.
+          </p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> Three principle skills lost part of their text,
+            and one clashes with a rule.
+          </p>
+          <p data-today><b>Today:</b> Half instructions.</p>
+          <p data-after>
+            <b>After:</b> The full original text back; one local line for the
+            rule.
+          </p>
+          <p><b>Goes in:</b> Pull request 5 (the skills)</p>
+        </div>
+        <h2 id="q89h">Question 89: Do this in its pull request?</h2>
+        <fieldset class="opts" aria-labelledby="q89h">
+          <legend class="vh">Question 89: your choice</legend>
+          <label class="opt big" for="q89c1"
+            ><input
+              type="radio"
+              name="q89"
+              id="q89c1"
+              value="Yes, do it."
+            /><span
+              ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
+            ></label
+          >
+          <label class="opt" for="q89c2"
+            ><input type="radio" name="q89" id="q89c2" value="Not now." /><span
+              ><b>Not now.</b> Keep it for a later pull request; the decision
+              stays as it is.</span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 89, one downside of my pick:</b> None.
+        </p>
+        <label class="lab" for="q89a">Anything to add to question 89?</label>
+        <textarea id="q89a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 89
+            </summary>
+            <p data-simple><b>Simply.</b> Put the missing pages back.</p>
+            <p data-exact>
+              <b>Exact line.</b> Today: part: bodies read as cut fragments;
+              <code>principle-guard-the-context-window/SKILL.md:13</code>
+              against N10. Fit: restore the full upstream text; local line for
+              N10.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> The decision is made; your answer settles only
+              whether this goes in now.
+            </p>
+            <p data-decided>Already decided: No skill dropped; our own copy.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="go" id="q90">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >90</span
+          >
+          <p class="ctitle">
+            Question 90: Two principle skills say &quot;scope freeze&quot;
+          </p>
+        </div>
+
+        <div class="before" data-decided-open>
+          <p>
+            <b>Already decided:</b> Ideas wait for the next phase (the rule
+            “ideas go to the ideas list”).
+          </p>
+          <p>
+            <b>When and where:</b> Where it was decided: the rule “ideas go to
+            the ideas list” freezes scope inside a phase: the word exists in
+            meaning. The full row is under Explain this.
+          </p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> They say &quot;scope freeze&quot;, which our
+            book says in other words.
+          </p>
+          <p data-today><b>Today:</b> Two words for one idea.</p>
+          <p data-after><b>After:</b> Our book's words.</p>
+          <p><b>Goes in:</b> Pull request 5 (the skills)</p>
+        </div>
+        <h2 id="q90h">Question 90: Do this in its pull request?</h2>
+        <fieldset class="opts" aria-labelledby="q90h">
+          <legend class="vh">Question 90: your choice</legend>
+          <label class="opt big" for="q90c1"
+            ><input
+              type="radio"
+              name="q90"
+              id="q90c1"
+              value="Yes, do it."
+            /><span
+              ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
+            ></label
+          >
+          <label class="opt" for="q90c2"
+            ><input type="radio" name="q90" id="q90c2" value="Not now." /><span
+              ><b>Not now.</b> Keep it for a later pull request; the decision
+              stays as it is.</span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 90, one downside of my pick:</b> None.
+        </p>
+        <label class="lab" for="q90a">Anything to add to question 90?</label>
+        <textarea id="q90a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 90
+            </summary>
+            <p data-simple><b>Simply.</b> Use the same word everywhere.</p>
+            <p data-exact>
+              <b>Exact line.</b> Today: miss, <code>:7</code> (&quot;scope
+              freeze&quot;). Fit: reword &quot;scope freeze&quot; to F22's
+              words.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> The decision is made; your answer settles only
+              whether this goes in now.
+            </p>
+            <p data-decided>
+              Already decided: Ideas wait for the next phase (rule F22).
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="go" id="q91">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >91</span
+          >
+          <p class="ctitle">Question 91: principle-never-block-on-the-human</p>
+        </div>
+
+        <div class="before" data-decided-open>
+          <p>
+            <b>Already decided:</b> The stop rule (the rule “the one always-ask
+            list”).
+          </p>
+          <p>
+            <b>When and where:</b> Where it was decided: the rule “the one
+            always-ask list”. The full row is under Explain this.
+          </p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> It does not point to our stop rule.
+          </p>
+          <p data-today>
+            <b>Today:</b> Could clash with when Claude must stop.
+          </p>
+          <p data-after>
+            <b>After:</b> One local line pointing to the stop rule.
+          </p>
+          <p><b>Goes in:</b> Pull request 5 (the skills)</p>
+        </div>
+        <h2 id="q91h">Question 91: Do this in its pull request?</h2>
+        <fieldset class="opts" aria-labelledby="q91h">
+          <legend class="vh">Question 91: your choice</legend>
+          <label class="opt big" for="q91c1"
+            ><input
+              type="radio"
+              name="q91"
+              id="q91c1"
+              value="Yes, do it."
+            /><span
+              ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
+            ></label
+          >
+          <label class="opt" for="q91c2"
+            ><input type="radio" name="q91" id="q91c2" value="Not now." /><span
+              ><b>Not now.</b> Keep it for a later pull request; the decision
+              stays as it is.</span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 91, one downside of my pick:</b> None.
+        </p>
+        <label class="lab" for="q91a">Anything to add to question 91?</label>
+        <textarea id="q91a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 91
+            </summary>
+            <p data-simple><b>Simply.</b> Point to the house rule.</p>
+            <p data-exact>
+              <b>Exact line.</b> Today: miss, <code>:7</code>. Fit: local line
+              points to A01.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> The decision is made; your answer settles only
+              whether this goes in now.
+            </p>
+            <p data-decided>Already decided: The stop rule (A01).</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="go" id="q92">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >92</span
+          >
+          <p class="ctitle">Question 92: principle-subtract-before-you-add</p>
+        </div>
+
+        <div class="before" data-decided-open>
+          <p>
+            <b>Already decided:</b> Rule changes only in the book (the rule
+            “rule changes happen only in my-workflow”).
+          </p>
+          <p>
+            <b>When and where:</b> Where it was decided: the rule “rule changes
+            happen only in my-workflow”. The full row is under Explain this.
+          </p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> It says &quot;rules/&quot;, a folder we do not
+            have.
+          </p>
+          <p data-today><b>Today:</b> A dead pointer.</p>
+          <p data-after><b>After:</b> &quot;the rule book&quot;.</p>
+          <p><b>Goes in:</b> Pull request 5 (the skills)</p>
+        </div>
+        <h2 id="q92h">Question 92: Do this in its pull request?</h2>
+        <fieldset class="opts" aria-labelledby="q92h">
+          <legend class="vh">Question 92: your choice</legend>
+          <label class="opt big" for="q92c1"
+            ><input
+              type="radio"
+              name="q92"
+              id="q92c1"
+              value="Yes, do it."
+            /><span
+              ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
+            ></label
+          >
+          <label class="opt" for="q92c2"
+            ><input type="radio" name="q92" id="q92c2" value="Not now." /><span
+              ><b>Not now.</b> Keep it for a later pull request; the decision
+              stays as it is.</span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 92, one downside of my pick:</b> None.
+        </p>
+        <label class="lab" for="q92a">Anything to add to question 92?</label>
+        <textarea id="q92a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 92
+            </summary>
+            <p data-simple><b>Simply.</b> Fix the address.</p>
+            <p data-exact>
+              <b>Exact line.</b> Today: miss, <code>:7</code>. Fit:
+              &quot;rules/&quot; → &quot;the rule book&quot;.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> The decision is made; your answer settles only
+              whether this goes in now.
+            </p>
+            <p data-decided>
+              Already decided: Rule changes only in the book (F03).
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="go" id="q93">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >93</span
+          >
+          <p class="ctitle">
+            Question 93: principle-test-behavior-not-implementation
+          </p>
+        </div>
+
+        <div class="before" data-decided-open>
+          <p>
+            <b>Already decided:</b> Never weaken a test (the rule “never throw
+            away or weaken a test”).
+          </p>
+          <p>
+            <b>When and where:</b> Where it was decided: the rule “never throw
+            away or weaken a test”. The full row is under Explain this.
+          </p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> It says &quot;rewrite or delete&quot; a test,
+            which our never-weaken-a-test rule forbids.
+          </p>
+          <p data-today><b>Today:</b> A clash.</p>
+          <p data-after>
+            <b>After:</b> Local line: never for a test; our rule wins.
+          </p>
+          <p><b>Goes in:</b> Pull request 5 (the skills)</p>
+        </div>
+        <h2 id="q93h">Question 93: Do this in its pull request?</h2>
+        <fieldset class="opts" aria-labelledby="q93h">
+          <legend class="vh">Question 93: your choice</legend>
+          <label class="opt big" for="q93c1"
+            ><input
+              type="radio"
+              name="q93"
+              id="q93c1"
+              value="Yes, do it."
+            /><span
+              ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
+            ></label
+          >
+          <label class="opt" for="q93c2"
+            ><input type="radio" name="q93" id="q93c2" value="Not now." /><span
+              ><b>Not now.</b> Keep it for a later pull request; the decision
+              stays as it is.</span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 93, one downside of my pick:</b> None.
+        </p>
+        <label class="lab" for="q93a">Anything to add to question 93?</label>
+        <textarea id="q93a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 93
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> The house rule wins over the general tip.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> Today: part, <code>:7</code>, <code>:18</code>.
+              Fit: local line: &quot;Rewrite or delete&quot; never applies to a
+              test; G01 wins.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> The decision is made; your answer settles only
+              whether this goes in now.
+            </p>
+            <p data-decided>Already decided: Never weaken a test (G01).</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="go" id="q94">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >94</span
+          >
+          <p class="ctitle">Question 94: retro</p>
+        </div>
+
+        <div class="before" data-decided-open>
+          <p>
+            <b>Already decided:</b> The look back rule (the rule “a lesson
+            change may be made mid-phase on the owner's yes”), step 14.
+          </p>
+          <p>
+            <b>When and where:</b> Where it was decided: the rule “a lesson
+            change may be made mid-phase on the owner's yes”, step 14. The full
+            row is under Explain this.
+          </p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> It talks about &quot;session logs&quot; and
+            other files than ours.
+          </p>
+          <p data-today>
+            <b>Today:</b> The look back looks in the wrong places.
+          </p>
+          <p data-after>
+            <b>After:</b> Local line: the rule book, the decision home, your
+            yes, the answers file; the thread is the log.
+          </p>
+          <p><b>Goes in:</b> Pull request 5 (the skills)</p>
+        </div>
+        <h2 id="q94h">Question 94: Do this in its pull request?</h2>
+        <fieldset class="opts" aria-labelledby="q94h">
+          <legend class="vh">Question 94: your choice</legend>
+          <label class="opt big" for="q94c1"
+            ><input
+              type="radio"
+              name="q94"
+              id="q94c1"
+              value="Yes, do it."
+            /><span
+              ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
+            ></label
+          >
+          <label class="opt" for="q94c2"
+            ><input type="radio" name="q94" id="q94c2" value="Not now." /><span
+              ><b>Not now.</b> Keep it for a later pull request; the decision
+              stays as it is.</span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 94, one downside of my pick:</b> None.
+        </p>
+        <label class="lab" for="q94a">Anything to add to question 94?</label>
+        <textarea id="q94a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 94
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> Tell the look back where our notes are.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> Today: miss, <code>:13</code>,
+              <code>:20</code>. Fit: local line: the rule book, the decision
+              home, the owner's yes, the answers file; &quot;session logs&quot;
+              = the thread.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> The decision is made; your answer settles only
+              whether this goes in now.
+            </p>
+            <p data-decided>
+              Already decided: The look back rule (P25), step 14.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="go" id="q95">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >95</span
+          >
+          <p class="ctitle">Question 95: thermo-nuclear-code-quality-review</p>
+        </div>
+
+        <div class="before" data-decided-open>
+          <p><b>Already decided:</b> The agent cannot write files.</p>
+          <p>
+            <b>When and where:</b> Where it was decided: agent has Write
+            disallowed. The full row is under Explain this.
+          </p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> It writes its report to a temp file, which the
+            agent is not allowed to write.
+          </p>
+          <p data-today><b>Today:</b> The report can get lost.</p>
+          <p data-after><b>After:</b> Report in the reply.</p>
+          <p><b>Goes in:</b> Pull request 5 (the skills)</p>
+        </div>
+        <h2 id="q95h">Question 95: Do this in its pull request?</h2>
+        <fieldset class="opts" aria-labelledby="q95h">
+          <legend class="vh">Question 95: your choice</legend>
+          <label class="opt big" for="q95c1"
+            ><input
+              type="radio"
+              name="q95"
+              id="q95c1"
+              value="Yes, do it."
+            /><span
+              ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
+            ></label
+          >
+          <label class="opt" for="q95c2"
+            ><input type="radio" name="q95" id="q95c2" value="Not now." /><span
+              ><b>Not now.</b> Keep it for a later pull request; the decision
+              stays as it is.</span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 95, one downside of my pick:</b> Long reports in chat.
+        </p>
+        <label class="lab" for="q95a">Anything to add to question 95?</label>
+        <textarea id="q95a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 95
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> Hand the report over, do not leave it in a drawer.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> Today: miss, <code>:172</code> (/tmp). Fit:
+              report in the reply, not a file.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> The decision is made; your answer settles only
+              whether this goes in now.
+            </p>
+            <p data-decided>Already decided: The agent cannot write files.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="choice" id="q96">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >96</span
+          >
+          <p class="ctitle">Question 96: thermos</p>
+        </div>
+
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> It calls the two review agents without the
+            my-workflow prefix, and points to a missing file.
+          </p>
+          <p data-today><b>Today:</b> The agents may not start.</p>
+          <p data-after><b>After:</b> Prefix added; dead pointer removed.</p>
+          <p><b>Goes in:</b> Pull request 5 (the skills)</p>
+        </div>
+        <h2 id="q96h">Question 96: Which way?</h2>
+        <fieldset class="opts" aria-labelledby="q96h">
+          <legend class="vh">Question 96: your choice</legend>
+          <label class="opt big" for="q96c1"
+            ><input
+              type="radio"
+              name="q96"
+              id="q96c1"
+              value="Yes: make this change."
+            /><span
+              ><b>Yes: make this change.</b><br /><span class="mine"
+                >My pick</span
+              ></span
+            ></label
+          >
+          <label class="opt" for="q96c2"
+            ><input
+              type="radio"
+              name="q96"
+              id="q96c2"
+              value="Leave it as it is."
+            /><span><b>Leave it as it is.</b></span></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 96, one downside of my pick:</b> None.
+        </p>
+        <label class="lab" for="q96a">Anything to add to question 96?</label>
+        <textarea id="q96a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 96
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> Use the full name so the right helper comes.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> Today: miss, <code>:18</code>,
+              <code>:27</code>. Fit: add the <code>my-workflow:</code> prefix;
+              drop the LOCAL-CHANGES pointer.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> No rule or earlier answer settles this, so it is
+              your choice.
+            </p>
+            <p data-decided>
+              Already decided: no (searched the rule book, PRINCIPLES.md, the
+              answers file and D1 to D7, by meaning).
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="go" id="q97">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >97</span
+          >
+          <p class="ctitle">Question 97: to-spec</p>
+        </div>
+
+        <div class="before" data-decided-open>
+          <p>
+            <b>Already decided:</b> The spec box rule (the rule “the spec is a
+            &quot;change in progress&quot; box”).
+          </p>
+          <p>
+            <b>When and where:</b> Where it was decided: the rule “the spec is a
+            &quot;change in progress&quot; box”. The full row is under Explain
+            this.
+          </p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> The glossary path and the guidance for three
+            parts are missing.
+          </p>
+          <p data-today><b>Today:</b> Gaps when the box is filled.</p>
+          <p data-after>
+            <b>After:</b> Glossary path and short guidance added.
+          </p>
+          <p><b>Goes in:</b> Pull request 5 (the skills)</p>
+        </div>
+        <h2 id="q97h">Question 97: Do this in its pull request?</h2>
+        <fieldset class="opts" aria-labelledby="q97h">
+          <legend class="vh">Question 97: your choice</legend>
+          <label class="opt big" for="q97c1"
+            ><input
+              type="radio"
+              name="q97"
+              id="q97c1"
+              value="Yes, do it."
+            /><span
+              ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
+            ></label
+          >
+          <label class="opt" for="q97c2"
+            ><input type="radio" name="q97" id="q97c2" value="Not now." /><span
+              ><b>Not now.</b> Keep it for a later pull request; the decision
+              stays as it is.</span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 97, one downside of my pick:</b> None.
+        </p>
+        <label class="lab" for="q97a">Anything to add to question 97?</label>
+        <textarea id="q97a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 97
+            </summary>
+            <p data-simple><b>Simply.</b> Finish the form's instructions.</p>
+            <p data-exact>
+              <b>Exact line.</b> Today: part, <code>:30</code>. Fit: glossary
+              path; fill guidance for three parts.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> The decision is made; your answer settles only
+              whether this goes in now.
+            </p>
+            <p data-decided>Already decided: The spec box rule (P06).</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="go" id="q98">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >98</span
+          >
+          <p class="ctitle">Question 98: to-tickets</p>
+        </div>
+
+        <div class="before" data-decided-open>
+          <p>
+            <b>Already decided:</b> Tickets are local files (the rule “where
+            tickets are saved”).
+          </p>
+          <p>
+            <b>When and where:</b> Where it was decided: the rule “where tickets
+            are saved”. The full row is under Explain this.
+          </p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> It still has some issue-tracker words.
+          </p>
+          <p data-today><b>Today:</b> Mixed message.</p>
+          <p data-after><b>After:</b> Finish the local change.</p>
+          <p><b>Goes in:</b> Pull request 5 (the skills)</p>
+        </div>
+        <h2 id="q98h">Question 98: Do this in its pull request?</h2>
+        <fieldset class="opts" aria-labelledby="q98h">
+          <legend class="vh">Question 98: your choice</legend>
+          <label class="opt big" for="q98c1"
+            ><input
+              type="radio"
+              name="q98"
+              id="q98c1"
+              value="Yes, do it."
+            /><span
+              ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
+            ></label
+          >
+          <label class="opt" for="q98c2"
+            ><input type="radio" name="q98" id="q98c2" value="Not now." /><span
+              ><b>Not now.</b> Keep it for a later pull request; the decision
+              stays as it is.</span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 98, one downside of my pick:</b> None.
+        </p>
+        <label class="lab" for="q98a">Anything to add to question 98?</label>
+        <textarea id="q98a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 98
+            </summary>
+            <p data-simple><b>Simply.</b> Finish the job started.</p>
+            <p data-exact>
+              <b>Exact line.</b> Today: part, <code>:17</code> and tracker
+              words. Fit: finish the local change (<code>:11</code> already says
+              local files).
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> The decision is made; your answer settles only
+              whether this goes in now.
+            </p>
+            <p data-decided>Already decided: Tickets are local files (P04).</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="choice" id="q99">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >99</span
+          >
+          <p class="ctitle">Question 99: Eleven more skills: small wording</p>
+        </div>
+
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> blast-radius, how, principle-build-the-lever,
+            principle-sequence-verifiable-units, wizard, unslop,
+            principle-model-the-domain, research, grilling, prototype and
+            codebase-design have small description or local-line issues.
+          </p>
+          <p data-today><b>Today:</b> Small gaps.</p>
+          <p data-after><b>After:</b> One sweep of small edits.</p>
+          <p><b>Goes in:</b> Pull request 5 (the skills)</p>
+        </div>
+        <h2 id="q99h">Question 99: Which way?</h2>
+        <fieldset class="opts" aria-labelledby="q99h">
+          <legend class="vh">Question 99: your choice</legend>
+          <label class="opt big" for="q99c1"
+            ><input
+              type="radio"
+              name="q99"
+              id="q99c1"
+              value="Yes: make this change."
+            /><span
+              ><b>Yes: make this change.</b><br /><span class="mine"
+                >My pick</span
+              ></span
+            ></label
+          >
+          <label class="opt" for="q99c2"
+            ><input
+              type="radio"
+              name="q99"
+              id="q99c2"
+              value="Leave it as it is."
+            /><span><b>Leave it as it is.</b></span></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 99, one downside of my pick:</b> None worth naming.
+        </p>
+        <label class="lab" for="q99a">Anything to add to question 99?</label>
+        <textarea id="q99a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 99
+            </summary>
+            <p data-simple><b>Simply.</b> Tidy eleven labels.</p>
+            <p data-exact>
+              <b>Exact line.</b> Today: part. Fit: one sweep of descriptions and
+              local lines.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> No rule or earlier answer settles this, so it is
+              your choice.
+            </p>
+            <p data-decided>
+              Already decided: no (searched the rule book, PRINCIPLES.md, the
+              answers file and D1 to D7, by meaning).
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <h2 class="grp">
+        Three open choices (their answers go into pull request 5)
+      </h2>
+      <p class="grpnote">
+        The only items in this list that no rule or answer settles. 3 items.
+      </p>
+
+      <section class="card" data-card data-kind="choice" id="q100">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >100</span
+          >
+          <p class="ctitle">
+            Question 100: Spec Kit: how to keep the other seven off
+          </p>
+        </div>
+
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> the rule “spec kit: two skills only” already
+            says: use only speckit-specify and speckit-clarify, by name; the
+            rest is off. But 6 of the 9 can start by themselves, and two need
+            scripts we do not ship. Answer 34 says no new locks.
+          </p>
+          <p data-today>
+            <b>Today:</b> Claude could start a Spec Kit skill that the rule
+            “spec kit: two skills only” says is off.
+          </p>
+          <p data-after>
+            <b>After:</b> A short &quot;Not for the build workflow&quot; note
+            under the work-skills menu names the seven; the two kept ones get
+            one local line: no scripts, list only (the rule “spec kit: two
+            skills only” words). No new lock, so answer 34 holds.
+          </p>
+          <p><b>Goes in:</b> Its answer goes into pull request 5</p>
+        </div>
+        <h2 id="q100h">Question 100: Which way?</h2>
+        <fieldset class="opts" aria-labelledby="q100h">
+          <legend class="vh">Question 100: your choice</legend>
+          <label class="opt big" for="q100c1"
+            ><input
+              type="radio"
+              name="q100"
+              id="q100c1"
+              value="A menu note and two local lines, no locks."
+            /><span
+              ><b>A menu note and two local lines, no locks.</b><br /><span
+                class="mine"
+                >My pick</span
+              ></span
+            ></label
+          >
+          <label class="opt" for="q100c2"
+            ><input
+              type="radio"
+              name="q100"
+              id="q100c2"
+              value="Lock the seven (an exception to answer 34)."
+            /><span
+              ><b>Lock the seven (an exception to answer 34).</b></span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 100, one downside of my pick:</b> A note is softer than a
+          lock; Claude could still start one by mistake.
+        </p>
+        <label class="lab" for="q100a">Anything to add to question 100?</label>
+        <textarea id="q100a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 100
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> Nine tools in the box, we use two. I put a
+              &quot;not these&quot; label on the other seven instead of locking
+              the box.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> RULEBOOK.md:424 (P01); answer 34 (:94);
+              skills/speckit-*; verdicts.md rows speckit-clarify,
+              speckit-specify.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> No rule or earlier answer settles this, so it is
+              your choice.
+            </p>
+            <p data-decided>
+              Already decided: no (searched the rule book, PRINCIPLES.md, the
+              answers file and D1 to D7, by meaning).
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="choice" id="q101">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >101</span
+          >
+          <p class="ctitle">
+            Question 101: chief-of-staff: keep it, with local lines?
+          </p>
+        </div>
+
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> It is one of the 7 flow skills only you start
+            (the rule “only the 7 flow skills are locked”, your choice of 14
+            Dec), but no step of the map names it, it keeps its own wiki outside
+            our files, publishes to an issue tracker and edits rules by itself.
+          </p>
+          <p data-today>
+            <b>Today:</b> If you type it, it works against the rule “one
+            decision home, no separate lessons wiki” (decisions file), the rule
+            “where tickets are saved” (local tickets) and the rule “&quot;later,
+            on the owner's yes&quot; counts as decided” (lessons only on your
+            yes).
+          </p>
+          <p data-after>
+            <b>After:</b> Local lines: its notes go to docs/notes/, decisions to
+            docs/DECISIONS.md, no issue tracker, a lesson becomes a change only
+            on your yes. It stays a flow skill you start.
+          </p>
+          <p><b>Goes in:</b> Its answer goes into pull request 5</p>
+        </div>
+        <h2 id="q101h">Question 101: Which way?</h2>
+        <fieldset class="opts" aria-labelledby="q101h">
+          <legend class="vh">Question 101: your choice</legend>
+          <label class="opt big" for="q101c1"
+            ><input
+              type="radio"
+              name="q101"
+              id="q101c1"
+              value="Keep it with those local lines."
+            /><span
+              ><b>Keep it with those local lines.</b><br /><span class="mine"
+                >My pick</span
+              ></span
+            ></label
+          >
+          <label class="opt" for="q101c2"
+            ><input
+              type="radio"
+              name="q101"
+              id="q101c2"
+              value="Take it off the flow list (it stays in the plugin, menu note only)."
+            /><span
+              ><b
+                >Take it off the flow list (it stays in the plugin, menu note
+                only).</b
+              ></span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 101, one downside of my pick:</b> Our copy moves further
+          from the original.
+        </p>
+        <label class="lab" for="q101a">Anything to add to question 101?</label>
+        <textarea id="q101a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 101
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> A helper who keeps his own notebook and changes
+              house rules alone. I give him our notebook and tell him to ask you
+              first.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> RULEBOOK.md:847 (K01); :374 (F06);
+              skills/chief-of-staff/SKILL.md; verdicts.md:240.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> No rule or earlier answer settles this, so it is
+              your choice.
+            </p>
+            <p data-decided>
+              Already decided: no (searched the rule book, PRINCIPLES.md, the
+              answers file and D1 to D7, by meaning).
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="choice" id="q102">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >102</span
+          >
+          <p class="ctitle">
+            Question 102: wayfinder: second planning method or not?
+          </p>
+        </div>
+
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> wayfinder plans huge foggy work as a map of
+            decision tickets on an issue tracker. It is a second planning method
+            next to our steps (grill, spec, tickets), and it does research its
+            own way.
+          </p>
+          <p data-today>
+            <b>Today:</b> It is on the work-skills menu and only you can start
+            it.
+          </p>
+          <p data-after>
+            <b>After:</b> It goes into the &quot;Not for the build
+            workflow&quot; note; the file stays.
+          </p>
+          <p><b>Goes in:</b> Its answer goes into pull request 5</p>
+        </div>
+        <h2 id="q102h">Question 102: Which way?</h2>
+        <fieldset class="opts" aria-labelledby="q102h">
+          <legend class="vh">Question 102: your choice</legend>
+          <label class="opt big" for="q102c1"
+            ><input
+              type="radio"
+              name="q102"
+              id="q102c1"
+              value='Put it in the "not for the build workflow" note.'
+            /><span
+              ><b>Put it in the &quot;not for the build workflow&quot; note.</b
+              ><br /><span class="mine">My pick</span></span
+            ></label
+          >
+          <label class="opt" for="q102c2"
+            ><input
+              type="radio"
+              name="q102"
+              id="q102c2"
+              value="Keep it, with local lines (local ticket files, research to docs/notes/)."
+            /><span
+              ><b
+                >Keep it, with local lines (local ticket files, research to
+                docs/notes/).</b
+              ></span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 102, one downside of my pick:</b> We lose a ready tool for
+          work too big for one spec.
+        </p>
+        <label class="lab" for="q102a">Anything to add to question 102?</label>
+        <textarea id="q102a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 102
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> Two different maps for the same trip confuse the
+              driver. I keep one map and put the other in the drawer.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> RULEBOOK.md:896 (K01 menu);
+              skills/wayfinder/SKILL.md; verdicts.md:319.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> No rule or earlier answer settles this, so it is
+              your choice.
+            </p>
+            <p data-decided>
+              Already decided: no (searched the rule book, PRINCIPLES.md, the
+              answers file and D1 to D7, by meaning).
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <h2 class="grp">Only you can do these (no pull request)</h2>
+      <p class="grpnote">
+        Tests on your PC and tidying that needs your hands. 4 items.
+      </p>
+
+      <section class="card" data-card data-kind="go" id="q103">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >103</span
+          >
+          <p class="ctitle">
+            Question 103: PC test of the archive lock (pull request 28)
+          </p>
+        </div>
+        <p class="who"><b>Only you can do this.</b></p>
+        <div class="before" data-decided-open>
+          <p>
+            <b>Already decided:</b> Pull request 28 was merged without the PC
+            test, your choice; the pass list stays for later (answer 28).
+          </p>
+          <p>
+            <b>When and where:</b> rule-book-fix-answers.md:73;
+            docs/tests/archive-lock-pass-list.md.
+          </p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> Only a Windows PC shows a lock problem there.
+          </p>
+          <p data-today><b>Today:</b> Not run.</p>
+          <p data-after>
+            <b>After:</b> You run the pass list (about 10 minutes) and paste the
+            result.
+          </p>
+          <p><b>Goes in:</b> No pull request: you do it</p>
+        </div>
+        <h2 id="q103h">Question 103: Do this in its pull request?</h2>
+        <fieldset class="opts" aria-labelledby="q103h">
+          <legend class="vh">Question 103: your choice</legend>
+          <label class="opt big" for="q103c1"
+            ><input
+              type="radio"
+              name="q103"
+              id="q103c1"
+              value="Yes, do it."
+            /><span
+              ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
+            ></label
+          >
+          <label class="opt" for="q103c2"
+            ><input
+              type="radio"
+              name="q103"
+              id="q103c2"
+              value="Not now."
+            /><span
+              ><b>Not now.</b> Keep it for a later pull request; the decision
+              stays as it is.</span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 103, one downside of my pick:</b> Ten minutes of your time
+          at the PC.
+        </p>
+        <label class="lab" for="q103a">Anything to add to question 103?</label>
+        <textarea id="q103a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 103
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> The new lock was fitted without trying the key at
+              home.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> docs/tests/archive-lock-pass-list.md.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> The decision is made; your answer settles only
+              whether this goes in now.
+            </p>
+            <p data-decided>
+              Already decided: Pull request 28 was merged without the PC test,
+              your choice; the pass list stays for later (answer 28).
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="go" id="q104">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >104</span
+          >
+          <p class="ctitle">
+            Question 104: PC test of the build skill (pull request 36)
+          </p>
+        </div>
+        <p class="who"><b>Only you can do this.</b></p>
+        <div class="before" data-decided-open>
+          <p>
+            <b>Already decided:</b> Pull request 36 was merged without the
+            20-minute PC test, your choice (answer 35).
+          </p>
+          <p>
+            <b>When and where:</b> rule-book-fix-answers.md:109;
+            docs/tests/build-skill-pass-list.md.
+          </p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> A worktree or guard problem on Windows shows
+            only there.
+          </p>
+          <p data-today><b>Today:</b> Not run.</p>
+          <p data-after>
+            <b>After:</b> You run the pass list (about 20 minutes) and paste the
+            result.
+          </p>
+          <p><b>Goes in:</b> No pull request: you do it</p>
+        </div>
+        <h2 id="q104h">Question 104: Do this in its pull request?</h2>
+        <fieldset class="opts" aria-labelledby="q104h">
+          <legend class="vh">Question 104: your choice</legend>
+          <label class="opt big" for="q104c1"
+            ><input
+              type="radio"
+              name="q104"
+              id="q104c1"
+              value="Yes, do it."
+            /><span
+              ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
+            ></label
+          >
+          <label class="opt" for="q104c2"
+            ><input
+              type="radio"
+              name="q104"
+              id="q104c2"
+              value="Not now."
+            /><span
+              ><b>Not now.</b> Keep it for a later pull request; the decision
+              stays as it is.</span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 104, one downside of my pick:</b> Twenty minutes of your
+          time at the PC.
+        </p>
+        <label class="lab" for="q104a">Anything to add to question 104?</label>
+        <textarea id="q104a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 104
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> The new machine was installed but never switched on
+              at home.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> docs/tests/build-skill-pass-list.md.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> The decision is made; your answer settles only
+              whether this goes in now.
+            </p>
+            <p data-decided>
+              Already decided: Pull request 36 was merged without the 20-minute
+              PC test, your choice (answer 35).
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="choice" id="q105">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >105</span
+          >
+          <p class="ctitle">
+            Question 105: The 9 Obsidian app notes and its local branches
+          </p>
+        </div>
+        <p class="who"><b>Only you can do this.</b></p>
+
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> On 16 Dec you said 9 Obsidian notes move to the
+            Obsidian repository. On 17 Dec you said old projects (Obsidian
+            included) are not touched. Its side branches are still only on your
+            PC.
+          </p>
+          <p data-today><b>Today:</b> The two answers point different ways.</p>
+          <p data-after>
+            <b>After:</b> The later standing rule wins: Claude does nothing
+            there; you move the notes or the branches yourself if you ever want
+            to.
+          </p>
+          <p><b>Goes in:</b> No pull request: you do it</p>
+        </div>
+        <h2 id="q105h">Question 105: Which way?</h2>
+        <fieldset class="opts" aria-labelledby="q105h">
+          <legend class="vh">Question 105: your choice</legend>
+          <label class="opt big" for="q105c1"
+            ><input
+              type="radio"
+              name="q105"
+              id="q105c1"
+              value="The later rule wins: leave Obsidian alone."
+            /><span
+              ><b>The later rule wins: leave Obsidian alone.</b><br /><span
+                class="mine"
+                >My pick</span
+              ></span
+            ></label
+          >
+          <label class="opt" for="q105c2"
+            ><input
+              type="radio"
+              name="q105"
+              id="q105c2"
+              value="Make an exception: move the 9 notes."
+            /><span><b>Make an exception: move the 9 notes.</b></span></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 105, one downside of my pick:</b> The 9 notes stay where
+          they are.
+        </p>
+        <label class="lab" for="q105a">Anything to add to question 105?</label>
+        <textarea id="q105a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 105
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> Two notes on the fridge disagree; the newer one
+              counts.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> Owner answer B, 16 Dec; standing rule, 17 Dec,
+              06:03 IST (answer 27 point 6).
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> No rule or earlier answer settles this, so it is
+              your choice.
+            </p>
+            <p data-decided>
+              Already decided: no (searched the rule book, PRINCIPLES.md, the
+              answers file and D1 to D7, by meaning).
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="go" id="q106">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >106</span
+          >
+          <p class="ctitle">
+            Question 106: Close old threads whose questions are answered
+          </p>
+        </div>
+
+        <div class="before" data-decided-open>
+          <p>
+            <b>Already decided:</b> Their questions were answered or replaced
+            later: folder layout (answers 10-15, built as the rule “one
+            repository is one project; every chat says where it works” and the
+            rule “seven default files in every project; every other file has a
+            map line”), the decided-check miss (your answer A, then answer 32),
+            the rule “/to-spec is our own copy” (answers 7, 29, 31), the five
+            skills (pull request 27 merged), our own to-spec (pull request 30
+            merged; its guard fix is fix E), the 14 to 15 Dec audits (the 15 Dec
+            brief), the PC and iPad checks (parked).
+          </p>
+          <p><b>When and where:</b> Project memory and the answers file.</p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> Eleven threads still show &quot;waiting on
+            you&quot;.
+          </p>
+          <p data-today><b>Today:</b> They clutter your list.</p>
+          <p data-after>
+            <b>After:</b> Each gets one line saying where its answer is, and is
+            closed.
+          </p>
+          <p><b>Goes in:</b> No pull request: you do it</p>
+        </div>
+        <h2 id="q106h">Question 106: Do this in its pull request?</h2>
+        <fieldset class="opts" aria-labelledby="q106h">
+          <legend class="vh">Question 106: your choice</legend>
+          <label class="opt big" for="q106c1"
+            ><input
+              type="radio"
+              name="q106"
+              id="q106c1"
+              value="Yes, do it."
+            /><span
+              ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
+            ></label
+          >
+          <label class="opt" for="q106c2"
+            ><input
+              type="radio"
+              name="q106"
+              id="q106c2"
+              value="Not now."
+            /><span
+              ><b>Not now.</b> Keep it for a later pull request; the decision
+              stays as it is.</span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 106, one downside of my pick:</b> A closed thread is easy
+          to forget if something there was still open.
+        </p>
+        <label class="lab" for="q106a">Anything to add to question 106?</label>
+        <textarea id="q106a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 106
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> Clear the finished homework off the desk, with a
+              note on each.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> Threads: folder layout, decided-check miss,
+              P05, five skills, to-spec, design tabs, every decision, question
+              pages, principles tabs, workflow and skills tabs, unhobbling, PC
+              and iPad.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> The decision is made; your answer settles only
+              whether this goes in now.
+            </p>
+            <p data-decided>
+              Already decided: Their questions were answered or replaced later:
+              folder layout (answers 10-15, built as P28 and P29), the
+              decided-check miss (your answer A, then answer 32), rule P05
+              (answers 7, 29, 31), the five skills (pull request 27 merged), our
+              own to-spec (pull request 30 merged; its guard fix is fix E), the
+              14 to 15 Dec audits (the 15 Dec brief), the PC and iPad checks
+              (parked).
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="sendbox" aria-labelledby="sendh">
+        <p class="step" id="sendh">
+          <span class="dot">✓</span>Send all your answers
+        </p>
+        <div class="send">
+          <button class="main" id="cp" type="button">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="8" y="8" width="14" height="14" rx="2" />
+              <path
+                d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+              /></svg
+            >Copy my answers
+          </button>
+          <span id="ok" role="status"></span>
+        </div>
+        <pre id="out"></pre>
+        <p class="help" data-help>
+          How you can help: go through the cards in one sitting, press Copy my
+          answers and paste them in the chat. Nothing is approved until you
+          answer each card; then one go starts the work.
+        </p>
+      </section>
+    </main>
+
+    <script>
+      {
+        const key = 'question-page:' + location.pathname
+        const cards = [...document.querySelectorAll('[data-card]')]
+        const boxes = cards.map((c) => c.querySelector('textarea'))
+        try {
+          const saved = JSON.parse(localStorage.getItem(key) || '{}')
+          boxes.forEach((b) => (b.value = saved[b.id] || ''))
+        } catch (e) {}
+        const save = () => {
+          try {
+            localStorage.setItem(
+              key,
+              JSON.stringify(
+                Object.fromEntries(boxes.map((b) => [b.id, b.value])),
+              ),
+            )
+          } catch (e) {}
+        }
+        boxes.forEach((b) => b.addEventListener('input', save))
+        const tick =
+          '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
+        document.getElementById('cp').addEventListener('click', async () => {
+          const lines = cards.map((c, i) => {
+            const q = c.querySelector('h2').textContent.trim()
+            const r = c.querySelector('input[type="radio"]:checked')
+            const t = c.querySelector('textarea').value.trim()
+            return `${q}: ${r ? r.value : '(none)'}${t ? ' | My words: ' + t : ''}`
+          })
+          const txt = document.title + '\n' + lines.join('\n')
+          const out = document.getElementById('out')
+          const ok = document.getElementById('ok')
+          out.textContent = txt
+          out.style.display = 'block'
+          try {
+            await navigator.clipboard.writeText(txt)
+            ok.innerHTML = tick + 'Copied. Paste it into the chat.'
+          } catch (e) {
+            ok.textContent = 'Select the text below and copy it.'
+          }
+        })
+      }
+    </script>
+  </body>
+</html>
