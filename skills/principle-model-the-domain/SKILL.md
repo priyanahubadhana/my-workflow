@@ -1,6 +1,6 @@
 ---
 name: principle-model-the-domain
-description: 'Apply when writing stateful logic, or when code branches a lot or repeats a shape assumption across files.'
+description: 'Apply when writing stateful logic, or when code branches a lot or repeats a shape assumption across files. Encode the domain in one data structure (a state machine, typed model or union) instead of scattered conditionals.'
 user-invocable: false
 ---
 

@@ -5,6 +5,8 @@ description: Set up Claude Code hooks to block dangerous git commands (push, res
 
 # Setup Git Guardrails
 
+**In this project (local line), a warning:** this skill is not for the build workflow (rule K01 of the my-workflow rule book, the "Not for the build workflow" note). The plugin already ships its own guards (rule G08 The extra blocks), and this hook blocks every `git push`, also the push to a work branch that `/my-workflow:build` and the handoff need. Do not suggest or run it in a project that uses the plugin; run it only when the owner types its name and has heard this warning.
+
 Sets up a PreToolUse hook that intercepts and blocks dangerous git commands before Claude executes them.
 
 ## What Gets Blocked

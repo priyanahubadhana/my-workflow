@@ -5,6 +5,8 @@ description: Set up Husky pre-commit hooks with lint-staged (Prettier), type che
 
 # Setup Pre-Commit Hooks
 
+**In this project (local line), a warning:** this skill is not for the build workflow (rule K01 of the my-workflow rule book, the "Not for the build workflow" note). Husky points git's `core.hooksPath` at its own `.husky/` folder, so it would take over the project's `.githooks/` folder that the plugin's push guard and the project's pre-push checks use. Do not suggest or run it in a project that uses the plugin; run it only when the owner types its name and has heard this warning.
+
 ## What This Sets Up
 
 - **Husky** pre-commit hook

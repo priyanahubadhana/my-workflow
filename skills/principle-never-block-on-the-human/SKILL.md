@@ -4,7 +4,7 @@ description: "Apply when tempted to ask 'should I do X?' on reversible work."
 user-invocable: false
 ---
 
-**In this project (local line):** the CLAUDE.md "Do it yourself" list names what still needs the owner (money, logins and Supabase, switching a part ON, possible data loss, a real-device test, a real product decision). Force-push is never done. Log what you chose in docs/DECISIONS.md.
+**In this project (local line):** stop and ask the owner only for the stops of rule A01 (The one always-ask list) of the my-workflow rule book: money or usage credits; logins and secrets; switching a part ON in the live app; anything that could lose data; dropping a feature or changing an approved picture. Also stop for a one-way door (rule P08 The door rule). Everything else goes ahead. Force-push is never done. Log what you chose in the decision home (`docs/DECISIONS.md`).
 
 # Never Block on the Human
 

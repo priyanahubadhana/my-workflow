@@ -14,11 +14,11 @@ Tickets are always local files in the repo, never GitHub issues or another track
 
 ### 1. Gather context
 
-Work from whatever is already in the conversation context. If the user passes a reference (a spec path or a ticket file) as an argument, fetch it and read its full body and comments.
+Work from whatever is already in the conversation context. If the user passes a reference (a spec path or a ticket file) as an argument, read the whole file (local change: a ticket or spec is a file, so there are no comments to fetch).
 
 ### 2. Explore the codebase (optional)
 
-If you have not already explored the codebase, do so to understand the current state of the code. Ticket titles and descriptions should use the project's domain glossary vocabulary, and respect ADRs in the area you're touching.
+If you have not already explored the codebase, do so to understand the current state of the code. Ticket titles and descriptions should use the project's domain glossary vocabulary, and respect the decisions in `docs/DECISIONS.md` in the area you're touching (local change: the project's decision home, not ADR files).
 
 Look for opportunities to prefactor the code to make the implementation easier. "Make the change easy, then make the easy change."
 
@@ -61,7 +61,7 @@ Write one file per approved ticket under `.scratch/<feature-slug>/issues/<NN>-<s
 
 Work the **frontier**: any ticket that is not resolved and whose blockers are all resolved. For a purely linear chain that means top to bottom.
 
-Do NOT close or modify any parent issue or spec.
+Do NOT change the spec (the Change in progress box) or any other ticket file (local change: there is no parent issue).
 
 Fill the pointer lines (local change, rule P04):
 

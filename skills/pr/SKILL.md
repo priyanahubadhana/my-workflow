@@ -1,6 +1,6 @@
 ---
 name: pr
-description: 'Use when writing a PR body.'
+description: 'Write the body of a pull request: a short visual of the change, before-and-after evidence that it works, and the merge danger (one-way or two-way door, blast radius). Use whenever you open or update a pull request, for example at the end of /build.'
 metadata:
   credits:
     skill: show-me

@@ -4,7 +4,7 @@ description: 'Apply when integrating a new requirement into an existing design.'
 user-invocable: false
 ---
 
-**In this project (local line):** a redesign keeps every feature and respects the scope freeze; a confirmed spec whose scope changes counts toward the replan trigger.
+**In this project (local line):** a redesign keeps every feature and builds only what the plan and the confirmed specs list; a new wish goes on the project's ideas list for the next phase (rule F22 Ideas go to the ideas list). A confirmed spec whose scope changes counts toward the replan trigger (rule F20).
 
 # Redesign From First Principles
 

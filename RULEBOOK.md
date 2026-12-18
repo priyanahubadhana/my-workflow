@@ -25,7 +25,7 @@ This map is the order of work for every feature and every change. Each line name
 3. **Research.** Read outside sources only when the project cannot give the facts; save a cited notes file. Skill: `/my-workflow:research`. Rules: P27, K01.
 4. **Planning talk.** Talk the plan through with the owner, with a five-line "What I heard" after each round; set the size and the doors. Skill: none. Rules: A02, P02, P08, F18.
 5. **Grill.** Ask every open question on a question page until each one has an answer; the owner starts the grill skill or the question skill. Skill: `/my-workflow:grill-with-docs` (the owner types it), and `/my-workflow:to-questionnaire` for the question page (the owner types it). Rules: K01, A02, F05, F06, P06, P10.
-6. **Read-back.** Read the settled change back once, in three layers; the owner's yes is the go. Skill: none. Rules: P07, N07, A04, P18, P08.
+6. **Read-back.** Read the settled change back once, in three layers; the owner's yes is the go. Skill: `/my-workflow:in-your-own-words` (its read-back mode). Rules: P07, N07, A04, P18, P08.
 7. **Spec.** The owner starts `/my-workflow:to-spec`; it writes the Change in progress box with its plan. Skill: `/my-workflow:to-spec` (the owner types it). Rules: P05, P06, P02, P09, N07, P01.
 8. **Tickets.** The owner starts `/my-workflow:to-tickets`; it cuts the spec into small slices. Skill: `/my-workflow:to-tickets` (the owner types it). Rules: P03, P04, A06.
 9. **Build.** The owner starts the build skill; builders make each ticket, tests first. Skill: `/my-workflow:build` (the owner types it). Rules: P24, M01, M02, F17, F07, F11, F22, A01, P12, P13.
@@ -830,7 +830,7 @@ _In force: now. Source: AUD:173._
 - `/architect`: Sketch types, signatures, and module structure before code, then stay in the loop while implementation fills in.
 - `/arena`: Spawn N parallel candidates at the same task, pick a base, graft the strongest parts of the losers into it.
 - `/ask-matt`: Ask which skill or flow fits your situation.
-- `/blast-radius`: Find what a change could break somewhere else before it ships, beyond the diff, and prove the one fact it's safe because of by running real code instead of writing it up.
+- `/blast-radius`: Find what a change could break beyond the diff, and prove it safe by running real code.
 - `/bro`: Restate the last message in plain human language, with no jargon.
 - `/claude-handoff`: Hand the current conversation off to a fresh background agent that picks up the work immediately.
 - `/correct`: Find the mistakes agents keep repeating in this repo and make each one impossible.
@@ -840,14 +840,14 @@ _In force: now. Source: AUD:173._
 - `/git-guardrails-claude-code`: Set up Claude Code hooks to block dangerous git commands (push, reset --hard, clean, branch -D, etc.) before they execute.
 - `/grill-me`: A relentless interview to sharpen a plan or design.
 - `/handoff`: Compact the current conversation into a handoff document for another agent to pick up.
-- `/how`: Use for "how does X work", code walkthroughs before changing something, and placement / ownership / layering questions ("where should this live", "which package owns this", "is this the right layer").
+- `/how`: Explain how code works: subsystem architecture, runtime flow and where a piece belongs.
 - `/improve-codebase-architecture`: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
 - `/in-your-own-words`: Restate in your own words what you think the user's goals are and what problem they're trying to solve.
 - `/ketchup`: Catch the user up on what changed in this chat since their last message, in plain words and small visuals.
 - `/loop-me`: Grill me about specs for the workflows I want to build, within this workspace.
 - `/maintain-verification-skill`: Periodic pass that keeps a project's verification skill and feature map honest: parallel source readers per feature, one live session driving every feature, at most one PR of proven corrections.
 - `/migrate-to-shoehorn`: Migrate test files from `as` type assertions to @total-typescript/shoehorn.
-- `/pr`: Use when writing a PR body.
+- `/pr`: Write the body of a pull request: a short visual of the change, before-and-after evidence that it works, and the merge danger (one-way or two-way door, blast radius).
 - `/reframe`: Teach the expert words for what the operator is building, borrow words from neighboring fields that solved the same problem, then rewrite their description with them.
 - `/scaffold-exercises`: Create exercise directory structures with sections, problems, solutions, and explainers that pass linting.
 - `/setup-matt-pocock-skills`: Configure this repo for the engineering skills: set up its issue tracker, triage label vocabulary, and domain doc layout.
@@ -879,7 +879,9 @@ _In force: now. Source: AUD:173._
 
 **Advice skills** (27, not on the menu; they load by themselves when their description fits the work, R3): `benchmark-checklist`, `perfect-docs`, `principle-attack-the-premise`, `principle-boundary-discipline`, `principle-build-the-lever`, `principle-encode-lessons-in-structure`, `principle-exhaust-the-design-space`, `principle-experience-first`, `principle-explain-the-number`, `principle-fix-root-causes`, `principle-foundational-thinking`, `principle-guard-the-context-window`, `principle-laziness-protocol`, `principle-make-operations-idempotent`, `principle-minimize-reader-load`, `principle-model-the-domain`, `principle-never-block-on-the-human`, `principle-prove-it-works`, `principle-redesign-from-first-principles`, `principle-separate-before-serializing-shared-state`, `principle-sequence-verifiable-units`, `principle-subtract-before-you-add`, `principle-test-behavior-not-implementation`, `principle-type-system-discipline`, `technical-writing`, `typescript-best-practices`, `writing-for-agents`.
 
-_In force: now (since 14 Dec); the mechanism for the other work skills is chosen: none, the written menu rule (D-0021 (answer 34)). Source: AUD:126 (R3); AUD:182 (5); AUD:151 (2c); AUD:181 (NT finding 2); HO:122 item 3; VEL 9; D-0021 (answer 34)._
+**Not for the build workflow** (19 skills; owner, 18 Dec 2026, D-0025): Claude does not suggest or use these in the build workflow, even when the menu above lists them; the files stay in the plugin, and the owner may still type one by name. `git-guardrails-claude-code` and `setup-pre-commit` (each carries a warning: the first blocks every push, the second takes over the git hooks folder that the push guard uses); `loop-me` (personal life and work loops); `migrate-to-shoehorn` (one TypeScript test library); `perfect-docs` (a library's documentation site); `scaffold-exercises` (Matt Pocock's course exercises); `setup-ts-deep-modules` (a TypeScript-only project scaffold); `software-factory` (a different build system next to `/my-workflow:build`); `wayfinder` (a second planning method, a map of decision tickets on an issue tracker, next to our steps: grill, spec, tickets); `writing-beats`, `writing-fragments` and `writing-shape` (article writing); and the seven Spec Kit skills that rule P01 turns off: `speckit-analyze`, `speckit-checklist`, `speckit-constitution`, `speckit-converge`, `speckit-implement`, `speckit-plan` and `speckit-tasks`. The two kept Spec Kit skills, `speckit-specify` and `speckit-clarify`, run by name only, with no scripts, and list findings only (rule P01). No lock is added (D-0021 (answer 34)).
+
+_In force: now (since 14 Dec); the mechanism for the other work skills is chosen: none, the written menu rule (D-0021 (answer 34)). Source: AUD:126 (R3); AUD:182 (5); AUD:151 (2c); AUD:181 (NT finding 2); HO:122 item 3; VEL 9; D-0021 (answer 34); the "Not for the build workflow" note: D-0025._
 
 ### [K02] Our own /explain and verify-app
 

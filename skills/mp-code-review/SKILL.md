@@ -12,6 +12,8 @@ Both axes run as **parallel sub-agents** so they don't pollute each other's cont
 
 The issue tracker should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
 
+**In this project (local line):** there is no issue tracker. The spec is the ticket file in `.scratch/<feature-slug>/issues/` and the Change in progress box that its `Source:` line points to (rules P04 Where tickets are saved, P21 Check against the spec, not a guess at it). Do not ask for `/setup-matt-pocock-skills`.
+
 ## Process
 
 ### 1. Pin the fixed point
@@ -34,6 +36,8 @@ Look for the originating spec, in this order:
 ### 3. Identify the standards sources
 
 Search the repo for every file that documents how code should be written. When `CODING_STANDARDS.md` or `CONTRIBUTING.md` exists, it must be on the list.
+
+**In this project (local line):** the project's standards are its quality list named in `CLAUDE.md` (the Design and quality check with its "must never" lines and its "Known mistakes" section, rule N07 Each spec carries the project's quality check) and the my-workflow rule book. A project has no `CODING_STANDARDS.md` unless its `CLAUDE.md` map names one.
 
 On top of whatever the repo documents, the Standards axis always carries the **smell baseline** below: a fixed set of Fowler code smells (_Refactoring_, ch.3) that applies even when a repo documents nothing. Two rules bind it:
 
@@ -71,7 +75,7 @@ Issue both sub-agent calls together, in the foreground, and aggregate the report
 - The path or fetched contents of the spec.
 - The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Under 400 words."
 
-Both briefs also end with this guard (local addition, see docs/tools/matt-pocock-skills/LOCAL-CHANGES.md): "Do not invoke `/mp-code-review` or `/code-review`, and do not spawn additional agents: perform this review directly."
+Both briefs also end with this guard (local addition): "Do not invoke `/mp-code-review` or `/code-review`, and do not spawn additional agents: perform this review directly."
 
 If the spec is missing, skip the Spec sub-agent and note this in the final report.
 
