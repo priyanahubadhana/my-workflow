@@ -19,6 +19,6 @@ Check the diff against the branch's base and remove AI-generated slop introduced
 
 - Keep behavior unchanged unless fixing a clear bug.
 - Prefer minimal, focused edits over broad rewrites.
-- After editing, rerun the checks that verified the change (tests, type check, and the driver skill for UI work) and report their results.
+- After editing, rerun the checks that verified the change (tests, type check, and the project's verification skill, if it has one, for UI work; local change: it is named `verify-app`, rule K02) and report their results.
 - Revert any edit whose check fails.
 - Keep the final summary concise (1-3 sentences).

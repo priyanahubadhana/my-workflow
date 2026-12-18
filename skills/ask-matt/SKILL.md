@@ -10,6 +10,8 @@ You don't remember every skill, so ask.
 
 Before stating what a skill does or recommending a step be skipped, read that skill's SKILL.md: the summaries here are for orientation only.
 
+**In this project (local line):** the step map in the my-workflow rule book ("The steps in order" in `RULEBOOK.md`, rule P27 The step map, the current step and explore) wins over this router. Where the two differ, follow the step map. Two routes below are not ours: the "~150k tokens" smart-zone plan (our plan has no token limit, rule A06 No token gate on work the plan approved) and `/wayfinder` (not for the build workflow, rule K01).
+
 A **flow** is a path through the skills. Most paths run along one **main flow**, and two **on-ramps** merge onto it. Everything else is standalone, or a vocabulary layer that runs underneath.
 
 ## The main flow: idea → ship

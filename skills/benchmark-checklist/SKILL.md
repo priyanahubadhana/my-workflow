@@ -38,3 +38,5 @@ When someone else measured the number, such as a subagent or a teammate, rerun i
 
 - Vet the **Perf issue** playbook's baseline before the playbook plans from it, and every number after that.
 - Vet the **Hillclimb** playbook's harness before it is frozen. The frozen harness then prints error and work counts, so each keep-or-revert checks questions 4 and 7 for free.
+
+**In this project (local line):** the **Perf issue** and **Hillclimb** playbooks are not included in the my-workflow plugin: skip these two lines.

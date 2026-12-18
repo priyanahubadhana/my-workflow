@@ -34,7 +34,7 @@ When a decision stops being true and nothing replaces it, move it to the archive
 
 ## Numbering
 
-Scan `docs/DECISIONS.md` and `docs/ARCHIVE.md` for the highest `D-` number and increment by one. A number is never used twice.
+Local change (owner, 18 Dec 2026): take the number from the `Next number:` line at the top of `docs/DECISIONS.md`, and raise that line by one in the same commit. Never open `docs/ARCHIVE.md` to find a number: it is closed (rule F05). If the file has no `Next number:` line yet, add it under the heading, one above the highest `D-` number in `docs/DECISIONS.md`, and log a `Doubt:` line. A number is never used twice.
 
 ## When to offer an ADR
 
