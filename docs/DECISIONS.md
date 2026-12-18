@@ -222,3 +222,7 @@ Rule book improvement plan (D-0026), 18 Dec 2026:
 - Doubt: change 4.2 got four extra attack cases that must stay blocked (`sed -i -e`, `sed -i` on a ticket and a test together, `perl -pi -e`, `sed -i -f`), and change 5.2 one (a grep that excludes the archive and also names it as a file). (D-0026)
 - Doubt: change 6.7 writes the triage brief as an "Agent Brief" section of the ticket; `skills/setup-matt-pocock-skills/issue-tracker-local.md` still says comments go under a "Comments" heading. Both can live in one file; left as is. (D-0026)
 - Doubt: the dated `CHANGELOG.md` entry, `docs/STATE.md` and these lines are in the Part 7 commit, not spread over each part's commit. (D-0026)
+- Doubt: the question page `docs/questions/rule-book-plan-18-dec.html` was made by following the question skill's steps by hand (it is the owner's own ask in this thread); its two setup questions were not asked again, because the owner's message named who the page is for and what he needs back (the ten questions of Part 8). (D-0026)
+- Doubt: question 1 offers a hook at a helper's start (Claude Code's SubagentStart, read on code.claude.com/docs/en/hooks on 18 Dec) as Claude's pick; the plan did not know this hook. Not built. (D-0026)
+- Doubt: question 8's suggested meanings come from the older project instruction text that this chat saw at its start ("done" examples and "must never happen" lines); the closed archive and the old projects were not read. (D-0026)
+- Doubt: `CLAUDE.md` gets the map line for `docs/questions/`, which existed without one (rule P29). (D-0026)

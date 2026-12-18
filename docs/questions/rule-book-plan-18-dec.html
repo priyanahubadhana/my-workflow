@@ -1,0 +1,2940 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ten questions from the rule book plan of 18 Dec</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@700&family=Nunito:wght@700&display=swap"
+    />
+    <style>
+      :root {
+        /* Sketchbook theme, Day only by the owner's choice (rule A02). Copied from the approved sample card. */
+        --paper: #fbf8f1;
+        --card: #fffaf3;
+        --line: #d0d6dc;
+        --edge: #7c818a;
+        --ink: #141c2b;
+        --detail: #2b3445;
+        --muted: #525e70;
+        --accent: #1d65a0;
+        --onaccent: #ffffff;
+        --soft: #dae7f3;
+        --paint: #c8963e;
+        --danger: #8b2a4c;
+        --due: #f08a3c;
+        --done: #2e7d4f;
+        --dtext: #3a3566;
+        --dglow: #fbf8ef;
+        --dink: #141c2b;
+        --p1: #cceafc;
+        --p2: #f5ecc6;
+        --p3: #eadcfc;
+        --p4: #d8e9cf;
+        --read: 'Atkinson Hyperlegible', system-ui, sans-serif;
+        --hand: 'Caveat', 'Patrick Hand', cursive;
+        --num: 'Nunito', system-ui, sans-serif;
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font: 16px/1.55 var(--read);
+        overflow-x: clip;
+      }
+      h1,
+      h2 {
+        font-family: var(--read);
+        font-weight: 700;
+        line-height: 1.15;
+        margin: 0;
+        text-wrap: balance;
+      }
+      .w {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 0 16px;
+      }
+      .ic {
+        width: 20px;
+        height: 20px;
+        flex: none;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.75;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      @media (min-width: 600px) {
+        .w {
+          padding: 0 24px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      .top {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 0 4px;
+      }
+      .tagline {
+        margin: 0;
+        font: 700 22px/1.1 var(--hand);
+        color: var(--dtext);
+      }
+      .status {
+        margin: 0;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        font-weight: 700;
+        font-size: 15px;
+      }
+      .status .ic {
+        color: var(--due);
+      }
+      .title {
+        font-size: clamp(26px, 6vw, 34px);
+        margin: 12px 0 0;
+      }
+      .card {
+        margin: 40px 0 0;
+        padding-top: 8px;
+        border-top: 1px solid var(--line);
+      }
+      .card:first-of-type {
+        border-top: 0;
+      }
+      .step {
+        margin: 24px 0 8px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        font: 700 24px/1 var(--hand);
+        color: var(--dtext);
+      }
+      .dot {
+        display: grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        background: var(--paint);
+        color: #141c2b;
+        border-radius: 52% 48% 55% 45%/48% 56% 44% 52%;
+        font: 700 22px/1 var(--hand);
+      }
+      .pic {
+        margin: 0;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+      }
+      .pic svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+      .pic svg text {
+        font-family: var(--hand);
+        font-weight: 700;
+        fill: var(--dtext);
+        paint-order: stroke;
+        stroke: var(--dglow);
+        stroke-width: 4px;
+        stroke-linejoin: round;
+      }
+      .ttl {
+        font-size: 32px;
+      }
+      .hd {
+        font-size: 30px;
+        text-anchor: middle;
+      }
+      .bt {
+        font-size: 27px;
+        text-anchor: middle;
+      }
+      .nt {
+        font-size: 24px;
+        text-anchor: middle;
+      }
+      .pic svg text.nb {
+        font-size: 22px;
+        text-anchor: middle;
+        fill: var(--danger);
+      }
+      .bx {
+        stroke: var(--dink);
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .p1 {
+        fill: var(--p1);
+      }
+      .p2 {
+        fill: var(--p2);
+      }
+      .p3 {
+        fill: var(--p3);
+      }
+      .p4 {
+        fill: var(--p4);
+      }
+      .ar {
+        fill: none;
+        stroke: var(--dink);
+        stroke-width: 1.8;
+        stroke-linecap: round;
+      }
+      .ah {
+        fill: var(--dink);
+        stroke: var(--dink);
+        stroke-width: 1;
+        stroke-linejoin: round;
+      }
+      .bad {
+        fill: none;
+        stroke: var(--danger);
+        stroke-width: 2.6;
+        stroke-linecap: round;
+      }
+      .badl {
+        fill: none;
+        stroke: var(--danger);
+        stroke-width: 1.8;
+        stroke-linecap: round;
+      }
+      .badh {
+        fill: var(--danger);
+        stroke: var(--danger);
+        stroke-width: 1;
+        stroke-linejoin: round;
+      }
+      .sw {
+        fill: none;
+        stroke: var(--paint);
+        stroke-width: 3.5;
+        stroke-linecap: round;
+      }
+      figcaption {
+        margin-top: 12px;
+        font-weight: 700;
+      }
+      .legend {
+        margin: 4px 0 0;
+        font-size: 15px;
+        color: var(--muted);
+      }
+      .legend span {
+        display: inline-block;
+        margin-right: 16px;
+      }
+      .qrow {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        margin: 0 0 16px;
+      }
+      .blob {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 52px;
+        height: 52px;
+        background: var(--paint);
+        color: #141c2b;
+        border-radius: 56% 44% 52% 48%/46% 54% 46% 54%;
+      }
+      .blob .ic {
+        width: 26px;
+        height: 26px;
+      }
+      .qrow h2 {
+        font-size: clamp(24px, 5.6vw, 30px);
+      }
+      .before {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--due);
+        border-radius: 14px;
+        padding: 12px 16px;
+        margin: 0 0 16px;
+      }
+      .before p {
+        margin: 0 0 4px;
+      }
+      .opts {
+        border: 0;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .vh {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      .opt {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        cursor: pointer;
+        min-height: 56px;
+      }
+      .opt.big {
+        grid-column: 1/-1;
+        font-size: 18px;
+      }
+      .opt:has(input:checked) {
+        background: var(--soft);
+        outline: 1.5px solid var(--accent);
+        border-color: transparent;
+        animation: pop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      @keyframes pop {
+        from {
+          transform: scale(0.93);
+        }
+        to {
+          transform: scale(1);
+        }
+      }
+      .opt input {
+        flex: none;
+        width: 22px;
+        height: 22px;
+        margin: 2px 0 0;
+        accent-color: var(--accent);
+      }
+      .opt b {
+        display: block;
+      }
+      .mine {
+        display: inline-block;
+        margin-top: 4px;
+        font: 700 20px/1 var(--hand);
+        color: var(--dtext);
+        background: var(--p2);
+        border-radius: 999px;
+        padding: 4px 12px;
+      }
+      .down {
+        margin: 16px 0;
+      }
+      .lab {
+        display: block;
+        font-weight: 700;
+        margin: 0 0 4px;
+      }
+      textarea {
+        display: block;
+        width: 100%;
+        min-height: 96px;
+        font: 16px/1.5 var(--read);
+        padding: 12px;
+        border: 1px solid var(--edge);
+        border-radius: 8px;
+        background: var(--card);
+        color: var(--ink);
+      }
+      .hint {
+        margin: 4px 0 16px;
+        font-size: 15px;
+        color: var(--muted);
+      }
+      .folds {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin: 16px 0 0;
+      }
+      details {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 0 16px;
+        font-size: 15px;
+        color: var(--detail);
+      }
+      summary {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        min-height: 44px;
+        cursor: pointer;
+        font-weight: 700;
+        color: var(--ink);
+        list-style: none;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      details[open] summary .ic {
+        transform: rotate(180deg);
+      }
+      details p,
+      details ul {
+        margin: 0 0 12px;
+      }
+      details ul {
+        padding-left: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .sendbox {
+        margin: 48px 0;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+      }
+      .send {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+      }
+      .main {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        font: 700 16px var(--read);
+        background: var(--accent);
+        color: var(--onaccent);
+        border: 0;
+        border-radius: 999px;
+        padding: 12px 24px;
+        min-height: 44px;
+        cursor: pointer;
+        transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .main:active {
+        transform: scale(0.93);
+        transition-duration: 0.06s;
+      }
+      #ok {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        font-weight: 700;
+      }
+      #ok .ic {
+        color: var(--done);
+      }
+      #out {
+        display: none;
+        white-space: pre-wrap;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 12px;
+        margin: 12px 0 0;
+        font: 15px/1.45 var(--read);
+      }
+      .help {
+        margin: 16px 0 0;
+        font-weight: 700;
+      }
+      .ta {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 12px 16px;
+        margin: 16px 0;
+      }
+      .ta p {
+        margin: 0 0 6px;
+      }
+      .ta p:last-child {
+        margin: 0;
+      }
+      .ta ul {
+        margin: 4px 0 0;
+        padding-left: 20px;
+      }
+      .card > h2 {
+        margin: 0 0 16px;
+      }
+      .ctitle {
+        margin: 0;
+        font-weight: 700;
+      }
+      .blob.num {
+        font: 700 30px/1 var(--hand);
+      }
+      .who {
+        color: var(--danger);
+      }
+      .lose {
+        display: block;
+        margin-top: 6px;
+        font-size: 15px;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="w" data-question-page>
+      <div class="top">
+        <p class="tagline">my-workflow · the rule book plan, part 8</p>
+        <p class="status">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" /></svg
+          >Waiting on you
+        </p>
+      </div>
+      <h1 class="title">Ten questions from the rule book plan of 18 Dec</h1>
+      <div class="before" style="margin-top: 24px">
+        <p data-format>
+          <b>The format of this page.</b> The approved question card: the card
+          rule in the rule book and the approved sample card
+          (docs/approved/question-card-sample.html), with the card order of 18
+          Dec 2026. No change to the format on this page.
+        </p>
+        <p>
+          <b>How to read a card.</b> A card with a &quot;decided before&quot;
+          box only asks for your go; it never asks the decision again. Every
+          other card is a real choice: my pick is first and ticked, and each
+          choice says what we would lose. &quot;Explain this&quot; and
+          &quot;Compare the ways&quot; are closed; open them when you want.
+        </p>
+      </div>
+
+      <section class="card" data-card data-kind="choice" data-ask id="q1">
+        <div class="qrow">
+          <span class="blob num" aria-hidden="true">1</span>
+          <p class="ctitle">
+            Question 1: the short card that every chat and every helper reads
+          </p>
+        </div>
+
+        <p class="step"><span class="dot">1</span>Question 1: look</p>
+        <figure class="pic">
+          <svg viewBox="0 0 600 450" role="img" aria-labelledby="dt1 dd1">
+            <title id="dt1">Where the short card comes from</title>
+            <desc id="dd1">
+              Option 1, my pick: the start note carries the short card, and a
+              new hook gives each helper the same card when it starts. Option 2:
+              the start note carries it, and helpers keep the copied line in
+              their own files.
+            </desc>
+            <text class="ttl" x="22" y="36">
+              Where the short card comes from
+            </text>
+            <text class="hd" x="150" y="74">1 Start note + helper hook</text>
+            <path
+              class="bx p1"
+              d="M34.0,92.9 C111.0,92.5 202.0,90.7 268.0,91.5 Q279.9,92.1 281.5,104.0 C278.8,111.2 280.5,120.8 280.0,128.0 Q279.6,140.0 268.0,139.0 C202.0,140.5 98.0,139.1 32.0,140.0 Q19.9,138.5 21.5,128.0 C20.0,120.8 19.9,111.2 20.5,104.0 Q20.7,91.7 36.0,91.0 L50.0,92.5"
+            />
+            <text class="bt" x="150" y="126">RULEBOOK.md</text>
+            <path class="ar" d="M150,144 C151.2,152 150,152 150,159" />
+            <path class="ah" d="M155.5,158 L144.5,158 L150,167 Z" />
+            <path
+              class="bx p2"
+              d="M34.0,170.9 C111.0,168.6 202.0,170.8 268.0,171.2 Q278.7,171.3 280.9,182.0 C279.7,199.6 279.6,214.4 280.0,232.0 Q280.5,243.7 268.0,244.2 C202.0,244.3 98.0,242.6 32.0,244.0 Q20.8,244.7 21.4,232.0 C20.7,214.4 20.5,199.6 20.5,182.0 Q20.8,169.0 36.0,169.0 L50.0,170.5"
+            />
+            <text class="bt" x="150" y="204">start note: 5 stops,</text>
+            <text class="bt" x="150" y="230">hard limits, no token gate</text>
+            <path class="ar" d="M150,248 C151.2,256 150,256 150,263" />
+            <path class="ah" d="M155.5,262 L144.5,262 L150,271 Z" />
+            <path
+              class="bx p1"
+              d="M34.0,274.1 C111.0,273.7 202.0,273.1 268.0,272.8 Q279.9,274.4 280.4,286.0 C280.7,293.2 279.8,302.8 280.0,310.0 Q278.6,321.1 268.0,322.9 C202.0,321.7 98.0,322.2 32.0,322.0 Q20.6,322.8 18.9,310.0 C19.9,302.8 20.5,293.2 20.5,286.0 Q21.4,273.3 36.0,273.0 L50.0,274.5"
+            />
+            <text class="bt" x="150" y="308">every chat</text>
+            <path class="ar" d="M150,326 C151.2,334 150,334 150,341" />
+            <path class="ah" d="M155.5,340 L144.5,340 L150,349 Z" />
+            <path
+              class="bx p2"
+              d="M34.0,352.0 C111.0,351.6 202.0,352.7 268.0,351.8 Q279.9,350.5 279.5,364.0 C279.9,371.2 279.8,380.8 280.0,388.0 Q278.7,399.3 268.0,399.5 C202.0,401.3 98.0,400.7 32.0,400.0 Q21.3,398.5 19.1,388.0 C20.1,380.8 18.6,371.2 20.5,364.0 Q19.1,352.2 36.0,351.0 L50.0,352.5"
+            />
+            <text class="bt" x="150" y="386">helper starts: same card</text>
+            <text class="hd" x="450" y="74">2 Start note only</text>
+            <path
+              class="bx p1"
+              d="M334.0,93.5 C411.0,92.7 502.0,91.1 568.0,92.0 Q580.9,90.8 581.4,104.0 C578.8,111.2 579.0,120.8 580.0,128.0 Q580.4,140.2 568.0,140.9 C502.0,140.6 398.0,139.7 332.0,140.0 Q320.0,139.2 318.5,128.0 C321.4,120.8 319.3,111.2 320.5,104.0 Q319.9,93.1 336.0,91.0 L350.0,92.5"
+            />
+            <text class="bt" x="450" y="126">RULEBOOK.md</text>
+            <path class="ar" d="M450,144 C451.2,152 450,152 450,159" />
+            <path class="ah" d="M455.5,158 L444.5,158 L450,167 Z" />
+            <path
+              class="bx p3"
+              d="M334.0,169.5 C411.0,171.6 502.0,169.6 568.0,169.0 Q581.5,170.4 578.9,182.0 C581.4,199.6 580.7,214.4 580.0,232.0 Q581.1,243.1 568.0,242.8 C502.0,245.1 398.0,243.3 332.0,244.0 Q320.4,244.1 321.0,232.0 C319.0,214.4 319.4,199.6 320.5,182.0 Q319.4,171.6 336.0,169.0 L350.0,170.5"
+            />
+            <text class="bt" x="450" y="204">start note: 5 stops,</text>
+            <text class="bt" x="450" y="230">hard limits, no token gate</text>
+            <path class="ar" d="M450,248 C451.2,256 450,256 450,263" />
+            <path class="ah" d="M455.5,262 L444.5,262 L450,271 Z" />
+            <path
+              class="bx p1"
+              d="M334.0,274.7 C411.0,272.8 502.0,274.6 568.0,275.2 Q580.9,273.7 578.9,286.0 C580.9,293.2 579.3,302.8 580.0,310.0 Q580.6,321.2 568.0,322.4 C502.0,321.9 398.0,321.4 332.0,322.0 Q320.0,323.3 321.0,310.0 C321.1,302.8 319.2,293.2 320.5,286.0 Q318.8,275.4 336.0,273.0 L350.0,274.5"
+            />
+            <text class="bt" x="450" y="308">every chat</text>
+            <path class="ar" d="M450,326 C451.2,334 450,334 450,341" />
+            <path class="ah" d="M455.5,340 L444.5,340 L450,349 Z" />
+            <path
+              class="bx p3"
+              d="M334.0,351.7 C411.0,351.9 502.0,351.9 568.0,353.5 Q580.4,351.0 581.0,364.0 C578.9,381.6 579.7,396.4 580.0,414.0 Q581.0,425.7 568.0,425.5 C502.0,424.9 398.0,426.2 332.0,426.0 Q320.6,427.3 319.8,414.0 C319.4,396.4 321.3,381.6 320.5,364.0 Q321.1,353.3 336.0,351.0 L350.0,352.5"
+            />
+            <text class="bt" x="450" y="386">helper: one copied line</text>
+            <text class="bt" x="450" y="412">in its own file</text>
+          </svg>
+          <figcaption>
+            Both ways put the short card in every chat; they differ for the
+            helpers (builders, area managers, reviewers).
+          </figcaption>
+          <p class="legend">
+            <span data-colour="p1">Blue: a file or place in the plugin</span>
+            <span data-colour="p2">Yellow: my pick</span>
+            <span data-colour="p3">Purple: the other way</span>
+          </p>
+        </figure>
+
+        <div class="ta" data-words>
+          <p><b>Question 1: the words first.</b></p>
+          <ul>
+            <li>
+              <b>RULEBOOK.md</b>: the one rule book of the plugin; every rule,
+              with its number and plain words.
+            </li>
+            <li>
+              <b>scripts/step-map.mjs</b>: the start note: the program that runs
+              when a chat starts and shows the step map and the rules for the
+              step.
+            </li>
+            <li>
+              <b>agents/builder.md</b>: the file every builder helper reads;
+              since this pull request it lists the five stops.
+            </li>
+          </ul>
+        </div>
+
+        <p class="lab">Question 1: the problem, today and after</p>
+        <div class="ta">
+          <p data-problem-now>
+            <b>The problem:</b> You decided on 15 Dec that a short card (the
+            five stops, the hard limits that are never broken, and &quot;no
+            token gate&quot;) opens by itself in every new chat. Nothing makes
+            that card today, and helpers get no start note at all.
+          </p>
+          <p data-today>
+            <b>Today:</b> Since this pull request every start note shows the
+            five stops. The hard limits and &quot;no token gate&quot; are still
+            missing, and helpers only have the one line copied into their files.
+          </p>
+          <p data-after>
+            <b>After:</b> Every chat sees the whole short card (eight more rule
+            numbers on the start note, about 700 more characters, well under the
+            limit), and every helper gets the same card from a small hook when
+            it starts. The copied lines can go.
+          </p>
+        </div>
+
+        <p class="step"><span class="dot">1</span>Question 1: pick</p>
+        <h2 id="q1h">
+          Question 1: Shall the start note carry the whole short card, and a new
+          helper-start hook give it to every helper?
+        </h2>
+        <fieldset class="opts" aria-labelledby="q1h">
+          <legend class="vh">Question 1: your choice</legend>
+          <label class="opt big" for="q1c1"
+            ><input
+              type="radio"
+              name="q1"
+              id="q1c1"
+              value="Start note and helper hook."
+              checked
+            /><span
+              ><b>Start note and helper hook.</b> Add the eight rule numbers to
+              the start note; add a hook that hands the same short card to each
+              helper when it starts; mark the short card as built.<br /><span
+                class="mine"
+                >My pick</span
+              ><span class="lose" data-lose
+                >What we would lose: one more hook in the plugin; it is proved
+                only in the next real build.</span
+              ></span
+            ></label
+          ><label class="opt" for="q1c2"
+            ><input
+              type="radio"
+              name="q1"
+              id="q1c2"
+              value="Start note only."
+            /><span
+              ><b>Start note only.</b> Add the eight rule numbers; helpers keep
+              the copied line in their files.<span class="lose" data-lose
+                >What we would lose: the hard limits never reach a helper, and
+                the copied lines can drift from the rule book.</span
+              ></span
+            ></label
+          >
+        </fieldset>
+        <label class="lab" for="q1a">Anything to add to question 1?</label>
+        <textarea id="q1a"></textarea>
+        <p class="hint">
+          Type, or use your keyboard&rsquo;s microphone. &ldquo;I don&rsquo;t
+          know&rdquo; is a fine answer.
+        </p>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 1
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> Think of a pilot&#x27;s checklist card clipped to
+              the dashboard: every pilot sees it before take-off. Today only the
+              captain&#x27;s seat has a card, and the co-pilots get a note in
+              their pocket. The start note is the card for the main chat; the
+              helper hook would clip the same card in front of every helper.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> The start note shows rules A01, G01, G03, G04,
+              G05, F13, G06, G07 and A06 in every step. A SubagentStart hook
+              gives each helper the same short card. Rules F01 and P23 say that
+              the short card is built.
+            </p>
+          </details>
+          <details class="ways" data-ways>
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Compare the ways: question 1
+            </summary>
+            <ul>
+              <li data-way="ours">
+                <b>Our way today.</b> Read RULEBOOK.md: rule F01 says &quot;A
+                short core loads in every new chat ... A program makes the core
+                from this book&quot;, and its In force line says the program is
+                not built. Rule P23 says the start hook loads it.
+              </li>
+              <li data-way="matt">
+                <b>Matt.</b> Read the plugin&#x27;s Matt skills
+                git-guardrails-claude-code and setup-matt-pocock-skills: both
+                put their rules into hooks or set-up files, none has a short
+                card for every chat. No rule on this.
+              </li>
+              <li data-way="pstack">
+                <b>pstack.</b> Read principle-encode-lessons-in-structure:
+                &quot;Textual instructions are easy to miss ... Structural
+                mechanisms enforce the rule without cooperation.&quot; A hook
+                beats a copied line.
+              </li>
+              <li data-way="anthropic">
+                <b>Anthropic.</b> Read the Claude Code hooks page
+                (code.claude.com/docs/en/hooks): SubagentStart fires &quot;When
+                a subagent is spawned&quot;, and its additionalContext
+                &quot;adds context for Claude&quot;; the cap is 10,000
+                characters.
+              </li>
+              <li data-way="best">
+                <b>Best for Claude.</b> One source of truth: the rule book,
+                shown by the start note and by the helper hook. No copies to
+                drift.
+              </li>
+            </ul>
+          </details>
+          <details class="more">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Question 1: details for Claude (you can skip this)
+            </summary>
+            <p data-purpose>
+              <b>Why I ask.</b> Finishes what the owner decided on 15 Dec (the
+              short core) and replaces the copies of the five stops (in the
+              build skill, the builder file and the area-manager file) with one
+              mechanism.
+            </p>
+            <p data-decided>
+              Already decided: RULEBOOK.md:63 (rule F01, the short core loads in
+              every new chat; owner, 15 Dec) and RULEBOOK.md:69 (not built). How
+              it is made is not decided (searched &quot;short core&quot;,
+              &quot;helper&quot;, &quot;SubagentStart&quot;).
+            </p>
+            <p>
+              <b>In your own words.</b> You want Claude and every helper to know
+              the never-ever lines and the stops from the first second, without
+              anyone remembering to paste them.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="choice" data-ask id="q2">
+        <div class="qrow">
+          <span class="blob num" aria-hidden="true">2</span>
+          <p class="ctitle">
+            Question 2: six rules whose first sentence misses the point
+          </p>
+        </div>
+
+        <p class="step"><span class="dot">2</span>Question 2: look</p>
+        <figure class="pic">
+          <svg viewBox="0 0 600 398" role="img" aria-labelledby="dt2 dd2">
+            <title id="dt2">What a chat sees of one rule</title>
+            <desc id="dd2">
+              Option 1, my pick: Claude rewrites the first sentence of six
+              rules, and you read each new sentence. Option 2: leave them; a
+              chat sees these six rules without their point.
+            </desc>
+            <text class="ttl" x="22" y="36">What a chat sees of one rule</text>
+            <text class="hd" x="150" y="74">1 Reword, you read each</text>
+            <path
+              class="bx p1"
+              d="M34.0,91.8 C111.0,93.4 202.0,91.9 268.0,92.9 Q280.9,93.4 279.2,104.0 C280.9,111.2 280.2,120.8 280.0,128.0 Q278.8,140.8 268.0,139.0 C202.0,141.0 98.0,138.9 32.0,140.0 Q20.5,140.7 19.5,128.0 C19.8,120.8 21.5,111.2 20.5,104.0 Q19.1,92.9 36.0,91.0 L50.0,92.5"
+            />
+            <text class="bt" x="150" y="126">RULEBOOK.md rule</text>
+            <path class="ar" d="M150,144 C151.2,152 150,152 150,159" />
+            <path class="ah" d="M155.5,158 L144.5,158 L150,167 Z" />
+            <path
+              class="bx p2"
+              d="M34.0,170.3 C111.0,169.6 202.0,168.6 268.0,170.5 Q281.4,170.3 280.2,182.0 C280.8,189.2 280.4,198.8 280.0,206.0 Q280.4,217.2 268.0,216.9 C202.0,218.5 98.0,216.7 32.0,218.0 Q21.4,217.8 20.5,206.0 C19.5,198.8 19.6,189.2 20.5,182.0 Q21.4,169.9 36.0,169.0 L50.0,170.5"
+            />
+            <text class="bt" x="150" y="204">new first sentence</text>
+            <path class="ar" d="M150,222 C151.2,230 150,230 150,237" />
+            <path class="ah" d="M155.5,236 L144.5,236 L150,245 Z" />
+            <path
+              class="bx p2"
+              d="M34.0,248.7 C111.0,248.0 202.0,248.9 268.0,248.2 Q281.2,249.2 280.3,260.0 C278.4,267.2 279.3,276.8 280.0,284.0 Q280.0,297.6 268.0,294.6 C202.0,296.9 98.0,297.2 32.0,296.0 Q18.5,294.4 19.0,284.0 C19.7,276.8 19.6,267.2 20.5,260.0 Q20.0,248.2 36.0,247.0 L50.0,248.5"
+            />
+            <text class="bt" x="150" y="282">you read it</text>
+            <path class="ar" d="M150,300 C151.2,308 150,308 150,315" />
+            <path class="ah" d="M155.5,314 L144.5,314 L150,323 Z" />
+            <path
+              class="bx p1"
+              d="M34.0,324.8 C111.0,327.5 202.0,326.6 268.0,325.3 Q280.5,326.9 281.0,338.0 C281.1,345.2 280.7,354.8 280.0,362.0 Q278.7,372.9 268.0,373.3 C202.0,374.9 98.0,373.6 32.0,374.0 Q18.9,373.7 20.3,362.0 C19.5,354.8 18.5,345.2 20.5,338.0 Q20.5,326.2 36.0,325.0 L50.0,326.5"
+            />
+            <text class="bt" x="150" y="360">start note shows the point</text>
+            <text class="hd" x="450" y="74">2 Leave them</text>
+            <path
+              class="bx p1"
+              d="M334.0,92.8 C411.0,91.9 502.0,90.7 568.0,90.7 Q580.2,91.7 580.6,104.0 C581.3,111.2 578.6,120.8 580.0,128.0 Q580.6,138.8 568.0,141.4 C502.0,139.4 398.0,140.7 332.0,140.0 Q321.3,139.6 320.9,128.0 C319.6,120.8 320.4,111.2 320.5,104.0 Q319.6,92.7 336.0,91.0 L350.0,92.5"
+            />
+            <text class="bt" x="450" y="126">RULEBOOK.md rule</text>
+            <path class="ar" d="M450,144 C451.2,152 450,152 450,159" />
+            <path class="ah" d="M455.5,158 L444.5,158 L450,167 Z" />
+            <path
+              class="bx p3"
+              d="M334.0,170.7 C411.0,171.6 502.0,169.6 568.0,170.9 Q578.6,170.3 580.5,182.0 C581.2,189.2 580.2,198.8 580.0,206.0 Q580.1,218.0 568.0,218.4 C502.0,216.6 398.0,218.6 332.0,218.0 Q319.0,219.0 318.7,206.0 C320.2,198.8 321.5,189.2 320.5,182.0 Q319.5,169.3 336.0,169.0 L350.0,170.5"
+            />
+            <text class="bt" x="450" y="204">first sentence as today</text>
+            <path class="ar" d="M450,222 C451.2,230 450,230 450,237" />
+            <path class="ah" d="M455.5,236 L444.5,236 L450,245 Z" />
+            <path
+              class="bx p3"
+              d="M334.0,247.4 C411.0,248.0 502.0,247.9 568.0,248.2 Q581.5,248.5 579.8,260.0 C578.7,277.6 578.7,292.4 580.0,310.0 Q580.4,321.2 568.0,321.1 C502.0,323.3 398.0,320.6 332.0,322.0 Q318.5,322.8 320.0,310.0 C318.8,292.4 318.7,277.6 320.5,260.0 Q320.7,249.2 336.0,247.0 L350.0,248.5"
+            />
+            <text class="bt" x="450" y="282">start note shows</text>
+            <text class="bt" x="450" y="308">a sentence with no point</text>
+          </svg>
+          <figcaption>
+            The start note shows only the title and the first sentence of each
+            rule.
+          </figcaption>
+          <p class="legend">
+            <span data-colour="p1">Blue: a file or place in the plugin</span>
+            <span data-colour="p2">Yellow: my pick</span>
+            <span data-colour="p3">Purple: the other way</span>
+          </p>
+        </figure>
+
+        <div class="ta" data-words>
+          <p><b>Question 2: the words first.</b></p>
+          <ul>
+            <li>
+              <b>RULEBOOK.md</b>: the one rule book; each rule has a title, a
+              rule line, a reason and plain words.
+            </li>
+            <li>
+              <b>scripts/step-map.mjs</b>: the start note: it prints each rule
+              as its title and the first sentence of its rule line.
+            </li>
+          </ul>
+        </div>
+
+        <p class="lab">Question 2: the problem, today and after</p>
+        <div class="ta">
+          <p data-problem-now>
+            <b>The problem:</b> For six rules (test data and test accounts; a
+            trial branch never overrides the book; the skip note; permission
+            rules in each project; our own explain skill; the step map) the
+            first sentence is a side note. Example: the rule on Claude&#x27;s
+            permission list starts &quot;A plugin cannot carry permission
+            rules.&quot; That is true, but it is not what Claude must do.
+          </p>
+          <p data-today>
+            <b>Today:</b> A chat at the matching step sees six sentences like
+            &quot;The approved answers are the book.&quot; and &quot;Two markers
+            exist, one for each job.&quot; with no instruction in them.
+          </p>
+          <p data-after>
+            <b>After:</b> Each of the six opens with what to do. Two rules (the
+            escalation ladder and the build doubts) were fixed in this pull
+            request by moving a sentence; these six need new words, so you read
+            each.
+          </p>
+        </div>
+
+        <p class="step"><span class="dot">2</span>Question 2: pick</p>
+        <h2 id="q2h">
+          Question 2: Shall I reword the first sentence of these six rules, one
+          at a time, with you reading each new sentence?
+        </h2>
+        <fieldset class="opts" aria-labelledby="q2h">
+          <legend class="vh">Question 2: your choice</legend>
+          <label class="opt big" for="q2c1"
+            ><input
+              type="radio"
+              name="q2"
+              id="q2c1"
+              value="Reword, you read each."
+              checked
+            /><span
+              ><b>Reword, you read each.</b> Six short new sentences, shown to
+              you one by one before they go in.<br /><span class="mine"
+                >My pick</span
+              ><span class="lose" data-lose
+                >What we would lose: about ten minutes of your reading.</span
+              ></span
+            ></label
+          ><label class="opt" for="q2c2"
+            ><input type="radio" name="q2" id="q2c2" value="Leave them." /><span
+              ><b>Leave them.</b> No change.<span class="lose" data-lose
+                >What we would lose: a chat sees these six rules without their
+                point at the step where they matter.</span
+              ></span
+            ></label
+          >
+        </fieldset>
+        <label class="lab" for="q2a">Anything to add to question 2?</label>
+        <textarea id="q2a"></textarea>
+        <p class="hint">
+          Type, or use your keyboard&rsquo;s microphone. &ldquo;I don&rsquo;t
+          know&rdquo; is a fine answer.
+        </p>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 2
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> A newspaper headline must tell the story; the
+              reader may stop there. Our start note is the headline: it prints
+              only the first sentence. Six rules start with background instead
+              of the news.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> Rewrite the first sentence of rules A09, F16,
+              G14, I08, K02 and P27 so that it states what Claude must do. Do
+              not change the meaning. The owner reads each new sentence before
+              it goes in.
+            </p>
+          </details>
+          <details class="ways" data-ways>
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Compare the ways: question 2
+            </summary>
+            <ul>
+              <li data-way="ours">
+                <b>Our way today.</b> Read CHANGELOG.md (fix A, 18 Dec): the
+                start note prints &quot;its ID, title and the first sentence of
+                its rule line&quot;; your pick in the final plan.
+              </li>
+              <li data-way="matt">
+                <b>Matt.</b> Read the plugin&#x27;s Matt skill
+                writing-for-agents: &quot;Front-load the leading word: the
+                pointer is where it does its triggering work.&quot;
+              </li>
+              <li data-way="pstack">
+                <b>pstack.</b> Read principle-minimize-reader-load (its
+                description): count the layers between a question and its
+                answer; the first sentence is the shortest path.
+              </li>
+              <li data-way="anthropic">
+                <b>Anthropic.</b> Not read for this question, because
+                Anthropic&#x27;s docs say nothing about our rule format; the
+                hooks page only gives the 10,000-character cap.
+              </li>
+              <li data-way="best">
+                <b>Best for Claude.</b> Put the instruction first, the
+                background after: the start note then carries the rule by
+                itself.
+              </li>
+            </ul>
+          </details>
+          <details class="more">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Question 2: details for Claude (you can skip this)
+            </summary>
+            <p data-purpose>
+              <b>Why I ask.</b> The start note is the one text every chat reads;
+              six of its lines carry no instruction.
+            </p>
+            <p data-decided>
+              Already decided: CHANGELOG.md:23 (the first-sentence form,
+              owner&#x27;s pick). Rewording these six is new words, not decided
+              (searched &quot;first sentence&quot;, &quot;short form&quot;).
+            </p>
+            <p>
+              <b>In your own words.</b> You want each rule&#x27;s first line to
+              tell Claude what to do, because that line is all a chat sees at
+              first.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="choice" data-ask id="q3">
+        <div class="qrow">
+          <span class="blob num" aria-hidden="true">3</span>
+          <p class="ctitle">
+            Question 3: &quot;write notes only&quot; against &quot;a new folder
+            gets a map line&quot;
+          </p>
+        </div>
+
+        <p class="step"><span class="dot">3</span>Question 3: look</p>
+        <figure class="pic">
+          <svg viewBox="0 0 600 372" role="img" aria-labelledby="dt3 dd3">
+            <title id="dt3">The first note in a new project</title>
+            <desc id="dd3">
+              Option 1, my pick: the map line is part of saving the first note.
+              Option 2: setup writes the notes folder line into the map at the
+              start.
+            </desc>
+            <text class="ttl" x="22" y="36">
+              The first note in a new project
+            </text>
+            <text class="hd" x="150" y="74">1 Map line with the note</text>
+            <path
+              class="bx p1"
+              d="M34.0,92.4 C111.0,91.4 202.0,91.3 268.0,92.5 Q278.9,92.6 279.8,104.0 C279.1,111.2 280.1,120.8 280.0,128.0 Q279.1,139.1 268.0,141.1 C202.0,140.8 98.0,139.4 32.0,140.0 Q20.4,139.8 19.3,128.0 C20.8,120.8 20.2,111.2 20.5,104.0 Q21.6,91.1 36.0,91.0 L50.0,92.5"
+            />
+            <text class="bt" x="150" y="126">docs/notes/first.md</text>
+            <path class="ar" d="M150,144 C151.2,152 150,152 150,159" />
+            <path class="ah" d="M155.5,158 L144.5,158 L150,167 Z" />
+            <path
+              class="bx p2"
+              d="M34.0,169.3 C111.0,169.8 202.0,169.5 268.0,169.2 Q279.3,170.6 281.4,182.0 C279.9,199.6 281.4,214.4 280.0,232.0 Q281.3,244.3 268.0,243.6 C202.0,245.2 98.0,245.4 32.0,244.0 Q20.5,242.5 20.6,232.0 C18.5,214.4 19.8,199.6 20.5,182.0 Q21.6,171.5 36.0,169.0 L50.0,170.5"
+            />
+            <text class="bt" x="150" y="204">+ one map line</text>
+            <text class="bt" x="150" y="230">in CLAUDE.md, same commit</text>
+            <path class="ar" d="M150,248 C151.2,256 150,256 150,263" />
+            <path class="ah" d="M155.5,262 L144.5,262 L150,271 Z" />
+            <path
+              class="bx p2"
+              d="M34.0,273.0 C111.0,274.4 202.0,273.7 268.0,272.6 Q279.6,274.3 280.7,286.0 C280.8,303.6 278.9,318.4 280.0,336.0 Q278.4,349.0 268.0,347.5 C202.0,346.8 98.0,348.1 32.0,348.0 Q19.8,348.9 18.8,336.0 C19.9,318.4 20.9,303.6 20.5,286.0 Q20.9,275.0 36.0,273.0 L50.0,274.5"
+            />
+            <text class="bt" x="150" y="308">explore stays</text>
+            <text class="bt" x="150" y="334">notes only</text>
+            <text class="hd" x="450" y="74">2 Line written at setup</text>
+            <path
+              class="bx p3"
+              d="M334.0,92.0 C411.0,93.0 502.0,90.9 568.0,92.0 Q581.3,92.4 579.4,104.0 C578.5,121.6 580.1,136.4 580.0,154.0 Q580.4,167.2 568.0,166.3 C502.0,165.8 398.0,166.5 332.0,166.0 Q319.9,165.7 318.9,154.0 C321.5,136.4 320.3,121.6 320.5,104.0 Q318.4,93.4 336.0,91.0 L350.0,92.5"
+            />
+            <text class="bt" x="450" y="126">setup: CLAUDE.md map</text>
+            <text class="bt" x="450" y="152">names docs/notes/</text>
+            <path class="ar" d="M450,170 C451.2,178 450,178 450,185" />
+            <path class="ah" d="M455.5,184 L444.5,184 L450,193 Z" />
+            <path
+              class="bx p3"
+              d="M334.0,196.9 C411.0,195.7 502.0,197.2 568.0,196.0 Q578.9,195.6 581.6,208.0 C580.3,225.6 579.0,240.4 580.0,258.0 Q581.1,269.3 568.0,269.8 C502.0,269.6 398.0,268.5 332.0,270.0 Q321.2,270.0 319.6,258.0 C320.4,240.4 319.8,225.6 320.5,208.0 Q320.2,196.2 336.0,195.0 L350.0,196.5"
+            />
+            <text class="bt" x="450" y="230">folder does not</text>
+            <text class="bt" x="450" y="256">exist yet</text>
+            <path class="ar" d="M450,274 C451.2,282 450,282 450,289" />
+            <path class="ah" d="M455.5,288 L444.5,288 L450,297 Z" />
+            <path
+              class="bx p1"
+              d="M334.0,299.8 C411.0,300.2 502.0,299.0 568.0,300.9 Q580.8,300.7 580.7,312.0 C578.5,319.2 580.0,328.8 580.0,336.0 Q580.2,349.5 568.0,347.9 C502.0,349.4 398.0,347.9 332.0,348.0 Q319.9,347.1 318.9,336.0 C320.4,328.8 318.9,319.2 320.5,312.0 Q320.6,301.0 336.0,299.0 L350.0,300.5"
+            />
+            <text class="bt" x="450" y="334">docs/notes/first.md</text>
+          </svg>
+          <figcaption>
+            The clash shows only once per project: at the very first note.
+          </figcaption>
+          <p class="legend">
+            <span data-colour="p1">Blue: a file or place in the plugin</span>
+            <span data-colour="p2">Yellow: my pick</span>
+            <span data-colour="p3">Purple: the other way</span>
+          </p>
+        </figure>
+
+        <div class="ta" data-words>
+          <p><b>Question 3: the words first.</b></p>
+          <ul>
+            <li>
+              <b>CLAUDE.md</b>: the project&#x27;s instruction file; its map
+              lists every folder beyond the seven default files.
+            </li>
+            <li>
+              <b>research skill</b>: the skill that saves cited notes in the
+              notes folder, docs/notes/.
+            </li>
+            <li>
+              <b>templates/CLAUDE-lines.md</b>: the ready-made map lines that a
+              skill copies into CLAUDE.md.
+            </li>
+          </ul>
+        </div>
+
+        <p class="lab">Question 3: the problem, today and after</p>
+        <div class="ta">
+          <p data-problem-now>
+            <b>The problem:</b> While exploring, Claude may write notes only.
+            But the first note makes a new folder, and a new folder needs one
+            line in the map of CLAUDE.md in the same commit. That line is not a
+            note.
+          </p>
+          <p data-today>
+            <b>Today:</b> In the practical test Claude had to break one of the
+            two rules at the first note.
+          </p>
+          <p data-after>
+            <b>After:</b> The rule on exploring says the map line belongs to
+            saving the note, so both rules hold.
+          </p>
+        </div>
+
+        <p class="step"><span class="dot">3</span>Question 3: pick</p>
+        <h2 id="q3h">
+          Question 3: Shall the map line count as part of saving the first note?
+        </h2>
+        <fieldset class="opts" aria-labelledby="q3h">
+          <legend class="vh">Question 3: your choice</legend>
+          <label class="opt big" for="q3c1"
+            ><input
+              type="radio"
+              name="q3"
+              id="q3c1"
+              value="Map line with the note."
+              checked
+            /><span
+              ><b>Map line with the note.</b> One sentence in the explore rule:
+              the map line for a new notes folder is part of saving the note.<br /><span
+                class="mine"
+                >My pick</span
+              ><span class="lose" data-lose
+                >What we would lose: &quot;notes only&quot; gets one small
+                exception.</span
+              ></span
+            ></label
+          ><label class="opt" for="q3c2"
+            ><input
+              type="radio"
+              name="q3"
+              id="q3c2"
+              value="Line written at setup."
+            /><span
+              ><b>Line written at setup.</b> The setup skill adds the notes
+              folder line to every new map.<span class="lose" data-lose
+                >What we would lose: the map names a folder that does not exist
+                yet, and setup grows past its seven files.</span
+              ></span
+            ></label
+          >
+        </fieldset>
+        <label class="lab" for="q3a">Anything to add to question 3?</label>
+        <textarea id="q3a"></textarea>
+        <p class="hint">
+          Type, or use your keyboard&rsquo;s microphone. &ldquo;I don&rsquo;t
+          know&rdquo; is a fine answer.
+        </p>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 3
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> A library rule says &quot;only return books&quot;,
+              and another says &quot;every new shelf gets a label&quot;. The
+              first returned book of a new kind needs a new shelf and a label.
+              Option 1 says the label comes with the book.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> While the current step is 2 (Explore) or 3
+              (Research), write notes only; the map line for a new notes folder
+              in CLAUDE.md is part of saving the note.
+            </p>
+          </details>
+          <details class="ways" data-ways>
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Compare the ways: question 3
+            </summary>
+            <ul>
+              <li data-way="ours">
+                <b>Our way today.</b> Read RULEBOOK.md rule P27 (write notes
+                only while exploring) and rule P29 (every other folder gets one
+                map line in the commit that adds it).
+              </li>
+              <li data-way="matt">
+                <b>Matt.</b> Read the plugin&#x27;s Matt skill
+                setup-matt-pocock-skills: it writes its doc layout once at
+                set-up, &quot;without asking&quot;, and later skills only follow
+                it.
+              </li>
+              <li data-way="pstack">
+                <b>pstack.</b> Read principle-laziness-protocol (its
+                description): the smallest change that solves the problem; here
+                one sentence.
+              </li>
+              <li data-way="anthropic">
+                <b>Anthropic.</b> Not read for this question, because
+                Anthropic&#x27;s docs do not cover our project map.
+              </li>
+              <li data-way="best">
+                <b>Best for Claude.</b> Keep setup at seven files (your
+                decision) and let the explore rule own its one exception.
+              </li>
+            </ul>
+          </details>
+          <details class="more">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Question 3: details for Claude (you can skip this)
+            </summary>
+            <p data-purpose>
+              <b>Why I ask.</b> Removes a clash that every new project hits at
+              its first note.
+            </p>
+            <p data-decided>
+              Already decided: no (searched &quot;notes only&quot;, &quot;map
+              line&quot;, &quot;explore&quot;). D-0002 (docs/DECISIONS.md:19)
+              covers an explore guard, not this clash; D-0015 keeps setup to
+              seven files.
+            </p>
+            <p>
+              <b>In your own words.</b> You want exploring to stay safe (notes
+              only) without making Claude break the map rule on day one.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="choice" data-ask id="q4">
+        <div class="qrow">
+          <span class="blob num" aria-hidden="true">4</span>
+          <p class="ctitle">
+            Question 4: how a new repository gets its first main branch
+          </p>
+        </div>
+
+        <p class="step"><span class="dot">4</span>Question 4: look</p>
+        <figure class="pic">
+          <svg viewBox="0 0 600 372" role="img" aria-labelledby="dt4 dd4">
+            <title id="dt4">A brand-new project repository</title>
+            <desc id="dd4">
+              Option 1, my pick: you create the repository on GitHub with a
+              README, so main exists; the setup skill says so. Option 2: the
+              push guard lets the first push to main through when the remote has
+              none.
+            </desc>
+            <text class="ttl" x="22" y="36">
+              A brand-new project repository
+            </text>
+            <text class="hd" x="150" y="74">
+              1 You tick &quot;add README&quot;
+            </text>
+            <path
+              class="bx p2"
+              d="M34.0,91.7 C111.0,91.7 202.0,91.9 268.0,93.4 Q280.0,92.5 279.4,104.0 C280.5,121.6 279.6,136.4 280.0,154.0 Q279.5,165.4 268.0,164.8 C202.0,166.4 98.0,166.5 32.0,166.0 Q19.5,167.3 19.1,154.0 C19.6,136.4 21.4,121.6 20.5,104.0 Q19.8,91.4 36.0,91.0 L50.0,92.5"
+            />
+            <text class="bt" x="150" y="126">GitHub: new repository</text>
+            <text class="bt" x="150" y="152">with a README</text>
+            <path class="ar" d="M150,170 C151.2,178 150,178 150,185" />
+            <path class="ah" d="M155.5,184 L144.5,184 L150,193 Z" />
+            <path
+              class="bx p1"
+              d="M34.0,195.7 C111.0,194.8 202.0,195.0 268.0,196.9 Q280.6,196.8 281.1,208.0 C279.9,215.2 280.5,224.8 280.0,232.0 Q280.9,245.5 268.0,244.9 C202.0,244.0 98.0,243.7 32.0,244.0 Q19.6,245.5 18.8,232.0 C18.8,224.8 20.0,215.2 20.5,208.0 Q18.7,196.5 36.0,195.0 L50.0,196.5"
+            />
+            <text class="bt" x="150" y="230">main exists</text>
+            <path class="ar" d="M150,248 C151.2,256 150,256 150,263" />
+            <path class="ah" d="M155.5,262 L144.5,262 L150,271 Z" />
+            <path
+              class="bx p2"
+              d="M34.0,275.3 C111.0,274.6 202.0,275.2 268.0,275.0 Q278.5,274.8 280.8,286.0 C278.6,303.6 279.3,318.4 280.0,336.0 Q279.9,346.5 268.0,349.6 C202.0,347.3 98.0,347.3 32.0,348.0 Q18.5,347.9 21.0,336.0 C20.2,318.4 18.7,303.6 20.5,286.0 Q18.5,272.7 36.0,273.0 L50.0,274.5"
+            />
+            <text class="bt" x="150" y="308">Claude pushes a</text>
+            <text class="bt" x="150" y="334">work branch only</text>
+            <text class="hd" x="450" y="74">2 Guard opening</text>
+            <path
+              class="bx p3"
+              d="M334.0,92.4 C411.0,91.2 502.0,92.0 568.0,92.3 Q579.4,92.6 581.3,104.0 C580.1,121.6 579.8,136.4 580.0,154.0 Q581.6,165.5 568.0,167.4 C502.0,166.4 398.0,165.2 332.0,166.0 Q320.9,167.1 320.3,154.0 C321.5,136.4 321.1,121.6 320.5,104.0 Q319.7,92.8 336.0,91.0 L350.0,92.5"
+            />
+            <text class="bt" x="450" y="126">GitHub: empty</text>
+            <text class="bt" x="450" y="152">repository</text>
+            <path class="ar" d="M450,170 C451.2,178 450,178 450,185" />
+            <path class="ah" d="M455.5,184 L444.5,184 L450,193 Z" />
+            <path
+              class="bx p3"
+              d="M334.0,197.0 C411.0,196.9 502.0,194.8 568.0,195.5 Q578.9,195.2 579.5,208.0 C579.6,225.6 580.0,240.4 580.0,258.0 Q581.3,270.6 568.0,271.1 C502.0,270.4 398.0,268.8 332.0,270.0 Q321.3,268.7 319.1,258.0 C321.1,240.4 319.0,225.6 320.5,208.0 Q321.2,197.2 336.0,195.0 L350.0,196.5"
+            />
+            <text class="bt" x="450" y="230">guard lets the first</text>
+            <text class="bt" x="450" y="256">push to main through</text>
+            <path class="ar" d="M450,274 C451.2,282 450,282 450,289" />
+            <path class="ah" d="M455.5,288 L444.5,288 L450,297 Z" />
+            <path
+              class="bx p1"
+              d="M334.0,300.5 C411.0,300.0 502.0,301.1 568.0,298.9 Q579.2,299.3 578.7,312.0 C579.4,319.2 581.4,328.8 580.0,336.0 Q578.7,347.1 568.0,347.0 C502.0,347.0 398.0,349.2 332.0,348.0 Q318.9,348.8 318.8,336.0 C320.6,328.8 321.0,319.2 320.5,312.0 Q319.0,300.4 336.0,299.0 L350.0,300.5"
+            />
+            <text class="bt" x="450" y="334">main exists</text>
+          </svg>
+          <figcaption>
+            Both end with a main branch; they differ in who makes it.
+          </figcaption>
+          <p class="legend">
+            <span data-colour="p1">Blue: a file or place in the plugin</span>
+            <span data-colour="p2">Yellow: my pick</span>
+            <span data-colour="p3">Purple: the other way</span>
+          </p>
+        </figure>
+
+        <div class="ta" data-words>
+          <p><b>Question 4: the words first.</b></p>
+          <ul>
+            <li>
+              <b>scripts/guard-rules.mjs</b>: the rule guard: it blocks a push
+              to main and the other never-ever commands.
+            </li>
+            <li>
+              <b>setup-project skill</b>: the skill that adds the seven default
+              files to a new project.
+            </li>
+          </ul>
+        </div>
+
+        <p class="lab">Question 4: the problem, today and after</p>
+        <div class="ta">
+          <p data-problem-now>
+            <b>The problem:</b> A new, empty repository has no main branch. The
+            never-push-to-main rule and its guard block every push to main, so
+            Claude cannot make the first one.
+          </p>
+          <p data-today>
+            <b>Today:</b> In the practical test all three ways Claude tried were
+            blocked, and the project had no main.
+          </p>
+          <p data-after>
+            <b>After:</b> The setup skill tells you in one line to create the
+            repository on GitHub with the &quot;Add a README file&quot; box
+            ticked; main then exists and Claude only ever pushes work branches.
+          </p>
+        </div>
+
+        <p class="step"><span class="dot">4</span>Question 4: pick</p>
+        <h2 id="q4h">
+          Question 4: Shall a new repository get its main from you, by ticking
+          &quot;Add a README file&quot; on GitHub?
+        </h2>
+        <fieldset class="opts" aria-labelledby="q4h">
+          <legend class="vh">Question 4: your choice</legend>
+          <label class="opt big" for="q4c1"
+            ><input
+              type="radio"
+              name="q4"
+              id="q4c1"
+              value='You tick "add README".'
+              checked
+            /><span
+              ><b>You tick &quot;add README&quot;.</b> One line in the setup
+              skill and its pass list; no guard change.<br /><span class="mine"
+                >My pick</span
+              ><span class="lose" data-lose
+                >What we would lose: one click by hand for each new
+                project.</span
+              ></span
+            ></label
+          ><label class="opt" for="q4c2"
+            ><input
+              type="radio"
+              name="q4"
+              id="q4c2"
+              value="Guard opening."
+            /><span
+              ><b>Guard opening.</b> The push guard lets one push to main
+              through when the remote has no main yet.<span
+                class="lose"
+                data-lose
+                >What we would lose: a new opening in a never-ever guard.</span
+              ></span
+            ></label
+          >
+        </fieldset>
+        <label class="lab" for="q4a">Anything to add to question 4?</label>
+        <textarea id="q4a"></textarea>
+        <p class="hint">
+          Type, or use your keyboard&rsquo;s microphone. &ldquo;I don&rsquo;t
+          know&rdquo; is a fine answer.
+        </p>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 4
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> A new house needs a front door before anyone can
+              use the side door. The house rule says Claude never builds front
+              doors. Option 1: you put the front door in when you buy the plot.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> When a project has no GitHub repository yet,
+              the owner creates it with a README file, so that main exists.
+              Claude never pushes to main.
+            </p>
+          </details>
+          <details class="ways" data-ways>
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Compare the ways: question 4
+            </summary>
+            <ul>
+              <li data-way="ours">
+                <b>Our way today.</b> Read RULEBOOK.md rule F13: &quot;Do not
+                push to main ... the owner merges.&quot; No line on an empty
+                repository.
+              </li>
+              <li data-way="matt">
+                <b>Matt.</b> Read the plugin&#x27;s Matt skill
+                git-guardrails-claude-code: it blocks &quot;git push (all
+                variants including --force)&quot;, so Matt&#x27;s way has no
+                opening either.
+              </li>
+              <li data-way="pstack">
+                <b>pstack.</b> Read principle-never-block-on-the-human:
+                &quot;Irreversible actions (force-push ...) still require
+                confirmation.&quot; A main branch is made once and is hard to
+                undo.
+              </li>
+              <li data-way="anthropic">
+                <b>Anthropic.</b> Not read for this question, because a GitHub
+                repository&#x27;s first branch is GitHub&#x27;s side, not Claude
+                Code&#x27;s.
+              </li>
+              <li data-way="best">
+                <b>Best for Claude.</b> Keep the guard closed; one click by you
+                is cheaper than a hole.
+              </li>
+            </ul>
+          </details>
+          <details class="more">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Question 4: details for Claude (you can skip this)
+            </summary>
+            <p data-purpose>
+              <b>Why I ask.</b> Every new project hits this on its first push.
+            </p>
+            <p data-decided>
+              Already decided: no (searched &quot;first main&quot;, &quot;new
+              repository&quot;, &quot;empty repository&quot;). Rule F13
+              (RULEBOOK.md:115) blocks every push to main.
+            </p>
+            <p>
+              <b>In your own words.</b> You want new projects to start without
+              Claude ever touching main.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="choice" data-ask id="q5">
+        <div class="qrow">
+          <span class="blob num" aria-hidden="true">5</span>
+          <p class="ctitle">
+            Question 5: the guard net at merge in every new project
+          </p>
+        </div>
+
+        <p class="step"><span class="dot">5</span>Question 5: look</p>
+        <figure class="pic">
+          <svg viewBox="0 0 600 372" role="img" aria-labelledby="dt5 dd5">
+            <title id="dt5">Who adds the guard replay to a project</title>
+            <desc id="dd5">
+              Option 1, my pick: the build skill&#x27;s start checks copy the
+              replay file when it is missing. Option 2: it stays a copy by hand,
+              and the build report says it is missing.
+            </desc>
+            <text class="ttl" x="22" y="36">
+              Who adds the guard replay to a project
+            </text>
+            <text class="hd" x="150" y="74">1 Build copies it</text>
+            <path
+              class="bx p2"
+              d="M34.0,91.1 C111.0,92.9 202.0,91.9 268.0,92.0 Q281.1,92.0 279.5,104.0 C280.1,111.2 280.3,120.8 280.0,128.0 Q278.6,140.0 268.0,140.5 C202.0,140.3 98.0,138.5 32.0,140.0 Q20.5,141.2 20.6,128.0 C19.4,120.8 21.4,111.2 20.5,104.0 Q20.8,92.4 36.0,91.0 L50.0,92.5"
+            />
+            <text class="bt" x="150" y="126">build start checks</text>
+            <path class="ar" d="M150,144 C151.2,152 150,152 150,159" />
+            <path class="ah" d="M155.5,158 L144.5,158 L150,167 Z" />
+            <path
+              class="bx p1"
+              d="M34.0,170.2 C111.0,170.4 202.0,170.8 268.0,170.2 Q278.8,168.8 280.2,182.0 C280.1,199.6 279.9,214.4 280.0,232.0 Q280.6,243.0 268.0,243.7 C202.0,242.6 98.0,244.7 32.0,244.0 Q21.3,244.1 20.2,232.0 C20.2,214.4 19.1,199.6 20.5,182.0 Q18.9,170.1 36.0,169.0 L50.0,170.5"
+            />
+            <text class="bt" x="150" y="204">.github/workflows/</text>
+            <text class="bt" x="150" y="230">guard-replay.yml</text>
+            <path class="ar" d="M150,248 C151.2,256 150,256 150,263" />
+            <path class="ah" d="M155.5,262 L144.5,262 L150,271 Z" />
+            <path
+              class="bx p2"
+              d="M34.0,274.4 C111.0,273.2 202.0,275.1 268.0,272.4 Q280.3,273.6 281.5,286.0 C278.7,303.6 279.0,318.4 280.0,336.0 Q278.9,347.2 268.0,348.8 C202.0,346.7 98.0,348.3 32.0,348.0 Q20.1,349.1 21.2,336.0 C21.1,318.4 20.2,303.6 20.5,286.0 Q21.1,272.4 36.0,273.0 L50.0,274.5"
+            />
+            <text class="bt" x="150" y="308">every pull request</text>
+            <text class="bt" x="150" y="334">replays the guards</text>
+            <text class="hd" x="450" y="74">2 By hand</text>
+            <path
+              class="bx p3"
+              d="M334.0,92.1 C411.0,91.1 502.0,91.3 568.0,93.2 Q581.1,92.7 579.1,104.0 C579.6,121.6 579.8,136.4 580.0,154.0 Q580.6,167.3 568.0,164.5 C502.0,166.8 398.0,166.4 332.0,166.0 Q320.2,165.5 320.8,154.0 C318.8,136.4 321.6,121.6 320.5,104.0 Q320.4,92.5 336.0,91.0 L350.0,92.5"
+            />
+            <text class="bt" x="450" y="126">build report: &quot;replay</text>
+            <text class="bt" x="450" y="152">not installed&quot;</text>
+            <path class="ar" d="M450,170 C451.2,178 450,178 450,185" />
+            <path class="ah" d="M455.5,184 L444.5,184 L450,193 Z" />
+            <path
+              class="bx p3"
+              d="M334.0,196.1 C411.0,197.6 502.0,195.6 568.0,194.9 Q579.8,197.1 581.3,208.0 C580.8,215.2 581.0,224.8 580.0,232.0 Q581.5,245.2 568.0,243.6 C502.0,243.1 398.0,243.4 332.0,244.0 Q321.4,245.5 320.1,232.0 C321.6,224.8 321.4,215.2 320.5,208.0 Q321.5,197.2 336.0,195.0 L350.0,196.5"
+            />
+            <text class="bt" x="450" y="230">you copy the file</text>
+            <path class="ar" d="M450,248 C451.2,256 450,256 450,263" />
+            <path class="ah" d="M455.5,262 L444.5,262 L450,271 Z" />
+            <path
+              class="bx p3"
+              d="M334.0,272.7 C411.0,274.6 502.0,272.6 568.0,274.4 Q578.7,273.9 580.5,286.0 C580.2,293.2 580.2,302.8 580.0,310.0 Q580.5,323.0 568.0,323.1 C502.0,322.1 398.0,323.4 332.0,322.0 Q318.6,320.6 319.0,310.0 C320.2,302.8 320.3,293.2 320.5,286.0 Q321.1,274.1 336.0,273.0 L350.0,274.5"
+            />
+            <text class="bt" x="450" y="308">until then: no net</text>
+          </svg>
+          <figcaption>
+            The replay is the net for what the live guards cannot read.
+          </figcaption>
+          <p class="legend">
+            <span data-colour="p1">Blue: a file or place in the plugin</span>
+            <span data-colour="p2">Yellow: my pick</span>
+            <span data-colour="p3">Purple: the other way</span>
+          </p>
+        </figure>
+
+        <div class="ta" data-words>
+          <p><b>Question 5: the words first.</b></p>
+          <ul>
+            <li>
+              <b>templates/project/.github/workflows/guard-replay.yml</b>: the
+              starter file that replays the guards over each pull request.
+            </li>
+            <li>
+              <b>skills/build/SKILL.md</b>: the build skill; its start checks
+              already copy two other starters when they are missing.
+            </li>
+            <li>
+              <b>scripts/replay-guards.mjs</b>: the program that replays the
+              test guard and the rule guard over a whole change.
+            </li>
+          </ul>
+        </div>
+
+        <p class="lab">Question 5: the problem, today and after</p>
+        <div class="ta">
+          <p data-problem-now>
+            <b>The problem:</b> A one-line Python or Node command changed the
+            test script and emptied a test file past the live guards, because
+            the live guards read shell words only. The replay at merge catches
+            exactly this, but a project has it only if someone copies the file
+            by hand.
+          </p>
+          <p data-today>
+            <b>Today:</b> No project gets the replay by itself; the hole stays
+            open until someone copies the file.
+          </p>
+          <p data-after>
+            <b>After:</b> The first build in a project copies the replay file,
+            like the two starters it copies today, and every pull request after
+            that runs it.
+          </p>
+        </div>
+
+        <p class="step"><span class="dot">5</span>Question 5: pick</p>
+        <h2 id="q5h">
+          Question 5: Shall the build skill copy the guard replay into a project
+          that lacks it?
+        </h2>
+        <fieldset class="opts" aria-labelledby="q5h">
+          <legend class="vh">Question 5: your choice</legend>
+          <label class="opt big" for="q5c1"
+            ><input
+              type="radio"
+              name="q5"
+              id="q5c1"
+              value="Build copies it."
+              checked
+            /><span
+              ><b>Build copies it.</b> One more start check in the build skill,
+              the same pattern as its two other starters.<br /><span
+                class="mine"
+                >My pick</span
+              ><span class="lose" data-lose
+                >What we would lose: each pull request of that project uses a
+                little more GitHub Actions time.</span
+              ></span
+            ></label
+          ><label class="opt" for="q5c2"
+            ><input type="radio" name="q5" id="q5c2" value="By hand." /><span
+              ><b>By hand.</b> The build report says &quot;the replay is not
+              installed&quot;.<span class="lose" data-lose
+                >What we would lose: the hole stays open until you copy the
+                file.</span
+              ></span
+            ></label
+          >
+        </fieldset>
+        <label class="lab" for="q5a">Anything to add to question 5?</label>
+        <textarea id="q5a"></textarea>
+        <p class="hint">
+          Type, or use your keyboard&rsquo;s microphone. &ldquo;I don&rsquo;t
+          know&rdquo; is a fine answer.
+        </p>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 5
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> A shop has a guard at the door who checks bags by
+              eye. A clever trick gets past him. The camera at the till catches
+              it, but each shop must install its own camera. Option 1: the
+              shop-fitter installs it on the first day.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> At its start checks, the build skill copies
+              .github/workflows/guard-replay.yml from the plugin starter when
+              the project has none, adds its map line and logs a Doubt line.
+            </p>
+          </details>
+          <details class="ways" data-ways>
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Compare the ways: question 5
+            </summary>
+            <ul>
+              <li data-way="ours">
+                <b>Our way today.</b> Read templates/CLAUDE-lines.md:40
+                (&quot;copied by hand from the plugin&#x27;s optional
+                starter&quot;) and RULEBOOK.md rule G10 (replay the guards at
+                merge, as a required check).
+              </li>
+              <li data-way="matt">
+                <b>Matt.</b> Read the plugin&#x27;s Matt skill setup-pre-commit:
+                it installs its checks into the project itself rather than
+                waiting for a hand copy.
+              </li>
+              <li data-way="pstack">
+                <b>pstack.</b> Read principle-encode-lessons-in-structure: a
+                check that runs by itself beats a line someone must remember.
+              </li>
+              <li data-way="anthropic">
+                <b>Anthropic.</b> Read the Claude Code hooks page: hooks are
+                live only in sessions that load them; a CI check does not depend
+                on that.
+              </li>
+              <li data-way="best">
+                <b>Best for Claude.</b> Let the build install the net, so no
+                project depends on anyone remembering.
+              </li>
+            </ul>
+          </details>
+          <details class="more">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Question 5: details for Claude (you can skip this)
+            </summary>
+            <p data-purpose>
+              <b>Why I ask.</b> Closes the one hole the live guards cannot
+              close.
+            </p>
+            <p data-decided>
+              Already decided: no for the build skill (searched
+              &quot;replay&quot;, &quot;guard-replay&quot;).
+              templates/CLAUDE-lines.md:40 says by hand; D-0015
+              (docs/DECISIONS.md:97) keeps setup at seven files, so setup is not
+              the place.
+            </p>
+            <p>
+              <b>In your own words.</b> You want tests never to be weakened,
+              also by tricks the live guard cannot read.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="choice" data-ask id="q6">
+        <div class="qrow">
+          <span class="blob num" aria-hidden="true">6</span>
+          <p class="ctitle">
+            Question 6: a folder-wide search still reads the closed archive
+          </p>
+        </div>
+
+        <p class="step"><span class="dot">6</span>Question 6: look</p>
+        <figure class="pic">
+          <svg viewBox="0 0 600 372" role="img" aria-labelledby="dt6 dd6">
+            <title id="dt6">A search over the docs folder</title>
+            <desc id="dd6">
+              Option 1, my pick: leave it; a careful search now leaves the
+              archive out and works. Option 2: block every folder-wide read of
+              docs that does not leave the archive out.
+            </desc>
+            <text class="ttl" x="22" y="36">A search over the docs folder</text>
+            <text class="hd" x="150" y="74">1 Leave it</text>
+            <path
+              class="bx p2"
+              d="M34.0,91.0 C111.0,90.9 202.0,91.0 268.0,92.8 Q278.6,93.6 281.6,104.0 C280.5,111.2 279.3,120.8 280.0,128.0 Q280.7,139.8 268.0,140.8 C202.0,141.5 98.0,139.6 32.0,140.0 Q20.6,140.6 19.5,128.0 C19.3,120.8 20.8,111.2 20.5,104.0 Q19.8,92.1 36.0,91.0 L50.0,92.5"
+            />
+            <text class="bt" x="150" y="126">grep ... docs/</text>
+            <path class="ar" d="M150,144 C151.2,152 150,152 150,159" />
+            <path class="ah" d="M155.5,158 L144.5,158 L150,167 Z" />
+            <path
+              class="bx p1"
+              d="M34.0,171.3 C111.0,170.8 202.0,171.3 268.0,169.0 Q280.5,170.5 280.5,182.0 C281.5,199.6 279.0,214.4 280.0,232.0 Q279.5,245.5 268.0,243.8 C202.0,243.6 98.0,244.8 32.0,244.0 Q21.2,244.5 20.9,232.0 C19.7,214.4 20.8,199.6 20.5,182.0 Q19.5,169.8 36.0,169.0 L50.0,170.5"
+            />
+            <text class="bt" x="150" y="204">reads docs/ARCHIVE.md</text>
+            <text class="bt" x="150" y="230">too (careless)</text>
+            <path class="ar" d="M150,248 C151.2,256 150,256 150,263" />
+            <path class="ah" d="M155.5,262 L144.5,262 L150,271 Z" />
+            <path
+              class="bx p2"
+              d="M34.0,274.9 C111.0,272.8 202.0,274.5 268.0,274.4 Q278.5,274.7 279.4,286.0 C280.8,303.6 281.4,318.4 280.0,336.0 Q281.0,349.3 268.0,346.6 C202.0,347.0 98.0,347.8 32.0,348.0 Q18.9,349.0 20.0,336.0 C19.1,318.4 21.5,303.6 20.5,286.0 Q20.5,275.5 36.0,273.0 L50.0,274.5"
+            />
+            <text class="bt" x="150" y="308">careful search with</text>
+            <text class="bt" x="150" y="334">--exclude works now</text>
+            <text class="hd" x="450" y="74">2 Block wide reads</text>
+            <path
+              class="bx p3"
+              d="M334.0,91.8 C411.0,93.0 502.0,91.5 568.0,93.1 Q580.2,91.0 580.6,104.0 C579.2,111.2 580.9,120.8 580.0,128.0 Q580.5,141.0 568.0,140.8 C502.0,140.8 398.0,138.4 332.0,140.0 Q319.2,138.5 320.0,128.0 C319.5,120.8 318.8,111.2 320.5,104.0 Q320.3,93.2 336.0,91.0 L350.0,92.5"
+            />
+            <text class="bt" x="450" y="126">grep ... docs/</text>
+            <path class="ar" d="M450,144 C451.2,152 450,152 450,159" />
+            <path class="ah" d="M455.5,158 L444.5,158 L450,167 Z" />
+            <path
+              class="bx p3"
+              d="M334.0,169.7 C411.0,168.6 502.0,169.4 568.0,171.4 Q580.7,170.6 580.3,182.0 C579.0,199.6 580.6,214.4 580.0,232.0 Q580.6,245.3 568.0,245.6 C502.0,242.9 398.0,243.3 332.0,244.0 Q320.4,245.3 321.2,232.0 C321.2,214.4 318.8,199.6 320.5,182.0 Q319.0,169.9 336.0,169.0 L350.0,170.5"
+            />
+            <text class="bt" x="450" y="204">blocked unless it</text>
+            <text class="bt" x="450" y="230">leaves the archive out</text>
+            <path class="ar" d="M450,248 C451.2,256 450,256 450,263" />
+            <path class="ah" d="M455.5,262 L444.5,262 L450,271 Z" />
+            <path
+              class="bx p3"
+              d="M334.0,274.6 C411.0,273.3 502.0,275.3 568.0,274.6 Q579.1,275.0 580.5,286.0 C581.1,303.6 580.2,318.4 580.0,336.0 Q579.9,347.3 568.0,349.5 C502.0,347.0 398.0,349.2 332.0,348.0 Q319.6,349.3 318.7,336.0 C320.0,318.4 319.0,303.6 320.5,286.0 Q319.4,273.2 336.0,273.0 L350.0,274.5"
+            />
+            <text class="bt" x="450" y="308">many honest searches</text>
+            <text class="bt" x="450" y="334">blocked too</text>
+          </svg>
+          <figcaption>
+            A search over a whole folder never names the archive file, so the
+            guard cannot see it.
+          </figcaption>
+          <p class="legend">
+            <span data-colour="p1">Blue: a file or place in the plugin</span>
+            <span data-colour="p2">Yellow: my pick</span>
+            <span data-colour="p3">Purple: the other way</span>
+          </p>
+        </figure>
+
+        <div class="ta" data-words>
+          <p><b>Question 6: the words first.</b></p>
+          <ul>
+            <li>
+              <b>docs/ARCHIVE.md</b>: the closed archive of old decisions; read
+              only when you say &quot;open the archive&quot;.
+            </li>
+            <li>
+              <b>scripts/guard-rules.mjs</b>: the rule guard; it blocks every
+              read that names the archive file.
+            </li>
+          </ul>
+        </div>
+
+        <p class="lab">Question 6: the problem, today and after</p>
+        <div class="ta">
+          <p data-problem-now>
+            <b>The problem:</b> A search over the whole docs folder, or
+            &quot;cat docs/*.md&quot;, reads the archive too, because it never
+            names the archive file.
+          </p>
+          <p data-today>
+            <b>Today:</b> Allowed. Since this pull request a search that leaves
+            the archive out (&quot;--exclude=ARCHIVE.md&quot;) also works;
+            before, it was blocked.
+          </p>
+          <p data-after>
+            <b>After:</b> Option 1: no change; Claude can search carefully.
+            Option 2: the guard blocks a docs-wide search unless it leaves the
+            archive out.
+          </p>
+        </div>
+
+        <p class="step"><span class="dot">6</span>Question 6: pick</p>
+        <h2 id="q6h">
+          Question 6: Shall we leave folder-wide searches as they are, now that
+          the careful search works?
+        </h2>
+        <fieldset class="opts" aria-labelledby="q6h">
+          <legend class="vh">Question 6: your choice</legend>
+          <label class="opt big" for="q6c1"
+            ><input
+              type="radio"
+              name="q6"
+              id="q6c1"
+              value="Leave it."
+              checked
+            /><span
+              ><b>Leave it.</b> No change.<br /><span class="mine">My pick</span
+              ><span class="lose" data-lose
+                >What we would lose: a careless search can still read an old
+                decision.</span
+              ></span
+            ></label
+          ><label class="opt" for="q6c2"
+            ><input
+              type="radio"
+              name="q6"
+              id="q6c2"
+              value="Block wide reads."
+            /><span
+              ><b>Block wide reads.</b> The guard blocks every folder-wide read
+              of docs that does not leave the archive out.<span
+                class="lose"
+                data-lose
+                >What we would lose: many honest searches get blocked, and
+                Claude has to retype them.</span
+              ></span
+            ></label
+          >
+        </fieldset>
+        <label class="lab" for="q6a">Anything to add to question 6?</label>
+        <textarea id="q6a"></textarea>
+        <p class="hint">
+          Type, or use your keyboard&rsquo;s microphone. &ldquo;I don&rsquo;t
+          know&rdquo; is a fine answer.
+        </p>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 6
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> A locked drawer in a filing cabinet: the lock stops
+              anyone who opens that drawer, but a person who tips the whole
+              cabinet over still sees its papers. Option 2 would forbid tipping
+              the cabinet.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> Keep the archive lock on reads that name
+              docs/ARCHIVE.md. A folder-wide read is not blocked.
+            </p>
+          </details>
+          <details class="ways" data-ways>
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Compare the ways: question 6
+            </summary>
+            <ul>
+              <li data-way="ours">
+                <b>Our way today.</b> Read docs/DECISIONS.md D-0018: the archive
+                is closed, &quot;read only when the owner asks&quot;, locked in
+                the safety lock and the guard hooks.
+              </li>
+              <li data-way="matt">
+                <b>Matt.</b> Read the plugin&#x27;s Matt skill domain-modeling
+                (its local line): it takes the next decision number from the
+                decision file and never opens the archive. No rule on wide
+                searches.
+              </li>
+              <li data-way="pstack">
+                <b>pstack.</b> Read principle-fix-root-causes (its description):
+                &quot;A guard is a fix only when the state it handles is
+                legitimate.&quot; Here the root cause is careless searching, not
+                the file.
+              </li>
+              <li data-way="anthropic">
+                <b>Anthropic.</b> Read the Claude Code hooks page: a PreToolUse
+                hook sees only the command&#x27;s words, not which files a shell
+                glob will open.
+              </li>
+              <li data-way="best">
+                <b>Best for Claude.</b> Leave it; teach the careful search,
+                which now works.
+              </li>
+            </ul>
+          </details>
+          <details class="more">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Question 6: details for Claude (you can skip this)
+            </summary>
+            <p data-purpose>
+              <b>Why I ask.</b> Decides whether the archive lock grows to cover
+              wide searches.
+            </p>
+            <p data-decided>
+              Already decided: D-0018 (docs/DECISIONS.md:115) closes the
+              archive; wide searches are not named there (searched
+              &quot;archive&quot;, &quot;folder-wide&quot;).
+            </p>
+            <p>
+              <b>In your own words.</b> You want old decisions never to mislead
+              Claude, without blocking honest work.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="go" data-ask id="q7">
+        <div class="qrow">
+          <span class="blob num" aria-hidden="true">7</span>
+          <p class="ctitle">Question 7: who starts a skill that has no lock</p>
+        </div>
+
+        <p class="step"><span class="dot">7</span>Question 7: look</p>
+        <figure class="pic">
+          <svg viewBox="0 0 600 372" role="img" aria-labelledby="dt7 dd7">
+            <title id="dt7">One sentence, two meanings</title>
+            <desc id="dd7">
+              Option 1, my pick: reword the step map sentence to match your
+              decision. Option 2: not now; the sentence stays as it is.
+            </desc>
+            <text class="ttl" x="22" y="36">One sentence, two meanings</text>
+            <text class="hd" x="150" y="74">1 Yes, do it</text>
+            <path
+              class="bx p1"
+              d="M34.0,91.4 C111.0,91.5 202.0,91.1 268.0,92.1 Q278.6,92.2 281.0,104.0 C279.3,111.2 278.5,120.8 280.0,128.0 Q278.6,139.6 268.0,139.1 C202.0,140.2 98.0,138.7 32.0,140.0 Q19.4,139.0 19.9,128.0 C20.9,120.8 18.5,111.2 20.5,104.0 Q18.5,90.8 36.0,91.0 L50.0,92.5"
+            />
+            <text class="bt" x="150" y="126">step map sentence</text>
+            <path class="ar" d="M150,144 C151.2,152 150,152 150,159" />
+            <path class="ah" d="M155.5,158 L144.5,158 L150,167 Z" />
+            <path
+              class="bx p2"
+              d="M34.0,168.8 C111.0,169.4 202.0,170.5 268.0,169.6 Q280.6,170.5 280.7,182.0 C279.5,199.6 280.5,214.4 280.0,232.0 Q279.1,244.5 268.0,243.3 C202.0,243.2 98.0,245.0 32.0,244.0 Q20.7,245.2 20.7,232.0 C21.6,214.4 20.3,199.6 20.5,182.0 Q18.8,170.3 36.0,169.0 L50.0,170.5"
+            />
+            <text class="bt" x="150" y="204">helper skill: Claude</text>
+            <text class="bt" x="150" y="230">starts it</text>
+            <path class="ar" d="M150,248 C151.2,256 150,256 150,263" />
+            <path class="ah" d="M155.5,262 L144.5,262 L150,271 Z" />
+            <path
+              class="bx p2"
+              d="M34.0,274.2 C111.0,274.1 202.0,275.3 268.0,274.6 Q280.5,273.4 281.0,286.0 C281.2,303.6 279.3,318.4 280.0,336.0 Q278.6,347.4 268.0,348.6 C202.0,348.0 98.0,348.9 32.0,348.0 Q19.6,347.6 19.6,336.0 C18.7,318.4 20.8,303.6 20.5,286.0 Q19.7,272.9 36.0,273.0 L50.0,274.5"
+            />
+            <text class="bt" x="150" y="308">work skill: Claude</text>
+            <text class="bt" x="150" y="334">suggests, waits for yes</text>
+            <text class="hd" x="450" y="74">2 Not now</text>
+            <path
+              class="bx p1"
+              d="M334.0,91.6 C411.0,93.2 502.0,92.7 568.0,90.6 Q579.4,93.4 579.8,104.0 C578.8,111.2 579.1,120.8 580.0,128.0 Q578.7,141.3 568.0,141.3 C502.0,140.5 398.0,138.7 332.0,140.0 Q321.2,138.6 320.3,128.0 C318.4,120.8 320.0,111.2 320.5,104.0 Q321.1,92.0 336.0,91.0 L350.0,92.5"
+            />
+            <text class="bt" x="450" y="126">step map sentence</text>
+            <path class="ar" d="M450,144 C451.2,152 450,152 450,159" />
+            <path class="ah" d="M455.5,158 L444.5,158 L450,167 Z" />
+            <path
+              class="bx p3"
+              d="M334.0,169.3 C411.0,170.2 502.0,171.0 568.0,170.5 Q580.2,170.6 580.9,182.0 C580.6,199.6 579.6,214.4 580.0,232.0 Q580.1,243.9 568.0,243.5 C502.0,243.3 398.0,245.0 332.0,244.0 Q321.5,245.0 321.0,232.0 C318.4,214.4 319.0,199.6 320.5,182.0 Q321.4,170.5 336.0,169.0 L350.0,170.5"
+            />
+            <text class="bt" x="450" y="204">&quot;Claude starts an</text>
+            <text class="bt" x="450" y="230">open skill itself&quot;</text>
+          </svg>
+          <figcaption>
+            The decision stays; only the sentence is brought in line with it.
+          </figcaption>
+          <p class="legend">
+            <span data-colour="p1">Blue: a file or place in the plugin</span>
+            <span data-colour="p2">Yellow: my pick</span>
+            <span data-colour="p3">Purple: the other way</span>
+          </p>
+        </figure>
+
+        <div class="ta" data-words>
+          <p><b>Question 7: the words first.</b></p>
+          <ul>
+            <li>
+              <b>RULEBOOK.md</b>: the rule book; its step map is at the top.
+            </li>
+            <li>
+              <b>docs/DECISIONS.md</b>: the decision file: the decisions that
+              are true today.
+            </li>
+          </ul>
+        </div>
+
+        <p class="lab">Question 7: decided before</p>
+        <div class="before" data-decided-open>
+          <p>
+            <b>Already decided:</b>
+            <span data-was
+              >Claude suggests a work skill from the step map or the menu and
+              runs it after your yes; only the seven flow skills are
+              locked.</span
+            >
+          </p>
+          <p>
+            <b>When and where:</b>
+            <span data-where
+              >You said &quot;We don&#x27;t need to lock it&quot; on 17 Dec,
+              about 10:45 IST; it is decision 21 in the decision file.</span
+            >
+          </p>
+          <p>
+            <b>Why it comes up now:</b> One sentence at the top of the step map
+            still says &quot;Claude starts an open skill itself&quot;, which
+            disagrees with that decision (the locked flow skills are to-spec,
+            to-tickets, build, triage, retro, grill-with-docs and
+            chief-of-staff).
+          </p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+
+        <p class="lab">Question 7: the problem, today and after</p>
+        <div class="ta">
+          <p data-problem-now>
+            <b>The problem:</b> The step map says Claude starts an open skill
+            itself; the lock rule and your decision say Claude suggests a work
+            skill and waits for your yes.
+          </p>
+          <p data-today>
+            <b>Today:</b> Two places in the rule book say different things; a
+            chat may follow the wrong one.
+          </p>
+          <p data-after>
+            <b>After:</b> The step map says: Claude starts a helper skill that
+            the step names, and suggests a work skill and waits.
+          </p>
+        </div>
+
+        <p class="step"><span class="dot">7</span>Question 7: pick</p>
+        <h2 id="q7h">
+          Question 7: Shall I reword the step map sentence to match your
+          decision?
+        </h2>
+        <fieldset class="opts" aria-labelledby="q7h">
+          <legend class="vh">Question 7: your choice</legend>
+          <label class="opt big" for="q7c1"
+            ><input
+              type="radio"
+              name="q7"
+              id="q7c1"
+              value="Yes, do it."
+              checked
+            /><span
+              ><b>Yes, do it.</b> One sentence changes; nothing else.<br /><span
+                class="mine"
+                >My pick</span
+              ><span class="lose" data-lose
+                >What we would lose: nothing decided; the sentence gets a little
+                longer.</span
+              ></span
+            ></label
+          ><label class="opt" for="q7c2"
+            ><input type="radio" name="q7" id="q7c2" value="Not now." /><span
+              ><b>Not now.</b> Keep it for later; the decision stays as it
+              is.<span class="lose" data-lose
+                >What we would lose: the two sentences keep disagreeing.</span
+              ></span
+            ></label
+          >
+        </fieldset>
+        <label class="lab" for="q7a">Anything to add to question 7?</label>
+        <textarea id="q7a"></textarea>
+        <p class="hint">
+          Type, or use your keyboard&rsquo;s microphone. &ldquo;I don&rsquo;t
+          know&rdquo; is a fine answer.
+        </p>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 7
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> A shop sign says &quot;help yourself&quot;, the
+              price list says &quot;ask at the till&quot;. Option 1 repaints the
+              sign to match the price list.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> &quot;Skill:&quot; names the skill for the
+              step: Claude starts a helper skill itself; for a work skill Claude
+              suggests it in one line and runs it after the owner&#x27;s yes;
+              for a locked flow skill Claude says &quot;type /name now&quot;.
+            </p>
+          </details>
+          <details class="ways" data-ways>
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Compare the ways: question 7
+            </summary>
+            <ul>
+              <li data-way="ours">
+                <b>Our way today.</b> Read RULEBOOK.md:20 (the step map
+                sentence), rule K01 (work skills run by name or after a one-line
+                suggestion) and D-0021.
+              </li>
+              <li data-way="matt">
+                <b>Matt.</b> Read the plugin&#x27;s Matt skills: the flow skills
+                carry &quot;disable-model-invocation: true&quot;, so only you
+                start them; no rule for unlocked ones.
+              </li>
+              <li data-way="pstack">
+                <b>pstack.</b> Read principle-never-block-on-the-human:
+                &quot;Proceed, then present&quot;, which is why helper skills
+                start without a question.
+              </li>
+              <li data-way="anthropic">
+                <b>Anthropic.</b> Read the Claude Code hooks page: nothing on
+                who starts a skill; the lock flag is a skill setting.
+              </li>
+              <li data-way="best">
+                <b>Best for Claude.</b> One sentence, one meaning, matching the
+                decision.
+              </li>
+            </ul>
+          </details>
+          <details class="more">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Question 7: details for Claude (you can skip this)
+            </summary>
+            <p data-purpose>
+              <b>Why I ask.</b> Removes a contradiction between the step map and
+              decision 21.
+            </p>
+            <p data-decided>
+              Already decided: D-0021 (docs/DECISIONS.md:133); only the wording
+              of RULEBOOK.md:20 is open.
+            </p>
+            <p>
+              <b>In your own words.</b> You decided Claude suggests and you say
+              yes; you want the rule book to say the same everywhere.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="choice" data-ask id="q8">
+        <div class="qrow">
+          <span class="blob num" aria-hidden="true">8</span>
+          <p class="ctitle">
+            Question 8: what &quot;the two non-negotiables&quot; and the
+            five-line &quot;What I heard&quot; mean
+          </p>
+        </div>
+
+        <p class="step"><span class="dot">8</span>Question 8: look</p>
+        <figure class="pic">
+          <svg viewBox="0 0 600 450" role="img" aria-labelledby="dt8 dd8">
+            <title id="dt8">Two phrases with no meaning written down</title>
+            <desc id="dd8">
+              Option 1, my pick: write my best reading of both phrases, from the
+              older project words I saw, and you correct it. Option 2: you tell
+              me the meanings first.
+            </desc>
+            <text class="ttl" x="22" y="36">
+              Two phrases with no meaning written down
+            </text>
+            <text class="hd" x="150" y="74">1 My reading, you fix</text>
+            <path
+              class="bx p2"
+              d="M34.0,92.2 C111.0,90.6 202.0,92.4 268.0,91.4 Q279.5,93.5 278.8,104.0 C280.7,132.0 278.9,152.0 280.0,180.0 Q281.4,190.7 268.0,191.1 C202.0,192.8 98.0,193.4 32.0,192.0 Q19.4,191.9 20.4,180.0 C21.3,152.0 18.4,132.0 20.5,104.0 Q21.3,91.6 36.0,91.0 L50.0,92.5"
+            />
+            <text class="bt" x="150" y="126">two non-negotiables =</text>
+            <text class="bt" x="150" y="152">&quot;done&quot; examples +</text>
+            <text class="bt" x="150" y="178">&quot;must never&quot; lines</text>
+            <path class="ar" d="M150,196 C151.2,204 150,204 150,211" />
+            <path class="ah" d="M155.5,210 L144.5,210 L150,219 Z" />
+            <path
+              class="bx p2"
+              d="M34.0,222.3 C111.0,223.1 202.0,222.8 268.0,221.0 Q280.2,222.6 279.8,234.0 C279.8,262.0 279.1,282.0 280.0,310.0 Q280.9,321.3 268.0,320.6 C202.0,322.8 98.0,320.5 32.0,322.0 Q20.5,321.8 19.3,310.0 C18.4,282.0 20.9,262.0 20.5,234.0 Q21.1,220.9 36.0,221.0 L50.0,222.5"
+            />
+            <text class="bt" x="150" y="256">What I heard = goal,</text>
+            <text class="bt" x="150" y="282">problem, change, stays,</text>
+            <text class="bt" x="150" y="308">open</text>
+            <path class="ar" d="M150,326 C151.2,334 150,334 150,341" />
+            <path class="ah" d="M155.5,340 L144.5,340 L150,349 Z" />
+            <path
+              class="bx p1"
+              d="M34.0,352.2 C111.0,351.7 202.0,352.0 268.0,353.4 Q280.5,351.1 280.3,364.0 C281.3,381.6 279.8,396.4 280.0,414.0 Q278.8,425.4 268.0,427.0 C202.0,425.3 98.0,424.5 32.0,426.0 Q20.0,427.5 20.5,414.0 C20.1,396.4 19.1,381.6 20.5,364.0 Q19.6,352.0 36.0,351.0 L50.0,352.5"
+            />
+            <text class="bt" x="150" y="386">written once in</text>
+            <text class="bt" x="150" y="412">PRINCIPLES.md</text>
+            <text class="hd" x="450" y="74">2 You say them</text>
+            <path
+              class="bx p3"
+              d="M334.0,91.8 C411.0,92.4 502.0,93.4 568.0,93.4 Q579.7,93.0 580.3,104.0 C580.0,121.6 581.2,136.4 580.0,154.0 Q578.5,166.7 568.0,167.0 C502.0,167.4 398.0,166.1 332.0,166.0 Q319.9,167.3 318.6,154.0 C318.6,136.4 320.9,121.6 320.5,104.0 Q319.0,91.2 336.0,91.0 L350.0,92.5"
+            />
+            <text class="bt" x="450" y="126">you give both</text>
+            <text class="bt" x="450" y="152">meanings</text>
+            <path class="ar" d="M450,170 C451.2,178 450,178 450,185" />
+            <path class="ah" d="M455.5,184 L444.5,184 L450,193 Z" />
+            <path
+              class="bx p1"
+              d="M334.0,196.8 C411.0,197.2 502.0,197.3 568.0,194.9 Q580.0,194.5 578.9,208.0 C579.1,225.6 581.0,240.4 580.0,258.0 Q580.3,270.1 568.0,270.3 C502.0,270.9 398.0,271.1 332.0,270.0 Q319.9,271.0 318.8,258.0 C319.7,240.4 319.7,225.6 320.5,208.0 Q319.8,195.9 336.0,195.0 L350.0,196.5"
+            />
+            <text class="bt" x="450" y="230">written once in</text>
+            <text class="bt" x="450" y="256">PRINCIPLES.md</text>
+          </svg>
+          <figcaption>
+            Both phrases are used in the rule book and in skills, but never
+            explained there.
+          </figcaption>
+          <p class="legend">
+            <span data-colour="p1">Blue: a file or place in the plugin</span>
+            <span data-colour="p2">Yellow: my pick</span>
+            <span data-colour="p3">Purple: the other way</span>
+          </p>
+        </figure>
+
+        <div class="ta" data-words>
+          <p><b>Question 8: the words first.</b></p>
+          <ul>
+            <li>
+              <b>PRINCIPLES.md</b>: the principles file; it holds the five-line
+              &quot;What I heard&quot;.
+            </li>
+            <li>
+              <b>in-your-own-words skill</b>: the skill for the read-back; it
+              lists &quot;the two non-negotiables&quot;.
+            </li>
+          </ul>
+        </div>
+
+        <p class="lab">Question 8: the problem, today and after</p>
+        <div class="ta">
+          <p data-problem-now>
+            <b>The problem:</b> The read-back must show &quot;the two
+            non-negotiables&quot;, and the planning talk ends each round with a
+            five-line &quot;What I heard&quot;. No file I may read says which
+            two things or which five lines.
+          </p>
+          <p data-today>
+            <b>Today:</b> Each chat guesses. The older definition may be in the
+            closed archive or the old projects, which I may not open.
+          </p>
+          <p data-after>
+            <b>After:</b> Each phrase is explained once, where it is first used.
+            My reading: the two non-negotiables are your &quot;done&quot;
+            examples (saw, then expected) and your &quot;must never happen&quot;
+            lines; the five lines are your goal, the problem, what changes, what
+            stays, and what is still open.
+          </p>
+        </div>
+
+        <p class="step"><span class="dot">8</span>Question 8: pick</p>
+        <h2 id="q8h">
+          Question 8: Are these the right meanings for the two phrases?
+        </h2>
+        <fieldset class="opts" aria-labelledby="q8h">
+          <legend class="vh">Question 8: your choice</legend>
+          <label class="opt big" for="q8c1"
+            ><input
+              type="radio"
+              name="q8"
+              id="q8c1"
+              value="My reading, you fix."
+              checked
+            /><span
+              ><b>My reading, you fix.</b> I write the two meanings above into
+              the principles file; you correct any word.<br /><span class="mine"
+                >My pick</span
+              ><span class="lose" data-lose
+                >What we would lose: if my reading is wrong in a way you do not
+                spot, a wrong meaning gets written down.</span
+              ></span
+            ></label
+          ><label class="opt" for="q8c2"
+            ><input
+              type="radio"
+              name="q8"
+              id="q8c2"
+              value="You say them."
+            /><span
+              ><b>You say them.</b> You give both meanings in your own words,
+              and I write those.<span class="lose" data-lose
+                >What we would lose: a few minutes of your time now.</span
+              ></span
+            ></label
+          >
+        </fieldset>
+        <label class="lab" for="q8a">Anything to add to question 8?</label>
+        <textarea id="q8a"></textarea>
+        <p class="hint">
+          Type, or use your keyboard&rsquo;s microphone. &ldquo;I don&rsquo;t
+          know&rdquo; is a fine answer.
+        </p>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 8
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> A recipe says &quot;add the two usual spices&quot;
+              and never names them. Option 1: I write the two I think, and you
+              cross out the wrong one.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> The two non-negotiables are the owner&#x27;s
+              &quot;done&quot; examples (saw, then expected) and the
+              owner&#x27;s &quot;must never happen&quot; lines. &quot;What I
+              heard&quot; has five lines: the goal, the problem, what changes,
+              what stays, and what is still open.
+            </p>
+          </details>
+          <details class="ways" data-ways>
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Compare the ways: question 8
+            </summary>
+            <ul>
+              <li data-way="ours">
+                <b>Our way today.</b> Read RULEBOOK.md rule P07 and step 4,
+                PRINCIPLES.md:43 and the in-your-own-words skill: all use the
+                phrases, none defines them. The older project instruction file I
+                saw at the start of this chat says &quot;&#x27;done&#x27;
+                examples ... and &#x27;must never happen&#x27; lines&quot; and
+                &quot;five lines of &#x27;what I heard&#x27;&quot;.
+              </li>
+              <li data-way="matt">
+                <b>Matt.</b> Read the plugin&#x27;s Matt skill grilling (its
+                description): it asks until each question is settled; it has no
+                fixed read-back lines.
+              </li>
+              <li data-way="pstack">
+                <b>pstack.</b> Not read for this question, because pstack has no
+                read-back skill in the plugin.
+              </li>
+              <li data-way="anthropic">
+                <b>Anthropic.</b> Not read for this question, because
+                Anthropic&#x27;s docs do not define our planning phrases.
+              </li>
+              <li data-way="best">
+                <b>Best for Claude.</b> One meaning, written once, where the
+                phrase is first used.
+              </li>
+            </ul>
+          </details>
+          <details class="more">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Question 8: details for Claude (you can skip this)
+            </summary>
+            <p data-purpose>
+              <b>Why I ask.</b> Two phrases every planning chat uses have no
+              written meaning.
+            </p>
+            <p data-decided>
+              Already decided: no (searched &quot;non-negotiable&quot;,
+              &quot;five-line&quot;, &quot;What I heard&quot;; the closed
+              archive and the old projects were not read).
+            </p>
+            <p>
+              <b>In your own words.</b> You want every planning chat to show the
+              same things at the read-back, not a guess.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="choice" data-ask id="q9">
+        <div class="qrow">
+          <span class="blob num" aria-hidden="true">9</span>
+          <p class="ctitle">Question 9: two gaps at the merge</p>
+        </div>
+
+        <p class="step"><span class="dot">9</span>Question 9: look</p>
+        <figure class="pic">
+          <svg viewBox="0 0 600 424" role="img" aria-labelledby="dt9 dd9">
+            <title id="dt9">What the pull request must hold</title>
+            <desc id="dd9">
+              Option 1, my pick: the per-ticket lines go under Evidence, and the
+              merge-check rule points to the project&#x27;s own list of checks
+              in its CLAUDE.md. Option 2: a new section in the pull request
+              layout.
+            </desc>
+            <text class="ttl" x="22" y="36">
+              What the pull request must hold
+            </text>
+            <text class="hd" x="150" y="74">1 Under Evidence</text>
+            <path
+              class="bx p1"
+              d="M34.0,91.5 C111.0,92.3 202.0,90.5 268.0,90.9 Q279.8,92.8 279.0,104.0 C279.6,132.0 279.8,152.0 280.0,180.0 Q281.5,190.6 268.0,193.3 C202.0,190.6 98.0,193.1 32.0,192.0 Q19.4,191.7 19.8,180.0 C19.5,152.0 19.6,132.0 20.5,104.0 Q18.6,92.9 36.0,91.0 L50.0,92.5"
+            />
+            <text class="bt" x="150" y="126">pull request:</text>
+            <text class="bt" x="150" y="152">Summary, Evidence,</text>
+            <text class="bt" x="150" y="178">Merge Danger</text>
+            <path class="ar" d="M150,196 C151.2,204 150,204 150,211" />
+            <path class="ah" d="M155.5,210 L144.5,210 L150,219 Z" />
+            <path
+              class="bx p2"
+              d="M34.0,220.5 C111.0,221.2 202.0,222.2 268.0,222.2 Q280.3,222.0 280.7,234.0 C281.3,251.6 280.4,266.4 280.0,284.0 Q280.1,296.8 268.0,297.5 C202.0,295.3 98.0,296.3 32.0,296.0 Q18.6,295.8 20.9,284.0 C20.3,266.4 20.8,251.6 20.5,234.0 Q19.7,223.0 36.0,221.0 L50.0,222.5"
+            />
+            <text class="bt" x="150" y="256">per-ticket lines</text>
+            <text class="bt" x="150" y="282">go under Evidence</text>
+            <path class="ar" d="M150,300 C151.2,308 150,308 150,315" />
+            <path class="ah" d="M155.5,314 L144.5,314 L150,323 Z" />
+            <path
+              class="bx p2"
+              d="M34.0,325.3 C111.0,325.5 202.0,324.9 268.0,325.5 Q280.3,327.3 279.2,338.0 C281.6,355.6 278.5,370.4 280.0,388.0 Q278.5,398.6 268.0,399.9 C202.0,399.0 98.0,400.1 32.0,400.0 Q20.2,400.2 20.8,388.0 C20.4,370.4 19.0,355.6 20.5,338.0 Q21.0,327.0 36.0,325.0 L50.0,326.5"
+            />
+            <text class="bt" x="150" y="360">merge checks listed</text>
+            <text class="bt" x="150" y="386">in CLAUDE.md</text>
+            <text class="hd" x="450" y="74">2 New section</text>
+            <path
+              class="bx p3"
+              d="M334.0,90.5 C411.0,91.2 502.0,91.3 568.0,90.7 Q580.8,92.2 580.0,104.0 C581.5,121.6 579.6,136.4 580.0,154.0 Q578.5,165.8 568.0,164.7 C502.0,164.6 398.0,166.8 332.0,166.0 Q319.4,167.3 319.9,154.0 C320.0,136.4 318.5,121.6 320.5,104.0 Q320.7,91.9 336.0,91.0 L350.0,92.5"
+            />
+            <text class="bt" x="450" y="126">pull request: + a</text>
+            <text class="bt" x="450" y="152">&quot;Tickets&quot; section</text>
+            <path class="ar" d="M450,170 C451.2,178 450,178 450,185" />
+            <path class="ah" d="M455.5,184 L444.5,184 L450,193 Z" />
+            <path
+              class="bx p3"
+              d="M334.0,197.5 C411.0,194.5 502.0,197.0 568.0,195.0 Q581.5,196.2 580.6,208.0 C579.8,225.6 578.5,240.4 580.0,258.0 Q579.0,270.3 568.0,270.0 C502.0,269.1 398.0,271.2 332.0,270.0 Q319.1,270.7 319.9,258.0 C321.2,240.4 320.5,225.6 320.5,208.0 Q321.5,197.5 336.0,195.0 L350.0,196.5"
+            />
+            <text class="bt" x="450" y="230">merge checks listed</text>
+            <text class="bt" x="450" y="256">in CLAUDE.md</text>
+          </svg>
+          <figcaption>
+            The build skill asks for more than the pull request layout has a
+            place for.
+          </figcaption>
+          <p class="legend">
+            <span data-colour="p1">Blue: a file or place in the plugin</span>
+            <span data-colour="p2">Yellow: my pick</span>
+            <span data-colour="p3">Purple: the other way</span>
+          </p>
+        </figure>
+
+        <div class="ta" data-words>
+          <p><b>Question 9: the words first.</b></p>
+          <ul>
+            <li>
+              <b>skills/pr/SKILL.md</b>: the pull request skill: its layout has
+              three parts, Summary, Evidence and Merge Danger.
+            </li>
+            <li>
+              <b>skills/build/SKILL.md</b>: the build skill; its last step wants
+              one line per ticket with its proof, the reviewer&#x27;s notes, the
+              Doubt lines and screenshots.
+            </li>
+            <li>
+              <b>CLAUDE.md</b>: the project&#x27;s instruction file;
+              my-workflow&#x27;s already lists its checks before a pull request.
+            </li>
+          </ul>
+        </div>
+
+        <p class="lab">Question 9: the problem, today and after</p>
+        <div class="ta">
+          <p data-problem-now>
+            <b>The problem:</b> The build skill wants per-ticket lines in the
+            pull request, but the pull request layout has no place for them. And
+            the merge-check rule says &quot;run the checks&quot; without naming
+            any.
+          </p>
+          <p data-today>
+            <b>Today:</b> Each build guesses where the lines go and which checks
+            count.
+          </p>
+          <p data-after>
+            <b>After:</b> The build skill says in one sentence that the
+            per-ticket lines go under Evidence. The merge-check rule says the
+            checks are the list in the project&#x27;s CLAUDE.md.
+          </p>
+        </div>
+
+        <p class="step"><span class="dot">9</span>Question 9: pick</p>
+        <h2 id="q9h">
+          Question 9: Shall the per-ticket lines go under Evidence, and the
+          merge checks come from the project&#x27;s CLAUDE.md?
+        </h2>
+        <fieldset class="opts" aria-labelledby="q9h">
+          <legend class="vh">Question 9: your choice</legend>
+          <label class="opt big" for="q9c1"
+            ><input
+              type="radio"
+              name="q9"
+              id="q9c1"
+              value="Under Evidence."
+              checked
+            /><span
+              ><b>Under Evidence.</b> One sentence in the build skill, one in
+              the merge-check rule.<br /><span class="mine">My pick</span
+              ><span class="lose" data-lose
+                >What we would lose: little; Evidence gets long on a big
+                feature.</span
+              ></span
+            ></label
+          ><label class="opt" for="q9c2"
+            ><input
+              type="radio"
+              name="q9"
+              id="q9c2"
+              value="New section."
+            /><span
+              ><b>New section.</b> Add a &quot;Tickets&quot; section to the pull
+              request layout.<span class="lose" data-lose
+                >What we would lose: the layout is a copy of someone else&#x27;s
+                skill, and a changed copy is harder to update.</span
+              ></span
+            ></label
+          >
+        </fieldset>
+        <label class="lab" for="q9a">Anything to add to question 9?</label>
+        <textarea id="q9a"></textarea>
+        <p class="hint">
+          Type, or use your keyboard&rsquo;s microphone. &ldquo;I don&rsquo;t
+          know&rdquo; is a fine answer.
+        </p>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 9
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> A form has three boxes, and the instructions ask
+              you to write a fourth thing. Option 1 says which box it goes in.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> Put one line per ticket with its proof under
+              Evidence. The merge checks are the checks that the project&#x27;s
+              CLAUDE.md lists before a pull request.
+            </p>
+          </details>
+          <details class="ways" data-ways>
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Compare the ways: question 9
+            </summary>
+            <ul>
+              <li data-way="ours">
+                <b>Our way today.</b> Read RULEBOOK.md rule A08 (&quot;Run the
+                checks that a merge needs&quot;) and skills/build/SKILL.md step
+                7.
+              </li>
+              <li data-way="matt">
+                <b>Matt.</b> Read the plugin&#x27;s Matt skill mp-code-review:
+                it reviews against the standards and the spec, and reports them
+                side by side; it names no merge-check list.
+              </li>
+              <li data-way="pstack">
+                <b>pstack.</b> Read principle-prove-it-works (its description):
+                verify against the real artifact, not a self-report; so each
+                ticket line carries its real proof.
+              </li>
+              <li data-way="anthropic">
+                <b>Anthropic.</b> Not read for this question, because
+                Anthropic&#x27;s docs do not cover our pull request layout.
+              </li>
+              <li data-way="best">
+                <b>Best for Claude.</b> Keep the layout; say where the lines go,
+                and point to the project&#x27;s own check list.
+              </li>
+            </ul>
+          </details>
+          <details class="more">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Question 9: details for Claude (you can skip this)
+            </summary>
+            <p data-purpose>
+              <b>Why I ask.</b> Every build ends with a pull request; it needs
+              one place for the proof and one list of checks.
+            </p>
+            <p data-decided>
+              Already decided: no (searched &quot;merge checks&quot;,
+              &quot;Evidence&quot;, &quot;per ticket&quot;).
+            </p>
+            <p>
+              <b>In your own words.</b> You want each pull request to show its
+              proof the same way, and the checks to be the project&#x27;s own.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="reopen" data-ask id="q10">
+        <div class="qrow">
+          <span class="blob num" aria-hidden="true">10</span>
+          <p class="ctitle">
+            Question 10: the &quot;only list&quot; form of cleaning untracked
+            files
+          </p>
+        </div>
+
+        <p class="step"><span class="dot">10</span>Question 10: look</p>
+        <figure class="pic">
+          <svg viewBox="0 0 600 372" role="img" aria-labelledby="dt10 dd10">
+            <title id="dt10">Looking before tidying up</title>
+            <desc id="dd10">
+              Option 1, my pick: keep every git clean blocked; the message now
+              names two commands that only look. Option 2: allow the dry run,
+              with your approval line on the change in the plugin and in each
+              project&#x27;s lock.
+            </desc>
+            <text class="ttl" x="22" y="36">Looking before tidying up</text>
+            <text class="hd" x="150" y="74">1 Keep it blocked</text>
+            <path
+              class="bx p1"
+              d="M34.0,92.2 C111.0,92.8 202.0,93.5 268.0,92.6 Q280.7,92.5 280.4,104.0 C278.4,121.6 281.0,136.4 280.0,154.0 Q280.0,165.0 268.0,167.5 C202.0,167.5 98.0,164.7 32.0,166.0 Q21.1,165.6 18.4,154.0 C19.4,136.4 20.2,121.6 20.5,104.0 Q21.2,93.4 36.0,91.0 L50.0,92.5"
+            />
+            <text class="bt" x="150" y="126">rule guard blocks</text>
+            <text class="bt" x="150" y="152">git clean -n</text>
+            <path class="ar" d="M150,170 C151.2,178 150,178 150,185" />
+            <path class="ah" d="M155.5,184 L144.5,184 L150,193 Z" />
+            <path
+              class="bx p2"
+              d="M34.0,195.5 C111.0,197.0 202.0,194.8 268.0,196.3 Q280.5,196.2 278.8,208.0 C281.5,225.6 278.5,240.4 280.0,258.0 Q279.4,269.2 268.0,270.3 C202.0,271.2 98.0,269.6 32.0,270.0 Q19.8,270.9 19.6,258.0 C19.4,240.4 18.5,225.6 20.5,208.0 Q20.0,197.5 36.0,195.0 L50.0,196.5"
+            />
+            <text class="bt" x="150" y="230">message names</text>
+            <text class="bt" x="150" y="256">git status --short</text>
+            <path class="ar" d="M150,274 C151.2,282 150,282 150,289" />
+            <path class="ah" d="M155.5,288 L144.5,288 L150,297 Z" />
+            <path
+              class="bx p2"
+              d="M34.0,299.6 C111.0,298.7 202.0,298.5 268.0,301.4 Q278.4,301.5 280.7,312.0 C280.5,319.2 279.5,328.8 280.0,336.0 Q280.4,348.7 268.0,347.5 C202.0,349.4 98.0,348.7 32.0,348.0 Q21.5,346.4 20.4,336.0 C20.9,328.8 18.9,319.2 20.5,312.0 Q20.3,301.5 36.0,299.0 L50.0,300.5"
+            />
+            <text class="bt" x="150" y="334">Claude looks that way</text>
+            <text class="hd" x="450" y="74">2 Allow the dry run</text>
+            <path
+              class="bx p3"
+              d="M334.0,93.2 C411.0,93.5 502.0,90.9 568.0,93.5 Q579.5,92.2 580.3,104.0 C581.4,121.6 579.4,136.4 580.0,154.0 Q579.8,166.0 568.0,167.5 C502.0,166.1 398.0,164.9 332.0,166.0 Q320.4,164.9 320.6,154.0 C318.6,136.4 319.8,121.6 320.5,104.0 Q320.3,92.2 336.0,91.0 L350.0,92.5"
+            />
+            <text class="bt" x="450" y="126">safety lock in every</text>
+            <text class="bt" x="450" y="152">project made narrower</text>
+            <path class="ar" d="M450,170 C451.2,178 450,178 450,185" />
+            <path class="ah" d="M455.5,184 L444.5,184 L450,193 Z" />
+            <path
+              class="bx p3"
+              d="M334.0,196.8 C411.0,195.2 502.0,197.5 568.0,195.4 Q579.4,197.5 579.6,208.0 C578.9,215.2 580.3,224.8 580.0,232.0 Q580.5,243.0 568.0,243.5 C502.0,244.8 398.0,243.8 332.0,244.0 Q318.4,242.5 321.2,232.0 C319.7,224.8 321.1,215.2 320.5,208.0 Q320.8,196.6 336.0,195.0 L350.0,196.5"
+            />
+            <text class="bt" x="450" y="230">git clean -n allowed</text>
+          </svg>
+          <figcaption>
+            Two look commands already work; the dry run would need the safety
+            lock loosened.
+          </figcaption>
+          <p class="legend">
+            <span data-colour="p1">Blue: a file or place in the plugin</span>
+            <span data-colour="p2">Yellow: my pick</span>
+            <span data-colour="p3">Purple: the other way</span>
+          </p>
+        </figure>
+
+        <div class="ta" data-words>
+          <p><b>Question 10: the words first.</b></p>
+          <ul>
+            <li>
+              <b>.claude/settings.json</b>: the safety lock (the settings file);
+              its deny list blocks every git clean.
+            </li>
+            <li>
+              <b>scripts/guard-rules.mjs</b>: the rule guard; since this pull
+              request its git clean message names two look commands.
+            </li>
+          </ul>
+        </div>
+
+        <p class="lab">Question 10: decided before</p>
+        <div class="before" data-reopen>
+          <p>
+            <b>Already decided:</b>
+            <span data-was
+              >The rule guard blocks every &quot;git clean&quot;, the command
+              that deletes untracked files.</span
+            >
+          </p>
+          <p>
+            <b>When and where:</b>
+            <span data-where
+              >In the rule book&#x27;s list of extra blocks (the eight commands
+              that throw work away), and in every project&#x27;s safety
+              lock.</span
+            >
+          </p>
+          <p>
+            <b>Why I ask again:</b>
+            <span data-problem
+              >In the practical test Claude wanted to only list the loose files
+              before tidying up (&quot;git clean -n&quot;, which deletes
+              nothing), and that was blocked too.</span
+            >
+          </p>
+        </div>
+
+        <p class="lab">Question 10: the problem, today and after</p>
+        <div class="ta">
+          <p data-problem-now>
+            <b>The problem:</b> Claude could not list the loose files with the
+            command it knows best.
+          </p>
+          <p data-today>
+            <b>Today:</b> Since this pull request the block message says:
+            &quot;To only look, use git status --short or git ls-files --others
+            --exclude-standard.&quot; Both work.
+          </p>
+          <p data-after>
+            <b>After:</b> Option 1: no further change. Option 2: one line of
+            every project&#x27;s safety lock is made narrower so that only the
+            dry run passes.
+          </p>
+        </div>
+
+        <p class="step"><span class="dot">10</span>Question 10: pick</p>
+        <h2 id="q10h">
+          Question 10: Shall every git clean stay blocked, now that the message
+          names two look commands?
+        </h2>
+        <fieldset class="opts" aria-labelledby="q10h">
+          <legend class="vh">Question 10: your choice</legend>
+          <label class="opt big" for="q10c1"
+            ><input
+              type="radio"
+              name="q10"
+              id="q10c1"
+              value="Keep it blocked."
+              checked
+            /><span
+              ><b>Keep it blocked.</b> No further change.<br /><span
+                class="mine"
+                >My pick</span
+              ><span class="lose" data-lose
+                >What we would lose: Claude cannot use the command it knows best
+                for this.</span
+              ></span
+            ></label
+          ><label class="opt" for="q10c2"
+            ><input
+              type="radio"
+              name="q10"
+              id="q10c2"
+              value="Allow the dry run."
+            /><span
+              ><b>Allow the dry run.</b> Narrow one line in the plugin&#x27;s
+              safety lock starter and in each project&#x27;s lock, with your
+              approval line.<span class="lose" data-lose
+                >What we would lose: a small step back in the safety lock, and
+                each project must be updated by hand.</span
+              ></span
+            ></label
+          >
+        </fieldset>
+        <label class="lab" for="q10a">Anything to add to question 10?</label>
+        <textarea id="q10a"></textarea>
+        <p class="hint">
+          Type, or use your keyboard&rsquo;s microphone. &ldquo;I don&rsquo;t
+          know&rdquo; is a fine answer.
+        </p>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 10
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> The shredder is locked. Claude wanted to press its
+              &quot;preview&quot; button, which shreds nothing. The sign on the
+              shredder now points to the filing tray, where the same papers can
+              be seen without touching the shredder.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> The rule guard and the safety lock block every
+              git clean. To only look, use git status --short or git ls-files
+              --others --exclude-standard.
+            </p>
+          </details>
+          <details class="ways" data-ways>
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Compare the ways: question 10
+            </summary>
+            <ul>
+              <li data-way="ours">
+                <b>Our way today.</b> Read RULEBOOK.md rule G08 (blocks
+                &quot;git clean&quot;) and docs/DECISIONS.md D-0011 (one safety
+                lock per project, copied once).
+              </li>
+              <li data-way="matt">
+                <b>Matt.</b> Read the plugin&#x27;s Matt skill
+                git-guardrails-claude-code: it blocks only &quot;git clean -f /
+                git clean -fd&quot;, so Matt allows the dry run.
+              </li>
+              <li data-way="pstack">
+                <b>pstack.</b> Read principle-make-operations-idempotent (its
+                description): steps that converge to the same end; a look
+                command is safest when it cannot delete at all.
+              </li>
+              <li data-way="anthropic">
+                <b>Anthropic.</b> Read the Claude Code hooks page: deny rules
+                and PreToolUse hooks see the command words; a narrower deny line
+                is possible but must be changed in each project.
+              </li>
+              <li data-way="best">
+                <b>Best for Claude.</b> Keep it blocked; the two look commands
+                do the job without loosening the lock.
+              </li>
+            </ul>
+          </details>
+          <details class="more">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Question 10: details for Claude (you can skip this)
+            </summary>
+            <p data-purpose>
+              <b>Why I ask.</b> Matt allows the dry run; ours blocks it. The
+              message fix may be enough.
+            </p>
+            <p data-decided>
+              Already decided: RULEBOOK.md:917 (rule G08 blocks git clean) and
+              D-0011 (docs/DECISIONS.md:73, one safety lock per project).
+              Reopened only because of the practical test finding.
+            </p>
+            <p>
+              <b>In your own words.</b> You want nothing ever deleted by
+              accident, and Claude still able to look before it tidies.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="sendbox" aria-labelledby="sendh">
+        <p class="step" id="sendh">
+          <span class="dot">&#10003;</span>Send all your answers
+        </p>
+        <div class="send">
+          <button class="main" id="cp" type="button">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="8" y="8" width="14" height="14" rx="2" />
+              <path
+                d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+              /></svg
+            >Copy my answers
+          </button>
+          <span id="ok" role="status"></span>
+        </div>
+        <pre id="out"></pre>
+        <p class="help" data-help>
+          How you can help: answer questions 1 and 5 first: they close the two
+          biggest holes (the five stops for helpers, and the guard net in new
+          projects). Then press Copy my answers and paste them in the thread.
+        </p>
+      </section>
+    </main>
+
+    <script>
+      {
+        const key = 'question-page:' + location.pathname
+        const cards = [...document.querySelectorAll('[data-card][data-ask]')]
+        const boxes = cards.map((c) => c.querySelector('textarea'))
+        try {
+          const saved = JSON.parse(localStorage.getItem(key) || '{}')
+          boxes.forEach((b) => (b.value = saved[b.id] || ''))
+        } catch (e) {}
+        const save = () => {
+          try {
+            localStorage.setItem(
+              key,
+              JSON.stringify(
+                Object.fromEntries(boxes.map((b) => [b.id, b.value])),
+              ),
+            )
+          } catch (e) {}
+        }
+        boxes.forEach((b) => b.addEventListener('input', save))
+        const tick =
+          '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
+        document.getElementById('cp').addEventListener('click', async () => {
+          const lines = cards.map((c) => {
+            const q = c.querySelector('h2').textContent.trim()
+            const r = c.querySelector('input[type="radio"]:checked')
+            const t = c.querySelector('textarea').value.trim()
+            return `${q}: ${r ? r.value : '(none)'}${t ? ' | My words: ' + t : ''}`
+          })
+          const txt = document.title + '\n' + lines.join('\n')
+          const out = document.getElementById('out')
+          const ok = document.getElementById('ok')
+          out.textContent = txt
+          out.style.display = 'block'
+          try {
+            await navigator.clipboard.writeText(txt)
+            ok.innerHTML = tick + 'Copied. Paste it into the chat.'
+          } catch (e) {
+            ok.textContent = 'Select the text below and copy it.'
+          }
+        })
+      }
+    </script>
+  </body>
+</html>
