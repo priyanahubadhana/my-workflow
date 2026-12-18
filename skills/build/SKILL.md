@@ -1,6 +1,6 @@
 ---
 name: build
-description: 'Build a feature from its tickets: the next ready tickets go to builders, an Opus reviewer checks every ticket, and the work ends as one reviewed pull request for the owner (rule P24 of the my-workflow rule book).'
+description: 'Build a feature from its tickets: the next ready tickets go to builders, an Opus reviewer checks every ticket, and the work ends as one reviewed pull request for the owner (rule P24 of the my-workflow rule book). Use at step 9 of the step map, after the tickets are saved; the owner types /my-workflow:build.'
 disable-model-invocation: true
 ---
 
@@ -20,6 +20,32 @@ Based on Matt Pocock's `/implement-spec` (MIT, `skills/_licenses/matt-pocock/LIC
 - **Frontier:** every ticket that is not resolved and whose blockers are all resolved.
 - **Integration branch:** `build/<feature-slug>`. Every passed ticket is merged into it. The owner merges it into main through the pull request.
 - **Builder:** the `my-workflow:builder` agent (Sonnet). **Reviewer:** the `my-workflow:reviewer` agent (Opus, read-only). **Area manager:** the `my-workflow:area-manager` agent (Opus).
+- **`<my-workflow>`:** the folder where the my-workflow plugin is installed, the one that holds `RULEBOOK.md`, `scripts/` and `templates/` (two folders above this skill's own folder; hooks get it as `${CLAUDE_PLUGIN_ROOT}`).
+- **Rules:** the rule numbers in this skill are rules of the my-workflow rule book (`<my-workflow>/RULEBOOK.md`). Their titles:
+  - A01: The one always-ask list
+  - A08: Merge checks run before the merge yes
+  - F05: Already decided?
+  - F07: A doubt never stops a build
+  - F11: Continuity
+  - F13: Never push to main
+  - G06: Never change an approved picture without asking
+  - M01: Roles
+  - M02: One escalation ladder: 3, 2, 1
+  - N01: A repeated mechanical review finding becomes a check
+  - P03: Tickets replace parts and tasks; part cards stay
+  - P04: Where tickets are saved
+  - P06: The spec is a "Change in progress" box
+  - P07: The read-back replaces the confirm sheet
+  - P08: The door rule
+  - P12: Who writes the tests
+  - P13: Test runs by risk
+  - P15: Review per ticket, deep review at release
+  - P16: The two inspector agent files
+  - P17: Sync and server checks in the Stop hook
+  - P21: Check against the spec, not a guess at it
+  - P23: A start-of-work check
+  - P24: The merged build skill
+  - P25: A lesson change may be made mid-phase on the owner's yes
 
 ## Stops
 
@@ -89,9 +115,11 @@ Remove each finished worktree with `git worktree remove <path>`, without `--forc
 
 Rewrite the pull request body (use `/my-workflow:pr`): what the feature does, one line per ticket with its proof, the reviewer's notes, every `Doubt:` line, and **one screenshot per screen ticket** (a ticket with a `Picture:`), next to its approved picture. The owner looks at screen changes once, here, and approves the result by merging (rules P03, P07, A01). Run the merge checks first (rule A08). Mark the pull request ready for review. Do not merge: the owner merges (rule F13).
 
-After the owner merges, fold the Change in progress box into the feature's page and add a dated line to the page's history (rule P06; the fold steps of `/my-workflow:to-spec`). You, the product manager, do the fold, in a small follow-up pull request.
-
 Then send the owner one short report: the pull request link, what is in it, what waits for them (only the stops of rule A01, if any), and how they can help.
+
+### 8. After the merge: fold the box
+
+This is the last step. After the owner merges, you, the main chat (the product manager), fold the Change in progress box into the feature's page and add a dated line to the page's history (rule P06; the fold steps of `/my-workflow:to-spec`), in a small follow-up pull request. Until the fold is done, the feature is not finished.
 
 ## Area managers
 

@@ -11,6 +11,8 @@ user-invocable: true
 disable-model-invocation: false
 ---
 
+**In this project (local line, rule P01 Spec Kit: two skills only, of the my-workflow rule book):** use this skill only when the owner names it. No scripts, list only: run none of its scripts and do not create or read `.specify/` (the plugin does not ship it). Run its quality checks on the top (owner) layer of our own spec, the Change in progress box; list the findings and do not rewrite the spec, and never delete or move its bottom layer.
+
 ## User Input
 
 ```text

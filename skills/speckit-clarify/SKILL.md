@@ -11,6 +11,8 @@ user-invocable: true
 disable-model-invocation: false
 ---
 
+**In this project (local line, rule P01 Spec Kit: two skills only, of the my-workflow rule book):** use this skill only when the owner names it. No scripts, list only: run none of its scripts and do not create or read `.specify/` (the plugin does not ship it). Use its list of blind spots (the coverage categories below) as a checklist on our own spec, the Change in progress box, and list what is missing; do not rewrite the spec. A question for the owner goes on a question page (rule A02 Questions come on a questionnaire page), not one at a time in chat.
+
 ## User Input
 
 ```text
