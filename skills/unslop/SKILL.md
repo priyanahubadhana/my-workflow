@@ -1,6 +1,6 @@
 ---
 name: unslop
-description: Cut AI tells from any writing.
+description: 'Cut AI tells from any writing. Use when you write or review text that people read (docs, messages to the owner, pull request bodies, commit messages), or for /unslop.'
 ---
 
 # Unslop

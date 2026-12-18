@@ -3,6 +3,8 @@ name: research
 description: Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent.
 ---
 
+**In this project (local line):** research is step 3 of the step map in the my-workflow rule book: read outside sources only when the project itself (its code, notes, decision file and the owner's references) cannot give the facts. It needs network access; without it, say so and stop.
+
 Spin up a **background agent** to do the research, so you keep working while it reads. Start it with a fresh context window.
 
 Its job:

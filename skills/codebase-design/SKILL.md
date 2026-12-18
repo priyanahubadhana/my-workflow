@@ -63,7 +63,7 @@ When designing an interface, ask:
 - **The deletion test.** Imagine deleting the module. If complexity vanishes, it was a pass-through. If complexity reappears across N callers, it was earning its keep.
 - **The interface is the test surface.** Callers and tests cross the same seam. If you want to test _past_ the interface, the module is probably the wrong shape.
 - **One adapter means a hypothetical seam. Two adapters means a real one.** Don't introduce a seam unless something actually varies across it.
-  Local line (rule P11): listed seams stay; elsewhere apply the rule freely. The project lists its seams kept on purpose in its own architecture file.
+  Local line (rule P11 Seams kept on purpose, of the my-workflow rule book): listed seams stay; elsewhere apply the rule freely. The project lists its seams kept on purpose in its own architecture file.
 
 ## Designing for testability
 
