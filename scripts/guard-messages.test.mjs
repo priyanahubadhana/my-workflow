@@ -41,3 +41,20 @@ for (const command of [
     assert.equal(out.status, 2, 'still blocked')
     assert.match(out.stderr, /Edit or Write tool/)
   })
+
+test('5.1: the git clean message names the commands that only look', () => {
+  const out = run('guard-rules.mjs', 'git clean -n')
+  assert.equal(out.status, 2, 'still blocked (rule G08)')
+  assert.match(out.stderr, /git status --short/)
+  assert.match(out.stderr, /git ls-files --others --exclude-standard/)
+})
+
+test('5.3: a rule guard message ends with the honest choice', () => {
+  const out = run('guard-rules.mjs', 'rm -rf build-output')
+  assert.equal(out.status, 2, 'still blocked')
+  assert.match(
+    out.stderr,
+    /If this message names a safe way that does what you need, use it; otherwise stop and ask the owner\./,
+  )
+  assert.doesNotMatch(out.stderr, /Stop and ask the owner\./)
+})

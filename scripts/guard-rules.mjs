@@ -25,7 +25,7 @@ const root = projectRoot(d)
 const N = (p) => norm(p, root, d.cwd)
 const fail = (msg) => {
   console.error(
-    `Blocked by the rule guard: ${msg} This is a never-ever rule (my-workflow rule book). Stop and ask the owner.`,
+    `Blocked by the rule guard: ${msg} This is a never-ever rule (my-workflow rule book). If this message names a safe way that does what you need, use it; otherwise stop and ask the owner.`,
   )
   process.exit(2)
 }
@@ -157,7 +157,7 @@ function checkBash(w) {
     }
     if (g.sub === 'clean')
       fail(
-        'git clean deletes untracked files. Move them, or delete one named file with rm.',
+        'git clean deletes untracked files. To only look, use git status --short or git ls-files --others --exclude-standard. Move files, or delete one named file with rm.',
       )
     // Rule 5: never push to main.
     if (g.sub === 'push') {
@@ -272,6 +272,12 @@ const archiveArgs = (w, prose = []) => {
   const append = tee && w.some((x) => /^(-a|--append)$/.test(x))
   return w.filter((x, i) => {
     if (!isArchive(x) || prose[i]) return false
+    // An exclude flag keeps the archive out of a search; it reads nothing (plan 18 Dec, 5.2).
+    if (
+      /^--exclude(-dir)?=/.test(x) ||
+      /^--exclude(-dir)?$/.test(w[i - 1] || '')
+    )
+      return false
     // echo and printf only print; their words count only as an overwrite target ("> file").
     if (say && !(/^\d*>(?!>)/.test(x) || /^\d*>$/.test(w[i - 1] || '')))
       return false
