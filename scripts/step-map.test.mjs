@@ -94,6 +94,19 @@ test('every step shows the five stops (rule A01)', () => {
   }
 })
 
+// D-0027 (2): six more first sentences say what to do.
+test('the short forms of A09, F16, G14, I08, K02 and P27 carry the rule', () => {
+  assert.match(ruleShort(book, 'A09'), /never in the owner's account/)
+  assert.match(ruleShort(book, 'F16'), /never overrides/)
+  assert.match(
+    ruleShort(book, 'G14'),
+    /never use an approval to skip the tests/,
+  )
+  assert.match(ruleShort(book, 'I08'), /Keep the deny list/)
+  assert.match(ruleShort(book, 'K02'), /retell it in your own words first/)
+  assert.match(ruleShort(book, 'P27'), /write notes only/)
+})
+
 // D-0027 (1): the short core of rule F01 is in every start note: the five stops, the
 // never-ever rules of section S1 and "no token gate".
 test('every step shows the short core (rule F01)', () => {
