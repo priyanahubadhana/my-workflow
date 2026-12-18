@@ -105,6 +105,17 @@
           }
         ]
       }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/helper-start.mjs\"",
+            "timeout": 5
+          }
+        ]
+      }
     ]
   }
 }

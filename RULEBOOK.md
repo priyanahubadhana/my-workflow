@@ -17,7 +17,7 @@
 
 ## The steps in order
 
-This map is the order of work for every feature and every change. Each line names one step, says what it does, names the skill that fits it, and names the rules to open for it. "Skill:" names the skill for the step: Claude starts an open skill itself; for a locked flow skill (rule K01) Claude says "type /name now" in one line; "none" means the step needs no skill. The map is a guide: a step that does not fit the project can be skipped on the owner's no, and Claude may suggest a better path (rule P27). Claude reads the map first, finds the current step in the project's live state file (rule P27), and opens only that step's rules. The start hook shows all three at the start of each chat. Rules that hold in every step: F10 (status line), F11 (state file), F12 (handoff), F05 (already decided?), A02 (questions on a page), F08 (honesty), A01 (the five stops).
+This map is the order of work for every feature and every change. Each line names one step, says what it does, names the skill that fits it, and names the rules to open for it. "Skill:" names the skill for the step: Claude starts an open skill itself; for a locked flow skill (rule K01) Claude says "type /name now" in one line; "none" means the step needs no skill. The map is a guide: a step that does not fit the project can be skipped on the owner's no, and Claude may suggest a better path (rule P27). Claude reads the map first, finds the current step in the project's live state file (rule P27), and opens only that step's rules. The start hook shows all three at the start of each chat. Rules that hold in every step: F10 (status line), F11 (state file), F12 (handoff), F05 (already decided?), A02 (questions on a page), F08 (honesty), A01 (the five stops), the never-ever rules G01, G03, G04, G05, F13, G06 and G07, and A06 (no token gate). These rules are the short core of rule F01; the helper-start hook gives the same list to every helper.
 
 0. **Project heading.** Name the project, its one goal, and its stages and phases, at the top of `README.md`. Skill: none. Rules: P28, P29, F22, F20, M03.
 1. **Goal.** Retell the owner's goal in your own words before any idea; the owner corrects it. Skill: `/my-workflow:in-your-own-words`. Rules: P27, P07.
@@ -41,10 +41,10 @@ These parts of the book are written but not working yet. They are checked once t
 
 **Decided, but a tool still has to be built:**
 
-- [F01] Skills point to this book, and a program makes the short core. Done when: each skill that repeats a book rule carries a pointer line instead of the copy, and a program makes the short core of this book.
+- [F01] Skills point to this book. Done when: each skill that repeats a book rule carries a pointer line instead of the copy. (The short core is built: the start note and the helper-start hook, 18 Dec.)
 - [G03] One test per feature. Done when: each row of a project's feature register has its test, so that rule G01 protects each feature.
 - [P11] Seams kept on purpose. Done when: each project's listed seam has its code comment (the four skills carry the pointer line since 16 Dec).
-- [P23] The start-of-work check. Done when: a SessionStart hook in the plugin catches a broken repo state and loads the short core into every new chat.
+- [P23] The start-of-work check. Done when: a SessionStart hook in the plugin catches a broken repo state. (The short core already loads in every new chat through the start note, 18 Dec.)
 - [N01] Repeated findings become checks. Parked: old projects are out of scope (17 Dec). Done when: the Learning Notes lint and count checks run and count down.
 - [K02] `/explain`. Done when: the skill is in the plugin and on the work-skills menu.
 - [I02] Project guards loaded by the plugin. Done when: the plugin runs a project's `.claude/guards/*.mjs` and a broken one fails loudly.
@@ -66,7 +66,7 @@ These parts of the book are written but not working yet. They are checked once t
 
 **In plain words:** Before, three books gave rules, and sometimes they said different things. Now there is one book, so Claude never has to guess which book is right. Example: V3 said "ask before a job over about 30,000 tokens" and a later answer said something else; this book says in one place which one holds and from when (rule A06; the old size gate is in "What we dropped and why"). Since 15 Dec the habits that hold everywhere (how Claude talks to you, how pictures look) are in one more file, `PRINCIPLES.md`, and a short core of this book opens by itself in every new chat. Example: a new video editor chat knows the five always-ask stops before you type anything.
 
-_In force: now. The pointer lines in the skills are not built yet (no skill is changed with this book). The program that makes the short core is not built yet. Source: AUD:118 (R1); owner, 15 Dec 2026, page "Rule book version 1 answers", card 3 (one principles file, and a short card that loads by itself)._
+_In force: now. The pointer lines in the skills are not built yet (no skill is changed with this book). The short core is built (18 Dec, D-0027): `scripts/step-map.mjs` shows it in every start note, and `scripts/helper-start.mjs` (a SubagentStart hook) gives it to every helper. Source: AUD:118 (R1); owner, 15 Dec 2026, page "Rule book version 1 answers", card 3 (one principles file, and a short card that loads by itself)._
 
 ## S1 Never-ever rules
 
@@ -568,7 +568,7 @@ _In force: now (since 14 Dec). Source: AUD:136-138 (D20)._
 
 **In plain words:** Before work starts, a small automatic check looks whether the project folder is healthy. Example: your Learning Notes folder once had a broken link to main (fetch failed), and it was found only after the work had begun. The same check also gives each new chat the short core of this book.
 
-_In force: now (went ahead on 14 Dec under the two-way door rule; the owner can change it); the hook is not built yet. Source: NT 8; owner, 15 Dec 2026, page "Rule book version 1 answers", card 3 (the short core loads by itself)._
+_In force: now (went ahead on 14 Dec under the two-way door rule; the owner can change it); the repo-state check is not built yet; the start note (`scripts/step-map.mjs`) loads the short core into every new chat since 18 Dec. Source: NT 8; owner, 15 Dec 2026, page "Rule book version 1 answers", card 3 (the short core loads by itself)._
 
 ### [P24] The merged build skill
 

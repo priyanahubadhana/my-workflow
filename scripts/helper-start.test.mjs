@@ -1,0 +1,66 @@
+// Run: node --test scripts/*.test.mjs
+// D-0027 (1): every helper (a subagent) gets the short core of the rule book when it starts.
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { OUTPUT_LIMIT } from './step-map.mjs'
+
+const hook = fileURLToPath(new URL('./helper-start.mjs', import.meta.url))
+const run = (script, payload) =>
+  execFileSync('node', [script], {
+    input: JSON.stringify(payload),
+    cwd: tmpdir(),
+  }).toString()
+
+const START = {
+  hook_event_name: 'SubagentStart',
+  agent_type: 'my-workflow:builder',
+  cwd: tmpdir(),
+}
+
+test('a helper gets the short core as added context', () => {
+  const out = JSON.parse(run(hook, START))
+  assert.equal(out.hookSpecificOutput.hookEventName, 'SubagentStart')
+  const text = out.hookSpecificOutput.additionalContext
+  for (const id of [
+    'A01',
+    'G01',
+    'G03',
+    'G04',
+    'G05',
+    'F13',
+    'G06',
+    'G07',
+    'A06',
+  ])
+    assert.match(text, new RegExp(`- \\[${id}\\] `), id)
+  assert.match(text, /RULEBOOK\.md/)
+  assert.match(text, /PRINCIPLES\.md/)
+  assert.ok(text.length <= OUTPUT_LIMIT, `${text.length} characters`)
+})
+
+test('a missing rule book is reported in one line, and never blocks', () => {
+  const plugin = mkdtempSync(join(tmpdir(), 'no-book-'))
+  mkdirSync(join(plugin, 'scripts'))
+  for (const f of ['helper-start.mjs', 'step-map.mjs', 'lib.mjs'])
+    writeFileSync(
+      join(plugin, 'scripts', f),
+      readFileSync(fileURLToPath(new URL(`./${f}`, import.meta.url))),
+    )
+  const out = JSON.parse(
+    run(join(plugin, 'scripts', 'helper-start.mjs'), START),
+  )
+  assert.match(
+    out.hookSpecificOutput.additionalContext,
+    /^The my-workflow short core could not be built: .+\. Say so in your report\.$/,
+  )
+})
+
+test('bad input never blocks', () => {
+  const out = execFileSync('node', [hook], { input: 'not json' }).toString()
+  assert.ok(JSON.parse(out).hookSpecificOutput.additionalContext)
+})
