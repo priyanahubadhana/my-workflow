@@ -25,7 +25,7 @@ This map is the order of work for every feature and every change. Each line name
 3. **Research.** Read outside sources only when the project cannot give the facts; save a cited notes file. Skill: `/my-workflow:research`. Rules: P27, K01.
 4. **Planning talk.** Talk the plan through with the owner, with a five-line "What I heard" after each round; set the size and the doors. Skill: none. Rules: A02, P02, P08, F18.
 5. **Grill.** Ask every open question on a question page until each one has an answer; the owner starts the grill skill. Skill: `/my-workflow:grill-with-docs` (the owner types it). Rules: K01, A02, F05, F06, P06, P10.
-6. **Read-back.** Read the settled change back once, in three layers; the owner's yes is the go. Skill: none. Rules: P07, N07, A04, P18, P08.
+6. **Read-back.** Read the settled change back once, in three layers; the owner's yes is the go. Skill: `/my-workflow:in-your-own-words` (its read-back mode). Rules: P07, N07, A04, P18, P08.
 7. **Spec.** The owner starts `/my-workflow:to-spec`; it writes the Change in progress box with its plan. Skill: `/my-workflow:to-spec` (the owner types it). Rules: P05, P06, P02, P09, N07, P01.
 8. **Tickets.** The owner starts `/my-workflow:to-tickets`; it cuts the spec into small slices. Skill: `/my-workflow:to-tickets` (the owner types it). Rules: P03, P04, A06.
 9. **Build.** The owner starts the build skill; builders make each ticket, tests first. Skill: `/my-workflow:build` (the owner types it). Rules: P24, M01, M02, F17, F07, F11, F22, A01, P12, P13.
