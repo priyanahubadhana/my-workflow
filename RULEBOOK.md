@@ -17,7 +17,7 @@
 
 ## The steps in order
 
-This map is the order of work for every feature and every change. Each line names one step, says what it does, names the skill that fits it, and names the rules to open for it. "Skill:" names the skill for the step: Claude starts an open skill itself; for a locked flow skill (rule K01) Claude says "type /name now" in one line; "none" means the step needs no skill. The map is a guide: a step that does not fit the project can be skipped on the owner's no, and Claude may suggest a better path (rule P27). Claude reads the map first, finds the current step in the project's live state file (rule P27), and opens only that step's rules. The start hook shows all three at the start of each chat. Rules that hold in every step: F10 (status line), F11 (state file), F12 (handoff), F05 (already decided?), A02 (questions on a page), F08 (honesty).
+This map is the order of work for every feature and every change. Each line names one step, says what it does, names the skill that fits it, and names the rules to open for it. "Skill:" names the skill for the step: Claude starts an open skill itself; for a locked flow skill (rule K01) Claude says "type /name now" in one line; "none" means the step needs no skill. The map is a guide: a step that does not fit the project can be skipped on the owner's no, and Claude may suggest a better path (rule P27). Claude reads the map first, finds the current step in the project's live state file (rule P27), and opens only that step's rules. The start hook shows all three at the start of each chat. Rules that hold in every step: F10 (status line), F11 (state file), F12 (handoff), F05 (already decided?), A02 (questions on a page), F08 (honesty), A01 (the five stops).
 
 0. **Project heading.** Name the project, its one goal, and its stages and phases. Skill: none. Rules: P28, P29, F22, F20, M03.
 1. **Goal.** Retell the owner's goal in your own words before any idea; the owner corrects it. Skill: `/my-workflow:in-your-own-words`. Rules: P27, P07.
@@ -296,7 +296,7 @@ _In force: now. Source: VEL lesson 6; MW #5._
 
 ### [F07] A doubt never stops a build
 
-**Rule (STE):** In planning, ask the owner directly. During a build, decide freely inside the specs and the rules, and keep going. Never contradict an owner decision. Log each everyday build decision and each doubt as a "Doubt:" line in "Decisions to review" in the decision home. These lines wait for a look back that the owner starts (step 14); do not show them at check-in. Only a doubt that goes against a rule, or that the rules cannot settle, waits for the owner's approval. When the owner returns, show only those waiting doubts. The always-ask list (rule A01) still stops that ticket. When a request conflicts with a rule: for money, data loss, secrets or a rule change, stop and ask (rule A01); any other conflict with a rule is a doubt that waits for the owner's approval.
+**Rule (STE):** During a build, decide freely inside the specs and the rules, and keep going; in planning, ask the owner directly. Never contradict an owner decision. Log each everyday build decision and each doubt as a "Doubt:" line in "Decisions to review" in the decision home. These lines wait for a look back that the owner starts (step 14); do not show them at check-in. Only a doubt that goes against a rule, or that the rules cannot settle, waits for the owner's approval. When the owner returns, show only those waiting doubts. The always-ask list (rule A01) still stops that ticket. When a request conflicts with a rule: for money, data loss, secrets or a rule change, stop and ask (rule A01); any other conflict with a rule is a doubt that waits for the owner's approval.
 
 **Reason:** the owner does not need to see everyday build decisions, and a build that stops for each doubt stalls; a doubt that goes against a rule, or that no rule settles, is the owner's call (D-0008 (answer 9)).
 
@@ -784,7 +784,7 @@ _In force: now. The tiny-fix and helper lines: now (since 14 Dec). Source: CM:21
 
 ### [M02] One escalation ladder: 3, 2, 1
 
-**Rule (STE):** One ladder exists, written here; every other file points to it. Sonnet tries the same thing 3 times; then Opus at medium effort tries 2 times; then Opus at high effort tries 1 time; then the owner, last. Fable is not on the ladder. If a result falls short, raise the effort before changing the model. A try counts only if it differs from the one before. No new try starts without new evidence (a failing test, a trace, a measurement). Failures and questions go up the ladder by themselves; fix a stall at once.
+**Rule (STE):** Sonnet tries the same thing 3 times; then Opus at medium effort tries 2 times; then Opus at high effort tries 1 time; then the owner, last. This is the one ladder, written here; every other file points to it. Fable is not on the ladder. If a result falls short, raise the effort before changing the model. A try counts only if it differs from the one before. No new try starts without new evidence (a failing test, a trace, a measurement). Failures and questions go up the ladder by themselves; fix a stall at once.
 
 **Reason:** the same try repeated does not fix a hard problem; more thinking first, then a stronger model, keeps the cost low and asks the owner only last.
 

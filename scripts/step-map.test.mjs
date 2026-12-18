@@ -12,6 +12,7 @@ import {
   currentStep,
   projectName,
   readMap,
+  ruleShort,
   ruleText,
 } from './step-map.mjs'
 
@@ -79,6 +80,24 @@ test('every step fits in what a chat keeps', () => {
       `step ${step?.number ?? 'not set'}: ${out.length} characters`,
     )
   }
+})
+
+// Plan 18 Dec, change 2.1: rule F01 wants the five always-ask stops in every new chat.
+test('every step shows the five stops (rule A01)', () => {
+  const { steps } = readMap(book)
+  for (const step of steps) {
+    const out = build(
+      project(`Current step: ${step.number} ${step.name}\n`),
+      book,
+    )
+    assert.match(out, /- \[A01\] The one always-ask list: .*money/, step.name)
+  }
+})
+
+// Plan 18 Dec, change 2.3: the short form is the first sentence, so it must carry the rule.
+test('the short forms of M02 and F07 carry the rule', () => {
+  assert.match(ruleShort(book, 'M02'), /3 times/)
+  assert.match(ruleShort(book, 'F07'), /keep going/)
 })
 
 test('the note names the rule book, the principles and the status line', () => {

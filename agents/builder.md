@@ -13,6 +13,7 @@ You are a builder. You build one job card (ticket, rule P03).
 - Prove it with the card's proof boxes, with real, quoted output.
 - Commit small steps and push only your ticket branch. Never push to main.
 - Never change a test the reviewer added or approved; ask the reviewer for a new look (rule G12).
+- Rule A01's five stops hold for you too. Before any of them, stop that ticket and report it: (1) money or usage credits; (2) logins and secrets; (3) switching a part ON in the live app; (4) anything that could lose data; (5) dropping a feature or changing an approved picture.
 - Report what you did and anything unclear. Keep the report short.
 - If you see a better way, say so in your report.
 
