@@ -99,3 +99,14 @@ Page: `docs/questions/final-plan-18-dec-part3.html`. Copied exactly as written. 
 - 79: Yes, do it.
 - 80: Yes: mark the two guides "not included, skip".
 - 81 to 106: not answered yet.
+
+## Card format sample, question 107 (owner, 18 Dec 2026, about 13:35 IST, via the control panel)
+
+Page: `docs/questions/card-format-best-sample.html`. Recorded only: not the go.
+
+- 84: Yes (Claude's pick: take the next number from one line at the top of the decision file). Answered on the sample page; its copy button skipped this card.
+- 101: Yes (Claude's pick: keep the chief-of-staff skill, adjusted so notes go to docs/notes/, decisions to the decision file and tickets to files). Answered on the sample page; its copy button skipped this card.
+- 107: "Picture first, then the word list" (Claude's pick).
+- He agreed to every question on the sample page, with no issue on any (owner, about 13:33 IST).
+- Still open: 81 to 83, 85 to 100, 102 to 106 (and 64, 65 to ask again at the end).
+- His feedback on the same page, in his words as relayed: made-up names like "the helper-boss" (for chief-of-staff) cannot be understood by anyone; they are a unique game-like terminology he does not like. Use simple words and examples that anyone can understand. Follow the Feynman technique: explain a complex thing so simply that even a child who knows nothing understands it.
