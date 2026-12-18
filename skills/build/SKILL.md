@@ -114,7 +114,7 @@ Remove each finished worktree with `git worktree remove <path>`, without `--forc
 
 ### 7. Hand over to the owner
 
-Rewrite the pull request body (use `/my-workflow:pr`): what the feature does, one line per ticket with its proof, the reviewer's notes, every `Doubt:` line, and **one screenshot per screen ticket** (a ticket with a `Picture:`), next to its approved picture. The owner looks at screen changes once, here, and approves the result by merging (rules P03, P07, A01). Run the merge checks first (rule A08). Mark the pull request ready for review. Do not merge: the owner merges (rule F13).
+Rewrite the pull request body (use `/my-workflow:pr`): what the feature does, one line per ticket with its proof (under Evidence in the pull request layout), the reviewer's notes, every `Doubt:` line, and **one screenshot per screen ticket** (a ticket with a `Picture:`), next to its approved picture. The owner looks at screen changes once, here, and approves the result by merging (rules P03, P07, A01). Run the merge checks first (rule A08). Mark the pull request ready for review. Do not merge: the owner merges (rule F13).
 
 Then send the owner one short report: the pull request link, what is in it, what waits for them (only the stops of rule A01, if any), and how they can help.
 

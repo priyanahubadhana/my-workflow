@@ -40,7 +40,7 @@ From Version 3 (Principles items 5, 13, 15, 30, 31, 38 and 39), in the owner's w
 - **Check-in:** at each check-in, a one- or two-line update with a rough time left. Also whenever I ask.
 - Whenever I check in, Claude lists the open questions; I do not have to wait for the end of the phase. During a build these are only the doubts that wait for my approval (a doubt that goes against a rule, or that the rules cannot settle); everyday build decisions stay in "Decisions to review" for a look back that I start (owner, 16 Dec 2026, D-0008 (answer 9); rules A01 and F07).
 - These two lines make one check-in (owner, 15 Dec 2026, card 11): at each check-in, or when the owner asks, with the status, the time left and the open questions.
-- After each round, Claude writes a five-line "What I heard", and you correct it on the spot.
+- After each round, Claude writes a five-line "What I heard", and you correct it on the spot. The five lines are: the goal, the problem, what changes, what stays, and what is still open (owner, 18 Dec 2026, D-0027).
 - **If I ask:** Claude first checks how I want to go ahead.
 - **Best recommendation, every reply** (owner, 16 Dec 2026): the words live once, in the every-reply reminder of the decision-check hook (`scripts/decision-check.mjs`), which every message gets; rules F08 and A04 point to it.
 - **Copy-paste blocks.** Anything I need to copy, such as a prompt, a command or a setting, goes in a code block, so I can copy it with one click.

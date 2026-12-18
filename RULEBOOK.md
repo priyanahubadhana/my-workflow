@@ -23,7 +23,7 @@ This map is the order of work for every feature and every change. Each line name
 1. **Goal.** Retell the owner's goal in your own words before any idea; the owner corrects it. Skill: `/my-workflow:in-your-own-words`. Rules: P27, P07.
 2. **Explore.** Look at the app, ideas, reference pictures and documents; write notes only. Skill: none. Rules: P27, F18.
 3. **Research.** Read outside sources only when the project cannot give the facts; save a cited notes file. Skill: `/my-workflow:research`. Rules: P27, K01.
-4. **Planning talk.** Talk the plan through with the owner, with a five-line "What I heard" after each round; set the size and the doors. Skill: none. Rules: A02, P02, P08, F18.
+4. **Planning talk.** Talk the plan through with the owner, with a five-line "What I heard" after each round (`PRINCIPLES.md` names the five lines); set the size and the doors. Skill: none. Rules: A02, P02, P08, F18.
 5. **Grill.** Ask every open question on a question page until each one has an answer; the owner starts the grill skill or the question skill. Skill: `/my-workflow:grill-with-docs` (the owner types it), and `/my-workflow:to-questionnaire` for the question page (the owner types it). Rules: K01, A02, F05, F06, P06, P10.
 6. **Read-back.** Read the settled change back once, in three layers; the owner's yes is the go. Skill: `/my-workflow:in-your-own-words` (its read-back mode). Rules: P07, N07, A04, P18, P08.
 7. **Spec.** The owner starts `/my-workflow:to-spec`; it writes the Change in progress box with its plan. Skill: `/my-workflow:to-spec` (the owner types it). Rules: P05, P06, P02, P09, N07, P01.
@@ -450,7 +450,7 @@ _In force: now (since 14 Dec); built 17 Dec 2026 (`/my-workflow:to-spec` writes 
 
 ### [P07] The read-back replaces the confirm sheet
 
-**Rule (STE):** The last round of the questions ends with a read-back. Show the settled change once, in three layers: (1) the owner's words retold (the "in your own words" skill): the owner's meaning, not Claude's ideas; (2) the STE version with the exact words that go into the file; (3) a first-grader explanation that this is the final change, told by the Feynman technique (`PRINCIPLES.md`, "Explain with the Feynman technique"); every reference names the things it means (`PRINCIPLES.md`, "Real names, with what they hold"). The read-back carries what the confirm sheet carried: the goal line, the two non-negotiables, each rule, each scenario, the Design and quality check, the picture for a new screen, and the "we will prove" list. The owner's yes to the read-back is the confirmation; `/to-spec` then writes the spec, and there is no separate confirm sheet. The door rule (rule P08) decides the stop: on a two-way door Claude goes ahead and writes the "Went ahead" line; on a one-way door it waits for the owner's "yes, add to file". A feature has two planning stops: the questions with the read-back, and the ticket list. The read-back is not shown in pieces; the owner can ask to hear it again. Then the owner types the build skill.
+**Rule (STE):** The last round of the questions ends with a read-back. Show the settled change once, in three layers: (1) the owner's words retold (the "in your own words" skill): the owner's meaning, not Claude's ideas; (2) the STE version with the exact words that go into the file; (3) a first-grader explanation that this is the final change, told by the Feynman technique (`PRINCIPLES.md`, "Explain with the Feynman technique"); every reference names the things it means (`PRINCIPLES.md`, "Real names, with what they hold"). The read-back carries what the confirm sheet carried: the goal line, the two non-negotiables (the owner's "done" examples, each "saw, then expected", and the owner's "must never happen" lines; D-0027), each rule, each scenario, the Design and quality check, the picture for a new screen, and the "we will prove" list. The owner's yes to the read-back is the confirmation; `/to-spec` then writes the spec, and there is no separate confirm sheet. The door rule (rule P08) decides the stop: on a two-way door Claude goes ahead and writes the "Went ahead" line; on a one-way door it waits for the owner's "yes, add to file". A feature has two planning stops: the questions with the read-back, and the ticket list. The read-back is not shown in pieces; the owner can ask to hear it again. Then the owner types the build skill.
 
 **Reason:** the owner's yes must be to the exact final words; three layers let the owner check the meaning, the exact text and the plain sense in one place.
 
@@ -720,7 +720,7 @@ _In force: now (since 14 Dec); the Learning Notes checks are not built yet (one 
 
 ### [A08] Merge checks run before the merge yes
 
-**Rule (STE):** Run the checks that a merge needs, and report them, before asking the owner for the merge yes.
+**Rule (STE):** Run the checks that a merge needs, and report them, before asking the owner for the merge yes. The checks are the list on the line "Checks before a pull request" in the project's `CLAUDE.md` (D-0027).
 
 **Reason:** the owner's merge yes must rest on the results; in Learning Notes PR 109 the security warnings showed up only after the yes was asked.
 
