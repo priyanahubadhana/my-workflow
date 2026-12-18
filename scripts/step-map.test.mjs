@@ -218,6 +218,24 @@ test('a subfolder of the repository, given as a Windows-style path on Windows', 
   assert.match(out, /Current step: 2 Explore/)
 })
 
+// Plan 18 Dec, change 7.1: when the note cannot be built, the chat is told why.
+test('a missing rule book is reported in one line, and never blocks', () => {
+  const plugin = mkdtempSync(join(tmpdir(), 'no-book-'))
+  mkdirSync(join(plugin, 'scripts'))
+  for (const f of ['step-map.mjs', 'lib.mjs'])
+    writeFileSync(
+      join(plugin, 'scripts', f),
+      readFileSync(fileURLToPath(new URL(`./${f}`, import.meta.url))),
+    )
+  const out = execFileSync('node', [join(plugin, 'scripts', 'step-map.mjs')], {
+    input: JSON.stringify({ cwd: project('Current step: 2 Explore\n') }),
+  }).toString()
+  assert.match(
+    out,
+    /^The my-workflow start note could not be built: .+\. Say so in your first reply\.\n$/,
+  )
+})
+
 test('bad input never blocks', () => {
   const out = execFileSync('node', [script], {
     input: 'not json',

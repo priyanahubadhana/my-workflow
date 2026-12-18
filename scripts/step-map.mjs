@@ -222,8 +222,14 @@ if (isMain(import.meta.url)) {
     const cwd = d.cwd || process.cwd()
     const text = build(cwd, readFileSync(BOOK, 'utf8'), { source: d.source })
     if (text) process.stdout.write(text + '\n')
-  } catch {
-    // Never block a session start.
+  } catch (e) {
+    // Never block a session start, but say why the note is missing.
+    const why = String(e?.message || e)
+      .split('\n')[0]
+      .replace(/\.$/, '')
+    process.stdout.write(
+      `The my-workflow start note could not be built: ${why}. Say so in your first reply.\n`,
+    )
   }
   process.exit(0)
 }

@@ -194,6 +194,17 @@ for (const [name, payload, want] of cases) {
   })
 }
 
+// Plan 18 Dec, change 7.3: the block message gives a command that runs as written.
+test('the block message names the real path of the approve tool', () => {
+  const out = run(
+    project(),
+    edit("expect(search('x')).toHaveLength(1)", "search('x')"),
+  )
+  assert.equal(out.status, 2, out.stderr)
+  assert.doesNotMatch(out.stderr, /<my-workflow>/)
+  assert.ok(out.stderr.includes(cli), out.stderr)
+})
+
 // Spaces inside quoted text are part of what a test checks (plan 18 Dec, change 1.1).
 const QUOTED = `describe('words', () => {
   // don't trim here

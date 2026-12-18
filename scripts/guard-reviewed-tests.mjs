@@ -8,6 +8,10 @@ import { existsSync, readFileSync } from 'node:fs'
 import { posix, relative, resolve } from 'node:path'
 import { input, projectRoot, commands, git, rootOf } from './lib.mjs'
 import { REGISTER, readRegister, problems } from './reviewed-tests.mjs'
+import { fileURLToPath } from 'node:url'
+
+// The real path of the approve tool, so the command in the message runs as written.
+const APPROVE = fileURLToPath(new URL('./reviewed-tests.mjs', import.meta.url))
 
 const d = input()
 const t = d.tool_input || {}
@@ -17,7 +21,7 @@ const fail = (msg) => {
   console.error(
     `Blocked by the reviewed-tests guard (rule G12): ${msg} Only the reviewer changes a test it added or approved. ` +
       'Fix the code instead, or stop and ask the reviewer for a new look; the reviewer then runs ' +
-      '`node <my-workflow>/scripts/reviewed-tests.mjs approve <file>`.',
+      `\`node "${APPROVE}" approve <file>\`.`,
   )
   process.exit(2)
 }

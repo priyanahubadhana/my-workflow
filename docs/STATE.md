@@ -8,7 +8,7 @@ Plan changes since the last plan: 0
 
 ## Next
 
-The look back of 17 Dec is being built as the final plan of 18 Dec, in pull requests; pull request 3 (the rule book catch-up, questions 3 and 13 to 63) waits for the owner's merge.
+All five pull requests of the final plan of 18 Dec (38 to 42) are merged. The rule book improvement plan of 18 Dec (Parts 1 to 7: two safety fixes, the five stops in every start note and helper file, four build-skill lines, the guard messages, the step map words, three small truths) is built on branch `claude/project-thread-yklbp5` and waits in one pull request for the owner's merge. Its ten open questions (Part 8) are on the question page `docs/questions/rule-book-plan-18-dec.html`; none of them is built. Four of the build-skill lines are proved only by the next real build (`docs/tests/build-skill-pass-list.md`).
 
 ## The last handoff (16 Dec 2026)
 

@@ -10,7 +10,7 @@ Issues and specs for this repo live as markdown files in `.scratch/`.
 - Triage state is recorded as a `Status:` line near the top of each issue file (see `triage-labels.md` for the role strings)
 - Comments and conversation history append to the bottom of the file under a `## Comments` heading
 - Build tickets (from `/to-tickets`) move `ready-for-agent` → `claimed` (set and saved before any work) → `resolved` (set when the work is merged). A ticket file is never deleted; a resolved ticket stays as history, and the frontier skips it (local change, rule P04 of the my-workflow rule book)
-- Before a build and after the manager fills a ticket's `Files:` line, run the link check from the project's root: `node <my-workflow>/scripts/check-tickets.mjs`. It fails on a `Picture:` or `Source:` path that does not exist and on a claimed ticket with no `Files:`
+- Before a build and after the manager fills a ticket's `Files:` line, run the link check from the project's root: `node <my-workflow>/scripts/check-tickets.mjs`. `<my-workflow>` means the folder where the my-workflow plugin is installed, the one that holds `RULEBOOK.md`, `scripts/` and `templates/` (hooks get it as `${CLAUDE_PLUGIN_ROOT}`). It fails on a `Picture:` or `Source:` path that does not exist and on a claimed ticket with no `Files:`
 
 ## When a skill says "publish to the issue tracker"
 
