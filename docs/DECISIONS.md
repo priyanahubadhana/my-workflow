@@ -148,6 +148,12 @@ By: owner, 17 Dec 2026, about 22:40 to 23:02 IST, by voice: "Yeah"; "not silent 
 Search words: question cards, to-questionnaire, card page, picture first, setup questions, purpose line
 `/my-workflow:to-questionnaire` makes the owner's card page from `skills/to-questionnaire/card-page.html` in the approved sample card's look; Matt's two setup questions are asked each time, with the owner's own answers shown as ticked recommended answers; each card has a purpose line and an "Already decided" line, and the check `scripts/check-question-page.mjs` runs before a page is shown (rule A02). Was answer 36.
 
+## D-0025 Skills sweep (2026-12-18)
+
+By: owner, 18 Dec 2026, about 14:20 IST, by voice, via the control panel, on the part 3 version 2 page: "I have answered each and every question. I agree with all." Earlier, about 06:30 IST, question 77: "Yes: one note under the menu, plus a warning line inside setup-pre-commit and git-guardrails-claude-code"; question 80: "Yes: mark the two guides 'not included, skip'". Then the owner's go for the final plan, pull request 5 (questions 76 to 102).
+Search words: skills sweep, not for the build workflow, local line, Spec Kit, chief-of-staff, wayfinder, Next number, decision number, read-back skill, skill descriptions
+Skills say what our rule book says: a "Not for the build workflow" note under the K01 menu names 19 skills (no lock, D-0021); the two kept Spec Kit skills use no scripts and list findings only (rule P01); chief-of-staff keeps its notes in `docs/notes/`, decisions in this file and tickets as files; wayfinder stays as a file; a new decision takes its number from the "Next number:" line at the top of this file, never from the archive; `/my-workflow:in-your-own-words` does the read-back (rule P07); the five near-twin skills are not merged now.
+
 ## Decisions to review
 
 Doubts and everyday build decisions, one "Doubt:" line each, for a look back that the owner starts.
@@ -167,3 +173,17 @@ The open Doubt lines of the old answers file, copied here on 18 Dec 2026 when th
 - Doubt: the card keeps the sample card's second fold, "Details for Claude (you can skip this)", for the purpose line, the "Already decided" line, "in your own words" and the four sources; "Explain this" holds the simple story and the exact line, as rule A02 says. (D-0023)
 - Doubt: in the run with the skill the Matt, pstack and Anthropic lines said "no rule found" without reading those sources; the skill now says to read them in the chat first. Not run again. (D-0023)
 - Doubt: the hand-drawn pictures vary in quality; the second sample picture has a floating label. The check cannot judge a drawing; the owner judges it on the page. (D-0023)
+
+Skills sweep (D-0025), 18 Dec 2026:
+
+- Doubt: this entry is D-0025, not D-0024, because pull request 4 (lesson G) already uses D-0024; the "Next number:" line says D-0026. (D-0025)
+- Doubt: question 76 changes no file: `claude-handoff`, `grill-me`, `setup-matt-pocock-skills`, `teach` and `wait-what` stay on the menu; `teach` and `wait-what` fold into `/explain` when rule K02 is built. (D-0025)
+- Doubt: the work-skills menu still lists the skills of the "Not for the build workflow" note, because the menu script lists every work skill; the note under the menu wins. Making the script leave them out would change its test, so it is a later change. (D-0025)
+- Doubt: `perfect-docs` is an advice skill that loads by itself when its description fits; with no lock (D-0021) the note cannot stop that, it only stops Claude from suggesting it. (D-0025)
+- Doubt: the full text of the three principle skills (question 89) comes from Lauren Tan's pstack at `cursor/plugins` commit 7314f72, the newest commit that `skills/_licenses/pstack/NOTICE-skills.md` cites; today both `michael-denyer/pstack-claude` and `cursor/plugins` main carry the cut text. Our front matter (`user-invocable: false`) stays. (D-0025)
+- Doubt: in the build skill the rule titles are one list under "Words", not beside every rule number, so the steps stay short; `agents/reviewer.md` puts the title beside the first mention of each rule. (D-0025)
+- Doubt: step 6 of the step map now names `/my-workflow:in-your-own-words` (its read-back mode), as question 86's example says. (D-0025)
+- Doubt: the project starter `templates/project/docs/DECISIONS.md` also gets "Next number: D-0001", so a new project has the line from the start. (D-0025)
+- Doubt: the to-spec fill guide (question 97) gets lines for Problem and Solution (one line), Security check and Out of scope; "Further notes" gets none. (D-0025)
+- Doubt: the ticket template keeps `Status: ready-for-agent` (question 98): it is a status word that the build pass list uses, not a tracker link. (D-0025)
+- Doubt: the seven skills of question 99 with a new description (`blast-radius`, `how`, `principle-build-the-lever`, `principle-sequence-verifiable-units`, `wizard`, `unslop`, `principle-model-the-domain`) are changed in place, because a description cannot carry a "local line" mark; the other four (`research`, `grilling`, `prototype`, `codebase-design`) get a local line. (D-0025)
