@@ -110,3 +110,12 @@ Page: `docs/questions/card-format-best-sample.html`. Recorded only: not the go.
 - He agreed to every question on the sample page, with no issue on any (owner, about 13:33 IST).
 - Still open: 81 to 83, 85 to 100, 102 to 106 (and 64, 65 to ask again at the end).
 - His feedback on the same page, in his words as relayed: made-up names like "the helper-boss" (for chief-of-staff) cannot be understood by anyone; they are a unique game-like terminology he does not like. Use simple words and examples that anyone can understand. Follow the Feynman technique: explain a complex thing so simply that even a child who knows nothing understands it.
+
+## Part 3 version 2 answers (owner, 18 Dec 2026, about 14:20 IST, by voice, via the control panel)
+
+Page: `docs/questions/final-plan-18-dec-part3-v2.html`. His words: "I have answered each and every question. I agree with all." Recorded only: not the go.
+
+- 81, 82, 83, 85 to 100, 102 to 106 (24 questions): yes (Claude's pick on each).
+- His comment on 89: "Instead of using old text, please explain what the text actually you are adding. Using references like old advice, old text, original text does not make sense because it does not describe it. I do not have memory, nor do I have context of it."
+- His comment on 100: "Please mention what these rules are. '6 of the 9 can start by themselves': what 6 skills? You have just mentioned the number, not the skills. Whenever you use a reference, put the meaning behind it too: what exactly it is, so someone without context understands."
+- Still open: 64 and 65 (skipped; being asked now).
