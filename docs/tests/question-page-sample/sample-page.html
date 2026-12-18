@@ -1,9 +1,13 @@
 <!doctype html>
+<!--
+  A sample page made from skills/to-questionnaire/card-page.html (lesson G card format, 18 Dec 2026).
+  The test of scripts/check-question-page.mjs checks that it passes. Nothing on it is a real question.
+-->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Two choices about your old answers</title>
+    <title>Sample page: two choices about your old answers</title>
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@700&family=Nunito:wght@700&display=swap"
@@ -465,6 +469,42 @@
         margin: 16px 0 0;
         font-weight: 700;
       }
+      .ta {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 12px 16px;
+        margin: 16px 0;
+      }
+      .ta p {
+        margin: 0 0 6px;
+      }
+      .ta p:last-child {
+        margin: 0;
+      }
+      .ta ul {
+        margin: 4px 0 0;
+        padding-left: 20px;
+      }
+      .card > h2 {
+        margin: 0 0 16px;
+      }
+      .ctitle {
+        margin: 0;
+        font-weight: 700;
+      }
+      .blob.num {
+        font: 700 30px/1 var(--hand);
+      }
+      .who {
+        color: var(--danger);
+      }
+      .lose {
+        display: block;
+        margin-top: 6px;
+        font-size: 15px;
+        color: var(--muted);
+      }
     </style>
   </head>
   <body>
@@ -479,9 +519,26 @@
         </p>
       </div>
       <h1 class="title">Two choices about your old answers</h1>
+      <div class="before" style="margin-top: 24px">
+        <p data-format>
+          <b>The format of this page.</b> The approved question card: the card
+          rule in the rule book and the approved sample card
+          (docs/approved/question-card-sample.html), with the card order of 18
+          Dec 2026. No other change.
+        </p>
+        <p>
+          <b>How to read a card.</b> Question 2 has a &quot;decided before&quot;
+          box: it only asks for your go. Question 1 is a real choice: my pick is
+          first and ticked, and each choice says what we would lose.
+        </p>
+      </div>
 
-      <section class="card" data-card data-kind="reopen" id="q1">
-        <p class="step"><span class="dot">1</span>Look</p>
+      <section class="card" data-card data-kind="reopen" data-ask id="q1">
+        <div class="qrow">
+          <span class="blob num" aria-hidden="true">1</span>
+          <p class="ctitle">Question 1: Where Claude looks first</p>
+        </div>
+        <p class="step"><span class="dot">1</span>Question 1: look</p>
         <figure class="pic">
           <svg viewBox="0 0 600 470" role="img" aria-labelledby="dt1 dd1">
             <title id="dt1">Where Claude looks first</title>
@@ -569,18 +626,22 @@
           </p>
         </figure>
 
-        <p class="step"><span class="dot">2</span>Pick</p>
-        <div class="qrow">
-          <span class="blob" aria-hidden="true"
-            ><svg class="ic" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="10" />
-              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
-              <path d="M12 17h.01" /></svg
-          ></span>
-          <h2 id="q1h">
-            Where should Claude look first for your past answers?
-          </h2>
+        <div class="ta" data-words>
+          <p><b>Question 1: the words first.</b></p>
+          <ul>
+            <li>
+              <b>the answer book</b>: docs/DECISIONS.md, the one file that holds
+              the decisions that are true today. In this sample project it is
+              still empty.
+            </li>
+            <li>
+              <b>the rule book</b>: RULEBOOK.md, the file of rules for how we
+              work. Each rule names where its answer came from.
+            </li>
+          </ul>
         </div>
+
+        <p class="lab">Question 1: decided before</p>
         <div class="before" data-reopen>
           <p>
             <b>Decided before:</b>
@@ -598,8 +659,30 @@
             <span data-problem>Here the answer book is still empty.</span>
           </p>
         </div>
+
+        <p class="lab">Question 1: the problem, today and after</p>
+        <div class="ta">
+          <p data-problem-now>
+            <b>The problem:</b> Claude opens the answer book first and finds
+            nothing, because your answers sit in the rule book and in an older
+            answers file.
+          </p>
+          <p data-today>
+            <b>Today:</b> Claude looks in all three places, in that order.
+          </p>
+          <p data-after>
+            <b>After:</b> With my pick, the same order, and each new answer goes
+            in the answer book. With the other choice, your answers are copied
+            into the answer book first.
+          </p>
+        </div>
+
+        <p class="step"><span class="dot">1</span>Question 1: pick</p>
+        <h2 id="q1h">
+          Question 1: Where should Claude look first for your past answers?
+        </h2>
         <fieldset class="opts" aria-labelledby="q1h">
-          <legend class="vh">Your choice</legend>
+          <legend class="vh">Question 1: your choice</legend>
           <label class="opt big" for="q1c1"
             ><input
               type="radio"
@@ -611,6 +694,9 @@
               ><b>Keep the order.</b> New answers go in the answer book.<br /><span
                 class="mine"
                 >My pick</span
+              ><span class="lose" data-lose
+                >What we would lose: for now the first look finds nothing;
+                answers turn up at the second or third look.</span
               ></span
             ></label
           >
@@ -622,23 +708,14 @@
               value="Move first: copy today's answers into the answer book, on my yes."
             /><span
               ><b>Move first.</b> Copy today&rsquo;s answers across, with your
-              yes.</span
+              yes.<span class="lose" data-lose
+                >What we would lose: one long session, and a wrong copy is easy
+                to miss.</span
+              ></span
             ></label
           >
-          <label class="opt" for="q1c3"
-            ><input
-              type="radio"
-              name="q1"
-              id="q1c3"
-              value="Something else (see my words)"
-            /><span><b>Something else.</b> Say it below.</span></label
-          >
         </fieldset>
-        <p class="down" data-downside>
-          <b>One downside of my pick:</b> for now the first look finds nothing;
-          answers turn up at the second or third look.
-        </p>
-        <label class="lab" for="q1a">Anything to add?</label>
+        <label class="lab" for="q1a">Anything to add to question 1?</label>
         <textarea id="q1a"></textarea>
         <p class="hint">
           Type, or use your keyboard&rsquo;s microphone. &ldquo;I don&rsquo;t
@@ -649,14 +726,14 @@
             <summary>
               <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m6 9 6 6 6-6" /></svg
-              >Explain this
+              >Explain this: question 1
             </summary>
             <p data-simple>
               <b>Simply.</b> Think of three notebooks on a shelf. The rule says:
               read notebook one first. Here notebook one is still blank, and
-              your answers sit in notebooks two and three. Claude flips past the
-              blank one each time. Example: your answer about the closed drawer
-              of old answers is in the answers file, not in the answer book.
+              your answers sit in notebooks two and three. In the same way,
+              Claude opens the empty answer book first, then finds your answers
+              in the rule book and the older answers file.
             </p>
             <p data-exact>
               <b>Exact line.</b> Search the decision file first. Then search the
@@ -664,11 +741,42 @@
               each new decision in the decision file.
             </p>
           </details>
+          <details class="ways" data-ways>
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Compare the ways: question 1
+            </summary>
+            <ul>
+              <li data-way="ours">
+                <b>Our way today.</b> read RULEBOOK.md, rule F05: search the
+                decision home by meaning, then the rule book and the sources it
+                cites. Cost: three reads before a question.
+              </li>
+              <li data-way="matt">
+                <b>Matt.</b> read skills/grill-with-docs/SKILL.md and
+                skills/domain-modeling/SKILL.md: decision notes go into one
+                file, docs/DECISIONS.md; no rule on the order of the search.
+              </li>
+              <li data-way="pstack">
+                <b>pstack.</b> read skills/why/SKILL.md: it answers from commits
+                and pull requests, not from an answer book.
+              </li>
+              <li data-way="anthropic">
+                <b>Anthropic.</b> not read, because the order of our own files
+                is our own choice; this sample page was made without web access.
+              </li>
+              <li data-way="best">
+                <b>Best for Claude.</b> One file to search first, by meaning, so
+                a question you already answered is found in one read.
+              </li>
+            </ul>
+          </details>
           <details class="more">
             <summary>
               <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m6 9 6 6 6-6" /></svg
-              >Details for Claude (you can skip this)
+              >Question 1: details for Claude (you can skip this)
             </summary>
             <p data-purpose>
               <b>Why I ask.</b> Your answer sets the order of the search that
@@ -676,11 +784,9 @@
               already decided.
             </p>
             <p data-decided>
-              Already decided: RULEBOOK.md:319 (search the decision file, the
-              rule book and the sources they cite) and
-              docs/questions/rule-book-fix-answers.md:84 (answer 32, search by
-              meaning). Not decided: the empty file, logged at answers file line
-              90.
+              Already decided: RULEBOOK.md, rule F05 (search the decision home,
+              the rule book and the sources they cite) and docs/DECISIONS.md,
+              D-0020 (search by meaning). Not decided: the empty file.
             </p>
             <p>
               <b>In your own words.</b> You want Claude to find your old answers
@@ -688,35 +794,16 @@
               empty starter file, while the real answers sit in the rule book
               and the answers file.
             </p>
-            <ul>
-              <li>
-                <b>Our way today.</b> Search all three (RULEBOOK.md:319). Moving
-                answers is a separate job on your yes (answers file line 90).
-                Cost: none to keep; a move costs a long session and a risk of
-                wrong copies.
-              </li>
-              <li>
-                <b>Matt.</b> No rule found in the files read for this page (the
-                rule book, the answers file, the guard script). Not looked up on
-                the web in this run.
-              </li>
-              <li>
-                <b>pstack.</b> No rule found in the files read for this page
-                (the rule book, the answers file, the guard script). Not looked
-                up on the web in this run.
-              </li>
-              <li>
-                <b>Anthropic.</b> No rule found in the files read for this page
-                (the rule book, the answers file, the guard script). Not looked
-                up on the web in this run.
-              </li>
-            </ul>
           </details>
         </div>
       </section>
 
-      <section class="card" data-card data-kind="reopen" id="q2">
-        <p class="step"><span class="dot">1</span>Look</p>
+      <section class="card" data-card data-kind="go" data-ask id="q2">
+        <div class="qrow">
+          <span class="blob num" aria-hidden="true">2</span>
+          <p class="ctitle">Question 2: The archive lock and Claude's notes</p>
+        </div>
+        <p class="step"><span class="dot">2</span>Question 2: look</p>
         <figure class="pic">
           <svg viewBox="0 0 600 470" role="img" aria-labelledby="dt2 dd2">
             <title id="dt2">A note that only names the archive</title>
@@ -807,77 +894,87 @@
           </p>
         </figure>
 
-        <p class="step"><span class="dot">2</span>Pick</p>
-        <div class="qrow">
-          <span class="blob" aria-hidden="true"
-            ><svg class="ic" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="10" />
-              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
-              <path d="M12 17h.01" /></svg
-          ></span>
-          <h2 id="q2h">
-            Should the archive lock stop Claude&rsquo;s commands that only name
-            the archive?
-          </h2>
+        <div class="ta" data-words>
+          <p><b>Question 2: the words first.</b></p>
+          <ul>
+            <li>
+              <b>the archive</b>: the closed file of old decisions that are no
+              longer true. Claude reads it only when you say so.
+            </li>
+            <li>
+              <b>the safety lock</b>: a small program that runs before each of
+              Claude's commands and stops the ones the rules forbid.
+            </li>
+          </ul>
         </div>
-        <div class="before" data-reopen>
+
+        <p class="lab">Question 2: decided before</p>
+        <div class="before" data-decided-open>
           <p>
-            <b>Decided before:</b>
-            <span data-was>Reading the archive needs your yes.</span>
+            <b>Already decided:</b>
+            <span data-was
+              >Reading the archive needs your yes; the lock blocks every other
+              read.</span
+            >
           </p>
           <p>
-            <b>Where:</b>
+            <b>When and where:</b>
             <span data-where>Your answer on the closed archive, 17 Dec.</span>
           </p>
           <p>
-            <b>Why I ask again:</b>
-            <span data-problem
-              >It stopped one of Claude&rsquo;s own commands that only wrote a
-              note naming the file.</span
-            >
+            <b>Why it comes up now:</b> It also stopped one of Claude&rsquo;s
+            own commands that only wrote a note naming the file.
+          </p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+
+        <p class="lab">Question 2: the problem, today and after</p>
+        <div class="ta">
+          <p data-problem-now>
+            <b>The problem:</b> A note that only names the archive is blocked,
+            though nothing is read.
+          </p>
+          <p data-today>
+            <b>Today:</b> Any command that names the file is blocked.
+          </p>
+          <p data-after>
+            <b>After:</b> A note that only names it passes; a real read, such as
+            printing the file, is still blocked.
           </p>
         </div>
+
+        <p class="step"><span class="dot">2</span>Question 2: pick</p>
+        <h2 id="q2h">
+          Question 2: Let a note that only names the archive pass the lock?
+        </h2>
         <fieldset class="opts" aria-labelledby="q2h">
-          <legend class="vh">Your choice</legend>
+          <legend class="vh">Question 2: your choice</legend>
           <label class="opt big" for="q2c1"
             ><input
               type="radio"
               name="q2"
               id="q2c1"
-              value="Narrow the lock: a note that only names the archive passes; a real read still needs your yes."
+              value="Yes, do it."
               checked
             /><span
-              ><b>Narrow the lock.</b> A note that names the file passes.<br /><span
-                class="mine"
-                >My pick</span
+              ><b>Yes, do it.</b><br /><span class="mine">My pick</span
+              ><span class="lose" data-lose
+                >What we would lose: the lock gets one more exception to keep
+                tested.</span
               ></span
             ></label
           >
           <label class="opt" for="q2c2"
-            ><input
-              type="radio"
-              name="q2"
-              id="q2c2"
-              value="Keep the lock as it is; Claude writes such notes with the file tool."
-            /><span
-              ><b>Keep it as it is.</b> Claude uses the file tool for such
-              notes.</span
+            ><input type="radio" name="q2" id="q2c2" value="Not now." /><span
+              ><b>Not now.</b> Keep it for later; the decision stays as it
+              is.<span class="lose" data-lose
+                >What we would lose: Claude's own notes keep being
+                stopped.</span
+              ></span
             ></label
           >
-          <label class="opt" for="q2c3"
-            ><input
-              type="radio"
-              name="q2"
-              id="q2c3"
-              value="Something else (see my words)"
-            /><span><b>Something else.</b> Say it below.</span></label
-          >
         </fieldset>
-        <p class="down" data-downside>
-          <b>One downside of my pick:</b> a clever command could hide a real
-          read inside a note, and the change needs its own tests.
-        </p>
-        <label class="lab" for="q2a">Anything to add?</label>
+        <label class="lab" for="q2a">Anything to add to question 2?</label>
         <textarea id="q2a"></textarea>
         <p class="hint">
           Type, or use your keyboard&rsquo;s microphone. &ldquo;I don&rsquo;t
@@ -888,74 +985,76 @@
             <summary>
               <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m6 9 6 6 6-6" /></svg
-              >Explain this
+              >Explain this: question 2
             </summary>
             <p data-simple>
-              <b>Simply.</b> The archive is a locked drawer of old answers. The
-              guard watches for anyone opening it, but it also stops anyone who
-              only says the drawer&rsquo;s name out loud. Example: while
-              building the spec skill, Claude wrote a note that said the
-              file&rsquo;s name and was stopped, though it opened nothing.
+              <b>Simply.</b> A guard at a locked room stops anyone who walks in.
+              Today he also stops a person who only says the room&rsquo;s name
+              out loud. In the same way, the lock stops a command that only
+              writes the archive&rsquo;s name in a note.
             </p>
             <p data-exact>
-              <b>Exact line.</b> The guard blocks a command when a word in it
-              names the archive file. This includes the text of a heredoc. A
-              change to the guard needs a separate pull request that you merge.
+              <b>Exact line.</b> Block a command that reads the archive. Do not
+              block a command that only names the archive in text that no
+              program reads.
             </p>
+          </details>
+          <details class="ways" data-ways>
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Compare the ways: question 2
+            </summary>
+            <ul>
+              <li data-way="ours">
+                <b>Our way today.</b> read scripts/guard-rules.mjs, rule 8: the
+                archive is closed; reading it needs your yes.
+              </li>
+              <li data-way="matt">
+                <b>Matt.</b> read skills/git-guardrails-claude-code/SKILL.md: it
+                blocks risky git commands; no rule on a closed file.
+              </li>
+              <li data-way="pstack">
+                <b>pstack.</b> not read, because its skills in this plugin do
+                not set up locks.
+              </li>
+              <li data-way="anthropic">
+                <b>Anthropic.</b> not read, because this sample page was made
+                without web access; the hooks page of Claude Code is the source
+                to read for a real page.
+              </li>
+              <li data-way="best">
+                <b>Best for Claude.</b> A lock that stops real reads only, so
+                Claude's own notes never stall.
+              </li>
+            </ul>
           </details>
           <details class="more">
             <summary>
               <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m6 9 6 6 6-6" /></svg
-              >Details for Claude (you can skip this)
+              >Question 2: details for Claude (you can skip this)
             </summary>
             <p data-purpose>
-              <b>Why I ask.</b> Your answer decides whether Claude changes the
-              guard (a separate pull request, your merge) or only keeps a
-              work-around.
+              <b>Why I ask.</b> The decision is made; your answer settles only
+              whether this change to the lock goes in now.
             </p>
             <p data-decided>
-              Already decided: docs/questions/rule-book-fix-answers.md:65
-              (answer 27, part 4: reading the archive needs the owner&rsquo;s
-              yes). The narrowing itself is not decided. The problem is logged
-              at answers file line 80 and in CHANGELOG.md, archive lock section.
+              Already decided: docs/DECISIONS.md, D-0018 (the archive is
+              closed). Only the go is open.
             </p>
             <p>
-              <b>In your own words.</b> You want the lock to keep old answers
-              closed, but not to trip Claude on harmless text. The problem: the
-              guard reads words, not intent, so a note that names the file looks
-              like a read.
+              <b>In your own words.</b> You want the archive closed to Claude,
+              and Claude&rsquo;s own work not to stall on the lock.
             </p>
-            <ul>
-              <li>
-                <b>Our way today.</b> scripts/guard-rules.mjs, rule 8: blocks
-                any command with a word naming the archive file, except git add,
-                commit and status, and a &gt;&gt; append. The logged
-                work-around: write such text with the file tools. Cost: a
-                stopped step each time Claude forgets.
-              </li>
-              <li>
-                <b>Matt.</b> No rule found in the files read for this page (the
-                rule book, the answers file, the guard script). Not looked up on
-                the web in this run.
-              </li>
-              <li>
-                <b>pstack.</b> No rule found in the files read for this page
-                (the rule book, the answers file, the guard script). Not looked
-                up on the web in this run.
-              </li>
-              <li>
-                <b>Anthropic.</b> No rule found in the files read for this page
-                (the rule book, the answers file, the guard script). Not looked
-                up on the web in this run.
-              </li>
-            </ul>
           </details>
         </div>
       </section>
 
       <section class="sendbox" aria-labelledby="sendh">
-        <p class="step" id="sendh"><span class="dot">3</span>Send</p>
+        <p class="step" id="sendh">
+          <span class="dot">&#10003;</span>Send all your answers
+        </p>
         <div class="send">
           <button class="main" id="cp" type="button">
             <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
@@ -969,8 +1068,8 @@
         </div>
         <pre id="out"></pre>
         <p class="help" data-help>
-          How you can help: tell me if the empty answer book bothers you, and if
-          you want a test of the lock on your PC.
+          How you can help: this is a test page for the check; tell me if a word
+          on it still needs explaining.
         </p>
       </section>
     </main>
@@ -978,7 +1077,7 @@
     <script>
       {
         const key = 'question-page:' + location.pathname
-        const cards = [...document.querySelectorAll('[data-card]')]
+        const cards = [...document.querySelectorAll('[data-card][data-ask]')]
         const boxes = cards.map((c) => c.querySelector('textarea'))
         try {
           const saved = JSON.parse(localStorage.getItem(key) || '{}')
@@ -998,11 +1097,11 @@
         const tick =
           '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
         document.getElementById('cp').addEventListener('click', async () => {
-          const lines = cards.map((c, i) => {
+          const lines = cards.map((c) => {
             const q = c.querySelector('h2').textContent.trim()
             const r = c.querySelector('input[type="radio"]:checked')
             const t = c.querySelector('textarea').value.trim()
-            return `${i + 1}. ${q}: ${r ? r.value : '(none)'}${t ? ' | My words: ' + t : ''}`
+            return `${q}: ${r ? r.value : '(none)'}${t ? ' | My words: ' + t : ''}`
           })
           const txt = document.title + '\n' + lines.join('\n')
           const out = document.getElementById('out')

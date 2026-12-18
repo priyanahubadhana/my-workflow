@@ -1,18 +1,27 @@
 // Rule A02: the check before a question page is shown to the owner.
 // Run: node <my-workflow>/scripts/check-question-page.mjs <page.html>
 // It reads a page made from skills/to-questionnaire/card-page.html and fails when a card breaks
-// the card order of rule A02 or the picture rules of PRINCIPLES.md: the picture first, a caption
-// under each picture, one meaning per colour, 2 to 4 options with Claude's pick first and ticked,
-// the one downside of the pick, an answer box, the closed "Explain this" fold, no rule numbers or
-// skill names in the part the owner reads, and a word count. It also checks the owner's own lines
-// (17 Dec 2026): every card has a purpose and an "Already decided" line, and a card that asks a
-// decided question again says what was decided, where, and the real problem.
-// Exit 0 when all is well, 1 with one line per problem.
-import { readFileSync } from 'node:fs'
+// the card format of lesson G (owner, 18 Dec 2026) or the picture rules of PRINCIPLES.md:
+// - the card order: picture (with a caption, one meaning per colour), word list, "decided before"
+//   box (go and reopen cards only), the problem, today, after, the question, up to three options
+//   (Claude's pick first and ticked, each with a "What we would lose" line), the answer box,
+//   "Explain this" (closed), "Compare the ways" (closed, five filled rows), details for Claude;
+// - the question's own number on every block (no fixed "1 Look, 2 Pick");
+// - a go card offers only "Yes, do it" and "Not now"; a card that names a decision is a go card
+//   (or a reopen card that names the real problem); a setup card shows the skill's own default
+//   next to the owner's answer;
+// - the word-list terms are real (a file, a skill folder, a rule-book or glossary term);
+// - each card takes an answer (data-ask) or says that the copy button skips it;
+// - a format line at the top and a "How you can help" line at the end of the page.
+// It never fails a page for its length (it reports the words to read) or for a repeated picture.
+// It warns, but does not fail, on a bare count with no list and on "the original text" with no quote.
+// Exit 0 when all is well (warnings printed), 1 with one line per problem.
+import { existsSync, readFileSync } from 'node:fs'
+import { dirname, join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { isMain, lf } from './lib.mjs'
 
-// The approved sample card has about 130 words to read; 150 leaves a little room.
-export const WORD_LIMIT = 150
+const PLUGIN = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 
 const strip = (html, tag) =>
   html.replace(new RegExp(`<${tag}\\b[\\s\\S]*?</${tag}>`, 'gi'), ' ')
@@ -43,12 +52,24 @@ function text(html) {
     .trim()
 }
 
+// The first element that carries the given attribute: { index, attrs, inner } or null.
+function element(html, attr) {
+  const m = html.match(
+    new RegExp(`<(\\w+)\\b([^>]*\\b${attr}\\b[^>]*)>([\\s\\S]*?)</\\1>`, 'i'),
+  )
+  return m ? { index: m.index, attrs: m[2], inner: m[3] } : null
+}
+
 // The inner text of the first element that carries the given attribute, or null.
 function attrText(html, attr) {
-  const m = html.match(
-    new RegExp(`<(\\w+)\\b[^>]*\\b${attr}\\b[^>]*>([\\s\\S]*?)</\\1>`, 'i'),
-  )
-  return m ? text(m[2]) : null
+  const e = element(html, attr)
+  return e ? text(e.inner) : null
+}
+
+// The same, without its bold label ("<b>Today:</b> ..."): empty when only the label is there.
+function valueText(html, attr) {
+  const e = element(html, attr)
+  return e ? text(e.inner.replace(/^\s*<b\b[^>]*>[\s\S]*?<\/b>/i, '')) : ''
 }
 
 // What the owner reads before opening a fold: no folds, no drawing, no styles or scripts,
@@ -71,26 +92,191 @@ export const readWords = (cardHtml) =>
 const CODE = /\b(?:[A-Z]\d{2}|D-\d{4})\b/g
 const SKILL = /(?<![\w.:/])\/[a-z][a-z0-9-]*(?::[a-z0-9-]+)?\b/g
 
-function checkCard(attrs, body, n, colours, problems) {
-  const id = (attrs.match(/\bid="([^"]+)"/) || [])[1] || `card ${n}`
-  const say = (p) => problems.push(`${id}: ${p}`)
+// Where a word-list term may come from: the plugin's rule book, principles and README, and the
+// project's own glossary, CLAUDE.md and README (rule A02 and lesson G point 16: no made-up names).
+function termBook(root) {
+  const files = [
+    join(PLUGIN, 'RULEBOOK.md'),
+    join(PLUGIN, 'PRINCIPLES.md'),
+    join(PLUGIN, 'README.md'),
+    join(root, 'GLOSSARY.md'),
+    join(root, 'docs', 'GLOSSARY.md'),
+    join(root, 'CLAUDE.md'),
+    join(root, 'README.md'),
+  ]
+  return [...new Set(files)]
+    .filter((f) => existsSync(f))
+    .map((f) => readFileSync(f, 'utf8'))
+    .join('\n')
+    .toLowerCase()
+}
 
-  // The sample card's path, in every card: 1 Look, 2 Pick (3 Send is once, at the end of the page).
-  const dots = [...body.matchAll(/class="dot"[^>]*>\s*(\d+)\s*</g)].map(
-    (m) => m[1],
+const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
+export function realTerm(term, root = process.cwd(), book = termBook(root)) {
+  const t = term
+    .replace(/[`"“”‘’]/g, '')
+    .replace(/[:.]+$/, '')
+    .trim()
+  if (!t) return false
+  // A path in the project or in the plugin.
+  if (/[/\\]|\.\w{1,5}$/.test(t))
+    return [root, PLUGIN].some((b) => existsSync(join(b, t)))
+  // A skill folder: "build", "/build", "/my-workflow:build", "the build skill".
+  const skill = t
+    .toLowerCase()
+    .replace(/^the\s+/, '')
+    .replace(/\s+skill$/, '')
+    .replace(/^\/(?:my-workflow:)?/, '')
+  if (
+    /^[a-z0-9-]+$/.test(skill) &&
+    [PLUGIN, root].some(
+      (b) =>
+        existsSync(join(b, 'skills', skill, 'SKILL.md')) ||
+        existsSync(join(b, '.claude', 'skills', skill, 'SKILL.md')),
+    )
   )
-  if (dots.join(',') !== '1,2')
+    return true
+  // A term written in the rule book, the principles or the glossary (a rule ID counts too).
+  const phrase = t
+    .toLowerCase()
+    .replace(/^(?:the|a|an)\s+/, '')
+    .replace(/\s+/g, ' ')
+  const forms = new Set([phrase, phrase.replace(/s$/, ''), `${phrase}s`])
+  return [...forms].some(
+    (f) =>
+      f.length > 1 &&
+      new RegExp(`(?<![\\w-])${escape(f)}(?![\\w-])`).test(book),
+  )
+}
+
+// A count with no list near it: "6 of the 9 skills" or "seven open lines" with no colon or list.
+const NUM =
+  '(?:\\d+|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|twenty)'
+const COUNT = new RegExp(
+  `\\b${NUM}\\s+of\\s+the\\s+${NUM}\\b|\\b${NUM}\\s+(?:[a-z-]+\\s+)?(?:skills|rules|files|items|lines|cards|tests|answers|steps|pages|checks|folders|options|tickets|decisions|points|parts|doubts)\\b`,
+  'i',
+)
+const OLD_TEXT =
+  /\b(?:the\s+)?(?:original|old)\s+(?:text|wording|line|lines|advice)\b/i
+
+function warnText(cardHtml, say) {
+  const h = strip(strip(cardHtml, 'svg'), 'script')
+  const blocks = [
+    ...h.matchAll(/<(p|li|h2|span)\b[^>]*>([\s\S]*?)<\/\1>(\s*<[uo]l\b)?/gi),
+  ]
+  const seen = new Set()
+  for (const [, , inner, list] of blocks) {
+    const s = text(inner)
+    if (!s || seen.has(s)) continue
+    seen.add(s)
+    const c = s.match(COUNT)
+    if (c && !list) {
+      const after = s.slice(c.index + c[0].length)
+      if (!/[:(][^.]*,/.test(after) && !/[:(][^.]*\band\b/.test(after))
+        say(`a count with no list: "${c[0]}"; name the things it counts`)
+    }
+    const o = s.match(OLD_TEXT)
+    if (o && !/[“”"‘]|<q\b|<blockquote\b/i.test(inner))
+      say(`"${o[0].trim()}" with no quote; quote it or say it in one line`)
+  }
+}
+
+const ORDER = [
+  ['the picture', (b) => b.search(/<figure\b/i)],
+  ['the word list', (b) => element(b, 'data-words')?.index ?? -1],
+  [
+    'the "decided before" box',
+    (b) =>
+      (element(b, 'data-decided-open') ?? element(b, 'data-reopen'))?.index ??
+      -1,
+  ],
+  ['The problem', (b) => element(b, 'data-problem-now')?.index ?? -1],
+  ['Today', (b) => element(b, 'data-today')?.index ?? -1],
+  ['After', (b) => element(b, 'data-after')?.index ?? -1],
+  ['the question', (b) => b.search(/<h2\b/i)],
+  ['the options', (b) => b.search(/<input\b[^>]*type="radio"/i)],
+  ['the answer box', (b) => b.search(/<textarea\b/i)],
+  ['"Explain this"', (b) => foldIndex(b, /Explain this/i)],
+  ['"Compare the ways"', (b) => foldIndex(b, /Compare the ways/i)],
+]
+
+function folds(body) {
+  return [...body.matchAll(/<details\b([^>]*)>([\s\S]*?)<\/details>/gi)].map(
+    (m) => ({
+      index: m.index,
+      attrs: m[1],
+      inner: m[2],
+      summary: text(
+        (m[2].match(/<summary\b[^>]*>([\s\S]*?)<\/summary>/i) || [])[1],
+      ),
+    }),
+  )
+}
+
+function foldIndex(body, re) {
+  const f = folds(body).find((d) => re.test(d.summary))
+  return f ? f.index : -1
+}
+
+const WAYS = [
+  ['ours', 'Our way today'],
+  ['matt', 'Matt'],
+  ['pstack', 'pstack'],
+  ['anthropic', 'Anthropic'],
+  ['best', 'Best for Claude'],
+]
+
+function checkCard(attrs, body, n, ctx) {
+  const id = (attrs.match(/\bid="([^"]+)"/) || [])[1] || `card ${n}`
+  const say = (p) => ctx.problems.push(`${id}: ${p}`)
+  const warn = (p) => ctx.warnings.push(`${id}: ${p}`)
+  const kind = (attrs.match(/\bdata-kind="([\w-]+)"/) || [])[1] || 'choice'
+  const num = (id.match(/(\d+)/) || [])[1] || String(n)
+  const qn = new RegExp(`\\bquestion\\s+${num}\\b`, 'i')
+  const mark = `"Question ${num}"`
+
+  // The answer flow: a card is copied by the button (data-ask), or it says the button skips it.
+  if (
+    !/\bdata-ask\b/.test(attrs) &&
+    !/skips?\b/i.test(attrText(body, 'data-sample') ?? '')
+  )
     say(
-      `the steps in a card are "1 Look, 2 Pick"; this card has ${dots.join(', ') || 'none'}`,
+      'a card without data-ask must say plainly that the copy button skips it (data-sample)',
     )
 
-  // (1) The picture first, with a caption under it.
+  // The card order (lesson G, point 2).
+  let last = { name: '', at: -1 }
+  for (const [name, find] of ORDER) {
+    const at = find(body)
+    if (at === -1) continue
+    if (at < last.at) say(`card order: ${last.name} must come after ${name}`)
+    else last = { name, at }
+  }
+
+  // The question's own number on every block (lesson G, point 4).
+  const dots = [...body.matchAll(/class="dot"[^>]*>\s*([^<\s]+)\s*</g)].map(
+    (m) => m[1],
+  )
+  for (const d of new Set(dots))
+    if (d !== num) say(`a step mark says "${d}"; every block carries ${mark}`)
+  for (const m of body.matchAll(
+    /<p\b[^>]*class="(?:step|lab)"[^>]*>([\s\S]*?)<\/p>/gi,
+  ))
+    if (!qn.test(text(m[1])))
+      say(`the label "${text(m[1])}" does not carry ${mark}`)
+
+  // (1) The picture, with a caption under it and a numbered step mark before it.
   const figures = [...body.matchAll(/<figure\b[\s\S]*?<\/figure>/gi)]
-  const q = body.search(/<h2\b/i)
   if (!figures.length) say('no picture; a card starts with one picture')
-  else if (q !== -1 && figures[0].index > q)
-    say('the picture must come first, before the question (picture first)')
-  if (q === -1) say('no question heading (<h2>)')
+  else {
+    const before = body.slice(0, figures[0].index)
+    const step = [
+      ...before.matchAll(/<p\b[^>]*class="step"[^>]*>([\s\S]*?)<\/p>/gi),
+    ].pop()
+    if (!step || !qn.test(text(step[1])))
+      say(`the picture has no step mark that carries ${mark}`)
+  }
   for (const f of figures) {
     const fig = f[0]
     const cap = fig.match(/<figcaption\b[^>]*>([\s\S]*?)<\/figcaption>/i)
@@ -114,103 +300,236 @@ function checkCard(attrs, body, n, colours, problems) {
           say(`colour ${c} is used in the picture but not named in its legend`)
     for (const [c, meaning] of named) {
       const key = meaning.toLowerCase().replace(/[.\s]+$/, '')
-      if (colours.has(c) && colours.get(c).key !== key)
+      if (ctx.colours.has(c) && ctx.colours.get(c).key !== key)
         say(
-          `colour ${c} has two meanings on this page: "${colours.get(c).meaning}" and "${meaning}"`,
+          `colour ${c} has two meanings on this page: "${ctx.colours.get(c).meaning}" and "${meaning}"`,
         )
-      else colours.set(c, { key, meaning })
+      else ctx.colours.set(c, { key, meaning })
     }
   }
 
-  // (2) to (4) 2 to 4 options, Claude's pick first and ticked, its downside, an answer box.
-  const radios = [...body.matchAll(/<input\b[^>]*type="radio"[^>]*>/gi)].map(
-    (m) => m[0],
-  )
-  if (radios.length < 2 || radios.length > 4)
-    say(`a card has 2 to 4 options; this one has ${radios.length}`)
-  const ticked = radios.filter((r) => /\schecked\b/.test(r))
-  if (radios.length && !/\schecked\b/.test(radios[0]))
-    say("Claude's pick must be the first option, and ticked")
-  if (ticked.length > 1) say('only one option may be ticked')
+  // (2) The word list: numbered, and every term is a real thing (lesson G, points 9 and 16).
+  const words = element(body, 'data-words')
+  if (!words)
+    say(
+      'no word list (data-words): explain the project words, right under the picture',
+    )
+  else {
+    if (!qn.test(text(words.inner))) say(`the word list does not carry ${mark}`)
+    for (const m of words.inner.matchAll(
+      /<li\b[^>]*>\s*<b\b[^>]*>([\s\S]*?)<\/b>/gi,
+    )) {
+      const term = text(m[1])
+      if (!realTerm(term, ctx.root, ctx.book))
+        say(
+          `the word-list term "${term}" is not a real file, skill folder, rule-book or glossary term; call the thing by its real name`,
+        )
+    }
+  }
+
+  // (3) The "decided before" box: only on a go card or a reopen card.
+  const box = element(body, 'data-decided-open') ?? element(body, 'data-reopen')
+  if (box && kind !== 'go' && kind !== 'reopen')
+    say(
+      'the card names a decision ("decided before") but offers a new choice; make it a go card (data-kind="go")',
+    )
+  if (kind === 'go' || kind === 'reopen') {
+    if (!box) say(`a ${kind} card needs the "decided before" box`)
+    if (!attrText(body, 'data-was'))
+      say(`a ${kind} card must say what was decided`)
+    if (!attrText(body, 'data-where'))
+      say(`a ${kind} card must say when and where it was decided`)
+  }
+  if (kind === 'go' && box && !/Only your go is open/i.test(text(box.inner)))
+    say('a go card says "Only your go is open"')
+  if (kind === 'reopen' && !attrText(body, 'data-problem'))
+    say(
+      'a "decided before" card must name the real problem behind asking again',
+    )
+
+  // (4) The problem, today and after (a setup card shows the default and the answer instead).
+  if (kind === 'setup') {
+    if (!valueText(body, 'data-default'))
+      say("a setup card shows the skill's own default (data-default)")
+    if (!valueText(body, 'data-yours'))
+      say("a setup card shows the owner's answer (data-yours)")
+  } else
+    for (const [attr, name] of [
+      ['data-problem-now', 'The problem'],
+      ['data-today', 'Today'],
+      ['data-after', 'After'],
+    ])
+      if (!valueText(body, attr))
+        say(
+          `no "${name}" line (${attr}); a card shows the problem, today and after`,
+        )
+
+  // (5) The question, numbered.
+  const h2 = body.match(/<h2\b[^>]*>([\s\S]*?)<\/h2>/i)
+  if (!h2) say('no question heading (<h2>)')
+  else if (!new RegExp(`^question\\s+${num}\\b`, 'i').test(text(h2[1])))
+    say(`the question does not start with ${mark}`)
+
+  // (6) Up to three options, Claude's pick first and ticked, each with what we would lose.
   const labels = [...body.matchAll(/<label\b[^>]*>([\s\S]*?)<\/label>/gi)]
     .map((m) => m[1])
     .filter((l) => /type="radio"/i.test(l))
+  const radios = labels.map((l) => l.match(/<input\b[^>]*>/i)[0])
+  if (radios.length < 2 || radios.length > 3)
+    say(
+      `a card has up to three options (at least two); this one has ${radios.length}`,
+    )
+  if (radios.length && !/\schecked\b/.test(radios[0]))
+    say("Claude's pick must be the first option, and ticked")
+  if (radios.filter((r) => /\schecked\b/.test(r)).length > 1)
+    say('only one option may be ticked')
   const pickAt = labels.findIndex((l) => /class="mine"/.test(l))
   if (labels.length && pickAt !== 0)
     say('the first option must carry the "My pick" tag')
-  if (
-    !attrText(body, 'data-downside')
-      ?.replace(/one downside of my pick:/i, '')
-      .trim()
-  )
-    say("the one downside of Claude's pick is missing")
+  labels.forEach((l, i) => {
+    if (
+      !attrText(l, 'data-lose')
+        ?.replace(/^what we would lose:/i, '')
+        .trim()
+    )
+      say(`option ${i + 1} has no "What we would lose" line (data-lose)`)
+  })
+  if (kind === 'go') {
+    const values = radios.map(
+      (r) => (r.match(/value="([^"]*)"/) || [])[1] ?? '',
+    )
+    if (
+      values.length !== 2 ||
+      !/^Yes, do it/i.test(values[0]) ||
+      !/^Not now/i.test(values[1])
+    )
+      say(
+        'a go card offers only "Yes, do it" and "Not now"; it never reopens the decision',
+      )
+  }
+
+  // (7) The answer box, numbered.
+  const area = body.match(/<textarea\b[^>]*\bid="([^"]+)"/i)
   if (!/<textarea\b/i.test(body))
     say('no answer box; the owner types or speaks the answer there')
+  else {
+    const lab = area
+      ? body.match(
+          new RegExp(
+            `<label\\b[^>]*for="${escape(area[1])}"[^>]*>([\\s\\S]*?)</label>`,
+            'i',
+          ),
+        )
+      : null
+    if (!lab || !qn.test(text(lab[1])))
+      say(`the answer box label does not carry ${mark}`)
+  }
 
-  // The "Explain this" fold: closed, with the simple story and the exact line.
-  const explain = [
-    ...body.matchAll(/<details\b([^>]*)>([\s\S]*?)<\/details>/gi),
-  ].find((m) =>
-    /<summary\b[^>]*>[\s\S]*?Explain this[\s\S]*?<\/summary>/i.test(m[2]),
-  )
+  // (8) "Explain this": closed, with the simple story and the exact line.
+  const all = folds(body)
+  const explain = all.find((d) => /Explain this/i.test(d.summary))
   if (!explain) say('no "Explain this" fold')
   else {
-    if (/\bopen\b/i.test(explain[1]))
+    if (/\bopen\b/i.test(explain.attrs))
       say('the "Explain this" fold must be closed by default')
-    if (!attrText(explain[2], 'data-simple'))
+    if (!qn.test(explain.summary))
+      say(`the "Explain this" fold does not carry ${mark}`)
+    if (!attrText(explain.inner, 'data-simple'))
       say(
-        'the "Explain this" fold has no simple story (first-grader explanation)',
+        'the "Explain this" fold has no simple story (simple words, one everyday comparison, then the real thing)',
       )
-    if (!attrText(explain[2], 'data-exact'))
+    if (!attrText(explain.inner, 'data-exact'))
       say('the "Explain this" fold has no exact line')
   }
 
-  // The owner's own lines: a purpose, the decision check, and the real problem for a repeat.
+  // (9) "Compare the ways": its own closed fold, five filled rows, each source read or "not read, because".
+  const ways = all.find((d) => /Compare the ways/i.test(d.summary))
+  if (!ways) say('no "Compare the ways" fold')
+  else {
+    if (/\bopen\b/i.test(ways.attrs))
+      say('the "Compare the ways" fold must be closed by default')
+    if (!qn.test(ways.summary))
+      say(`the "Compare the ways" fold does not carry ${mark}`)
+    for (const [key, name] of WAYS) {
+      const row = ways.inner.match(
+        new RegExp(`<li\\b[^>]*data-way="${key}"[^>]*>([\\s\\S]*?)</li>`, 'i'),
+      )
+      const said = row
+        ? text(row[1].replace(/<b\b[^>]*>[\s\S]*?<\/b>/i, ''))
+        : ''
+      if (!said) {
+        say(`"Compare the ways" has no "${name}" row (data-way="${key}")`)
+        continue
+      }
+      if (key === 'best') continue
+      if (!/\bread\b/i.test(said))
+        say(
+          `"Compare the ways", ${name}: name what was read, or say "not read, because ..."`,
+        )
+      else if (/\bnot read\b/i.test(said) && /\bno rule\b/i.test(said))
+        say(
+          `"Compare the ways", ${name}: write "no rule" only for a source that was read`,
+        )
+    }
+  }
+
+  // The owner's own lines: a purpose and the decision check.
   if (!attrText(body, 'data-purpose'))
     say('no purpose line: say what the answer unlocks')
   if (!/^Already decided: \S/.test(attrText(body, 'data-decided') ?? ''))
     say(
       'no "Already decided: <file:line>" or "Already decided: no (searched)" line',
     )
-  if (/\bdata-kind="reopen"/.test(attrs)) {
-    if (!attrText(body, 'data-was'))
-      say('a "decided before" card must say what was decided')
-    if (!attrText(body, 'data-where'))
-      say('a "decided before" card must say where it was decided')
-    if (!attrText(body, 'data-problem'))
-      say(
-        'a "decided before" card must name the real problem behind asking again',
-      )
-  }
 
-  // Plain words in the part the owner reads, and the word count.
+  // Plain words in the part the owner reads; the word count is only reported.
   const read = readPart(body)
   for (const m of new Set(read.match(CODE) || []))
     say(`rule number or short name: "${m}" in the part the owner reads`)
   for (const m of new Set(read.match(SKILL) || []))
     say(`skill name: "${m}" in the part the owner reads`)
-  const words = readWords(body)
-  if (words > WORD_LIMIT)
-    say(`${words} words to read; keep a card under ${WORD_LIMIT}`)
-  return { id, words }
+  warnText(body, warn)
+  return { id, words: readWords(body) }
 }
 
-export function checkPage(source) {
-  const html = lf(source).replace(/<!--[\s\S]*?-->/g, ' ')
-  const problems = []
+export function checkPage(source, { root = process.cwd() } = {}) {
+  // Prettier may break a closing tag over two lines ("</label\n  >"): join it first.
+  const html = lf(source)
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<\/(\w+)\s+>/g, '</$1>')
+  const ctx = {
+    problems: [],
+    warnings: [],
+    colours: new Map(),
+    root,
+    book: termBook(root),
+  }
   for (const m of new Set(html.match(/\{\{[^}]*\}\}/g) || []))
-    problems.push(`page: leftover placeholder ${m}`)
-  const colours = new Map()
+    ctx.problems.push(`page: leftover placeholder ${m}`)
+  if (!attrText(html, 'data-format'))
+    ctx.problems.push(
+      'page: no format line at the top (data-format): name the approved card format',
+    )
   const cards = [
     ...html.matchAll(
       /<section\b([^>]*\bdata-card\b[^>]*)>([\s\S]*?)<\/section>/gi,
     ),
-  ].map((m, i) => checkCard(m[1], m[2], i + 1, colours, problems))
+  ].map((m, i) => checkCard(m[1], m[2], i + 1, ctx))
   if (!cards.length)
-    problems.push('page: no question card (<section data-card>)')
+    ctx.problems.push('page: no question card (<section data-card>)')
   if (!attrText(html, 'data-help'))
-    problems.push('page: no "How you can help" line at the end (data-help)')
-  return { cards, problems }
+    ctx.problems.push('page: no "How you can help" line at the end (data-help)')
+  return { cards, problems: ctx.problems, warnings: ctx.warnings }
+}
+
+// The project a page belongs to: the nearest folder above it with a .git, else the current folder.
+function projectOf(file) {
+  let d = resolve(dirname(file))
+  for (;;) {
+    if (existsSync(join(d, '.git'))) return d
+    const up = dirname(d)
+    if (up === d) return process.cwd()
+    d = up
+  }
 }
 
 if (isMain(import.meta.url)) {
@@ -219,16 +538,20 @@ if (isMain(import.meta.url)) {
     console.error('usage: node check-question-page.mjs <page.html>')
     process.exit(2)
   }
-  const { cards, problems } = checkPage(readFileSync(file, 'utf8'))
+  const { cards, problems, warnings } = checkPage(readFileSync(file, 'utf8'), {
+    root: projectOf(file),
+  })
   if (problems.length) {
     console.error(
       `check-question-page: ${problems.length} problem(s) in ${file} (rule A02):`,
     )
     for (const p of problems) console.error(`- ${p}`)
+    for (const w of warnings) console.error(`- warning: ${w}`)
     process.exit(1)
   }
   const words = cards.map((c) => `${c.id} ${c.words}`).join(', ')
   console.log(
-    `check-question-page: ok, ${cards.length} card(s); words to read: ${words}`,
+    `check-question-page: ok, ${cards.length} card(s); words to read (no limit): ${words}`,
   )
+  for (const w of warnings) console.log(`- warning: ${w}`)
 }
