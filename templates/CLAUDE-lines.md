@@ -38,4 +38,4 @@ Plain words: every project keeps one answer book. Before Claude asks you anythin
 - `GLOSSARY.md`: the project's word list (rule P06; `/my-workflow:domain-modeling` writes it).
 - `docs/design/approved-pictures.txt`: the list of approved pictures that the rule guard protects (rule G06); copied from the plugin's optional starter by `/my-workflow:build` when a ticket first has a picture.
 - `.claude/stop-check.json`: the test command and the watched folders of the Stop hook (rules P13 and P17); copied from the plugin's optional starter by `/my-workflow:build`.
-- `.github/workflows/guard-replay.yml`: the guard replay on every pull request (rule G10); copied by hand from the plugin's optional starter.
+- `.github/workflows/guard-replay.yml`: the guard replay on every pull request (rule G10); copied from the plugin's optional starter by `/my-workflow:build` at its start checks when it is missing.

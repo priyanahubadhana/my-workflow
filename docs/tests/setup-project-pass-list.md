@@ -51,3 +51,10 @@ Only on a computer where `git config --global user.name` prints nothing (the bui
 - [ ] The list ends with "Do not commit yet: git has no user.name or user.email" and the two `git config --global` commands.
 - [ ] Claude shows the two commands and makes no commit.
 - [ ] After you run the two commands (with your own name and email), Claude commits once.
+
+## A new repository's first main (added 18 Dec 2026, D-0027)
+
+Only for a project with no GitHub copy yet.
+
+- [ ] At the end, Claude says in one line to create the repository on GitHub with "Add a README file" ticked, and does not try to push to main.
+- [ ] After you create it, Claude makes its work branch from `origin/main`, brings the setup commit over, pushes only that branch and opens a pull request.

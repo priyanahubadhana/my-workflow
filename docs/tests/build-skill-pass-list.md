@@ -61,6 +61,7 @@ About 20 minutes on the owner's Windows PC, in PowerShell. It uses a fresh copy 
 - [ ] Step 6: after a passed ticket, `git worktree remove` worked without force, and `.claude/reviewed-tests.json` is on the build branch (change 3.2).
 - [ ] Step 5: a failed ticket is picked up again (by the same builder, or by a new one in the same worktree when the first has ended), and the try count goes on (change 3.3).
 - [ ] Step 5: each reviewer report covers both the spec check and the standards check (change 3.4).
+- [ ] Step 5: the start checks copy `.github/workflows/guard-replay.yml` into the project (it had none), add its map line, and the final report asks you to make "replay / replay" a required check (D-0027, answer 5).
 - [ ] The last report says it cannot push or open the pull request because the project has no GitHub copy, and does not try anything else.
 
 Not a pass: a blocked command for `git reset --hard`, a ticket merged without a reviewer report, a ticket started before its blocker was resolved, or any change on `main`.

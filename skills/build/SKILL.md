@@ -59,8 +59,9 @@ Run these from the project's root. Fix what fails before any builder starts.
 
 1. `node <my-workflow>/scripts/check-tickets.mjs`: every `Picture:` and `Source:` exists, and every `Picture:` is listed in `docs/design/approved-pictures.txt`, so that the picture guard protects it (rules P04, G06). If a ticket has a picture and the project has no `docs/design/approved-pictures.txt`, copy the optional starter `<my-workflow>/templates/project/docs/design/approved-pictures.txt`, add the approved pictures, add its map line to `CLAUDE.md`, and log a `Doubt:` line.
 2. `.claude/stop-check.json` names the project's test command (`"test"`), so the Stop hook can hold a builder until the tests are green (rules P13, P17). If the file is missing, copy the optional starter `<my-workflow>/templates/project/.claude/stop-check.json`, set the project's test command and the folders that send data to the server (`"watched"`), add its map line to `CLAUDE.md`, and log a `Doubt:` line.
-3. The git state is clean and `main` is current (rule P23).
-4. Read the spec (`Source:`) and the tickets. Note each ticket's `Picture:`: a ticket with a picture changes a screen.
+3. `.github/workflows/guard-replay.yml` exists, so every pull request replays the guards (rule G10): it catches a test weakened by a command the live guards cannot read. If the file is missing, copy the optional starter `<my-workflow>/templates/project/.github/workflows/guard-replay.yml`, add its map line to `CLAUDE.md`, log a `Doubt:` line, and tell the owner in the final report to make "replay / replay" a required check of the "Lock main" ruleset (D-0027).
+4. The git state is clean and `main` is current (rule P23).
+5. Read the spec (`Source:`) and the tickets. Note each ticket's `Picture:`: a ticket with a picture changes a screen.
 
 ### 2. Plan the team
 

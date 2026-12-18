@@ -934,7 +934,7 @@ _In force: now (built, MW #6). Source: VEL 5; MW #6._
 
 ### [G10] Replay the guards at merge
 
-**Rule (STE):** Replay the file guards (the test guard and the rule guard) over the whole change of each pull request, as a required check, because hooks are not live in every session. Which proof counts where: (1) a live hook counts only in a signed-in session that was opened at the repo root; (2) in any other session (a cloud session, a helper outside Claude Code, a session started outside the repo root) the replay at merge is the guard for those two; (3) the attack test proves that the guard scripts themselves block what they must. A project calls the replay from its own workflow file; the optional starter is `templates/project/.github/workflows/guard-replay.yml`.
+**Rule (STE):** Replay the file guards (the test guard and the rule guard) over the whole change of each pull request, as a required check, because hooks are not live in every session. Which proof counts where: (1) a live hook counts only in a signed-in session that was opened at the repo root; (2) in any other session (a cloud session, a helper outside Claude Code, a session started outside the repo root) the replay at merge is the guard for those two; (3) the attack test proves that the guard scripts themselves block what they must. A project calls the replay from its own workflow file; the optional starter is `templates/project/.github/workflows/guard-replay.yml`, and the build skill copies it at its start checks when a project lacks it (D-0027).
 
 **Reason:** hooks are not live in every session, so a change can slip past them; a replay over the whole pull request is the one check that sees every change before the owner's merge.
 
