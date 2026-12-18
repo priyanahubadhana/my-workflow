@@ -35,3 +35,6 @@ Plain words: every project keeps one answer book. Before Claude asks you anythin
 - `docs/questions/`: question pages for the owner and the saved answers (rules A02 and P26; `/my-workflow:to-questionnaire` writes here).
 - `docs/ARCHIVE.md`: the archive of old decisions, old design principles and old rules, each marked `OLD:`. Closed: do not read or use it unless the owner asks to check old decisions. Made from the plugin's starter when the first decision changes (rule F05; `/my-workflow:domain-modeling` makes it).
 - `GLOSSARY.md`: the project's word list (rule P06; `/my-workflow:domain-modeling` writes it).
+- `docs/design/approved-pictures.txt`: the list of approved pictures that the rule guard protects (rule G06); copied from the plugin's optional starter by `/my-workflow:build` when a ticket first has a picture.
+- `.claude/stop-check.json`: the test command and the watched folders of the Stop hook (rules P13 and P17); copied from the plugin's optional starter by `/my-workflow:build`.
+- `.github/workflows/guard-replay.yml`: the guard replay on every pull request (rule G10); copied by hand from the plugin's optional starter.

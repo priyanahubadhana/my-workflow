@@ -19,8 +19,8 @@ export const CHECK =
   "(2) compare our current way, Matt Pocock's, pstack's and Anthropic's (say when one has no rule); " +
   '(3) give your pick and the case against it in one line; (4) end with how the owner can help (the every-reply line). ' +
   'Skip all of this for simple answers, facts and reports. ' +
-  'During a build, never stop for this: follow the current decision, add a "Doubt:" line to ' +
-  '"Decisions to review" in the decision home, and continue.'
+  'During a build, decide freely inside the specs and the rules and continue: log each everyday decision as a "Doubt:" line in ' +
+  '"Decisions to review" in the decision home; only a doubt that goes against a rule, or that the rules cannot settle, waits for the owner\'s approval.'
 
 // A short reply with no question mark is a simple reply: yes, no, ok,
 // continue, check it, merge it, go ahead.

@@ -119,7 +119,7 @@ test('a CRLF rule book and a CRLF state file still give the map', () => {
   assert.doesNotMatch(out, /\r/)
 })
 
-// Rule P28 (owner, 16 Dec, answer 13): one repository is one project, every
+// Rule P28 (owner, 16 Dec, D-0010 (answer 13)): one repository is one project, every
 // chat opens with "Working in <name>", and no project means a scratch session.
 test('case 1: a Project line gives "Working in <name>", then the map', () => {
   const out = run(project('Current step: 2 Explore\n'))

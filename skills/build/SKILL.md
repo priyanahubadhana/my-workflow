@@ -8,7 +8,9 @@ disable-model-invocation: true
 
 Build one feature from its tickets in `.scratch/<feature-slug>/issues/` (rule P04). The work ends as one reviewed pull request that the owner merges.
 
-You are the product manager (rule P24): you talk with the owner, plan, decide who does each piece and keep your own context small. Take short results, not details. Builders build, the reviewer checks, and you merge each passed ticket into one integration branch.
+You are the product manager (rule P24). Your brief (advice, not fixed rules): you are Opus, the main chat and the guide on the step map. You own the whole product and talk with the owner. Understand the owner's goal, follow the route map, plan the work, and decide who does each part; job by job, do a piece yourself or hand it down. Keep your own context small: take short results, not details. Before work is called done, check it against what the owner asked for. These are the basics; go beyond them whenever it gives the owner a better result.
+
+In this skill: builders build, the reviewer checks, and you merge each passed ticket into one integration branch.
 
 Based on Matt Pocock's `/implement-spec` (MIT, `skills/_licenses/matt-pocock/LICENSE`): his ticket graph and its frontier, with our review on every ticket, pstack's four questions before any split, and our safe clean-up.
 
@@ -29,8 +31,8 @@ Stop only for rule A01's five items (money, logins and secrets, switching a part
 
 Run these from the project's root. Fix what fails before any builder starts.
 
-1. `node <my-workflow>/scripts/check-tickets.mjs`: every `Picture:` and `Source:` exists, and every `Picture:` is listed in `docs/design/approved-pictures.txt`, so that the picture guard protects it (rules P04, G06).
-2. `.claude/stop-check.json` names the project's test command (`"test"`), so the Stop hook can hold a builder until the tests are green (rules P13, P17). If the file is missing, write it with the project's test command and the folders that send data to the server (`"watched"`), and log a `Doubt:` line.
+1. `node <my-workflow>/scripts/check-tickets.mjs`: every `Picture:` and `Source:` exists, and every `Picture:` is listed in `docs/design/approved-pictures.txt`, so that the picture guard protects it (rules P04, G06). If a ticket has a picture and the project has no `docs/design/approved-pictures.txt`, copy the optional starter `<my-workflow>/templates/project/docs/design/approved-pictures.txt`, add the approved pictures, add its map line to `CLAUDE.md`, and log a `Doubt:` line.
+2. `.claude/stop-check.json` names the project's test command (`"test"`), so the Stop hook can hold a builder until the tests are green (rules P13, P17). If the file is missing, copy the optional starter `<my-workflow>/templates/project/.claude/stop-check.json`, set the project's test command and the folders that send data to the server (`"watched"`), add its map line to `CLAUDE.md`, and log a `Doubt:` line.
 3. The git state is clean and `main` is current (rule P23).
 4. Read the spec (`Source:`) and the tickets. Note each ticket's `Picture:`: a ticket with a picture changes a screen.
 
@@ -86,6 +88,8 @@ Remove each finished worktree with `git worktree remove <path>`, without `--forc
 ### 7. Hand over to the owner
 
 Rewrite the pull request body (use `/my-workflow:pr`): what the feature does, one line per ticket with its proof, the reviewer's notes, every `Doubt:` line, and **one screenshot per screen ticket** (a ticket with a `Picture:`), next to its approved picture. The owner looks at screen changes once, here, and approves the result by merging (rules P03, P07, A01). Run the merge checks first (rule A08). Mark the pull request ready for review. Do not merge: the owner merges (rule F13).
+
+After the owner merges, fold the Change in progress box into the feature's page and add a dated line to the page's history (rule P06; the fold steps of `/my-workflow:to-spec`). You, the product manager, do the fold, in a small follow-up pull request.
 
 Then send the owner one short report: the pull request link, what is in it, what waits for them (only the stops of rule A01, if any), and how they can help.
 

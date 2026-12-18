@@ -15,9 +15,15 @@
 // whose In force line says "not built yet" under "**Decided"; it lists no
 // other ID.
 //
+// An inventory row marked "Dropped" is no rule and has no pointer. Every
+// behaviour rule has one "**Reason:**" line (the licence notes L01 to L05 need
+// none). The book never says "from the merge of this rule book" (the merge was
+// on 14 Dec 2026) or "analyze check" (no such check exists), and every
+// scripts/*.mjs that it names exists.
+//
 // Run: node scripts/check-rulebook.mjs [inventory] [rulebook]
 // Exit code 0 when everything holds, 1 when anything fails.
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { isMain, lf } from './lib.mjs'
@@ -41,6 +47,7 @@ export function readInventory(text) {
       sections: sections.map((name) => (name === 'all' ? 'Opening' : name)),
       later: status.startsWith('Decided, later'),
       open: status.startsWith('Open'),
+      dropped: status.startsWith('Dropped'),
     })
   }
   return rows
@@ -52,6 +59,8 @@ export function readBook(text) {
   const pointers = []
   const strays = []
   const wip = []
+  const deadWords = []
+  const scripts = []
   let section = null
   let rule = null
   let inWip = false
@@ -59,6 +68,10 @@ export function readBook(text) {
   const lines = lf(text).split('\n')
   lines.forEach((line, index) => {
     const at = index + 1
+    for (const [words, why] of DEAD_WORDS)
+      if (line.toLowerCase().includes(words)) deadWords.push({ at, words, why })
+    for (const named of line.matchAll(/scripts\/[\w./-]*?\.mjs/g))
+      scripts.push({ at, path: named[0] })
     const sectionHead = line.match(/^## (S\d+|Opening)\b/)
     if (line.startsWith('## ')) {
       section = sectionHead ? sectionHead[1] : null
@@ -77,7 +90,15 @@ export function readBook(text) {
     }
     const ruleHead = line.match(/^### \[([A-Z]\d\d)\] \S/)
     if (ruleHead) {
-      rule = { id: ruleHead[1], section, at, ste: 0, plain: 0, status: '' }
+      rule = {
+        id: ruleHead[1],
+        section,
+        at,
+        ste: 0,
+        reason: 0,
+        plain: 0,
+        status: '',
+      }
       rules.push(rule)
       return
     }
@@ -92,6 +113,7 @@ export function readBook(text) {
     if (/\[[A-Z]\d\d\]/.test(line)) strays.push({ at, line })
     if (!rule) return
     if (line.startsWith('**Rule (STE):** ')) rule.ste += 1
+    if (line.startsWith('**Reason:** ')) rule.reason += 1
     if (line.startsWith('**In plain words:** ')) rule.plain += 1
     const status = line.match(/^_(In force|Open): .*Source: .+_$/)
     if (status) {
@@ -99,17 +121,45 @@ export function readBook(text) {
       rule.notBuilt = /not built yet/.test(line)
     }
   })
-  return { rules, pointers, strays, wip }
+  return { rules, pointers, strays, wip, deadWords, scripts }
 }
 
-/** Compares the two. Returns the list of failures (empty when all holds). */
-export function check(inventory, book) {
+/** Phrases that must not come back, with the reason the check prints. */
+const DEAD_WORDS = [
+  [
+    'from the merge of this rule book',
+    'the merge was on 14 Dec 2026: write "now (since 14 Dec)"',
+  ],
+  ['analyze check', 'no analyze check exists: name the check that really runs'],
+]
+
+/** The licence notes (section S13) are the only rules without a Reason line. */
+const needsReason = (id) => !id.startsWith('L')
+
+/**
+ * Compares the two. Returns the list of failures (empty when all holds).
+ * `exists` says whether a path from the repository root exists.
+ */
+export function check(
+  inventory,
+  book,
+  exists = (path) => existsSync(join(root, path)),
+) {
   const failures = []
   const known = new Map(inventory.map((row) => [row.id, row]))
 
   for (const row of inventory) {
     const [first, ...others] = row.sections
     const mine = book.rules.filter((rule) => rule.id === row.id)
+    if (row.dropped) {
+      if (mine.length)
+        failures.push(`${row.id}: is dropped in the inventory, but is a rule`)
+      if (book.pointers.some((pointer) => pointer.id === row.id))
+        failures.push(
+          `${row.id}: is dropped in the inventory, but has a pointer`,
+        )
+      continue
+    }
     if (mine.length !== 1) {
       failures.push(`${row.id}: is a rule ${mine.length} times, must be 1`)
       continue
@@ -120,6 +170,8 @@ export function check(inventory, book) {
         `${row.id}: rule is in ${rule.section}, its first section is ${first}`,
       )
     if (rule.ste !== 1) failures.push(`${row.id}: needs one "Rule (STE)" line`)
+    if (needsReason(row.id) && rule.reason !== 1)
+      failures.push(`${row.id}: needs one "Reason" line`)
     if (rule.plain !== 1)
       failures.push(`${row.id}: needs one "In plain words" line`)
     if (!rule.status)
@@ -180,6 +232,13 @@ export function check(inventory, book) {
       failures.push(
         `${entry.id}: "Work in progress" line ${entry.at} names no rule of the book`,
       )
+  for (const dead of book.deadWords ?? [])
+    failures.push(`line ${dead.at}: "${dead.words}": ${dead.why}`)
+  for (const named of book.scripts ?? [])
+    if (!exists(named.path))
+      failures.push(
+        `line ${named.at}: names ${named.path}, which does not exist`,
+      )
   for (const stray of book.strays)
     failures.push(
       `line ${stray.at}: an [ID] tag outside a rule heading or a pointer line`,
@@ -217,7 +276,7 @@ function main() {
   if (inventory.length === 0) failures.push('the inventory has no rows')
   if (failures.length === 0) {
     console.log(
-      'PASS: every inventory ID is a rule exactly once, in its first section; pointers only where the inventory lists a second section; "Work in progress" lists every Open and every not-built rule, and nothing else.',
+      'PASS: every inventory ID that is not dropped is a rule exactly once, in its first section, with its Reason line (licence notes exempt); pointers only where the inventory lists a second section; "Work in progress" lists every Open and every not-built rule, and nothing else; no dead words; every named script exists.',
     )
     return
   }

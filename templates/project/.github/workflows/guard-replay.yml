@@ -1,0 +1,9 @@
+# Optional starter (rule G10 of the my-workflow rule book): replays the my-workflow guards over
+# every pull request, because hooks are not live in every session. Copy it to the project's
+# .github/workflows/guard-replay.yml, then make "replay / replay" a required check in the
+# project's "Lock main" ruleset.
+name: Guard replay
+on: pull_request
+jobs:
+  replay:
+    uses: priyanahubadhana/my-workflow/.github/workflows/replay-guards.yml@main

@@ -79,3 +79,45 @@ You win twice: fewer tokens, and a sharper hook for the agent to hang its thinki
 - The **environment** is a source of truth too (`package.json` scripts, config files, the directory layout, `--help` output), and a document that restates it is a **cache**: a copy of a lookup, earning its load only when the lookup is expensive. Cache what the agent cannot find by looking: the unwritten convention, the reason behind a choice, the gotcha no config confesses. Leave the one-file, one-command lookups to the environment, where they cannot go stale.
 - Check every line for **relevance**: does it still bear on what the document does? A line loses relevance by never bearing on the task (mere exposition, or a branch that should be disclosed) or by going stale as the behaviour or world it describes changes. Shorter documents are easier to keep relevant. Without a pruning discipline the default fate is **sediment**: stale layers that settle because adding feels safe and removing feels risky, until you must core down through them to find what is still live.
 - Hunt **no-ops** sentence by sentence: an instruction the model already obeys by default pays load to say nothing. The test (does it change behaviour versus the default?) is model-relative, not reader-relative: two people disagreeing about a no-op disagree about the default, and settle it by running the document, not by debate. When a sentence fails, delete the whole sentence rather than trim words from it. The test also grades leading words: a word too weak to beat the default (_be thorough_ when the agent is already thorough-ish) is a no-op, and the fix is a stronger word (_relentless_), not a different technique.
+
+## Building a new skill
+
+Local section (rule F04 of the my-workflow rule book; moved here from the rule on 18 Dec 2026, final plan question 30): build each new skill of our own by this method, three tests first.
+
+Version 3's skill method, as written there (Workflow tab, "Skill: how we build one"):
+
+> Every new skill is built with /skill-creator and follows the format of Anthropic's published skills ([anthropics/skills](https://github.com/anthropics/skills)). A skill is treated like a spec: it is done when its tests prove it works.
+>
+> **The format.** A skill is a folder. Only SKILL.md is required. SKILL.md starts with a header (name and description), then the instructions.
+>
+> ```
+> ---
+> name: skill-name
+> description: What the skill does and when to use it.
+> ---
+>
+> Instructions go here.
+> ```
+>
+> **Rules for writing one**
+>
+> - **name:** lowercase, with hyphens for spaces.
+> - **description** decides when the skill is used, so every "when to use" goes here, not in the body. Make it a little pushy: Claude tends to use skills less often than it should.
+> - **Three loading levels.** The name and description are always visible to Claude. The body loads only when the skill is used. Files in scripts/, references/ and assets/ load only when the body points to them.
+> - **Keep SKILL.md under about 500 lines.** Move longer material into references/ and say in the body when to read each file.
+> - **Explain why, not just what.** Plain reasons work better than all-caps MUST rules. Add examples, and give the exact output template when the format matters.
+> - **No surprises.** A skill does only what its description says.
+>
+> **Steps with /skill-creator**
+>
+> 1. **Capture the intent:** what the skill should do, when it should trigger, what it outputs, and whether it needs tests.
+> 2. **Interview for edge cases:** inputs, outputs, example files, what counts as success.
+> 3. **Draft SKILL.md** in the format above.
+> 4. **Write 2–3 realistic test prompts** in an evals/ folder, the way a real user would ask.
+> 5. **Run each test with and without the skill,** then compare and review the results.
+> 6. **Rewrite from the feedback** and repeat until the results are right.
+> 7. **Tune the description** so the skill triggers at the right moments.
+>
+> **Update, tests first (added 8 Dec).** Before step 3, run the task once without the skill and note where Claude struggles. Then write 3 tests for those gaps, and only then draft SKILL.md. This follows Anthropic's skill guide ("build evaluations first") and the Design Rulebook.
+>
+> Worked examples: /in-your-own-words is the smallest possible skill, one instruction. /skill-creator is a full one, with scripts, references and a test setup.

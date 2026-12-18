@@ -14,7 +14,7 @@ Tickets are always local files in the repo, never GitHub issues or another track
 
 ### 1. Gather context
 
-Work from whatever is already in the conversation context. If the user passes a reference (a spec path, an issue number or URL) as an argument, fetch it and read its full body and comments.
+Work from whatever is already in the conversation context. If the user passes a reference (a spec path or a ticket file) as an argument, fetch it and read its full body and comments.
 
 ### 2. Explore the codebase (optional)
 

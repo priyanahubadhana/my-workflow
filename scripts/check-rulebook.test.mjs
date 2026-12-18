@@ -22,6 +22,8 @@ const rule = (id, status = 'In force: now.') =>
     '',
     '**Rule (STE):** Do the thing.',
     '',
+    '**Reason:** Because the thing matters.',
+    '',
     '**In plain words:** The thing is done.',
     '',
     `_${status} Source: AUD:1._`,
@@ -157,6 +159,76 @@ test('a rule in the wrong "Work in progress" list fails', () => {
 test('a rule without its two layers or its status line fails', () => {
   const book = goodBook.replace('**In plain words:** The thing is done.', '')
   assert.match(failuresOf(book).join('\n'), /needs one "In plain words" line/)
+})
+
+test('a behaviour rule without its Reason line fails', () => {
+  const book = goodBook.replace(
+    rule('A06'),
+    rule('A06').replace('**Reason:** Because the thing matters.', ''),
+  )
+  assert.match(failuresOf(book).join('\n'), /A06: needs one "Reason" line/)
+})
+
+test('a licence note needs no Reason line', () => {
+  const inventory = readInventory(
+    inventoryText + '\n| L01 | Licence | upstream | S13 | Decided: yes. |',
+  )
+  const licence = rule('L01').replace(
+    '**Reason:** Because the thing matters.',
+    '',
+  )
+  const book = readBook(goodBook + '\n## S13 Licences\n' + licence)
+  assert.deepEqual(check(inventory, book), [])
+})
+
+test('a dropped row must not be a rule and needs none', () => {
+  const inventory = readInventory(
+    inventoryText.replace(
+      'Decided, later on the owner\'s yes: "x".',
+      'Dropped (18 Dec): replaced.',
+    ),
+  )
+  const without = readBook(goodBook.replace(rule('A06'), ''))
+  assert.deepEqual(check(inventory, without), [])
+  assert.match(
+    check(inventory, readBook(goodBook)).join('\n'),
+    /A06: is dropped in the inventory, but is a rule/,
+  )
+})
+
+test('the old phrase "from the merge of this rule book" fails', () => {
+  const book = goodBook.replace(
+    'In force: now.',
+    'In force: from the merge of this rule book.',
+  )
+  assert.match(
+    failuresOf(book).join('\n'),
+    /"from the merge of this rule book": the merge was on 14 Dec 2026/,
+  )
+})
+
+test('the dead words "analyze check" fail', () => {
+  const book = goodBook.replace(
+    '**Rule (STE):** Do the thing.',
+    '**Rule (STE):** Do the thing. The analyze check fails without it.',
+  )
+  assert.match(failuresOf(book).join('\n'), /"analyze check": no analyze/)
+})
+
+test('a named script that does not exist fails', () => {
+  const book = readBook(
+    goodBook.replace(
+      '**Rule (STE):** Do the thing.',
+      '**Rule (STE):** Run `scripts/real.mjs` and `scripts/gone.mjs`.',
+    ),
+  )
+  const failures = check(
+    readInventory(inventoryText),
+    book,
+    (path) => path === 'scripts/real.mjs',
+  ).join('\n')
+  assert.match(failures, /names scripts\/gone\.mjs, which does not exist/)
+  assert.doesNotMatch(failures, /scripts\/real\.mjs/)
 })
 
 test('the real rule book passes against the real inventory', () => {

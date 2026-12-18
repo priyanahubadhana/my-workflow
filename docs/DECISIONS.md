@@ -4,10 +4,164 @@ The project's decision home: only the decisions that are true today. Before Clau
 
 How an entry looks: `## D-0001 Title (date)`, then a `By:` line (the owner's own words in quotes, or "Claude's pick"), a `Search words:` line and a one-line reason. When a decision changes, rewrite it here in place with the same number, and copy the old entry word for word to `docs/ARCHIVE.md` with `OLD:` in front.
 
+The entries D-0001 to D-0023 are the answers of the old answers file (`docs/questions/rule-book-fix-answers.md`) that are still true on 18 Dec 2026; each names its old answer number, so an older citation such as "answer 27" still leads here. The old file's whole text is in the archive (final plan, question 14).
+
 ## Decisions
 
-(None yet.)
+## D-0001 Step order: talk, grill, read-back, then the spec (2026-12-16)
+
+By: owner, 16 Dec 2026, step map page, question 1: "grill first".
+Search words: step order, step map, grill before spec, planning order
+The book's order holds: talk the plan through, then the grill, then the read-back, then `/my-workflow:to-spec` (rules P05, P07, P27). Version 3's spec-first cycle of 9 Dec is replaced. Was answer 1.
+
+## D-0002 Explore: a written rule, a guard only after a failed test (2026-12-15)
+
+By: owner, 15 Dec 2026, page "Rule book fix: three questions": "A written rule now; a guard only if the test shows a code edit while exploring".
+Search words: explore, notes only, notes-only guard, research step
+While exploring, Claude writes only notes (rule P27). A notes-only guard is built only if a test shows a file change outside the notes folder while exploring. Was answer 2.
+
+## D-0003 The route map: a Skill word, the skip question and the better path (2026-12-16)
+
+By: owner, 16 Dec 2026, 16:17 UTC, by voice (retold in the old answer): one "Skill:" word on each step line; "Next step is X, do we need it?"; "If a better path shows up, suggest it in one line; otherwise follow the map".
+Search words: route map, step map, Skill word, skip a step, better path
+Each step line of "The steps in order" names its skill; a step that may not fit is asked about and skipped on a no, with the skip logged; a better path is suggested in one line (rule P27). Rule K01's lock stays on the flow skills only (7 since pull request 36). Was answer 4.
+
+## D-0004 One main Claude: the product manager, Opus managers, Sonnet builders (2026-12-16)
+
+By: owner, 16 Dec 2026, 16:23 to 18:39 UTC, by voice (retold in the old answer); correction, 18:38 UTC: "multiple Opus" meant sub-managers, not Opus builders.
+Search words: one main Claude, product manager, area manager, sub-managers, Sonnet builders, roles, helpers
+The main Opus chat is the product manager: it talks with the owner, plans and decides, and keeps its own context small; for a big job it hands whole parts to Opus managers, each with its own Sonnet builders, and each layer sends up only a short result. This is advice for the manager, with no set numbers or levels; speed and good results come before token cost (rules P24, M01). Was answer 5.
+
+## D-0005 Three role briefs, as advice (2026-12-16)
+
+By: owner, 16 Dec 2026, 18:46 UTC, by voice: "These are the basics; you may go beyond them whenever it gives the owner a better result".
+Search words: role briefs, product manager brief, area manager brief, builder brief
+Three short role briefs, advice and not fixed rules: the product manager (the main chat; its brief is in `skills/build/SKILL.md`), the area manager (`agents/area-manager.md`) and the builder (`agents/builder.md`; a builder goes beyond its brief only within its card). The product manager picks only the roles a project needs. Was answer 6.
+
+## D-0006 Rule P05: one blank Change in progress form (2026-12-16)
+
+By: owner, 16 Dec 2026, thread "Discuss rule P05 own to-spec" (retold in the old answer).
+Search words: change in progress, spec form, to-spec, quality list, scenarios, proof lines, tasks table
+One blank "Change in progress" form lives once in the plugin, with few headings; each project keeps its own quality list and the form only points to it. There is no tasks table (tickets are the only job list); scenarios keep their names and words and become proof lines in the box, with the "3 to 5 scenarios, one goes wrong" rule. Was answer 7.
+
+## D-0007 Pull request 17 (the dashboard) is not for this repository (2026-12-16)
+
+By: owner, 16 Dec 2026, question 3: close it unmerged.
+Search words: pull request 17, dashboard, Claude Duet
+The dashboard was for a separate Claude Duet project. No rule change; ignore it. Was answer 8.
+
+## D-0008 Doubts during a build (2026-12-16)
+
+By: owner, 16 Dec 2026, 14:39 and 14:40 UTC, question 4; correction, 19:09 UTC: `/retro` stays, and only the owner starts it.
+Search words: doubt, Decisions to review, build stop, check-in, safest option, waiting doubts, retro
+In planning, Claude asks the owner directly. In building, Claude decides freely inside the specs and the rules and keeps going, and never contradicts an owner decision; every everyday build decision is logged in "Decisions to review" for a look back that the owner starts, and these lines are not shown at check-in. Only a doubt that goes against a rule, or that the rules cannot settle, waits for the owner's approval; on the owner's return Claude shows only those waiting doubts. This replaced "take the safest option, log it and carry on" for such doubts (rules A01, F07). Was answer 9.
+
+## D-0009 No log of every answer, and no stop check that holds back replies (2026-12-16)
+
+By: owner, 16 Dec 2026, 18:36 UTC: no to a new answer book that logs every answer ("logging everything would mean thousands of lines").
+Search words: answer log, decision check missed, stop check on replies, contradictions
+Finalised decisions are already recorded, so no book logs every answer, and no stop check holds back replies; the owner points out contradictions. Was answer 11.
+
+## D-0010 One repository is one project (2026-12-16)
+
+By: owner, 16 Dec 2026, 15:08 UTC and after, folder layout Picks 2 and D (retold in the old answer).
+Search words: one repository per project, Project line, Working in, scratch session
+Every project has its own GitHub repository, and the repository is the project; `CLAUDE.md` has a `Project: <name>` line, and every chat starts by saying where it works ("Working in <name>"). With no project repository, a chat is a scratch session that saves nothing (rule P28). Was answers 13 and 14.
+
+## D-0011 Seven default files; one safety lock per project (2026-12-16)
+
+By: owner, 16 Dec 2026, 18:54 UTC, by voice, after discussion: one safety list per project, and only one.
+Search words: default files, seven files, safety lock, settings file, settings.json, user settings, hidden list
+Every project starts with seven default files: `CLAUDE.md`, `README.md`, `CHANGELOG.md`, `docs/DECISIONS.md`, `docs/IDEAS.md`, `docs/STATE.md` and `.claude/settings.json`, "the safety lock (the settings file)", copied once from the plugin's starter; no second list in `~/.claude/settings.json`, because two lists can disagree and the owner cannot see a hidden one. Downside accepted: a better list later means updating each project (rules P29, I08). Was answers 10 and 15.
+
+## D-0012 The M01 cost test is dropped (2026-12-17)
+
+By: owner, 17 Dec 2026, about 06:28 IST, by voice: his earlier tests showed no quality difference between Opus and Sonnet builders when the instructions are right.
+Search words: cost test, Opus builders, Sonnet builders, M01
+Builders stay Sonnet; an Opus manager that delegates well to Sonnet builders is more effective in total (rule M01, D-0004). Lesson: fact-check a pending item against the decided answers before proposing it. Was answer 30.
+
+## D-0013 The two extra lines in the role briefs stay (2026-12-16)
+
+By: owner, 16 Dec 2026, 19:11 UTC, by voice: keep both lines.
+Search words: role-brief extras, tests first, reviewer's check
+"Tests first" in `agents/builder.md` and "The reviewer's check (rules P15 and M01) still runs" in `agents/area-manager.md` stay, because they come from rules already decided. Was answer 17.
+
+## D-0014 "After the freeze, a new rule comes only from a test that went wrong" is not the owner's (2026-12-16)
+
+By: owner, 16 Dec 2026, 19:11 UTC, by voice.
+Search words: freeze, new rule from a test, 15 Dec brief, goal line
+Claude wrote that line in the goal line of the 15 Dec brief. It is not a decision; never cite it as the owner's. Was answer 18.
+
+## D-0015 /setup-project runs on auto, by six setup rules (2026-12-17)
+
+By: owner, 17 Dec 2026, about 02:35 IST, control-panel note (retold in the old answer): it runs on auto only, with no "do it yourself" question.
+Search words: setup-project, auto setup, missing files, never overwrite, created and skipped
+(a) Only add missing files, never overwrite; (b) only the seven default files plus the `Project:` line; (c) stay inside one project folder; (d) copy the safety lock from the plugin starter, never link it; (e) the quality list and the tool picks stay blank for the owner; (f) end with one list: created, and skipped because it already existed (rule P29). Was answer 22.
+
+## D-0016 This repository's project name is "my-workflow" (2026-12-17)
+
+By: owner, 17 Dec 2026, about 03:07 IST, control-panel note: keep "my-workflow".
+Search words: project name, my-workflow, Working in my-workflow
+One repository is one project (D-0010), and this one is "my-workflow". Was answer 24.
+
+## D-0017 Five skills save in the right place (2026-12-17)
+
+By: owner, 17 Dec 2026, about 04:29 IST, by voice, via the control panel: yes.
+Search words: handoff, claude-handoff, domain-modeling, grill-with-docs, to-spec, research, to-questionnaire, where skills save, git user name
+`/handoff` and `/claude-handoff` rewrite `docs/STATE.md` (rule F12); `/domain-modeling` and `/grill-with-docs` write decision notes into `docs/DECISIONS.md` (rule N08); `/to-spec` writes the Change in progress box on `docs/features/<feature>.md` (rules P05, P06); `/research` saves in `docs/notes/` (rule P27); `/to-questionnaire` saves in `docs/questions/`, with a map line. `/setup-project` checks git's user name and email before it commits. Was answer 26.
+
+## D-0018 The decision file holds only today's answers; old ones go to a closed archive (2026-12-17)
+
+By: owner, 17 Dec 2026, about 05:50 to 06:03 IST, by voice: "Do it"; "Let's add it to the lock".
+Search words: decision file, today's answers, archive, OLD, closed archive, archive lock, decision format
+`docs/DECISIONS.md` holds only the decisions that are true today, each with a number, a date, a "By:" line, a "Search words:" line and a one-line reason; a changed decision is replaced in place, and the old one goes word for word, with "OLD:", into one closed archive (old decisions, old design principles, old rules) that is read only when the owner asks. The archive lock is in the safety lock and the guard hooks. No splitting by topic; scope: only the plugin and new projects, and old projects are not touched (rules F05, N08, I08). Was answer 27.
+
+## D-0019 Our own /to-spec, as built (2026-12-17)
+
+By: owner, 17 Dec 2026, about 06:22 IST, by voice: "Let's move ahead"; about 10:25 IST: "I like it the way it is".
+Search words: to-spec, Change in progress form, fold steps, status line in the box
+`/my-workflow:to-spec` writes the Change in progress box from the one blank form `skills/to-spec/CHANGE-IN-PROGRESS.md` (Matt's sections, Builds on, the door line, proof lines, the Design and quality check, the security check) and ends with the fold steps. The box gets no status line: progress stays on the tickets and in the live state file (rules P05, P06). Was answers 29 and 31.
+
+## D-0020 The "Already decided?" check searches by meaning and opens cited sources (2026-12-17)
+
+By: owner, 17 Dec 2026, about 10:41 IST, by voice: it has happened many times (decided questions were asked again on 14, 15, 16 and 17 Dec).
+Search words: already decided, decision check, search by meaning, cited sources, small detail
+Search by meaning, not only by rule ID or exact words, and open every source that the rules cite; a small missing detail is Claude's call and is logged; only a choice that no rule or answer settles goes to the owner (rule F05, `scripts/decision-check.mjs`). Was answer 32.
+
+## D-0021 The other work skills get no lock (2026-12-17)
+
+By: owner, 17 Dec 2026, about 10:45 IST, by voice: "We don't need to lock it."
+Search words: work skills, lock, disable-model-invocation, work-skills menu, flow skills
+Claude suggests a work skill from the step map's Skill: line or the work-skills menu, and runs it after the owner's yes; no extra mechanism. Only the flow skills are locked: 7 since pull request 36 (rule K01). Was answer 34.
+
+## D-0022 The build skill (2026-12-17)
+
+By: owner, 17 Dec 2026, about 10:42 IST, by voice: "Yes. Go, yes to all."
+Search words: build skill, ticket graph, frontier, worktree, reviewer on every ticket, screenshot per screen ticket, known mistakes
+`/my-workflow:build` works the ticket graph with pstack's four questions first, a Sonnet builder per ticket in its own worktree made from the integration branch, and the Opus reviewer on every ticket; one pull request at the end. The owner looks at screen changes once, in the pull request, with one screenshot per screen ticket; `/implement` and `/implement-spec` are removed; each project's "Known mistakes" section is read by builders (rules P24, K01, N01). Was answer 35.
+
+## D-0023 Picture-first question cards in /to-questionnaire (2026-12-17)
+
+By: owner, 17 Dec 2026, about 22:40 to 23:02 IST, by voice: "Yeah"; "not silent defaults"; "I am confident in my reasoning: my brain will make the best decision if given the right facts."
+Search words: question cards, to-questionnaire, card page, picture first, setup questions, purpose line
+`/my-workflow:to-questionnaire` makes the owner's card page from `skills/to-questionnaire/card-page.html` in the approved sample card's look; Matt's two setup questions are asked each time, with the owner's own answers shown as ticked recommended answers; each card has a purpose line and an "Already decided" line, and the check `scripts/check-question-page.mjs` runs before a page is shown (rule A02). Was answer 36.
 
 ## Decisions to review
 
 Doubts and everyday build decisions, one "Doubt:" line each, for a look back that the owner starts.
+
+The open Doubt lines of the old answers file, copied here on 18 Dec 2026 when the file moved to the archive (the closed ones stay only in the archive):
+
+- Doubt: `/improve-codebase-architecture` and `/setup-matt-pocock-skills` (`SKILL.md`, `domain.md`) also pointed at `docs/adr/`; they now point at `docs/DECISIONS.md` so that no skill looks for a folder that no longer gets made. (D-0017)
+- Doubt: our old template (Learning Notes `docs/features/_TEMPLATE.md`) was not read again, because the owner put old projects out of scope; the headings of the Change in progress form come from the rule book lines that name what the template gave (P05, P07, D-0006). (D-0019)
+- Doubt: Matt's "check with the user that these seams match" is dropped; the read-back is the owner's yes (rule P07: two planning stops only), and the seams are written in the box for the reviewer. (D-0019)
+- Doubt: Matt's "Further notes" and our "On the iPad later" line: "Further notes" stays; "On the iPad later" is a Learning Notes line and is not in the universal form. (D-0019)
+- Doubt: the build skill has not run end to end on a real project yet; the PC test is `docs/tests/build-skill-pass-list.md`. (D-0022)
+- Doubt: pull request 36 was merged without the 20-minute PC test in `docs/tests/build-skill-pass-list.md` (owner, 17 Dec 2026, about 10:54 IST, by voice: "Complete whatever pending task is here and merge whatever that is built"); a worktree or guard problem on Windows shows only then. (D-0022)
+- Doubt: the word limit is 150 words a card, Claude's call from the sample card's "about 130"; the drawing's own labels and the folds are not counted. (D-0023)
+- Doubt: the two setup questions are asked in one short chat message, not on a card page, because the page is built from their answers. (D-0023)
+- Doubt: the check reads the markers of the skill's own template (`data-card`, `data-colour`, `data-purpose` and the others), not any HTML page; a page not made from the template fails with "no question card". (D-0023)
+- Doubt: "one meaning per colour" is checked from the legends: each fill used in a picture with two or more fills is named in its legend, and one colour has one meaning on the whole page. Colours outside the legends (the red problem mark, the blue pick) are not checked. (D-0023)
+- Doubt: the card keeps the sample card's second fold, "Details for Claude (you can skip this)", for the purpose line, the "Already decided" line, "in your own words" and the four sources; "Explain this" holds the simple story and the exact line, as rule A02 says. (D-0023)
+- Doubt: in the run with the skill the Matt, pstack and Anthropic lines said "no rule found" without reading those sources; the skill now says to read them in the chat first. Not run again. (D-0023)
+- Doubt: the hand-drawn pictures vary in quality; the second sample picture has a floating label. The check cannot judge a drawing; the owner judges it on the page. (D-0023)

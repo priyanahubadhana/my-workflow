@@ -1,15 +1,16 @@
 # The one rule book
 
-**What this is:** the one rule book for every project of the owner (Learning Notes, the video editor, the Skill Lab, the Obsidian project). It lives in `my-workflow`, the plugin that every project installs. The one rule book becomes version 1.0 of the plugin, and every project updates from it (AUD:190).
+**What this is:** the one rule book for every new project of the owner. It lives in `my-workflow`, the plugin that every project installs, and every project takes it from there (AUD:190). The owner's older projects are out of scope (D-0018 (answer 27)); the pieces written for them are parked in section S12.
 
-**Where it comes from:** `docs/RULEBOOK-INVENTORY.md` lists 105 items. Each item is one rule here, with the same ID. Nothing else is in this book. `node scripts/check-rulebook.mjs` proves it: every ID is here exactly once.
+**Where it comes from:** `docs/RULEBOOK-INVENTORY.md` lists 105 items. Each item is one rule here, with the same ID, except the 2 items that were dropped on 18 Dec 2026 (A05 and K03): they are only in "What we dropped and why". Nothing else is in this book. `node scripts/check-rulebook.mjs` proves it: every ID that is not dropped is here exactly once, and every behaviour rule has its "Reason:" line.
 
 ## How to read this book
 
 - **The tag** in square brackets in front of each rule (for example F05) is the item's ID in the inventory.
 - **Rule (STE):** the exact rule, written for Claude in Simplified Technical English.
 - **In plain words:** the same rule in simple words, with an example from one of the owner's projects.
-- **In force:** says from when the rule holds. "Now" means today. "From the merge of this rule book" means: the owner decided it earlier, only its timing was open, and the owner's merge of this book is the yes that starts it. Where a tool (a hook, a setting, a skill edit, a skill or a project ticket) must still be built, the line says "not built yet", and the rule is listed under "Work in progress" below. A project follows this book from the day it takes the book (rule F03).
+- **Reason:** why the rule exists, in the owner's words where they exist (rule F09). Every behaviour rule has one; the licence notes of section S13 need none.
+- **In force:** says from when the rule holds. "Now" means today. "Now (since 14 Dec)" means: the owner decided it earlier, only its timing was open, and the owner's merge of this book on 14 Dec 2026 started it. Where a tool (a hook, a setting, a skill edit, a skill or a project ticket) must still be built, the line says "not built yet", and the rule is listed under "Work in progress" below. A project follows this book from the day it takes the book (rule F03).
 - **Source:** the short names of `docs/RULEBOOK-INVENTORY.md` (AUD, HO, CM, PH, DEC, NT, VE1, VEL, MW, OWN) and, where the inventory names them, the project goal, the README, the upstream licence files and project memory. The source holds the owner's words, the date and the case against each pick.
 - **"See" lines:** a rule that belongs to two sections is written once, in its first section. The other section has one line that points to it.
 - **Words:** "the owner" is the person who owns the project. "Ticket" is one small piece of work; older sources say "part" or "task", and tickets replace both (rule P03). "The decision home" is the one place where a project keeps its decisions (rule F05). Tool names in a universal rule are examples; each project picks its own tools.
@@ -31,7 +32,7 @@ This map is the order of work for every feature and every change. Each line name
 10. **Review.** Check each ticket against its spec before it goes in. Skill: `/my-workflow:mp-code-review`. Rules: P15, P21, P12, P17, P03.
 11. **Owner's merge.** Run the merge checks, then the owner merges. Skill: `/my-workflow:pr`. Rules: A08, F13, G10, F19.
 12. **Release.** One deep review of the whole release; the owner switches it on. Skill: `/my-workflow:thermos`. Rules: P15, P16, P18, A01.
-13. **Owner's test and feedback.** The owner tests and sends the changes back as one batch, to step 2. Skill: `/my-workflow:triage` (the owner types it), then `/my-workflow:diagnosing-bugs` for a hard bug. Rules: A04, P14.
+13. **Owner's test and feedback.** The owner tests and sends the changes back as one batch, to step 2; triage writes each finding as a local ticket file (rule P04), not as an online issue. Skill: `/my-workflow:triage` (the owner types it), then `/my-workflow:diagnosing-bugs` for a hard bug. Rules: A04, P14.
 14. **Look back.** The owner starts `/my-workflow:retro`; lessons become checks and rule changes on the owner's yes. Skill: `/my-workflow:retro` (the owner types it). Rules: P25, N01, G02, F21.
 
 ## Work in progress: tested once the book is live
@@ -41,19 +42,19 @@ These parts of the book are written but not working yet. They are checked once t
 **Decided, but a tool still has to be built:**
 
 - [F01] Skills point to this book, and a program makes the short core. Done when: each skill that repeats a book rule carries a pointer line instead of the copy, and a program makes the short core of this book.
-- [G03] One test per feature. Done when: each row of a project's feature register has its test.
-- [P06] The Change in progress box. Done when: the analyze check finds a spec by the box heading.
+- [G03] One test per feature. Done when: each row of a project's feature register has its test, so that rule G01 protects each feature.
 - [P11] Seams kept on purpose. Done when: each project's listed seam has its code comment (the four skills carry the pointer line since 16 Dec).
 - [P23] The start-of-work check. Done when: a SessionStart hook in the plugin catches a broken repo state and loads the short core into every new chat.
-- [N01] Repeated findings become checks. Done when: the Learning Notes lint and count checks run and count down.
+- [N01] Repeated findings become checks. Parked: old projects are out of scope (17 Dec). Done when: the Learning Notes lint and count checks run and count down.
 - [K02] `/explain`. Done when: the skill is in the plugin and on the work-skills menu.
 - [I02] Project guards loaded by the plugin. Done when: the plugin runs a project's `.claude/guards/*.mjs` and a broken one fails loudly.
 - [I03] The attack test takes project cases. Done when: a project's extra cases run in the plugin's attack test.
 - [I04] Hand-edited skills shown at install. Done when: the install step diffs the skills and shows the hand-edited lines.
 - [I06] A setup script per project. Done when: each project's script rebuilds its environment and Claude has proved it.
-- [N02] The Learning Notes table register. Done when: the app does not build when a table is missing from the register.
-- [N03] The real build error in Playwright. Done when: `stdout: 'pipe'` is set and a build error prints its file and line.
-- [N05] Learning Notes rail icons and the Night theme. Done when: the rail uses the Lucide icons and the Night theme ships.
+- [N02] The Learning Notes table register. Parked: old projects are out of scope (17 Dec). Done when: the app does not build when a table is missing from the register.
+- [N03] The real build error in Playwright. Parked: old projects are out of scope (17 Dec). Done when: `stdout: 'pipe'` is set and a build error prints its file and line.
+- [N05] Learning Notes rail icons and the Night theme. Parked: old projects are out of scope (17 Dec). Done when: the rail uses the Lucide icons and the Night theme ships.
+- [F19] Statuses set by programs. Done when: a program sets each status of a project's feature register from the tests, the review and the owner's yes.
 
 ## Opening: the one book
 
@@ -63,7 +64,7 @@ These parts of the book are written but not working yet. They are checked once t
 
 **Reason:** when two books disagree, Claude must guess which one wins, and a wrong guess can break an approved decision.
 
-**In plain words:** Before, three books gave rules, and sometimes they said different things. Now there is one book, so Claude never has to guess which book is right. Example: V3 said "ask before a job over about 30,000 tokens" and a later answer said something else; this book says in one place which one holds and from when (rules A05 and A06). Since 15 Dec the habits that hold everywhere (how Claude talks to you, how pictures look) are in one more file, `PRINCIPLES.md`, and a short core of this book opens by itself in every new chat. Example: a new video editor chat knows the five always-ask stops before you type anything.
+**In plain words:** Before, three books gave rules, and sometimes they said different things. Now there is one book, so Claude never has to guess which book is right. Example: V3 said "ask before a job over about 30,000 tokens" and a later answer said something else; this book says in one place which one holds and from when (rule A06; the old size gate is in "What we dropped and why"). Since 15 Dec the habits that hold everywhere (how Claude talks to you, how pictures look) are in one more file, `PRINCIPLES.md`, and a short core of this book opens by itself in every new chat. Example: a new video editor chat knows the five always-ask stops before you type anything.
 
 _In force: now. The pointer lines in the skills are not built yet (no skill is changed with this book). The program that makes the short core is not built yet. Source: AUD:118 (R1); owner, 15 Dec 2026, page "Rule book version 1 answers", card 3 (one principles file, and a short card that loads by itself)._
 
@@ -81,21 +82,23 @@ _In force: now (the guard is built, MW #6 and #7). Source: AUD:119 (R2 rule 1); 
 
 ### [G03] Never take away a feature
 
-**Rule (STE):** Do not remove a feature. A redesign keeps every feature: simple by default, advanced behind ▾. Check each redesign against the spec and the feature list. Later, each feature in the project's feature register gets one test, so that rule G01 protects the feature.
+**Rule (STE):** Do not remove a feature. A redesign keeps every feature: simple by default, advanced behind ▾. Check each redesign against the spec and the project's feature list.
 
-**In plain words:** When a screen gets a new look, every button that worked before must still work after. Example: Learning Notes keeps its features in `docs/FEATURES.md`; later each row there gets one test, and nobody may delete that test.
+**Reason:** the owner relies on every feature that works today; a redesign that quietly drops one takes away approved work, and the loss shows only when the owner needs that feature.
 
-_In force: the rule, now. The one test per feature: from the merge of this rule book (not built yet; planned with the owner). Source: AUD:120 (R2 rule 2); CM:43._
+**In plain words:** When a screen gets a new look, every button that worked before must still work after. Example: a notes app gets a new toolbar; its "Export" button may move behind ▾, but it is still there and still works.
+
+_In force: the rule, now. One test per feature, so that rule G01 protects each feature: not built yet (planned with the owner; the plan is on the "Work in progress" list since 18 Dec 2026, final plan question 23). Source: AUD:120 (R2 rule 2); CM:43._
 
 ### [G04] Never lose notes or data
 
-**Rule (STE):** Do not lose the user's notes or data. Deny rules block the commands that destroy data. Widen the deny rules to the other spellings of a command (for example `rm -r`, `rm -fr`). Widen them to the tool names of every surface: the tool that one surface calls `mcp__claude_ai_Gmail` is `mcp__Gmail` in a cloud session, so the lists carry both names.
+**Rule (STE):** Do not lose the user's notes or data. Deny rules block the commands that destroy data. Widen the deny rules to the other spellings of a command (for example `rm -r`, `rm -fr`). Widen them to the tool names of every surface: one tool can have a different name on each surface, so the lists carry every name.
 
 **Reason:** the user's notes are the most valuable thing in the app, and a lost note cannot be brought back; a deny rule that misses one spelling or one tool name is no lock.
 
-**In plain words:** The user's notes are the most valuable thing in the app. A lock must hold however the dangerous command is spelled. Example: in the video editor trial, the deny list named a tool the long way, and the cloud session called the same tool by a short name, so the lock did not match. Both names will go on the list.
+**In plain words:** The user's notes are the most valuable thing in the app. A lock must hold however the dangerous command is spelled. Example: in the video editor trial, the deny list named a tool the long way, and the cloud session called the same tool by a short name, so the lock did not match: the PC calls the mail tool `mcp__claude_ai_Gmail`, and a cloud session calls it `mcp__Gmail`. Both names go on the list.
 
-_In force: the rule, now. The wider deny rules: from the merge of this rule book; the template's lists carry them (16 Dec 2026). Source: AUD:121 (R2 rule 3); VE1 B3; VE1 L3._
+_In force: the rule, now. The wider deny rules: now (since 14 Dec); the starter's deny list carries the other spellings of the commands, and the two names of each connector are in the examples file `templates/project-settings-examples.md` (since 18 Dec 2026). Source: AUD:121 (R2 rule 3); VE1 B3; VE1 L3._
 
 ### [G05] Never spend money or use logins without asking
 
@@ -105,7 +108,7 @@ _In force: the rule, now. The wider deny rules: from the merge of this rule book
 
 **In plain words:** Claude never pays for anything and never signs in anywhere by itself. It asks first. Example: the video editor's rule says "ask before Adobe", but the template had Adobe on the "never" list; the trial moved it to the "ask" list. Claude's own test account is the one exception: it can sign in there without asking you.
 
-_In force: the rule, now. The ask list that matches every surface: from the merge of this rule book; the template's lists carry it (16 Dec 2026). Source: AUD:122 (R2 rule 4); VE1 B4; VE1 L3; the test account guideline: owner, 15 Dec 2026, by voice._
+_In force: the rule, now. The ask list that matches every surface: now (since 14 Dec); the examples file `templates/project-settings-examples.md` carries both names of each paid or login tool (since 18 Dec 2026). Source: AUD:122 (R2 rule 4); VE1 B4; VE1 L3; the test account guideline: owner, 15 Dec 2026, by voice._
 
 ### [F13] Never push to main
 
@@ -119,17 +122,17 @@ _In force: now. Source: AUD:123 (R2 rule 5); project goal._
 
 ### [G06] Never change an approved picture without asking
 
-**Rule (STE):** Do not change an approved picture without the owner's yes. Each project moves its approved pictures into one "approved" folder. A guard blocks every change in that folder that the owner did not approve.
+**Rule (STE):** Do not change an approved picture without the owner's yes. List each approved picture in the project's `docs/design/approved-pictures.txt`: one path or glob per line, `#` for a note (optional starter: `templates/project/docs/design/approved-pictures.txt`). The rule guard watches only the Edit, Write and MultiEdit tools: it blocks such a change to a listed path. It does not see a change made with a shell command; the guard replay at merge (rule G10) and the owner's review see the whole change.
 
 **Reason:** an approved picture is the owner's promise of how a screen looks; a quiet redraw breaks that promise without the owner knowing.
 
-**In plain words:** When you approve a picture of a screen, that picture is the promise of how the screen will look. Nobody may quietly redraw it. Example: the approved side-bar picture of Learning Notes changes only when you say so (rule N05).
+**In plain words:** When you approve a picture of a screen, that picture is the promise of how the screen will look. Nobody may quietly redraw it. Example: the approved picture of a side bar is on the project's list, so Claude's edit tools cannot change it, and a change made in another way shows up in the check before the merge.
 
-_In force: the rule, now; the guard is built (MW #6) and protects the paths listed in the project's `docs/design/approved-pictures.txt`. The move of the pictures into one folder: from the merge of this rule book, project by project. Source: AUD:124 (R2 rule 6); VEL 4._
+_In force: the rule, now; the guard is built (MW #6) for the Edit, Write and MultiEdit tools and the paths listed in the project's `docs/design/approved-pictures.txt`. A guard that also watches shell commands waits for its own guard pull request. Source: AUD:124 (R2 rule 6); VEL 4; owner, 18 Dec 2026, final plan question 3 (say what the guard covers today)._
 
 ### [G07] Never sneak around a safety check
 
-**Rule (STE):** Do not go around a safety check. Do not use `--no-verify`. Do not change the hooks path. Do not edit a guard file to make a check pass. The guard files are locked: Claude cannot change them alone.
+**Rule (STE):** Do not go around a safety check. Do not use `--no-verify`. Do not change the hooks path. Do not edit a guard file to make a check pass. The guard files are locked: Claude cannot change them alone. The safety lock (the settings file) is only partly locked: the rule guard blocks an edit that removes a deny line, removes a hook or switches every hook off, but one edit of its `enabledPlugins` line switches this plugin and all its guards off. Only the owner's review of the pull request protects that line.
 
 **Reason:** a check that is switched off hides the fault that it exists to catch; fixing the cause keeps the check honest.
 
@@ -142,6 +145,8 @@ _In force: now (the lock is built, MW #6). Source: AUD:125 (R2 rule 7); VEL 3, 4
 ### [F08] Honesty
 
 **Rule (STE):** On a real decision, give each pick with the case against it, in one line. Change a position only for a named new reason (new evidence or a new argument), and say which reason. When the owner overrides a pick, log it in the decision home as: owner chose X because Z (the owner's reason, in the owner's words); the reason against was Y. If the owner gives no reason, write 'because: owner's preference'; never invent a reason. Purpose: a later reader, Claude or the owner, learns why the choice was made and what risk it carries. Contradict with a reason, never for its own sake. Never agree for comfort. Do not praise the owner's idea, do not flip at once, and do not say "works" without proof.
+
+**Reason:** Claude tends to agree with the person it talks to. The owner decides well when he has the facts, in his words: "I am confident in my reasoning: my brain will make the best decision if given the right facts" (D-0023 (answer 36)). A pick with the case against it gives him those facts.
 
 **In plain words:** Claude tells you the downside of its own suggestion, and it does not change its mind only to please you. When you choose differently from Claude, the note keeps both sides, your reason and the risk, like a recipe card that says "we use less sugar because customers asked for it, but it may taste less sweet."
 
@@ -169,13 +174,13 @@ _In force: now. Source: CM:41._
 
 ### [A01] The one always-ask list
 
-**Rule (STE):** Always ask the owner before these five things: (1) money or usage credits; (2) logins and secrets (Learning Notes: also Supabase); (3) switching a part ON in the live app; (4) anything that could lose data; (5) dropping a feature or changing an approved picture. Guideline: signing in to a test account (rule A09) is not on this list, because a test account is not the owner's login; the rest of item (2) stays. Also stop for a one-way door (rule P08). There are no other stops. A stop holds only that ticket and every ticket that depends on it, directly or indirectly (its Blocked by chain); the build goes on with every other ready ticket (rule P24). Everything that can be undone goes ahead and is logged. Routine work (editing, tests, a push to a work branch, a pull request, docs) goes ahead; no "never ask" list is written. Ask all questions at the start, in planning; building is only execution. For a product question that comes up during a build, take the safest option and log it. Four old Learning Notes `CLAUDE.md` lines go: (1) in "Do it yourself", "a test on a real device" and "a real product decision"; (2) in the escalation line, "for a fault that only the real iPad shows: no new try without a new trace from the owner"; (3) "after each small group of fixes, ask for a 5-minute iPad check"; (4) the "we will prove" list as a separate stop (it moves into the read-back, rule P07). Lines (3) and (4) were already changed on 14 Dec (DEC); lines (1) and (2) go at the merge. A stack switch and a rule change need no extra line: they are settled in planning, and a surprise during a build is a one-way door, which the door rule already stops for.
+**Rule (STE):** Always ask the owner before these five things: (1) money or usage credits; (2) logins and secrets (Learning Notes: also Supabase); (3) switching a part ON in the live app; (4) anything that could lose data; (5) dropping a feature or changing an approved picture. Guideline: signing in to a test account (rule A09) is not on this list, because a test account is not the owner's login; the rest of item (2) stays. Also stop for a one-way door (rule P08). The only other wait is a doubt that goes against a rule, or that the rules cannot settle (rule F07). A stop holds only that ticket and every ticket that depends on it, directly or indirectly (its Blocked by chain); the build goes on with every other ready ticket (rule P24). Everything that can be undone goes ahead and is logged. Routine work (editing, tests, a push to a work branch, a pull request, docs) goes ahead; no "never ask" list is written. Ask all questions at the start, in planning; building is only execution. For a product question that comes up during a build, decide it inside the specs and the rules and log it (rule F07). Four old Learning Notes `CLAUDE.md` lines go: (1) in "Do it yourself", "a test on a real device" and "a real product decision"; (2) in the escalation line, "for a fault that only the real iPad shows: no new try without a new trace from the owner"; (3) "after each small group of fixes, ask for a 5-minute iPad check"; (4) the "we will prove" list as a separate stop (it moves into the read-back, rule P07). Lines (3) and (4) were already changed on 14 Dec (DEC); lines (1) and (2) went at the merge on 14 Dec. A stack switch and a rule change need no extra line: they are settled in planning, and a surprise during a build is a one-way door, which the door rule already stops for.
 
 **Reason:** these five things cost money, touch secrets, reach real users or cannot be undone; everything else can be undone and is logged, so a stop for it only slows the build.
 
 **In plain words:** There are five things Claude always asks you about, plus anything that cannot be undone. For everything else Claude just works and writes down what it did. Example: Claude asks before it switches a new feature on in the live Learning Notes app, but it does not ask before it fixes a spelling mistake on a branch. A stop never stops the whole project. Example: if ticket 3 of the Learning Notes tags feature needs a login, ticket 3 waits, and so does ticket 5 if it says "Blocked by: 3"; tickets 1, 2 and 4 keep going, even while you are away. This should happen rarely, because planning goes deep and tickets are separate slices. Claude's own test account is the one exception: it can sign in there without asking you.
 
-_In force: from the merge of this rule book. Source: AUD:145 (D19); AUD:160 (Point 5); CM:44; owner, 14 Dec, by voice (the stop holds only the ticket and its Blocked by chain); P24 frontier; principle-never-block-on-the-human; the test account guideline: owner, 15 Dec 2026, by voice._
+_In force: now (since 14 Dec). Source: AUD:145 (D19); AUD:160 (Point 5); CM:44; owner, 14 Dec, by voice (the stop holds only the ticket and its Blocked by chain); P24 frontier; principle-never-block-on-the-human; the test account guideline: owner, 15 Dec 2026, by voice; the waiting doubts: D-0008 (answer 9), written here on 18 Dec 2026 (final plan question 15)._
 
 ### [A02] Questions come on a questionnaire page
 
@@ -185,7 +190,7 @@ _In force: from the merge of this rule book. Source: AUD:145 (D19); AUD:160 (Poi
 
 **In plain words:** Instead of asking you one thing after another in chat, Claude makes one page with all the questions. Each question has a simple story, a picture, the choices and Claude's pick already ticked, and a box where you speak or type your answer. Example: the two "last questions" of the audit came on one page, `last-two-questions.html`, and your answers were copied into the repo the same day. Since 15 Dec each card is short: a hand-drawn picture first, one plain question, two to four choices with Claude's pick first, and a closed "Explain this" fold for the simple story and the exact line. Example: the approved sample card (who fixes a one-letter typo such as "Exprot" on the Export button) has about 130 words to read instead of 300 to 440.
 
-_In force: from the merge of this rule book. Since 17 Dec 2026 `/my-workflow:to-questionnaire` makes the card page from `skills/to-questionnaire/card-page.html`, asks its two setup questions with the owner's answers as the recommended answers, and runs the check before a page is shown (`scripts/check-question-page.mjs`: the word count, the pick first, a caption under each picture, one meaning per colour, plus a purpose line, an "Already decided" line and, for a question asked again, the real problem) (owner, 17 Dec 2026, answer 36). Source: AUD:165-167 (Point 10); CM:48; VEL 10; owner, 15 Dec 2026, page "Rule book version 1 answers", card 2 (short cards, picture first) and by voice (plain words on a card; the "Explain this" fold; the Sketchbook look, Day only)._
+_In force: now (since 14 Dec). Since 17 Dec 2026 `/my-workflow:to-questionnaire` makes the card page from `skills/to-questionnaire/card-page.html`, asks its two setup questions with the owner's answers as the recommended answers, and runs the check before a page is shown (`scripts/check-question-page.mjs`: the word count, the pick first, a caption under each picture, one meaning per colour, plus a purpose line, an "Already decided" line and, for a question asked again, the real problem) (owner, 17 Dec 2026, D-0023 (answer 36)). Source: AUD:165-167 (Point 10); CM:48; VEL 10; owner, 15 Dec 2026, page "Rule book version 1 answers", card 2 (short cards, picture first) and by voice (plain words on a card; the "Explain this" fold; the Sketchbook look, Day only)._
 
 ### [A03] When the owner is away or says "you decide"
 
@@ -195,33 +200,27 @@ _In force: from the merge of this rule book. Since 17 Dec 2026 `/my-workflow:to-
 
 **In plain words:** If you are not there, Claude does not wait. It takes the answer it would have recommended and writes that down so you can change it later. Example: the video editor had added this line by hand to four skills; now it lives in one place.
 
-_In force: from the merge of this rule book. Source: VEL 8; AUD:160 (Point 5)._
+_In force: now (since 14 Dec). Source: VEL 8; AUD:160 (Point 5)._
 
 ### [A04] Claude tests, the owner judges
 
-**Rule (STE):** Run every check that Claude can run itself, and prove it. Give the owner only what no tool can do, with the reason. This holds in building mode, in checking mode and when sorting what is left. A check that needs no approval from the owner (rule A01) and is not forbidden runs without a stop, and Claude fixes what it finds. Before handing anything to the owner, look for a way to automate it. This rule names no tool: the tools are each project's choice and change over time. Keep each check so that it can run again. Put its proof (real output, pictures) in the report. Never skip the checks: the owner is still building trust in the agent, so the proof is shown in every report until the owner says the trust is there. In building mode the build skill runs the checks on every ticket by itself; nobody types them. In planning, the owner gives "done" examples (saw → expected, 2 to 4 lines) and "must never happen" lines; each becomes a test. Frame each question so that the owner's answer gives the most room to build well. If a message skips or contradicts this way of working, remind the owner kindly how it works. End each questionnaire and each report with a short "How you can help" line (one or two asks) and any questions that would let the build go better.
+**Rule (STE):** Run every check that Claude can run itself, and prove it. Give the owner only what no tool can do, with the reason. This holds in building mode, in checking mode and when sorting what is left. A check that needs no approval from the owner (rule A01) and is not forbidden runs without a stop, and Claude fixes what it finds. Before handing anything to the owner, look for a way to automate it. This rule names no tool: the tools are each project's choice and change over time. Keep each check so that it can run again. Put its proof (real output, pictures) in the report. Never skip the checks: the owner is still building trust in the agent, so the proof is shown in every report until the owner says the trust is there. In building mode the build skill runs the checks on every ticket by itself; nobody types them. In planning, the owner gives "done" examples (saw → expected, 2 to 4 lines) and "must never happen" lines; each becomes a test. Frame each question so that the owner's answer gives the most room to build well. If a message skips or contradicts this way of working, remind the owner kindly how it works. End each questionnaire and each report as the every-reply reminder of the decision-check hook says (`scripts/decision-check.mjs`); the words live only there.
+
+**Reason:** the owner is still building trust in the agent, and a check that Claude can run costs the owner nothing; in the night test Claude handed the owner checks that a tool could run, and that wasted the owner's time.
 
 **In plain words:** Claude does all the testing it can do by itself and shows you the proof. You only get what truly needs a human, like how the real Apple Pencil feels on the glass. Example: in the night test, Claude handed you timing checks and screen checks that a browser tool (Playwright) could run; that was the mistake this rule prevents.
 
 _In force: now. Source: AUD:172; CM:50; DEC 14 Dec; NT 1._
 
-### [A05] The size gate
-
-**Rule (STE):** For a job over about 30,000 tokens, give the owner a rough size and wait for the owner's yes.
-
-**In plain words:** Before a big job, Claude tells you roughly how big it is and waits for your yes. Example: this rule book was sized at about 100,000 to 130,000 tokens and started only after your yes.
-
-_In force: now, until rule A06 replaces it at the merge of this rule book. Source: project goal; HO eighth-chat note._
-
 ### [A06] No token gate on work the plan approved
 
-**Rule (STE):** No per-job token gate exists. A ticket that the approved plan holds runs without a question. Ask first only for an unplanned job that is larger than one normal ticket (size scale: rule P02): give a rough size and wait for the owner's yes. Do not check or report the 80% usage line: the owner watches the week's usage. This rule replaces rule A05 and removes the owner setting "Weekly quota: 80% is a reference, not a cap".
+**Rule (STE):** No per-job token gate exists. A ticket that the approved plan holds runs without a question. Ask first only for an unplanned job that is larger than one normal ticket (size scale: rule P02): give a rough size and wait for the owner's yes. Do not check or report the 80% usage line: the owner watches the week's usage. This rule replaces the old size gate (rule A05, now in "What we dropped and why") and removes the owner setting "Weekly quota: 80% is a reference, not a cap".
 
 **Reason:** the owner already approved the plan and its size in planning, so a size question for each planned ticket only slows the work.
 
 **In plain words:** You are there when the plan is made, and you approve it. So Claude does not ask again for each piece of that plan. It asks only when a new big job shows up that was not in the plan. Example: the three Tags tickets you approved in planning run without a size question; a surprise rewrite of the sync code does not.
 
-_In force: from the merge of this rule book; until then rule A05 holds. Source: AUD:144 (D18); NT 2._
+_In force: now (since 14 Dec). Source: AUD:144 (D18); NT 2._
 
 ### [A09] The owner's references, test data and test accounts
 
@@ -231,17 +230,17 @@ _In force: from the merge of this rule book; until then rule A05 holds. Source: 
 
 **In plain words:** Claude has its own test account, like a spare notebook that only it writes in. To check that search works in Learning Notes, it makes a few test pages there itself, without asking you. Your real notebooks never see them. For a design you want copied, it still asks you.
 
-_In force: from the merge of this rule book. Source: CM:40; owner, 15 Dec 2026, by voice (test data and test accounts, after the check of the guessed reasons)._
+_In force: now (since 14 Dec). Source: CM:40; owner, 15 Dec 2026, by voice (test data and test accounts, after the check of the guessed reasons)._
 
 ### [P08] The door rule
 
-**Rule (STE):** Before a change, decide which door it is. A two-way door is easy to undo: go ahead, and write a dated line in the Change in progress box that names the rule and points to this rule: `Went ahead, <date>. Rule: two-way door, see <this rule>.` A one-way door is hard to undo: wait for the owner's "yes, add to file", then write `Owner said yes, <date>` in the box. The analyze check accepts either line and checks that the page the line points to exists.
+**Rule (STE):** Before a change, decide which door it is. A two-way door is easy to undo: go ahead, and write a dated line in the Change in progress box that names the rule and points to this rule: `Went ahead, <date>. Rule: two-way door, see <this rule>.` A one-way door is hard to undo: wait for the owner's "yes, add to file", then write `Owner said yes, <date>` in the box.
 
 **Reason:** an easy-to-undo change costs little if it is wrong, so it goes ahead; a hard-to-undo change can lock in a mistake, so it needs the owner.
 
 **In plain words:** Some doors swing both ways: you can walk back. Some close behind you. Claude walks through the first kind and leaves a note; it waits for your yes at the second kind. Example: a spelling fix on the Tags page is a two-way door. Deciding what happens to notes when a tag is deleted is a one-way door.
 
-_In force: from the merge of this rule book (until now the rule was only in the `pr` skill, line 168). Source: AUD:155, 156 (Point 4c, gap 1)._
+_In force: now (since 14 Dec; until then the rule was only in the `pr` skill, line 168). Source: AUD:155, 156 (Point 4c, gap 1)._
 
 ### [P26] Artifacts only for what the owner looks at and answers
 
@@ -251,7 +250,7 @@ _In force: from the merge of this rule book (until now the rule was only in the 
 
 **In plain words:** A page you click and answer on may be shown as an artifact. Everything you only read stays in the repo. If the two ever differ, the repo is right. Example: a questionnaire page is an artifact, and its saved copy sits in the repo next to your answers.
 
-_In force: from the merge of this rule book. Since 17 Dec 2026 `/my-workflow:to-questionnaire` saves in `docs/questions/` (owner, 17 Dec 2026, answer 26). Source: AUD:142 (D15); CM:66._
+_In force: now (since 14 Dec). Since 17 Dec 2026 `/my-workflow:to-questionnaire` saves in `docs/questions/` (owner, 17 Dec 2026, D-0017 (answer 26)). Source: AUD:142 (D15); CM:66._
 
 ## S3 Decisions and lessons
 
@@ -267,59 +266,23 @@ _In force: now. Source: AUD:191; PH; project goal._
 
 ### [F04] Check first
 
-**Rule (STE):** Before changing or adding anything in the workflow (rules, skills, checks, hooks, templates, the way we build; not everyday app work inside a ticket), check deeply what pstack, Matt and Anthropic say and what our own goals, guidelines and approved answers already settle. Bring to the owner only a change that is still needed after this check. Mark a lesson that an approved answer already covers as "covered", with the answer it rests on. The decision check hook gives this reminder. Before an outside skill is installed, read the skill and its allowed tools: security scanners flag some community skills as risky, so check what a skill does first. Build each new skill by Version 3's skill method, written below as Version 3 has it: three tests first; run the task once without the skill, then with it.
+**Rule (STE):** Before changing or adding anything in the workflow (rules, skills, checks, hooks, templates, the way we build; not everyday app work inside a ticket), check deeply what pstack, Matt and Anthropic say and what our own goals, guidelines and approved answers already settle. Bring to the owner only a change that is still needed after this check. Mark a lesson that an approved answer already covers as "covered", with the answer it rests on. The decision check hook gives this reminder. Before an outside skill is installed, read the skill and its allowed tools: security scanners flag some community skills as risky, so check what a skill does first. Build each new skill by Version 3's skill method, kept in `/my-workflow:writing-for-agents` (section "Building a new skill"): three tests first; run the task once without the skill, then with it.
 
 **Reason:** most workflow questions are already answered, so this check stops the owner from being asked twice and stops duplicate rules.
 
-Version 3's skill method, as written there (Workflow tab, "Skill: how we build one"):
-
-> Every new skill is built with /skill-creator and follows the format of Anthropic's published skills ([anthropics/skills](https://github.com/anthropics/skills)). A skill is treated like a spec: it is done when its tests prove it works.
->
-> **The format.** A skill is a folder. Only SKILL.md is required. SKILL.md starts with a header (name and description), then the instructions.
->
-> ```
-> ---
-> name: skill-name
-> description: What the skill does and when to use it.
-> ---
->
-> Instructions go here.
-> ```
->
-> **Rules for writing one**
->
-> - **name:** lowercase, with hyphens for spaces.
-> - **description** decides when the skill is used, so every "when to use" goes here, not in the body. Make it a little pushy: Claude tends to use skills less often than it should.
-> - **Three loading levels.** The name and description are always visible to Claude. The body loads only when the skill is used. Files in scripts/, references/ and assets/ load only when the body points to them.
-> - **Keep SKILL.md under about 500 lines.** Move longer material into references/ and say in the body when to read each file.
-> - **Explain why, not just what.** Plain reasons work better than all-caps MUST rules. Add examples, and give the exact output template when the format matters.
-> - **No surprises.** A skill does only what its description says.
->
-> **Steps with /skill-creator**
->
-> 1. **Capture the intent:** what the skill should do, when it should trigger, what it outputs, and whether it needs tests.
-> 2. **Interview for edge cases:** inputs, outputs, example files, what counts as success.
-> 3. **Draft SKILL.md** in the format above.
-> 4. **Write 2–3 realistic test prompts** in an evals/ folder, the way a real user would ask.
-> 5. **Run each test with and without the skill,** then compare and review the results.
-> 6. **Rewrite from the feedback** and repeat until the results are right.
-> 7. **Tune the description** so the skill triggers at the right moments.
->
-> **Update, tests first (added 8 Dec).** Before step 3, run the task once without the skill and note where Claude struggles. Then write 3 tests for those gaps, and only then draft SKILL.md. This follows Anthropic's skill guide ("build evaluations first") and the Design Rulebook.
->
-> Worked examples: /in-your-own-words is the smallest possible skill, one instruction. /skill-creator is a full one, with scripts, references and a test setup.
-
 **In plain words:** Most things are already decided. So before Claude suggests a new rule, it reads what the experts and your own answers say, and it brings you only what is really still open. Example: on 13 Dec most of the day's questions turned out to be answered already; this rule stops that. Since 15 Dec this also covers skills: Claude reads a borrowed skill, and the tools it may use, before it is installed; and a new skill of our own is built the Version 3 way, with three tests written first. Example: `/explain` (rule K02) is built this way: first Claude explains a Learning Notes topic without the skill, then three tests catch where it struggled, then the skill is written and tested with and without it.
 
-_In force: now (the hook is built, MW #4). The skill method and the read before an install: from the merge of this rule book. Source: AUD:189; MW #4; owner, 15 Dec 2026, page "Rule book version 1 answers", card 9 (skill method; Workflow items 9 and 11, Principles item 9)._
+_In force: now (the hook is built, MW #4). The skill method and the read before an install: now (since 14 Dec). Source: AUD:189; MW #4; owner, 15 Dec 2026, page "Rule book version 1 answers", card 9 (skill method; Workflow items 9 and 11, Principles item 9)._
 
 ### [F05] Already decided?
 
-**Rule (STE):** Before any question to the owner, search the project's decision home. Search by meaning, not only by rule ID or exact words, and open every source that a matching rule or answer cites. Ask the owner only a choice that no rule or answer settles; a small detail that they leave out is Claude's call: decide it and log it. Put one line on each question: `Already decided: <file:line>` or `Already decided: no (searched)`. If an answer is found, do not ask: follow it, and say whether it is still the best choice now; if it is not, say why and give the better option. Each project has one decision home (its decision file and this rule book), named in its `CLAUDE.md`. This universal rule names no files. A skill that finds the reason behind a decision (for example `/why`) helps the search. Keep only the answers that are true today in the decision file. Give each decision a number, a date, a "By:" line (the owner's own words in quotes, or "Claude's pick"), one line of search words and a one-line reason. When a decision changes, write the new answer in the same place and keep its number. In the same commit, copy the whole old entry, word for word, to the end of the project's archive (`docs/ARCHIVE.md`), with "OLD:" in front. When a decision stops being true, move it to the archive the same way. Search only the decision file, this rule book and the sources they cite for answers. Do not read or use the archive unless the owner asks to check old decisions. Never edit or delete an entry in the archive. The archive has three sections: old decisions, old design principles and old rules. Make it from the plugin's starter when the first decision changes.
+**Rule (STE):** Before any question to the owner, search the project's decision home. Search by meaning, not only by rule ID or exact words, and open every source that a matching rule or answer cites. Ask the owner only a choice that no rule or answer settles; a small detail that they leave out is Claude's call: decide it and log it. Put one line on each question: `Already decided: <file:line>` or `Already decided: no (searched)`. If an answer is found, do not ask: follow it, and say whether it is still the best choice now; if it is not, say why and give the better option. Each project has one decision home (its decision file and this rule book), named in its `CLAUDE.md`. This universal rule names no files. A skill that finds the reason behind a decision (for example `/why`) helps the search. Keep only the answers that are true today in the decision file. Write each decision in the format of the starter `templates/project/docs/DECISIONS.md`, as `skills/domain-modeling/ADR-FORMAT.md` shows it. When a decision changes, write the new answer in the same place and keep its number. In the same commit, copy the whole old entry, word for word, to the end of the project's archive (`docs/ARCHIVE.md`), with "OLD:" in front. When a decision stops being true, move it to the archive the same way. Search only the decision file, this rule book and the sources they cite for answers. Do not read or use the archive unless the owner asks to check old decisions. Never edit or delete an entry in the archive. The archive has three sections: old decisions, old design principles and old rules. Make it from the plugin's starter when the first decision changes.
+
+**Reason:** decided questions were asked again many times (on 14, 15, 16 and 17 Dec, D-0020 (answer 32)). One decision file that holds only today's answers, searched first, stops the owner from being asked twice and stops Claude from following an old answer.
 
 **In plain words:** Every project keeps one answer book. Before Claude asks you anything, it looks there first. Example: "how big may the first download be?" is already answered (320 KB), so Claude writes where it found the answer and does not ask you. Claude searches by what a question means and opens the older answers and audits a rule points to; a small detail they leave out, Claude decides and writes down. The answer book holds only today's answers. When an answer changes, the new one takes its place, and the old one goes, word for word, into a closed archive that Claude opens only when you ask. Example: the first-download limit goes from 320 KB to 400 KB; `docs/DECISIONS.md` now says 400 KB, and the archive keeps "OLD: ... 320 KB".
 
-_In force: now (template lines MW #3, hook MW #4); the decision file shape and the archive: from the merge of this change (starters in `templates/project/docs/`). Source: CM:45-46; DEC 14 Dec; MW #3, #4; AUD:209 (D14); owner, 17 Dec 2026 IST, by voice (`docs/questions/rule-book-fix-answers.md`, answer 27); search by meaning and open cited sources: owner, 17 Dec 2026, by voice (answer 32)._
+_In force: now (template lines MW #3, hook MW #4); the decision file shape and the archive: since 17 Dec 2026 (starters in `templates/project/docs/`). Source: CM:45-46; DEC 14 Dec; MW #3, #4; AUD:209 (D14); owner, 17 Dec 2026 IST, by voice (`docs/DECISIONS.md`, D-0018 (answer 27)); search by meaning and open cited sources: owner, 17 Dec 2026, by voice (answer 32)._
 
 ### [F06] "Later, on the owner's yes" counts as decided
 
@@ -333,11 +296,13 @@ _In force: now. Source: VEL lesson 6; MW #5._
 
 ### [F07] A doubt never stops a build
 
-**Rule (STE):** During a build, do not stop for a doubt. Follow the current decision. Add a "Doubt:" line to "Decisions to review" in the decision home. Continue. Raise the doubt in planning or in the retro. The always-ask list (rule A01) still stops that ticket (rule A01). When a request conflicts with a rule: for money, data loss, secrets or a rule change, stop and ask; otherwise take the safest option, log it in "Decisions to review" and carry on.
+**Rule (STE):** In planning, ask the owner directly. During a build, decide freely inside the specs and the rules, and keep going. Never contradict an owner decision. Log each everyday build decision and each doubt as a "Doubt:" line in "Decisions to review" in the decision home. These lines wait for a look back that the owner starts (step 14); do not show them at check-in. Only a doubt that goes against a rule, or that the rules cannot settle, waits for the owner's approval. When the owner returns, show only those waiting doubts. The always-ask list (rule A01) still stops that ticket. When a request conflicts with a rule: for money, data loss, secrets or a rule change, stop and ask (rule A01); any other conflict with a rule is a doubt that waits for the owner's approval.
 
-**In plain words:** If Claude thinks an old decision may be wrong while it is building, it does not stop and wait. It follows the decision, writes "Doubt: ..." in the answer book, and you look at it later. Example: the pull request of this rule book lists its "Doubt:" lines instead of changing a row that looked wrong.
+**Reason:** the owner does not need to see everyday build decisions, and a build that stops for each doubt stalls; a doubt that goes against a rule, or that no rule settles, is the owner's call (D-0008 (answer 9)).
 
-_In force: now. Source: CM:45; CM:3._
+**In plain words:** If Claude is unsure about a small thing while it is building, it decides inside the rules, writes "Doubt: ..." in the answer book and keeps going; you look at those lines at a look back that you start. Only a doubt that goes against a rule, or that no rule settles, waits for you, and when you come back Claude shows you only those. Example: the pull request of this rule book lists its "Doubt:" lines instead of changing a row that looked wrong.
+
+_In force: now; the waiting doubts since 16 Dec 2026 (D-0008 (answer 9)), written into this rule on 18 Dec 2026 (final plan question 15). Source: CM:45; CM:3; D-0008 (answer 9)._
 
 ### [F16] A trial branch never overrides the approved book
 
@@ -351,13 +316,13 @@ _In force: now. Source: AUD:174._
 
 ### [F21] The weekly card
 
-**Rule (STE):** Each Saturday evening, make the weekly card: eight computed numbers and the owner's one line. Rules change only at a phase end, from the numbers. The one exception is rule P25. The build writes one task-log line per finished ticket: the date, the model, the tokens, the review rounds and the hours. The weekly card takes its numbers from this log.
+**Rule (STE):** At a look back that the owner starts (step 14, `/my-workflow:retro`), make the card: the numbers that exist for the time since the last card (for example the tickets resolved, the review rounds, the red tests and the escalations, counted from the ticket files and the git history) and the owner's one line. Rules change only at a phase end, from the numbers. The one exception is rule P25.
 
 **Reason:** a rule changed in the middle of a phase makes that phase's numbers impossible to compare. It also causes confusion: work that is already planned or half built on the old rule, for example the front end and the back end of one Learning Notes feature, can end up following two different rules and get stuck in the middle. So rules change only at the end of a phase, from the numbers.
 
-**In plain words:** Once a week you get one small card with eight numbers about how the work went, and you add one line. The rules are changed at the end of a phase, by looking at those numbers, not in the middle of the work. Example: in Learning Notes the card's numbers are computed by `scripts/weekly-card.mjs`. The numbers come from a task log with one line per finished ticket. Example: the Learning Notes log (`docs/metrics/tasks.csv`) stopped on 23 Nov while work went on to 28 Nov, so the week's numbers were wrong.
+**In plain words:** At a look back that you start, you get one small card with the numbers about how the work went, and you add one line. The rules are changed at the end of a phase, by looking at those numbers, not in the middle of the work. Example: after the Tags feature, the card counts its tickets and review rounds from the ticket files and the git history; no extra log is kept.
 
-_In force: now. The task-log line: from the merge of this rule book. Source: CM:27; owner, 15 Dec 2026, page "Rule book version 1 answers", card 10 (limits and log)._
+_In force: now (reworded 18 Dec 2026, final plan question 32: the card is made at a look back that the owner starts, from the numbers that exist; there is no Saturday clock and no task log). Source: CM:27; owner, 15 Dec 2026, page "Rule book version 1 answers", card 10 (limits and log)._
 
 ### [A07] An answer says when it takes effect
 
@@ -367,7 +332,7 @@ _In force: now. The task-log line: from the merge of this rule book. Source: CM:
 
 **In plain words:** A yes must also say "from when". Example: the 30,000-token size gate was skipped once because a later answer (rule A06) was read as already in force. Now each rule says its start.
 
-_In force: from the merge of this rule book. Source: NT 2._
+_In force: now (since 14 Dec). Source: NT 2._
 
 ### [P25] A lesson change may be made mid-phase on the owner's yes
 
@@ -377,7 +342,7 @@ _In force: from the merge of this rule book. Source: NT 2._
 
 **In plain words:** When Claude learns something, it shows you the fix first. If you say yes, the fix is made right away, even in the middle of a phase. Example: the night test showed the same review finding again and again; Claude showed you the check that would catch it before it added anything (rule N01).
 
-_In force: from the merge of this rule book. Source: AUD:146 (D21)._
+_In force: now (since 14 Dec). Source: AUD:146 (D21)._
 
 ### [N08] One decision home, no separate lessons wiki
 
@@ -395,7 +360,7 @@ _In force: now (built 17 Dec 2026: `/my-workflow:domain-modeling` and `/my-workf
 
 ### [F18] Builds on and reuse
 
-**Rule (STE):** A new spec names the specs and the part cards that it extends, or it says `none, checked on <date>`. The analyze check fails without this line. Write no new code for a job that a part card owns. The private-copy counter may only go down. Split a spec that outgrows one sitting; the new spec points at the old one.
+**Rule (STE):** A new spec names the specs and the part cards that it extends, or it says `none, checked on <date>`. The Change in progress form carries this line (`Builds on:` in `skills/to-spec/CHANGE-IN-PROGRESS.md`). Write no new code for a job that a part card owns. The private-copy counter may only go down. Split a spec that outgrows one sitting; the new spec points at the old one.
 
 **Reason:** when Claude does not look first, it builds the same thing twice, and two copies of one job drift apart.
 
@@ -405,11 +370,13 @@ _In force: now. Source: CM:36._
 
 ### [F20] The replan trigger
 
-**Rule (STE):** Opus counts the meaningful changes to the live plan since the last planning: the scope of a confirmed spec changed, a feature moved between stages or phases, a ticket was added or removed, an estimate slipped by more than three days. Trivial edits do not count. At 10, or at any stage move, Opus stops adding and asks the owner to open a Fable window to replan. Opus never goes to Fable by itself for this trigger (rule M03).
+**Rule (STE):** Opus counts the meaningful changes to the live plan since the last planning: the scope of a confirmed spec changed, a feature moved between stages or phases, a ticket was added or removed, an estimate slipped by more than three days. Trivial edits do not count. At 10, or at any stage move, Opus stops adding and asks the owner to open a Fable window to replan. Opus never goes to Fable by itself for this trigger (rule M03). Keep the count as one line in the live state file: `Plan changes since the last plan: N`.
 
-**In plain words:** A plan that has been patched ten times is no longer the plan you approved. At that point the manager stops and asks you whether to plan again with the strongest model. Only you can open that window. Example: in Learning Notes, a feature that moves from one phase to another counts as one change; the tenth such change stops the adding.
+**Reason:** a plan that has been patched ten times is no longer the plan the owner approved, and only a new planning round with the owner shows the whole picture again.
 
-_In force: now. Source: CM:25._
+**In plain words:** A plan that has been patched ten times is no longer the plan you approved. At that point the manager stops and asks you whether to plan again with the strongest model. Only you can open that window. Example: in Learning Notes, a feature that moves from one phase to another counts as one change; the tenth such change stops the adding. The count stands in the state file, for example "Plan changes since the last plan: 3".
+
+_In force: now; the count line in the live state file since 18 Dec 2026 (final plan question 34). Source: CM:25._
 
 ### [F22] Ideas go to the ideas list
 
@@ -439,17 +406,17 @@ _In force: now. Source: AUD:127-129 (D5, D6, D7)._
 
 **In plain words:** A big job gets a big plan: first the whole map, then the building decisions, then the small details. A small job skips the map. Example: adding Boards to Learning Notes changes how notes are stored, so it is big; a new label on a button is small; a spelling fix in two text files, with no screen change, is tiny. Each feature also gets a time guide when it is planned. Example: if the Tags feature runs past its guide, Claude keeps going, tells you, and still runs every check.
 
-_In force: from the merge of this rule book; the spec template changes at a phase end, on the owner's OK. Went ahead, 14 Dec. Rule: two-way door, see rule P08 (the alignment of "tiny"). Source: AUD:130; HO:126; CM:29; owner, 14 Dec; owner, 15 Dec 2026, page "Rule book version 1 answers", card 10 (limits and log)._
+_In force: now (since 14 Dec); the spec template changes at a phase end, on the owner's OK. Went ahead, 14 Dec. Rule: two-way door, see rule P08 (the alignment of "tiny"). Source: AUD:130; HO:126; CM:29; owner, 14 Dec; owner, 15 Dec 2026, page "Rule book version 1 answers", card 10 (limits and log)._
 
 ### [P03] Tickets replace parts and tasks; part cards stay
 
-**Rule (STE):** Cut the work with `/to-tickets` into small tickets. A ticket is a thin, complete slice that a user can try, sized for one fresh builder window. Tickets replace parts and tasks. Each ticket carries: the "blocked by" links and the acceptance checks (from Matt); the files it edits, "the result you see" and three proof boxes: unit, live on the real app with a named scenario and a pass line, and speed with the number that fails (from pstack). The scope has one name: the exact files. The manager writes them just before hand-out and gives them to the builder as its limit. Tickets with different files run together; tickets with a shared file run one after the other. Each builder works in its own copy, with a check at the merge. A ticket that changes how something behaves on screen waits for the owner's look before the merge. Settle open questions with a quick prototype before the tickets are written. A change of one or two files gets no ticket plan (size scale: rule P02). The part cards stay: one file per shared piece of the app, no new file per job. Each part card starts with a label of three short lines: (1) what the piece does, (2) where it lives in the code, (3) which screens use it. The label has no word limit, and nothing is added that is not required. A ticket reads only the labels and names the pieces it uses; open a full card only when its label says it matters. Three checks keep the label complete: a fixed shape; the analyze check (all three lines filled, the code place and the screens exist); the reviewer's look, at the end of each ticket that changes a shared piece, that the label still tells the truth (that ticket updates the label). There are no separate how-to guides: such knowledge lives in a part-card label, when the piece is a shared piece. Each builder brief states the real time and the room that the builder has.
+**Rule (STE):** Cut the work with `/to-tickets` into small tickets. A ticket is a thin, complete slice that a user can try, sized for one fresh builder window. Tickets replace parts and tasks. The ticket's format lives once, in `/my-workflow:to-tickets` and rule P04. The scope has one name: the exact files. The manager writes them just before hand-out and gives them to the builder as its limit. Tickets with different files run together; tickets with a shared file run one after the other. Each builder works in its own copy, with a check at the merge. A ticket that changes how something behaves on screen waits for the owner's look before the merge. Settle open questions with a quick prototype before the tickets are written. A change of one or two files gets no ticket plan (size scale: rule P02). The part cards stay: one file per shared piece of the app, no new file per job. Each part card starts with a label of three short lines: (1) what the piece does, (2) where it lives in the code, (3) which screens use it. The label has no word limit, and nothing is added that is not required. A ticket reads only the labels and names the pieces it uses; open a full card only when its label says it matters. Two checks keep the label complete: a fixed shape, and the reviewer's look, at the end of each ticket that changes a shared piece, that the label still tells the truth (that ticket updates the label). There are no separate how-to guides: such knowledge lives in a part-card label, when the piece is a shared piece. Each builder brief states the real time and the room that the builder has.
 
 **Reason:** a thin slice that a user can try can be built, tested and reviewed in one fresh window and proves real progress; the part card's name tag lets Claude skip what it does not need to read.
 
 **In plain words:** Big work is cut into small cards called tickets, each one a small thing you can try. The shared building blocks of the app each keep one card with a three-line name tag on top, so Claude reads the tag and opens the whole card only when needed. Example: the Tags spec becomes three tickets (tag field, tag chip, filter by tag). In Learning Notes, "how to add a Settings section" is a line on the Settings part card (if Settings is a shared piece), not a separate guide. Each builder is also told how much time and room it really has. Example: the brief for the tag chip says how long the ticket may take and how much room the builder has.
 
-_In force: from the merge of this rule book (the labels on the Learning Notes cards were done on 12 Dec). Source: AUD:139, 147, 148 (Point 1); AUD:177 (NT lesson 7); owner, 15 Dec 2026, page "Rule book version 1 answers", card 10 (limits and log)._
+_In force: now (since 14 Dec; the labels on the Learning Notes cards were done on 12 Dec). Source: AUD:139, 147, 148 (Point 1); AUD:177 (NT lesson 7); owner, 15 Dec 2026, page "Rule book version 1 answers", card 10 (limits and log)._
 
 ### [P04] Where tickets are saved
 
@@ -463,21 +430,23 @@ _In force: now (decided 14 Dec; built 16 Dec 2026: `/to-tickets` saves only to `
 
 ### [P05] /to-spec is our own copy
 
-**Rule (STE):** The spec is written by `/to-spec`: Matt's skill, our own copy (a fork). It holds no interview; the questions come first. It writes the Change in progress box on the feature's page (rule P06), on our template; it does not post a GitHub issue. Check our template line by line before the skill is written, so that nothing in it is lost. Format, top down. From Matt: the problem, the solution, the long numbered user lines, the build decisions (no file paths), the test decisions with the test seams (fewest, highest), and what is out of scope. From our template: Builds on, the Design and quality check and the security check. From pstack: a proof box per step that says what you will see on the real app and how it is proven (more than passing tests). Spec Kit's "not decided" markers are not used.
+**Rule (STE):** The spec is written by `/my-workflow:to-spec`, our own copy of Matt's skill: after the questions, with no interview, it writes the Change in progress box on the feature's page (rule P06) from the one blank form `skills/to-spec/CHANGE-IN-PROGRESS.md`, and it posts no GitHub issue.
+
+**Reason:** one skill and one form give every spec the same shape, so nothing is forgotten, and the builder and the reviewer read the same headings.
 
 **In plain words:** One skill writes the spec, always in the same shape, so every spec looks the same and nothing is forgotten. Example of a user line: "As a learner, I want to tag a page, so that I can find all my Premiere notes."
 
-_In force: now (decided 12 Dec; built 17 Dec 2026: `skills/to-spec/SKILL.md` and the one blank form `skills/to-spec/CHANGE-IN-PROGRESS.md`, with the fold steps of rule P06). Source: AUD:153 (Point 4a); owner, 16 Dec 2026 (answer 7: one blank form, few headings, the quality list stays in each project, no tasks table, scenarios become proof lines); owner, 17 Dec 2026 IST, the go (answer 29)._
+_In force: now (decided 12 Dec; built 17 Dec 2026: `skills/to-spec/SKILL.md` and the one blank form `skills/to-spec/CHANGE-IN-PROGRESS.md`, with the fold steps of rule P06). Source: AUD:153 (Point 4a), the format decided on 12 Dec, top down: from Matt the problem, the solution, the long numbered user lines, the build decisions (no file paths), the test decisions with the test seams (fewest, highest) and what is out of scope; from our template Builds on, the Design and quality check and the security check; from pstack a proof box per step that says what you will see on the real app and how it is proven; Spec Kit's "not decided" markers are not used; our template was to be checked line by line before the skill was written (the rule's build story, moved here on 18 Dec 2026, final plan question 37); owner, 16 Dec 2026 (D-0006 (answer 7): one blank form, few headings, the quality list stays in each project, no tasks table, scenarios become proof lines); owner, 17 Dec 2026 IST, the go (D-0019 (answer 29))._
 
 ### [P06] The spec is a "Change in progress" box
 
-**Rule (STE):** The spec for a change is a clearly headed "Change in progress" box on the feature's own page. A new feature gets its own new page. There is one box per change. The builder builds from the box. The reviewer checks against the box only. The box carries pstack's proof lines. During the questions, the word list (the glossary) and short decision notes (only for hard-to-undo choices) are written; the tests stay the lasting proof. At the end, fold the box into the page and add a dated line to the page's history at the bottom (or to the project's changelog). The fold is the last job of each change, and the reviewer checks it. The analyze check finds a spec by the "Change in progress" heading.
+**Rule (STE):** The spec for a change is a clearly headed "Change in progress" box on the feature's own page. A new feature gets its own new page. There is one box per change. The builder builds from the box. The reviewer checks against the box only. The box carries pstack's proof lines. During the questions, the word list (the glossary) and short decision notes (only for hard-to-undo choices) are written; the tests stay the lasting proof. At the end, fold the box into the page and add a dated line to the page's history at the bottom (or to the project's changelog). The fold is the last job of each change, and the reviewer checks it. `/my-workflow:to-spec` writes the box; the builder and the reviewer find it by the "Change in progress" heading.
 
 **Reason:** one box per change gives the builder and the reviewer the same single source to build from and to check against.
 
 **In plain words:** While something is being changed, its page shows a box at the top that says what is changing. When the change is done, the box melts into the page and one line of history is added. Example: the tag colour filter is a box at the top of `tags.md` with the proof line "open the app, pick red, see only red-tagged pages"; at the end the history says "colour filter added, 12 Dec".
 
-_In force: from the merge of this rule book (the change to the analyze check is not built yet). Source: AUD:154 (Point 4b); HO:126._
+_In force: now (since 14 Dec); built 17 Dec 2026 (`/my-workflow:to-spec` writes the box and its fold steps); since 18 Dec 2026 the build skill's last step names who folds it. Source: AUD:154 (Point 4b); HO:126._
 
 ### [P07] The read-back replaces the confirm sheet
 
@@ -487,7 +456,7 @@ _In force: from the merge of this rule book (the change to the analyze check is 
 
 **In plain words:** At the end of the questions, Claude tells you back what you decided: first in your own words, then in exact words, then in very simple words. Your yes there is the go. Example: "You want a colour on each tag so you can find red-tagged pages. Exact words: ... Simply: tags get colours, and you can show only the red ones."
 
-_In force: from the merge of this rule book. Source: AUD:135 (D20 /to-spec); AUD:155 (Point 4c)._
+_In force: now (since 14 Dec). Source: AUD:135 (D20 /to-spec); AUD:155 (Point 4c)._
 
 ### [P10] /prototype, as Matt has it
 
@@ -497,7 +466,7 @@ _In force: from the merge of this rule book. Source: AUD:135 (D20 /to-spec); AUD
 
 **In plain words:** When words are not enough to decide how something should look or work, Claude builds a quick throwaway model so you can see it and pick. Example: three versions of the Learning Notes side bar on the real screen, with a bar to switch between them.
 
-_In force: from the merge of this rule book. Source: AUD:141 (D12); VEL 8._
+_In force: now (since 14 Dec). Source: AUD:141 (D12); VEL 8._
 
 ### [N07] Each spec carries the project's quality check
 
@@ -517,7 +486,7 @@ _In force: now. Source: CM:39._
 
 **In plain words:** The rule book now starts with a map of 15 steps, from "Project heading" to "Look back". Your project's state file says which step you are on, for example "Current step: 2 Explore". At the start of every chat Claude sees the map, the step and only the rules for that step. When a step is done, Claude moves the line on and tells you. Each step names the skill that fits it, so you never have to remember skills; a big flow skill you type yourself when Claude names it. The map is a guide, not a cage: if a step may not fit, Claude asks "Next step is X, do we need it?" and skips it on your no. Example: an Obsidian notes project may not need tickets, so Claude asks before step 8. If Claude sees a better path, it says so in one line. While exploring, Claude only writes notes. Example: during exploring for a dark-mode button, Claude spots a typo in a code file; it writes "fix the typo in Settings" as a note and leaves the code alone.
 
-_In force: from the merge of this rule book (rule book version 1.1). Since 17 Dec 2026 `/my-workflow:research` saves in `docs/notes/`. The notes-only guard is left out on purpose until a test needs it. Source: owner, 15 Dec 2026, page "Rule book fix: three questions" (answer 2: a written rule now; answer 3: test, then version 1.1); owner, 16 Dec 2026, "grill first" (step map page, question 1); ARIA test log line 25 (explore, then outside research, then the grill), quoted in `docs/HANDOFF.md`; owner, 16 Dec 2026, by voice: a "Skill:" word on each step line, the skip question and the better-path line (`docs/questions/rule-book-fix-answers.md`, answer 4)._
+_In force: now (since 16 Dec, rule book version 1.1). Since 17 Dec 2026 `/my-workflow:research` saves in `docs/notes/`. The notes-only guard is left out on purpose until a test needs it. Source: owner, 15 Dec 2026, page "Rule book fix: three questions" (D-0002 (answer 2): a written rule now; answer 3: test, then version 1.1); owner, 16 Dec 2026, "grill first" (D-0001, step map page, question 1); ARIA test log line 25 (explore, then outside research, then the grill), quoted in the 16 Dec handoff (the git history of `docs/HANDOFF.md`); owner, 16 Dec 2026, by voice: a "Skill:" word on each step line, the skip question and the better-path line (`docs/DECISIONS.md`, D-0003 (answer 4))._
 
 ### [P28] One repository is one project; every chat says where it works
 
@@ -527,17 +496,17 @@ _In force: from the merge of this rule book (rule book version 1.1). Since 17 De
 
 **In plain words:** Each project is its own repository, and its `CLAUDE.md` says the project's name. Every chat starts by saying where it is, so you see at once if Claude is in the wrong place. Example: a chat in the ARIA repository starts "Working in ARIA". A chat opened in an empty folder starts "Scratch session: save nothing", and nothing from it is saved.
 
-_In force: now (built: the start-of-chat hook `scripts/step-map.mjs` and the `Project:` line in `templates/CLAUDE-lines.md`). Source: owner, 16 Dec 2026, folder layout Picks 2 and D (`docs/questions/rule-book-fix-answers.md`, answers 13 and 14); owner, 17 Dec 2026 IST, the go for this build._
+_In force: now (built: the start-of-chat hook `scripts/step-map.mjs` and the `Project:` line in `templates/CLAUDE-lines.md`). Source: owner, 16 Dec 2026, folder layout Picks 2 and D (`docs/DECISIONS.md`, D-0010 (answers 13 and 14)); owner, 17 Dec 2026 IST, the go for this build._
 
 ### [P29] Seven default files in every project; every other file has a map line
 
-**Rule (STE):** Every project starts with seven default files: `CLAUDE.md` (with the `Project:` line of rule P28 and the map), `README.md`, `CHANGELOG.md`, `docs/DECISIONS.md`, `docs/IDEAS.md`, `docs/STATE.md` and `.claude/settings.json`, the safety lock (the settings file) of rule I08. Make them with `/my-workflow:setup-project`. The skill runs without a question. It adds only missing files and never overwrites a file. It makes only the seven files, plus the `Project:` line in a `CLAUDE.md` that has none. It stays inside one project folder. It copies the safety lock from the plugin's starter and never links it. It leaves the quality list and the tool picks blank for the owner. It ends with one list: created, and skipped because it already existed. Every other file or folder gets one line in the map of `CLAUDE.md`, in the commit that adds it. The archive `docs/ARCHIVE.md` (rule F05) is not a default file: a skill makes it when the first decision changes, with its map line.
+**Rule (STE):** Every project starts with seven default files: `CLAUDE.md` (with the `Project:` line of rule P28 and the map), `README.md`, `CHANGELOG.md`, `docs/DECISIONS.md`, `docs/IDEAS.md`, `docs/STATE.md` and `.claude/settings.json`, the safety lock (the settings file) of rule I08. Make them with `/my-workflow:setup-project`. The skill runs without a question. It adds only missing files and never overwrites a file. It makes only the seven files, plus the `Project:` line in a `CLAUDE.md` that has none. It stays inside one project folder. It copies the safety lock from the plugin's starter and never links it. It leaves the quality list and the tool picks blank for the owner. It ends with one list: created, and skipped because it already existed. Every other file or folder gets one line in the map of `CLAUDE.md`, in the commit that adds it. The archive `docs/ARCHIVE.md` (rule F05) is not a default file: a skill makes it when the first decision changes, with its map line. The optional starters in `templates/project/` are not default files either: `docs/design/approved-pictures.txt` and `.claude/stop-check.json`, which the build skill copies when a project needs them (rules G06, P13), and `.github/workflows/guard-replay.yml` (rule G10). Each gets its map line when it is copied.
 
 **Reason:** a plugin install runs no code, so the default files need a skill; one fixed set and one map let Claude and the owner find every file without a search.
 
 **In plain words:** Every project gets the same seven files, so you always know where things are. You type `/setup-project`, and Claude makes only the files that are missing; it never changes a file you already have. Any other file gets one line in the map in `CLAUDE.md`. Example: in a new repository it makes all seven files; in Learning Notes it would make only the files that are missing and list the others as "skipped, because it already existed".
 
-_In force: now (built: the skill `/my-workflow:setup-project`, the script `scripts/setup-project.mjs` and the starters in `templates/`; since 17 Dec 2026 the script checks git's user name and email before the commit, and `templates/CLAUDE-lines.md` holds the map lines for `docs/features/`, `docs/notes/`, `docs/questions/` and `GLOSSARY.md`). Source: owner, 16 Dec 2026, folder layout Pick 1 and the settings answer E (`docs/questions/rule-book-fix-answers.md`, answers 10 and 15); owner, 17 Dec 2026 IST, the setup rules a) to f) (answer 22) and the go for build 5._
+_In force: now (built: the skill `/my-workflow:setup-project`, the script `scripts/setup-project.mjs` and the starters in `templates/`; since 17 Dec 2026 the script checks git's user name and email before the commit, and `templates/CLAUDE-lines.md` holds the map lines for `docs/features/`, `docs/notes/`, `docs/questions/` and `GLOSSARY.md`). Source: owner, 16 Dec 2026, folder layout Pick 1 and the settings answer E (`docs/DECISIONS.md`, D-0011 (answers 10 and 15)); owner, 17 Dec 2026 IST, the setup rules a) to f) (D-0015 (answer 22)) and the go for build 5._
 
 ## S5 Building
 
@@ -553,23 +522,23 @@ _In force: now. Source: CM:53._
 
 ### [F12] Handoffs
 
-**Rule (STE):** A handoff is one file in the repo. Rewrite it in place. Push it. A handoff has six fixed parts: where things stand, what was decided, what is open, what comes next, what failed, what must not change.
+**Rule (STE):** A handoff is one file in the repo: the project's live state file (`docs/STATE.md`, rule F11). Rewrite it in place. Push it. A handoff has six fixed parts: where things stand, what was decided, what is open, what comes next, what failed, what must not change.
 
 **Reason:** one newest note in one known place means the next chat never reads an old handoff or a second one.
 
-**In plain words:** When one chat hands work to the next, there is one note, in one known place, always the newest version. Example: `docs/questions/HANDOFF-conflicts-audit.md` in Learning Notes was rewritten in place after each chat of the audit. Each handoff note has the same six parts, so "what failed" and "what must not change" are never left out.
+**In plain words:** When one chat hands work to the next, there is one note, in one known place, always the newest version. Example: this repository's `docs/STATE.md` is rewritten in place after each chat; the old `docs/HANDOFF.md` now holds only a pointer to it. Each handoff note has the same six parts, so "what failed" and "what must not change" are never left out.
 
-_In force: now (built 17 Dec 2026: `/my-workflow:handoff` and `/my-workflow:claude-handoff` rewrite `docs/STATE.md` in place, not a temp file). Source: AUD:208 (D13, clash 8); owner, 15 Dec 2026, page "Rule book version 1 answers", card 14 (handoffs and the dropped list)._
+_In force: now (built 17 Dec 2026: `/my-workflow:handoff` and `/my-workflow:claude-handoff` rewrite `docs/STATE.md` in place, not a temp file; since 18 Dec 2026 the rule names the file, final plan question 41). Source: AUD:208 (D13, clash 8); owner, 15 Dec 2026, page "Rule book version 1 answers", card 14 (handoffs and the dropped list)._
 
 ### [F19] Statuses are set by programs
 
-**Rule (STE):** The statuses Draft, Confirmed, Building, Built, Verified and Live are set by programs, from the tests, the analyze check and the owner's yes. Nobody types a status.
+**Rule (STE):** Nobody types a status that the proof does not back. A ticket gets `Status: resolved` only after the reviewer's pass; the build skill sets it (rule P04). The statuses of a project's feature register (Draft, Confirmed, Building, Built, Verified, Live) change only from the tests, the review and the owner's yes.
 
 **Reason:** a status typed by hand can claim work that the tests did not prove.
 
 **In plain words:** Nobody may write "done" by hand. A feature is "Built" because its tests say so, and "Live" because you said yes. Example: a row in Learning Notes' feature register turns to "Verified" only when its checks pass.
 
-_In force: now. Source: CM:37._
+_In force: now for tickets (the build skill, 17 Dec 2026). A program that sets the statuses of a feature register is not built yet. Source: CM:37._
 
 ### [P11] Seams kept on purpose
 
@@ -579,17 +548,17 @@ _In force: now. Source: CM:37._
 
 **In plain words:** Some skills say "remove a layer that has only one user". A few layers are kept on purpose, and the list of them is written once, so no skill removes them by mistake. Example: Learning Notes keeps its list in `rules/architecture.md`; `editor/mapping.ts` is on it, so a skill that sees only one user of that file must still leave it in place.
 
-_In force: from the merge of this rule book; the pointer lines are in the four skills (16 Dec 2026); the code comments in each project are not built yet. Source: AUD:132 (D9); AUD:222; owner, 14 Dec._
+_In force: now (since 14 Dec); the pointer lines are in the four skills (16 Dec 2026); the code comments in each project are not built yet. Source: AUD:132 (D9); AUD:222; owner, 14 Dec._
 
 ### [P14] Bugs: triage, then six root-cause steps
 
-**Rule (STE):** Sort a bug with Matt's `/triage` as it is: it sorts the report and writes the brief with testable acceptance checks; a builder fixes from the brief and writes a test for the fix. The older step "a bug changes the scenario before the code" is dropped. Find and fix with pstack's six steps: (1) reproduce the bug on the real app first, before any theory; (2) list the possible causes and rule them out one by one with runtime evidence, each time with the check that removes the most; no guess ships; (3) fix where the system first went wrong, with the smallest change the evidence justifies; (4) verify on the same surface that the original bug no longer happens; (5) look for every other place with the same fault; (6) put the failing test in before the fix. `/diagnosing-bugs` is the tool for a hard bug. A costly test is never skipped silently: inside a ticket that the plan approved, it runs; an unplanned one that is larger than a ticket (size scale: rule P02) is asked first (rough size, wait for the yes); only the owner's no skips the test, and the skip is logged with its reason. Report a test with no good place to put it the same way.
+**Rule (STE):** Sort a bug with `/my-workflow:triage`: it sorts the report and writes each finding as a local ticket file (rule P04), not as an online issue, with a brief with testable acceptance checks; a builder fixes from the brief and writes a test for the fix. The older step "a bug changes the scenario before the code" is dropped. Find and fix with pstack's six steps: (1) reproduce the bug on the real app first, before any theory; (2) list the possible causes and rule them out one by one with runtime evidence, each time with the check that removes the most; no guess ships; (3) fix where the system first went wrong, with the smallest change the evidence justifies; (4) verify on the same surface that the original bug no longer happens; (5) look for every other place with the same fault; (6) put the failing test in before the fix. `/diagnosing-bugs` is the tool for a hard bug. A costly test is never skipped silently: inside a ticket that the plan approved, it runs; an unplanned one that is larger than a ticket (size scale: rule P02) is asked first (rough size, wait for the yes); only the owner's no skips the test, and the skip is logged with its reason. Report a test with no good place to put it the same way.
 
 **Reason:** a fix that is not reproduced and traced may fix only a symptom, and then the same bug comes back.
 
 **In plain words:** A bug is first made to happen again on the real app, then its true cause is hunted down step by step, then it is fixed at the root, with a test that would catch it next time. A builder never drops a test just because it is expensive. Example: a toast in the wrong corner of Learning Notes is first reproduced on the real screen, not guessed at from the code.
 
-_In force: from the merge of this rule book. Source: AUD:136-138 (D20)._
+_In force: now (since 14 Dec). Source: AUD:136-138 (D20)._
 
 ### [P23] A start-of-work check
 
@@ -603,23 +572,23 @@ _In force: now (went ahead on 14 Dec under the two-way door rule; the owner can 
 
 ### [P24] The merged build skill
 
-**Rule (STE):** One merged build skill is decided: Matt's ticket graph with the "next ready ticket" frontier; our check and review on every ticket, not once at the end; pstack's four questions before any split (what must finish first, what can run side by side, what is shared, the smallest safe split; a small job may answer "one builder, no split"). Role briefs (draft; advice, not fixed rules; no set count of helpers or levels). The product manager picks only the roles a project needs. (1) Product manager (Opus, the main chat, the guide on the step map): you own the whole product and talk with the owner. Understand the owner's goal, follow the route map, plan the work, and decide who does each part; job by job, do a piece yourself or hand it down. Keep your own context small: take short results, not details. Before work is called done, check it against what the owner asked for. (2) Area manager (Opus, one per area): brief in `agents/area-manager.md`; for a very big job it may split further. (3) Builder (Sonnet): brief in `agents/builder.md`. Each layer sends up only a short result. Each manager hands work down as a clear job card (the ticket), not a loose chat message. Every handoff can lose a detail, so add layers only for big jobs. Speed and good results come before token cost. These are the basics; any role may go beyond them whenever it gives the owner a better result (a builder only within its card). This replaces the older owner setting "two lanes at most on this PC". Our safe clean-up replaces Matt's "clean up all worktrees" step. The skill is `/my-workflow:build` (`skills/build/SKILL.md`), with the reviewer brief in `agents/reviewer.md`. It replaces `/implement` and `/implement-spec`. A screen ticket's look is shown to the owner once, in the pull request, with one screenshot per screen ticket. Builders read the project's known-mistakes list (a "Known mistakes" section in its quality list) until each line becomes a check (rule N01).
+**Rule (STE):** One merged build skill is decided: Matt's ticket graph with the "next ready ticket" frontier; our check and review on every ticket, not once at the end; pstack's four questions before any split (what must finish first, what can run side by side, what is shared, the smallest safe split; a small job may answer "one builder, no split"). Role briefs (draft; advice, not fixed rules; no set count of helpers or levels). The product manager picks only the roles a project needs. (1) Product manager (Opus, the main chat, the guide on the step map): brief in `skills/build/SKILL.md`, where the role reads it. (2) Area manager (Opus, one per area): brief in `agents/area-manager.md`; for a very big job it may split further. (3) Builder (Sonnet): brief in `agents/builder.md`. Each layer sends up only a short result. Each manager hands work down as a clear job card (the ticket), not a loose chat message. Every handoff can lose a detail, so add layers only for big jobs. Speed and good results come before token cost. These are the basics; any role may go beyond them whenever it gives the owner a better result (a builder only within its card). This replaces the older owner setting "two lanes at most on this PC". Our safe clean-up replaces Matt's "clean up all worktrees" step. The skill is `/my-workflow:build` (`skills/build/SKILL.md`), with the reviewer brief in `agents/reviewer.md`. It replaces `/implement` and `/implement-spec`. A screen ticket's look is shown to the owner once, in the pull request, with one screenshot per screen ticket. Builders read the project's known-mistakes list (a "Known mistakes" section in its quality list) until each line becomes a check (rule N01).
 
 **Reason:** one build skill means one way to build in every project; a check on each ticket finds a crack before more is built on it; the manager fits the team to each job, and the check on each ticket keeps speed from costing accuracy.
 
 **In plain words:** One skill runs the whole build: it picks the next ready ticket, lets a few builders work side by side, and checks each ticket as it finishes. The main Opus in your one chat is the product manager: it talks with you and plans, and hands big parts to Opus managers, who run Sonnet builders and send back a short result. It decides each time; there is no fixed number. Example: it fixes a tangled sync change itself and gives three simple Tags tickets to builders. It is built: you type `/my-workflow:build` at step 9.
 
-_In force: built 17 Dec 2026 (`skills/build/SKILL.md`, `agents/reviewer.md`; the picture-lock check in `scripts/check-tickets.mjs`). Source: AUD:134 (D11); HO:121 item 2; PH; owner, 16 Dec 2026, by voice: the manager-and-helpers advice replaces the builder limit; corrected the same day: Opus sub-managers, Sonnet builders (`docs/questions/rule-book-fix-answers.md`, answer 5); owner, 17 Dec 2026, by voice: "Yes. Go, yes to all" (answer 35)._
+_In force: built 17 Dec 2026 (`skills/build/SKILL.md`, `agents/reviewer.md`; the picture-lock check in `scripts/check-tickets.mjs`). Source: AUD:134 (D11); HO:121 item 2; PH; owner, 16 Dec 2026, by voice: the manager-and-helpers advice replaces the builder limit; corrected the same day: Opus sub-managers, Sonnet builders (`docs/DECISIONS.md`, D-0004 (answer 5)); owner, 17 Dec 2026, by voice: "Yes. Go, yes to all" (answer 35)._
 
 ### [N10] Old advice is dropped or reworded
 
-**Rule (STE):** This book does not carry a rule that Anthropic's best practices call old advice: such a rule is dropped or reworded. A rule must help Claude. Three lines of the Learning Notes `CLAUDE.md` are flagged and are not carried into this book: the window numbers "one fresh builder window planned under 100K tokens, safety compaction at 120K never relied on" (CM:29); "no re-reading" (CM:52); the read limit "a helper reads no more than the files its brief names" (CM:70). The owner sees these three lines in the final read of this book. Version 3's length numbers stay as guides, not hard caps: a brief is under 200 words and points to files instead of pasting them; helper reports are 15 lines at most, summaries under 20, reviews under 25.
+**Rule (STE):** This book does not carry a rule that Anthropic's best practices call old advice: such a rule is dropped or reworded. A rule must help Claude. Three lines of the Learning Notes `CLAUDE.md` are not carried into this book: they are listed in "What we dropped and why" (CM:29, 52, 70). Version 3's length numbers stay as guides, not hard caps: a brief is under 200 words and points to files instead of pasting them; helper reports are 15 lines at most, summaries under 20, reviews under 25.
 
 **Reason:** Anthropic found that advice written for older models holds current models back and costs tokens with no gain.
 
-**In plain words:** Some old rules are what Anthropic's guide now calls old advice; they hold Claude back. Those are taken out. Example: "no re-reading" from the Learning Notes `CLAUDE.md` is one of them. Three such lines are named here so that you can look at them when you read this book and say whether they really go. Version 3's length numbers stay, but only as guides. Example: a Learning Notes builder brief may run past 200 words when the extra words make it clearer.
+**In plain words:** Some old rules are what Anthropic's guide now calls old advice; they hold Claude back. Those are taken out. Example: "no re-reading" from the Learning Notes `CLAUDE.md` is one of them. Three such lines are in the dropped list at the end of this book. Version 3's length numbers stay, but only as guides. Example: a Learning Notes builder brief may run past 200 words when the extra words make it clearer.
 
-_In force: from the merge of this rule book. Source: CM:29, 52, 70; project memory "Decisions to review"; owner, 15 Dec 2026, page "Rule book version 1 answers", card 10 (length numbers stay as guides)._
+_In force: now (since 14 Dec). Source: CM:29, 52, 70; project memory "Decisions to review"; owner, 15 Dec 2026, page "Rule book version 1 answers", card 10 (length numbers stay as guides)._
 
 ## S6 Tests and proof
 
@@ -629,7 +598,7 @@ _In force: from the merge of this rule book. Source: CM:29, 52, 70; project memo
 
 ### [F14] The format check
 
-**Rule (STE):** Run `npx prettier --check` on every changed file.
+**Rule (STE):** Run the project's format check (for example `npx prettier --check`) on every changed file.
 
 **Reason:** Claude's edits can change spacing and line breaks by accident. With one format on every changed file, a review sees only the real changes, and a spacing change never hides a real one.
 
@@ -639,7 +608,7 @@ _In force: now. Source: project goal._
 
 ### [F17] Stop the line
 
-**Rule (STE):** A red test stops that ticket until the root cause is fixed. Never weaken, skip or delete a test.
+**Rule (STE):** A red test stops that ticket until the root cause is fixed. Rule G01 holds for the test itself.
 
 **Reason:** work built on a failing test is built on a crack, and each new change makes the real cause harder to find. Skipping or weakening the test hides the fault instead of fixing it. Only that ticket stops, so the rest of the build goes on.
 
@@ -655,7 +624,7 @@ _In force: now. Source: CM:42._
 
 **In plain words:** A test that checks what you can see ("search finds a note", "Undo works") stays forever. A test that only checks the hidden wiring may go when the wiring is rebuilt, but it must be written on a list that is read at every look-back. The owner chose this over Claude's pick.
 
-_In force: from the merge of this rule book. Source: AUD:133 (D10)._
+_In force: now (since 14 Dec). Source: AUD:133 (D10)._
 
 ### [G12] The builder cannot change the reviewer's tests
 
@@ -665,15 +634,17 @@ _In force: from the merge of this rule book. Source: AUD:133 (D10)._
 
 **In plain words:** The one who is marked by the exam may not quietly rewrite the exam. Example: when the reviewer approves the test "filter by red shows only red-tagged pages", the builder cannot later change it to make its code pass.
 
-_In force: the rule, from the merge of this rule book; the hook is built (16 Dec 2026): `scripts/guard-reviewed-tests.mjs` with the register `.claude/reviewed-tests.json`, which only an agent with "review" in its name may change. Source: AUD:152 (Point 3); HO:122 item 3._
+_In force: the rule, now (since 14 Dec); the hook is built (16 Dec 2026): `scripts/guard-reviewed-tests.mjs` with the register `.claude/reviewed-tests.json`, which only an agent with "review" in its name may change. Source: AUD:152 (Point 3); HO:122 item 3._
 
 ### [P09] Test seams are a two-way door
 
 **Rule (STE):** The choice of a test seam is always a two-way door: the owner never approves test seams. The lead, who writes the Change in progress box, writes the test seam in the box next to the proof lines, with the fewest seams at the highest place possible. The builder writes the tests at that seam. A builder that finds a better seam writes the new seam and the reason in the box, and the reviewer checks it. Keep Matt's tdd line "Test only at pre-agreed seams" and add this local line to our tdd copy: "Local line (owner, 13 Dec): the pre-agreed seam is the one the lead wrote in the Change in progress box; the builder does not ask the owner. A builder that finds a better seam writes it and the reason in the box, and the reviewer checks it. A test at any seam follows pstack's test-behavior-not-implementation."
 
+**Reason:** a test seam is easy to change later, so a question to the owner about it only slows the work and asks the owner a technical question that is Claude's call (owner, 13 Dec).
+
 **In plain words:** A test seam is the spot where a test touches the app. Picking that spot is easy to change later, so you are never asked about it. The lead picks it and writes it down. Example: "Test seam: the tag list."
 
-_In force: from the merge of this rule book; the local line is in the tdd skill (16 Dec 2026). Source: AUD:158 (4c gap 2 revised); VEL 8._
+_In force: now (since 14 Dec); the local line is in the tdd skill (16 Dec 2026), and since 18 Dec 2026 the tdd skill no longer asks to confirm the seams with the user (final plan question 46). Source: AUD:158 (4c gap 2 revised); VEL 8._
 
 ### [P12] Who writes the tests
 
@@ -687,13 +658,13 @@ _In force: now. Source: AUD:152 (Point 3); AUD:207 (D4)._
 
 ### [P13] Test runs by risk
 
-**Rule (STE):** Per ticket: run the ticket's own tests and the type check locally at each small step; start the next step only when they are green. On every push: run the full test set in GitHub Actions on standard GitHub-hosted runners only; nothing merges without a green run on that exact version. Per pull request: someone who did not write the code checks the real app, and the proof is quoted from real output. A Stop hook enforces "no ticket ends without green and quoted output". Repeats are picked by risk: many repeats for risky parts, one run for simple screens. This replaces the old Tests line ("chromium on each merge; ipad-webkit nightly and before each release; 20 of 20 before a merge"). Run the tests that a change can break: the push guard's related-tests run also runs in the cloud, as part of the local checks and the Stop hook; there is no folder-to-test map. Show the real build error, not only an exit code.
+**Rule (STE):** Per ticket: run the ticket's own tests and the type check locally at each small step; start the next step only when they are green. On every push: run the full test set in GitHub Actions on standard GitHub-hosted runners only; nothing merges without a green run on that exact version. Per pull request: someone who did not write the code checks the real app, and the proof is quoted from real output. A Stop hook checks a builder (an agent with "build" in its name) that changed code: it runs the test command named in the project's `.claude/stop-check.json`, when the file names one, and it asks for quoted green test output in the report. It holds the builder once; at the next stop it lets the builder end, so a test that cannot pass never loops. It runs in the session's project folder, not in a builder's own worktree; the build skill runs the tests again on the integration branch after each merge. Repeats are picked by risk: many repeats for risky parts, one run for simple screens. This replaces the old Tests line ("chromium on each merge; ipad-webkit nightly and before each release; 20 of 20 before a merge"). Run the tests that a change can break: the push guard's related-tests run also runs in the cloud, as part of the local checks and the Stop hook; there is no folder-to-test map. Show the real build error, not only an exit code.
 
 **Reason:** small tests at each step catch a break at once and cost little; the full set runs on GitHub while Claude keeps working; only the exact version proven green merges.
 
 **In plain words:** Small tests run at every little step. The big set of all tests runs on GitHub's computers on every push, so Claude keeps working meanwhile, and nothing is merged while it is red. Risky things are tested many times, simple things once. Example: in Learning Notes, Pencil and ink tests repeat many times; a simple settings screen runs once.
 
-_In force: from the merge of this rule book; the Stop hook is built (16 Dec 2026): `scripts/stop-check.mjs` holds a builder agent that changed code until the project's test command in `.claude/stop-check.json` is green and the report quotes the output. Source: AUD:161 (Point 6); AUD:175, 176 (NT lessons 2, 6); HO:126._
+_In force: now (since 14 Dec); the Stop hook is built (16 Dec 2026): `scripts/stop-check.mjs`, as the rule says; the optional starter `templates/project/.claude/stop-check.json` names the test command (18 Dec 2026, final plan questions 40 and 47). Source: AUD:161 (Point 6); AUD:175, 176 (NT lessons 2, 6); HO:126._
 
 ### [P17] Sync and server checks in the Stop hook
 
@@ -701,9 +672,9 @@ _In force: from the merge of this rule book; the Stop hook is built (16 Dec 2026
 
 **Reason:** in the night test a ticket changed the code that sends data to the server without saying so; an unasked change there can harm users' data.
 
-**In plain words:** A builder may not quietly start sending new data to the server. If a ticket touches that code without saying so, the ticket fails. Example: in the night test a ticket asked for a boards table on the device, and the builder also added boards to sync; nothing stopped it. In Learning Notes the watched folders are `src/sync/` and `supabase/`.
+**In plain words:** A builder may not quietly start sending new data to the server. If a ticket touches that code without saying so, the ticket fails. Example: in the night test a ticket asked for a boards table on the device, and the builder also added boards to sync; nothing stopped it. In Learning Notes the watched folders are `src/sync/` and `supabase/`. The first check applies only when a ticket changes the code that sends data to a server (the folders a project lists as "watched"); an app that sends no data to a server has nothing to watch. The reviewer's scope question stays on every ticket.
 
-_In force: from the merge of this rule book; the Stop hook check is built (16 Dec 2026): the folders are listed as "watched" in the project's `.claude/stop-check.json`. The reviewer asks the question on every ticket (`agents/reviewer.md`, built 17 Dec 2026, rule P24). Source: AUD:180 (NT finding 1); HO:126._
+_In force: now (since 14 Dec); the Stop hook check is built (16 Dec 2026): the folders are listed as "watched" in the project's `.claude/stop-check.json`. The reviewer asks the question on every ticket (`agents/reviewer.md`, built 17 Dec 2026, rule P24). Source: AUD:180 (NT finding 1); HO:126._
 
 ### [P19] A check names and sets the live configuration
 
@@ -713,7 +684,7 @@ _In force: from the merge of this rule book; the Stop hook check is built (16 De
 
 **In plain words:** A test must run on the app as your users have it, not on some default setup. Example: the first speed timings of Learning Notes ran with every feature switch OFF, the localhost default, so the numbers did not describe the real app.
 
-_In force: from the merge of this rule book. Source: NT 4; AUD:179 (lesson 5, verify-app doctor)._
+_In force: now (since 14 Dec). Source: NT 4; AUD:179 (lesson 5, verify-app doctor)._
 
 ### [P20] An emulated device is for trends only
 
@@ -723,7 +694,7 @@ _In force: from the merge of this rule book. Source: NT 4; AUD:179 (lesson 5, ve
 
 **In plain words:** A pretend iPad on the PC can show "faster than yesterday" or "slower than yesterday". It cannot tell how fast the real iPad is. Example: WebKit on the PC was about 3 times slower than your real iPad.
 
-_In force: from the merge of this rule book. Source: NT 5._
+_In force: now (since 14 Dec). Source: NT 5._
 
 ### [P22] "Not reported", never 0
 
@@ -733,7 +704,7 @@ _In force: from the merge of this rule book. Source: NT 5._
 
 **In plain words:** If nothing was measured, the screen must say so. A zero looks like a real result. Example: the timer badge in the Learning Notes test showed 0 when it had measured nothing.
 
-_In force: from the merge of this rule book. Source: NT 7._
+_In force: now (since 14 Dec). Source: NT 7._
 
 ### [N01] A repeated mechanical review finding becomes a check
 
@@ -743,7 +714,7 @@ _In force: from the merge of this rule book. Source: NT 7._
 
 **In plain words:** If the same small mistake keeps coming back, a machine should catch it, not a person reading the code. Example: in Learning Notes, "no database from screens" goes into ESLint, and the counts of raw colour codes, pixel values and left/right-only spacing go into `check:ratchet`; the counts may only go down.
 
-_In force: from the merge of this rule book; the Learning Notes checks are not built yet (one small ticket after it). Source: AUD:178 (NT lesson 1); HO:126; PH._
+_In force: now (since 14 Dec); the Learning Notes checks are not built yet (one small ticket after it). Source: AUD:178 (NT lesson 1); HO:126; PH._
 
 ## S7 Review and release
 
@@ -755,25 +726,27 @@ _In force: from the merge of this rule book; the Learning Notes checks are not b
 
 **In plain words:** Claude first runs everything a merge needs and shows you the results. Only then does it ask "may I merge?". Example: for Learning Notes pull request 109, the security warnings (npm audit) showed up only after your yes, so you had to be asked a second time.
 
-_In force: from the merge of this rule book. Source: NT 9._
+_In force: now (since 14 Dec). Source: NT 9._
 
 ### [P15] Review per ticket, deep review at release
 
-**Rule (STE):** Our reviewer checks every ticket against its spec, skipping style, before the ticket is merged. Matt's smell list gives at most five non-failing notes. pstack's `/thermos` (two deep reviewers in parallel: bugs and security, code quality) runs once at release. The outside auditors (Codex, Cursor, Antigravity; read-only) audit once before each release, next to `/thermos`, and on any risky ticket: one that touches saved notes, sync or deleting (the list of risky tickets still needs a fixed definition). They no longer audit every built ticket the same day.
+**Rule (STE):** Our reviewer checks every ticket against its spec, skipping style, before the ticket is merged. Matt's smell list gives at most five non-failing notes. pstack's `/thermos` (two deep reviewers in parallel: bugs and security, code quality) runs once at release. The outside auditors (Codex, Cursor, Antigravity; read-only) audit once before each release, next to `/thermos`, and on any risky ticket. A risky ticket changes stored data, sync or a guard, or it is a one-way door (rules P08 and P18). They no longer audit every built ticket the same day.
 
 **Reason:** a quick check on each ticket finds a crack before more is built on it; the deep, costly review runs once, when the whole release can be seen.
 
 **In plain words:** Every small ticket gets a quick check before it goes in, so a crack is found before more is built on it. The big, deep inspection happens once, before a release. Example: the Tags spec has three tickets; a crack in the tag field is caught before the chip and the search are built on it.
 
-_In force: the reviewer on every ticket, the five notes and `/thermos` at release: now. The change for the outside auditors: from the merge of this rule book. Source: AUD:131 (D8); AUD:149, 150 (Point 2a, 2b)._
+_In force: the reviewer on every ticket, the five notes and `/thermos` at release: now. The change for the outside auditors: now (since 14 Dec). Source: AUD:131 (D8); AUD:149, 150 (Point 2a, 2b)._
 
 ### [P16] The two inspector agent files
 
-**Rule (STE):** In each of the two thermos inspector agent files: set `effort: medium` (use `high` for a big or risky release, with the reason logged); set `disallowedTools: Edit, Write, NotebookEdit`; keep Bash; keep both rubrics whole. Each inspector hands its report back as its reply, and the lead saves it to files in pstack's exact format. Remove the note "default base `main`": the base is the line the task names. The inspection runs once per release; after the fixes, a single checker checks only the fixes. Sort the findings into must-fix and can-wait. Each must-fix is a bug ticket (rule P14): test first, reviewer, the owner's look if it is on screen, then the re-check of the fixes. Release when must-fix is empty.
+**Rule (STE):** Run the deep inspection (`/thermos` and its two inspector agents) once per release, at medium effort (high for a big or risky release, with the reason logged). Each inspector hands its report back as its reply, and the lead saves it to files in pstack's exact format. The base is the line that the task names. After the fixes, a single checker checks only the fixes. Sort the findings into must-fix and can-wait. Each must-fix is a bug ticket (rule P14): test first, reviewer, the owner's look if it is on screen, then the re-check of the fixes. Release when must-fix is empty.
+
+**Reason:** the deep inspection is costly, so it runs once, when the whole release can be seen; each must-fix goes through the normal ticket checks, so a fix cannot add a new crack unseen.
 
 **In plain words:** The two deep inspectors think at medium depth, can read and run things but have no edit tools (the shell stays, so the lock is partial), and give their report to the lead, who saves it. Example: before a Learning Notes release, one inspector hunts bugs and security holes and the other judges code quality; neither has the edit tools.
 
-_In force: from the merge of this rule book; the two agent files carry the change (16 Dec 2026, on its own branch). Source: AUD:163 (Point 8)._
+_In force: now (since 14 Dec). Source: AUD:163 (Point 8); the edits of the two agent files were made on 16 Dec 2026, on their own branch: `effort: medium` (`high` for a big or risky release), `disallowedTools: Edit, Write, NotebookEdit`, Bash and both rubrics kept, and the note "default base `main`" removed (moved out of the rule on 18 Dec 2026, final plan question 50)._
 
 ### [P18] A storage change makes the next release a must-have update
 
@@ -783,17 +756,17 @@ _In force: from the merge of this rule book; the two agent files carry the chang
 
 **In plain words:** If the way notes are stored changes, every user must update next time, because an old copy of the app could misread the new data. You are told this while planning, not surprised later. Example: "Boards will make everyone update next time, okay?"
 
-_In force: from the merge of this rule book. Source: AUD:187 (NT finding 3); HO:126._
+_In force: now (since 14 Dec). Source: AUD:187 (NT finding 3); HO:126._
 
 ### [P21] Check against the spec, not a guess at it
 
-**Rule (STE):** Check a change against its spec. The reviewer checks against the Change in progress box only. Do not check against a guess at what the spec says.
+**Rule (STE):** Check a change against its spec: the Change in progress box (rule P06). Do not check against a guess at what the spec says.
 
 **Reason:** in the night test a toast passed a guessed check ("does it cover the status bar") while its spec said "bottom-right"; only the spec says what is right.
 
 **In plain words:** To know whether something is right, read what was asked. Example: the Learning Notes toast was checked for "does it cover the top status bar" and passed; your toast spec said "bottom-right", and the toast failed that. The fail showed only when the spec was read.
 
-_In force: now (the reviewer checks against the spec; from the merge of this rule book the spec is the Change in progress box, rule P06). Source: NT 6._
+_In force: now (the reviewer checks against the spec; since 14 Dec the spec is the Change in progress box, rule P06). Source: NT 6._
 
 ## S8 Models and effort
 
@@ -807,7 +780,7 @@ _In force: now (the reviewer checks against the spec; from the merge of this rul
 
 **In plain words:** The cheaper model does the building. The stronger model manages and checks. The smallest model is not used for building. Example: in Learning Notes, a Sonnet builder writes the tag chip and Opus reviews it once against the spec and the picture. Example: a one-letter typo ("Exprot") on the Learning Notes Export button is fixed by the manager itself, and a reviewer who did not write the fix still checks it; the manager gives the three Tags tickets to builders, by its own judgement (rule P24).
 
-_In force: now. The tiny-fix and helper lines: from the merge of this rule book. Source: CM:21-22; owner, 15 Dec 2026, page "Rule book version 1 answers", card 8 (tiny fixes and helpers); owner, 16 Dec 2026, by voice (helpers are the manager's judgement, rule P24; builders stay Sonnet)._
+_In force: now. The tiny-fix and helper lines: now (since 14 Dec). Source: CM:21-22; owner, 15 Dec 2026, page "Rule book version 1 answers", card 8 (tiny fixes and helpers); owner, 16 Dec 2026, by voice (helpers are the manager's judgement, rule P24; builders stay Sonnet)._
 
 ### [M02] One escalation ladder: 3, 2, 1
 
@@ -817,15 +790,17 @@ _In force: now. The tiny-fix and helper lines: from the merge of this rule book.
 
 **In plain words:** When a builder is stuck, it does not try the same thing forever. After three real tries the stronger model takes over, thinks harder, and only at the very end you are asked. Each try must be a new idea with new proof. Example: a Sonnet builder fails the same sync test three times; Opus takes the ticket over with the failing test output in hand.
 
-_In force: from the merge of this rule book. Source: AUD:205 (D2); CM:24, 51; HO:126._
+_In force: now (since 14 Dec). Source: AUD:205 (D2); CM:24, 51; HO:126._
 
 ### [M03] Fable only when the owner chooses it
 
 **Rule (STE):** Fable is never used automatically: not on the ladder, not for Opus's short questions, not for planning. Fable is used only when the owner chooses it: the owner opens a Fable window (for example for a stage plan, a phase plan or at the replan stop, rule F20). All other planning runs on Opus with the owner. For a hard case Opus raises its effort (high, then xhigh) before any change of model. Claude may recommend Fable now and then, with the reason; the owner decides. One exception: the `arena` skill may use Fable as one of its runners and in its judge pool, as its model list says. Owner's override log (rule F08): owner chose to let arena use Fable because a contest of several models gives better big designs; the reason against was that arena then runs Fable by itself on every big design or big change that calls it.
 
+**Reason:** in the owner's words, the strongest model is "very expensive, and the next one is really good".
+
 **In plain words:** The strongest model is very expensive, and the next one is really good. So the strongest one is used only when you switch it on yourself. Example: you chose Fable for writing this rule book; no helper may pick it by itself. The one exception is the contest skill, arena: there Fable is one of the cooks and may be a judge. Example: when `architect` runs arena for a big Learning Notes design, one of the four attempts may come from Fable.
 
-_In force: from the merge of this rule book. The arena exception: from the merge of the prompt-audit fixes. Source: AUD:162 (Point 7); CM:23; owner, 15 Dec 2026, by voice ("allow it as an exception for Fable")._
+_In force: now (since 14 Dec). The arena exception: from the merge of the prompt-audit fixes. Source: AUD:162 (Point 7); CM:23; owner, 15 Dec 2026, by voice ("allow it as an exception for Fable")._
 
 ## S9 Skills
 
@@ -844,7 +819,7 @@ _In force: now. Source: AUD:173._
 
 ### [K01] Only the 7 flow skills are locked
 
-**Rule (STE):** (1) The 7 flow-starting skills keep their lock (`disable-model-invocation: true`): `to-spec`, `to-tickets`, `build`, `triage`, `retro`, `grill-with-docs`, `chief-of-staff`. Only the owner starts them, by typing `/name`. At each point Claude recommends the next one in one line ("type /to-tickets now") and the owner types it. (2) A skill that a flow skill, the manager or a helper agent calls has no lock, so Claude can start it itself: `tdd`, `mp-code-review`, `grilling`, `domain-modeling`, `codebase-design`, `research`, `prototype`, `thermos`, `thermo-nuclear-review`, `thermo-nuclear-code-quality-review`, `verify-app`. (3) The plan (the spec and the tickets, made with the owner) names which helper runs at which step; the manager runs them as the plan says. In planning, Claude says in one line which helper it runs. (4) Always open Claude Code at the repo root, so that the custom helper agents exist. (5) Every other plugin skill follows the older rule (R3). An advice skill (its description says to apply it as guidance, for example the `principle-*` skills and best-practice or writing-style standards) loads by itself and is not on the menu; the advice skills are listed below the menu. A work skill (it does a job when it is called: review, write, rewrite, post, set up) runs only by name, or Claude suggests it in one line from the work-skills menu below and waits for a yes. The flag on the 7 flow skills is settled, and the helpers they call have none. The other work skills get no lock and no setting (owner, answer 34): the written menu rule is the mechanism. Claude suggests one of them from the step map's Skill: line or from the work-skills menu, and runs it only after the owner's yes. 19 menu skills keep the lock flag they came with from upstream; Claude cannot start those, so after the yes Claude says "type /name now" and the owner types it. No flag is added or removed. The owner's "continue" becomes "continue, plus the one command Claude names at each mode start".
+**Rule (STE):** (1) The 7 flow-starting skills keep their lock (`disable-model-invocation: true`): `to-spec`, `to-tickets`, `build`, `triage`, `retro`, `grill-with-docs`, `chief-of-staff`. Only the owner starts them, by typing `/name`. At each point Claude recommends the next one in one line ("type /to-tickets now") and the owner types it. (2) A skill that a flow skill, the manager or a helper agent calls has no lock, so Claude can start it itself: `tdd`, `mp-code-review`, `grilling`, `domain-modeling`, `codebase-design`, `research`, `prototype`, `thermos`, `thermo-nuclear-review`, `thermo-nuclear-code-quality-review`, `verify-app`. (3) The plan (the spec and the tickets, made with the owner) names which helper runs at which step; the manager runs them as the plan says. In planning, Claude says in one line which helper it runs. (4) Always open Claude Code at the repo root, so that the custom helper agents exist. (5) Every other plugin skill follows the older rule (R3). An advice skill (its description says to apply it as guidance, for example the `principle-*` skills and best-practice or writing-style standards) loads by itself and is not on the menu; the advice skills are listed below the menu. A work skill (it does a job when it is called: review, write, rewrite, post, set up) runs only by name, or Claude suggests it in one line from the work-skills menu below and waits for a yes. The flag on the 7 flow skills is settled, and the helpers they call have none. The other work skills get no lock and no setting (owner, D-0021 (answer 34)): the written menu rule is the mechanism. Claude suggests one of them from the step map's Skill: line or from the work-skills menu, and runs it only after the owner's yes. 19 menu skills keep the lock flag they came with from upstream; Claude cannot start those, so after the yes Claude says "type /name now" and the owner types it. No flag is added or removed. The owner's "continue" becomes "continue, plus the one command Claude names at each mode start".
 
 **Reason:** the owner starts each big flow himself, so no big job starts without his word, and the helpers that the plan names run without a stop; a menu made by a script from the skill folders stays true when a skill is added or changed, and the start note leaves it out so the note stays short.
 
@@ -904,7 +879,7 @@ _In force: now. Source: AUD:173._
 
 **Advice skills** (27, not on the menu; they load by themselves when their description fits the work, R3): `benchmark-checklist`, `perfect-docs`, `principle-attack-the-premise`, `principle-boundary-discipline`, `principle-build-the-lever`, `principle-encode-lessons-in-structure`, `principle-exhaust-the-design-space`, `principle-experience-first`, `principle-explain-the-number`, `principle-fix-root-causes`, `principle-foundational-thinking`, `principle-guard-the-context-window`, `principle-laziness-protocol`, `principle-make-operations-idempotent`, `principle-minimize-reader-load`, `principle-model-the-domain`, `principle-never-block-on-the-human`, `principle-prove-it-works`, `principle-redesign-from-first-principles`, `principle-separate-before-serializing-shared-state`, `principle-sequence-verifiable-units`, `principle-subtract-before-you-add`, `principle-test-behavior-not-implementation`, `principle-type-system-discipline`, `technical-writing`, `typescript-best-practices`, `writing-for-agents`.
 
-_In force: from the merge of this rule book; the mechanism for the other work skills is chosen: none, the written menu rule (answer 34). Source: AUD:126 (R3); AUD:182 (5); AUD:151 (2c); AUD:181 (NT finding 2); HO:122 item 3; VEL 9; answer 34._
+_In force: now (since 14 Dec); the mechanism for the other work skills is chosen: none, the written menu rule (D-0021 (answer 34)). Source: AUD:126 (R3); AUD:182 (5); AUD:151 (2c); AUD:181 (NT finding 2); HO:122 item 3; VEL 9; D-0021 (answer 34)._
 
 ### [K02] Our own /explain and verify-app
 
@@ -915,16 +890,6 @@ _In force: from the merge of this rule book; the mechanism for the other work sk
 **In plain words:** Two tools are our own. `/explain` teaches you one thing in simple words with pictures. `verify-app` opens the real app and checks that a change works, after Claude Code's own check has run. Example: the video editor renamed its `verify` skill to `verify-app` in the trial; it was 5 path lines.
 
 _In force: `verify-app`, now (each project makes its own). `/explain`: not built yet; in force when the skill is built in the plugin (no skill is changed with this book). Source: AUD:170, 171 (Part 3); AUD:190; VE1 "What this branch does" 4 and "What worked" (the rename; the inventory says VE1 B4)._
-
-### [K03] Video editor hand lines that are not carried
-
-**Rule (STE):** Four things that the video editor added by hand are not carried into the plugin: (1) `disable-model-invocation: true` on about 20 helper skills (rule K01 settles it: only the flow skills are locked); (2) "one question at a time in chat" in the grilling skill (rule A02 replaced it); (3) the pre-push hook that tests only the newest commit in a temporary worktree (the video editor keeps it as its own piece); (4) `docs/DECISIONS.md` in place of `docs/adr/`, the to-spec "Builds on" line and the `inbox/` rule (choices of one project each).
-
-**Reason:** approved answers (rules K01 and A02) already settle three of them, and the fourth belongs only to the video editor.
-
-**In plain words:** The video editor changed a few things by hand. An approved answer says otherwise for some, and the others belong only to the video editor, so the plugin does not take them. Example: the video editor had locked about 20 helper skills; the rule is that only the 8 big-button skills are locked.
-
-_In force: now. Source: VEL 9-12._
 
 ### [I05] Skill names and the `my-workflow:` prefix
 
@@ -941,7 +906,7 @@ _In force: now. Source: VE1 B8; VE1 L6; the owner's live test, 15 Dec 2026, repo
 - See [G01] (never throw away or weaken a test, written in S1): the test guard.
 - See [G04] (never lose notes or data, written in S1): the deny rules.
 - See [G05] (never spend money or use logins without asking, written in S1): the ask list.
-- See [G06] (never change an approved picture, written in S1): the approved folder and its guard.
+- See [G06] (never change an approved picture, written in S1): the approved-pictures list and its guard.
 - See [G07] (never sneak around a safety check, written in S1): the locked guard files.
 - See [G12] (the builder cannot change the reviewer's tests, written in S6): the hook.
 
@@ -967,11 +932,13 @@ _In force: now (built, MW #6). Source: VEL 5; MW #6._
 
 ### [G10] Replay the guards at merge
 
-**Rule (STE):** Replay the file guards (the test guard and the rule guard) over the whole change of each pull request, as a required check, because hooks are not live in every session. Which proof counts where: (1) a live hook counts only in a signed-in session that was opened at the repo root; (2) in any other session (a cloud session, a helper outside Claude Code, a session started outside the repo root) the replay at merge is the guard for those two; (3) the attack test proves that the guard scripts themselves block what they must.
+**Rule (STE):** Replay the file guards (the test guard and the rule guard) over the whole change of each pull request, as a required check, because hooks are not live in every session. Which proof counts where: (1) a live hook counts only in a signed-in session that was opened at the repo root; (2) in any other session (a cloud session, a helper outside Claude Code, a session started outside the repo root) the replay at merge is the guard for those two; (3) the attack test proves that the guard scripts themselves block what they must. A project calls the replay from its own workflow file; the optional starter is `templates/project/.github/workflows/guard-replay.yml`.
+
+**Reason:** hooks are not live in every session, so a change can slip past them; a replay over the whole pull request is the one check that sees every change before the owner's merge.
 
 **In plain words:** The guards are like a doorman. In some sessions the doorman is not at the door. So before anything is merged, every change is walked past the doorman again. Example: a cloud session for the video editor started outside the repo root, and a write into `.claude/hooks/` went through; the replay caught such changes at the pull request.
 
-_In force: the replay, now (built, MW #7). The line on which proof counts where: from the merge of this rule book. Source: VEL 6; MW #7; VE1 B2; VE1 L8; AUD:175 (night-test lesson 2)._
+_In force: the replay, now (built, MW #7). The line on which proof counts where: now (since 14 Dec). The optional starter for a project: since 18 Dec 2026 (final plan question 55). Source: VEL 6; MW #7; VE1 B2; VE1 L8; AUD:175 (night-test lesson 2)._
 
 ### [G11] Flag a changed test body
 
@@ -981,7 +948,7 @@ _In force: the replay, now (built, MW #7). The line on which proof counts where:
 
 **In plain words:** A test can be made useless without deleting it: keep the name and empty the inside. The guard must notice that too. Example: a test named "search finds a note" that no longer searches for anything.
 
-_In force: from the merge of this rule book; built (16 Dec 2026) as part of the hook of rule G12, live and in the CI replay. Source: VEL 7; HO:122 item 3 (D4 hook)._
+_In force: now (since 14 Dec); built (16 Dec 2026) as part of the hook of rule G12, live and in the CI replay. Source: VEL 7; HO:122 item 3 (D4 hook)._
 
 ### [G13] A skip note is only words
 
@@ -991,17 +958,17 @@ _In force: from the merge of this rule book; built (16 Dec 2026) as part of the 
 
 **In plain words:** A skip note lets a change pass a guard. It is only a line of text, so you must see it at once. Example: a pull request that changes a guard file starts with "This pull request uses push-guard-skip: ..." so you cannot miss it.
 
-_In force: from the merge of this rule book. Source: MW #7 "Doubt"; OWN item 4._
+_In force: now (since 14 Dec). Source: MW #7 "Doubt"; OWN item 4._
 
 ### [G14] The skip note is split in two
 
-**Rule (STE):** Today one `push-guard-skip:` line does two things: it lets an approved change to a guard file or to an approved picture through the replay, and it makes `.githooks/pre-push` skip the type check and the tests. Split it into two markers. Such an approval never skips the tests.
+**Rule (STE):** Two markers exist, one for each job. `guard-change-approved:` lets an approved change to a guard file or to an approved picture through the replay. `push-guard-skip:` is read only by a project's own `.githooks/pre-push`, to skip its type check and its tests. An approval never skips the tests.
 
-**Reason:** one note opened two doors: approving a guard change also skipped the tests.
+**Reason:** one note once opened two doors: approving a guard change also skipped the tests.
 
 **In plain words:** One note should not open two doors. Saying "this guard change is approved" must not also mean "skip the tests". Example: in the video editor trial, the one skip line that would let the plugin install through would also have switched off the tests for that commit.
 
-_In force: the rule, from the merge of this rule book; the two markers are built (16 Dec 2026): `guard-change-approved:` approves a guard or picture change in the replay, and `push-guard-skip:` is read only by a project's own pre-push hook. Source: VE1 B1; VE1 L2; MW #7 "Doubt"._
+_In force: now; the two markers are built (16 Dec 2026). Source: VE1 B1; VE1 L2; MW #7 "Doubt"._
 
 ### [G15] The secret scan
 
@@ -1035,13 +1002,13 @@ _In force: now (went ahead on 14 Dec under the two-way door rule; the owner can 
 
 ### [I08] Permission rules stay in each project
 
-**Rule (STE):** A plugin cannot carry permission rules. The deny list and the ask list stay in each project's `.claude/settings.json`, "the safety lock (the settings file)". Copy it once from the template when the project starts. After that, the project's own file is the only list. Do not keep a second list in the user settings (`~/.claude/settings.json`). The starter's ask list holds `Read(/docs/ARCHIVE.md)`: Claude asks before it reads the closed archive (rule F05). The plugin's rule guard (`scripts/guard-rules.mjs`, on Read, Grep, Glob and Bash) holds the same lock in every session, cloud sessions too: it lets Claude read the archive only when the owner's latest message says "open the archive", and it lets nobody edit the archive (entries are only added at the end).
+**Rule (STE):** A plugin cannot carry permission rules. The deny list and the ask list stay in each project's `.claude/settings.json`, "the safety lock (the settings file)". Copy it once from the template when the project starts. After that, the project's own file is the only list. Do not keep a second list in the user settings (`~/.claude/settings.json`). The starter holds: the lines that install and switch on this plugin; an allow list for everyday commands (`node` included); a deny list for the commands that throw away work (a force push, `git reset --hard`, `git clean`, `rm -rf` and its other spellings) and for reading `.env` files; and one ask line, `Read(/docs/ARCHIVE.md)`: Claude asks before it reads the closed archive (rule F05). A deny or ask line matches only the spellings that it names; the guards of this section are the wider lock. The starter holds no person's own connectors: examples are in `templates/project-settings-examples.md`. The plugin's rule guard (`scripts/guard-rules.mjs`, on Read, Grep, Glob and Bash) holds the archive lock in every session that loads the plugin, cloud sessions too: it lets Claude read the archive only when the owner's latest message says "open the archive", and it lets nobody edit the archive (entries are only added at the end).
 
 **Reason:** Claude Code does not let a plugin carry permission rules.
 
 **In plain words:** The plugin cannot bring the "never" and "ask first" lists with it; Claude Code does not allow that. So each project keeps its own lists in its safety lock (the settings file), and that file is the only list that counts. There is no hidden master list on the computer, because two lists can disagree and you cannot see a hidden one. The cost: a better list later means updating each project. Example: the video editor copied the lists from `templates/project-settings.json` and merged them into its own.
 
-_In force: now (a platform fact, not a choice); one list per project, no user-scope list: owner, 16 Dec 2026, by voice (`docs/questions/rule-book-fix-answers.md`, answer 15); the archive lock: owner, 17 Dec 2026 IST, by voice ("Let's add it to the lock", answer 27). Source: README "What stays in each project"; Anthropic plugin docs._
+_In force: now (a platform fact, not a choice); one list per project, no user-scope list: owner, 16 Dec 2026, by voice (`docs/DECISIONS.md`, D-0011 (answer 15)); the archive lock: owner, 17 Dec 2026 IST, by voice ("Let's add it to the lock", D-0018 (answer 27)); the claim matches the starter since 18 Dec 2026 (final plan question 57). Source: README "What stays in each project"; Anthropic plugin docs._
 
 ## S11 Installing the plugin and moving a project onto it
 
@@ -1051,7 +1018,7 @@ _In force: now (a platform fact, not a choice); one list per project, no user-sc
 
 ### [F02] The rule book lives in my-workflow
 
-**Rule (STE):** The universal system lives in its own repo, `my-workflow`, as a Claude Code plugin with a catalog file. The repo holds this rule book, the skills, the helper agents and the hooks. Each project installs the plugin at project scope (a committed `.claude/settings.json`). Each project keeps only its own pieces. The one rule book becomes version 1.0, and each project updates from it.
+**Rule (STE):** The universal system lives in its own repo, `my-workflow`, as a Claude Code plugin with a catalog file. The repo holds this rule book, the skills, the helper agents and the hooks. Each project installs the plugin at project scope (a committed `.claude/settings.json`). Each project keeps only its own pieces. The plugin has no pinned version: each project takes this rule book (version 1.1 since 16 Dec 2026, rule P27) and the tools from `main`, so every install has the newest merged book.
 
 **Reason:** when each project copies from another, the copies drift; one plugin gives every project the same rules and tools.
 
@@ -1097,12 +1064,13 @@ _In force: now (went ahead on 14 Dec under the two-way door rule; the owner can 
 
 **In plain words:** Check that the guards hold, install, then check again that they still hold. Example: the video editor's attack test scored 146 of 146 after the install, the same as before.
 
-_In force: from the merge of this rule book. Source: VE1 L6._
+_In force: now (since 14 Dec). Source: VE1 L6._
 
 ## S12 Project pieces (stay in each project, not universal)
 
+**Parked: old projects are out of scope (17 Dec).** These pieces stay here as they were written; Claude does not apply them in a new project (D-0018 (answer 27)).
+
 - See [K02] (our own `/explain` and `verify-app`, written in S9): each project has its own `verify-app` recipe.
-- See [K03] (video editor hand lines that are not carried, written in S9).
 - See [I06] (each project has a written environment rebuild, written in S11).
 - See [I08] (permission rules stay in each project, written in S10).
 - See [N01] (a repeated mechanical review finding becomes a check, written in S6): the Learning Notes counts.
@@ -1135,7 +1103,7 @@ _In force: decided; not built yet: it is its own Learning Notes ticket, after th
 
 **In plain words:** When the build failed, the test tool showed only "exit 2" and hid the real error. One setting makes the real error visible. Example: a TypeScript error now prints its file and line.
 
-_In force: from the merge of this rule book; not built yet (a small Learning Notes ticket after it). Source: AUD:176 (NT lesson 6); HO:126._
+_In force: now (since 14 Dec); not built yet (a small Learning Notes ticket after it). Source: AUD:176 (NT lesson 6); HO:126._
 
 ### [N04] Learning Notes: new screens follow V3's look
 
@@ -1155,7 +1123,7 @@ _In force: the scope line, now (done 10 Dec); the full rewrite of `rules/`, at t
 
 **In plain words:** The icons in the side bar of Learning Notes come from one ready-made icon set, like in your Obsidian design, instead of our own drawings. Example: Library is the slanted books icon; Review is the repeat arrows with a dark badge.
 
-_In force: from the merge of this rule book, with the build (not built yet; it changes an approved picture; the Night theme waits until this rule book is applied in Learning Notes). Source: AUD:164 (Point 9); PH._
+_In force: with the build (not built yet; it changes an approved picture; the Night theme waits until this rule book is applied in Learning Notes). Source: AUD:164 (Point 9); PH._
 
 ### [N06] Learning Notes: PC first, iPad as the design target
 
@@ -1183,7 +1151,7 @@ _In force: now. Source: HO:125 item 6; PH._
 
 **Rule (STE):** Matt Pocock's skills (`mattpocock/skills`) are under MIT, "Copyright (c) 2026 Matt Pocock". The licence asks: keep the copyright notice and the permission notice in all copies. We comply: the upstream licence file sits, byte-identical, beside the copied skills at `skills/_licenses/matt-pocock/LICENSE`.
 
-**In plain words:** Matt lets everyone use his skills if his name and his licence text stay with them. We keep his licence file, unchanged, next to his 40 skills. Example: `grill-with-docs` and `to-tickets` are his.
+**In plain words:** Matt lets everyone use his skills if his name and his licence text stay with them. We keep his licence file, unchanged, next to his 38 skills. Example: `grill-with-docs` and `to-tickets` are his.
 
 _In force: now. Source: upstream `LICENSE`; README "Licence and credits" (the inventory says "Not yet", line 66)._
 
@@ -1221,16 +1189,17 @@ _In force: now (owner, 14 Dec, by voice). Source: README "Licence and credits" (
 
 ## What we dropped and why
 
-Ways of working we tried and stopped, with the reason, so nobody goes back to an old mistake. The rows come from Version 3's "What we dropped" table, from rule N10 and from rule A05. Source: owner, 15 Dec 2026, page "Rule book version 1 answers", card 14 (handoffs and the dropped list).
+Ways of working we tried and stopped, with the reason, so nobody goes back to an old mistake. The rows come from Version 3's "What we dropped" table, from rule N10, and from the rules A05 and K03, which were taken out of this book on 18 Dec 2026 (final plan questions 29 and 54; their old text is in the closed archive). Source: owner, 15 Dec 2026, page "Rule book version 1 answers", card 14 (handoffs and the dropped list).
 
-| Old way                                                                                                                                                | New way                                                                                                                                            | Why                                                                                                                           |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Fable reviewed how things look, every time                                                                                                             | The manager (Opus) reviews each task once. Reviews run side by side, each in a fresh helper chat that sends back a short report (15 lines at most) | Fable is expensive. Fresh helper chats keep the main chat small and sharp.                                                    |
-| The whole product built at once                                                                                                                        | Small phases that reach my device early                                                                                                            | Mistakes showed up only at the end. Small daily changes, tested daily, worked best (learning notes app, 6 to 12 Nov).         |
-| Full checks only at night                                                                                                                              | Full checks every time work is saved, in parallel                                                                                                  | Problems piled up for days, and 26 failures turned up at once.                                                                |
-| A "read the code first" rule                                                                                                                           | Dropped                                                                                                                                            | Claude does it anyway, and "Look first" covers the planning step.                                                             |
-| A strict 20-word limit for everything                                                                                                                  | Only for writing meant for Claude, and only as a guide                                                                                             | It was too hard for me to read. Replies to me can be longer when that makes them easier to understand.                        |
-| The window numbers "one fresh builder window planned under 100K tokens, safety compaction at 120K never relied on" (Learning Notes `CLAUDE.md`, CM:29) | Not carried (rule N10)                                                                                                                             | Anthropic's best practices call it old advice: such a rule holds Claude back.                                                 |
-| "No re-reading" (Learning Notes `CLAUDE.md`, CM:52)                                                                                                    | Not carried (rule N10)                                                                                                                             | Anthropic's best practices call it old advice: such a rule holds Claude back.                                                 |
-| The read limit "a helper reads no more than the files its brief names" (Learning Notes `CLAUDE.md`, CM:70)                                             | Not carried (rule N10)                                                                                                                             | Anthropic's best practices call it old advice: such a rule holds Claude back.                                                 |
-| The size gate: for a job over about 30,000 tokens, give the owner a rough size and wait for the owner's yes (rule A05)                                 | No token gate on work the plan approved (rule A06)                                                                                                 | The owner already approved the plan and its size in planning, so a size question for each planned ticket only slows the work. |
+| Old way                                                                                                                                                                                                                                                                                  | New way                                                                                                                                            | Why                                                                                                                                                                                                   |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Fable reviewed how things look, every time                                                                                                                                                                                                                                               | The manager (Opus) reviews each task once. Reviews run side by side, each in a fresh helper chat that sends back a short report (15 lines at most) | Fable is expensive. Fresh helper chats keep the main chat small and sharp.                                                                                                                            |
+| The whole product built at once                                                                                                                                                                                                                                                          | Small phases that reach my device early                                                                                                            | Mistakes showed up only at the end. Small daily changes, tested daily, worked best (learning notes app, 6 to 12 Nov).                                                                                 |
+| Full checks only at night                                                                                                                                                                                                                                                                | Full checks every time work is saved, in parallel                                                                                                  | Problems piled up for days, and 26 failures turned up at once.                                                                                                                                        |
+| A "read the code first" rule                                                                                                                                                                                                                                                             | Dropped                                                                                                                                            | Claude does it anyway, and "Look first" covers the planning step.                                                                                                                                     |
+| A strict 20-word limit for everything                                                                                                                                                                                                                                                    | Only for writing meant for Claude, and only as a guide                                                                                             | It was too hard for me to read. Replies to me can be longer when that makes them easier to understand.                                                                                                |
+| The window numbers "one fresh builder window planned under 100K tokens, safety compaction at 120K never relied on" (Learning Notes `CLAUDE.md`, CM:29)                                                                                                                                   | Not carried (rule N10)                                                                                                                             | Anthropic's best practices call it old advice: such a rule holds Claude back.                                                                                                                         |
+| "No re-reading" (Learning Notes `CLAUDE.md`, CM:52)                                                                                                                                                                                                                                      | Not carried (rule N10)                                                                                                                             | Anthropic's best practices call it old advice: such a rule holds Claude back.                                                                                                                         |
+| The read limit "a helper reads no more than the files its brief names" (Learning Notes `CLAUDE.md`, CM:70)                                                                                                                                                                               | Not carried (rule N10)                                                                                                                             | Anthropic's best practices call it old advice: such a rule holds Claude back.                                                                                                                         |
+| The size gate: for a job over about 30,000 tokens, give the owner a rough size and wait for the owner's yes (rule A05)                                                                                                                                                                   | No token gate on work the plan approved (rule A06)                                                                                                 | The owner already approved the plan and its size in planning, so a size question for each planned ticket only slows the work.                                                                         |
+| Four lines that the video editor added by hand to its skills: the lock flag on about 20 helper skills, "one question at a time in chat" in the grilling skill, a pre-push hook that tests only the newest commit, and its own decision-file, "Builds on" and `inbox/` choices (rule K03) | Not carried into the plugin                                                                                                                        | Approved answers settle the first two (only the flow skills are locked, rule K01; questions come on a page, rule A02); the others belong only to the video editor, and old projects are out of scope. |
