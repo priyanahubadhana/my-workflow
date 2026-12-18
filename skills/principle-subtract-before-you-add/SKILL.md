@@ -4,7 +4,7 @@ description: 'Apply when sequencing an addition, refactor, or rewrite. Remove de
 user-invocable: false
 ---
 
-**In this project (local line):** never drop a feature; removing rules or prompt text from CLAUDE.md or rules/ is a rule change that waits for the owner's OK at a phase end.
+**In this project (local line):** never drop a feature; removing rules or prompt text from CLAUDE.md or the rule book (`RULEBOOK.md`) is a rule change: it is made only in my-workflow (rule F03 Rule changes happen only in my-workflow) and only on the owner's yes (rule P25).
 
 # Subtract Before You Add
 

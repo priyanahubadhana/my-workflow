@@ -4,7 +4,7 @@ description: 'Apply when product, UX, or feature-scope tradeoffs come up. Choose
 user-invocable: false
 ---
 
-**In this project (local line):** never drop a feature; shipping less or moving scope is the owner's decision (scope freeze inside a phase).
+**In this project (local line):** never drop a feature; shipping less or moving scope is the owner's decision. Inside a phase, build only what the plan and the confirmed specs list; a new wish goes on the project's ideas list for the next phase (rule F22 Ideas go to the ideas list).
 
 # Experience First
 
