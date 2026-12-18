@@ -10,6 +10,7 @@ Project: <name>
 - **Decision home:** `<path>` (this project's decisions that are true today, for example docs/DECISIONS.md) and the rule book (how we work). Search only these for answers. Never read or use the archive `docs/ARCHIVE.md` unless the owner asks to check old decisions.
 - **Quality list:** (blank: the owner fills it; the project's own quality list, rule N07; its "Known mistakes" section, when it has one, is read by every builder, rule P24).
 - **Tool picks:** (blank: the owner fills it).
+- **Checks before a pull request:** (blank: the owner fills it; rule A08 runs these before the merge yes; until then, the project's test command).
 - **Principles:** the my-workflow plugin's `PRINCIPLES.md` (its path is in the start note): the owner's working habits. Read it at the start of the work.
 
 ## Map
@@ -38,4 +39,4 @@ Plain words: every project keeps one answer book. Before Claude asks you anythin
 - `GLOSSARY.md`: the project's word list (rule P06; `/my-workflow:domain-modeling` writes it).
 - `docs/design/approved-pictures.txt`: the list of approved pictures that the rule guard protects (rule G06); copied from the plugin's optional starter by `/my-workflow:build` when a ticket first has a picture.
 - `.claude/stop-check.json`: the test command and the watched folders of the Stop hook (rules P13 and P17); copied from the plugin's optional starter by `/my-workflow:build`.
-- `.github/workflows/guard-replay.yml`: the guard replay on every pull request (rule G10); copied by hand from the plugin's optional starter.
+- `.github/workflows/guard-replay.yml`: the guard replay on every pull request (rule G10); copied from the plugin's optional starter by `/my-workflow:build` at its start checks when it is missing.

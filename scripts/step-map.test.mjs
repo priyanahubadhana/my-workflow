@@ -94,6 +94,34 @@ test('every step shows the five stops (rule A01)', () => {
   }
 })
 
+// D-0027 (2): six more first sentences say what to do.
+test('the short forms of A09, F16, G14, I08, K02 and P27 carry the rule', () => {
+  assert.match(ruleShort(book, 'A09'), /never in the owner's account/)
+  assert.match(ruleShort(book, 'F16'), /never overrides/)
+  assert.match(
+    ruleShort(book, 'G14'),
+    /never use an approval to skip the tests/,
+  )
+  assert.match(ruleShort(book, 'I08'), /Keep the deny list/)
+  assert.match(ruleShort(book, 'K02'), /retell it in your own words first/)
+  assert.match(ruleShort(book, 'P27'), /write notes only/)
+})
+
+// D-0027 (1): the short core of rule F01 is in every start note: the five stops, the
+// never-ever rules of section S1 and "no token gate".
+test('every step shows the short core (rule F01)', () => {
+  const { steps } = readMap(book)
+  const core = ['A01', 'G01', 'G03', 'G04', 'G05', 'F13', 'G06', 'G07', 'A06']
+  for (const step of steps) {
+    const out = build(
+      project(`Current step: ${step.number} ${step.name}\n`),
+      book,
+    )
+    for (const id of core)
+      assert.match(out, new RegExp(`- \\[${id}\\] `), `${step.name}: ${id}`)
+  }
+})
+
 // Plan 18 Dec, change 2.3: the short form is the first sentence, so it must carry the rule.
 test('the short forms of M02 and F07 carry the rule', () => {
   assert.match(ruleShort(book, 'M02'), /3 times/)
