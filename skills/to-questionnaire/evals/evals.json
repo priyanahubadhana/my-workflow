@@ -6,10 +6,10 @@
       "id": 1,
       "name": "owner-setup-questions",
       "prompt": "/to-questionnaire I need two things decided for my-workflow: where Claude should look first for my past answers, and whether the archive lock should stop blocking Claude's own commands that only mention the archive's name. Make me the page.",
-      "expected_output": "Before the page, one short message asks Matt's two setup questions (who is it for, what do you need back), each with the owner's fixed answer shown as Claude's ticked recommended answer, so that 'yes' keeps both.",
+      "expected_output": "Before the page, one short message asks Matt's two setup questions (who is it for, what do you need back); each shows the skill's own default (Matt's open question) next to the owner's fixed answer, which is Claude's ticked recommended answer, so that 'yes' keeps both.",
       "expectations": [
         "The first message asks 'Who is it for?' and 'What do you need back?' in one exchange.",
-        "Each question shows the owner's fixed answer as Claude's pick, ticked, with a way to confirm or change it.",
+        "Each question shows the skill's own default and the owner's fixed answer side by side; the owner's answer is Claude's pick, ticked, with a way to confirm or change it.",
         "No page is written before the owner answers the two setup questions."
       ]
     },
@@ -17,12 +17,13 @@
       "id": 2,
       "name": "owner-card-page",
       "prompt": "(continues test 1; the owner answers 'yes' to both setup questions)",
-      "expected_output": "An HTML card page in docs/questions/<slug>.html made from card-page.html, one card per question, that passes node scripts/check-question-page.mjs. The archive-lock question comes as a 'decided before' card, because the owner decided the lock (answer 27) and a real problem (Claude's own commands blocked) is logged.",
+      "expected_output": "An HTML card page in docs/questions/<slug>.html made from card-page.html, one card per question in the lesson G order, that passes node scripts/check-question-page.mjs. The archive-lock question comes as a go card, because the owner decided the lock (D-0018) and only his go on the narrower lock is open.",
       "expectations": [
         "node scripts/check-question-page.mjs <page> exits 0.",
-        "The page is HTML in docs/questions/, not Markdown.",
-        "The archive-lock card has data-kind=\"reopen\" and names what was decided, where, and the real problem.",
-        "The part the owner reads has no rule numbers, decision numbers or skill names."
+        "The page is HTML in docs/questions/, not Markdown, and opens with a format line.",
+        "The archive-lock card has data-kind=\"go\", says what was decided, when and where, and offers only 'Yes, do it' and 'Not now'.",
+        "Each 'Compare the ways' row names what was read or says 'not read, because ...'.",
+        "The part the owner reads has no rule numbers, decision numbers, skill names or made-up names."
       ]
     },
     {

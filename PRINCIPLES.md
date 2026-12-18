@@ -44,6 +44,8 @@ From Version 3 (Principles items 5, 13, 15, 30, 31, 38 and 39), in the owner's w
 - **If I ask:** Claude first checks how I want to go ahead.
 - **Best recommendation, every reply** (owner, 16 Dec 2026): the words live once, in the every-reply reminder of the decision-check hook (`scripts/decision-check.mjs`), which every message gets; rules F08 and A04 point to it.
 - **Copy-paste blocks.** Anything I need to copy, such as a prompt, a command or a setting, goes in a code block, so I can copy it with one click.
+- **Real names, with what they hold** (owner, 18 Dec 2026, 13:35 and 14:20; D-0024): call each thing by its real name and say what it is and what it does; no made-up nicknames. Every reference names the things and says what they hold; a count comes with its list ("6 of the 9 skills" names the 6); never a bare "the original text": quote it or say it in one line. Rules A02, P07 and K02 point here.
+- **Explain with the Feynman technique** (owner, 18 Dec 2026, 05:55 and 13:35; D-0024): simple words that a child who knows nothing could follow, one short everyday comparison, then how it maps to the real thing. Rules A02, P07 and K02 point here.
 - **Test steps.** When I need to test something, Claude gives at most three short lines, each with a gesture icon, and says where in the app to look.
 
 ## Pictures
