@@ -75,7 +75,7 @@ Then write one line per ticket: `PM`, `builder` or `area <name>`. Do a piece you
 
 ### 3. The integration branch
 
-Create `build/<feature-slug>` from `main` and push it. Open a draft pull request after the first ticket is merged into it (a branch with no commits ahead of main cannot open one).
+Create `build/<feature-slug>` from the branch that holds this feature's ticket files (`main` once the planning work is merged there) and push it. A ticket branch made from a branch without the ticket files cannot find its ticket. Open a draft pull request after the first ticket is merged into it (a branch with no commits ahead of main cannot open one).
 
 ### 4. The frontier loop
 
@@ -91,11 +91,11 @@ Repeat until every ticket is resolved or held by a stop.
 
 **4c. Review, on every ticket** (rules P15, P12, P21). Start `my-workflow:reviewer` with the ticket file, its branch, the fixed point (the integration branch tip it started from), `Source:` and `Picture:`. The reviewer never wrote the change (rule M01). It reports `pass` or `fail` with numbered lines.
 
-**4d. Pass.** Merge the ticket branch into the integration branch (`git merge --no-ff`), run the project's tests on the result, push, set the ticket's `Status: resolved` and remove its worktree (step 6). Start every ticket that just became ready.
+**4d. Pass.** If the reviewer approved tests, commit `.claude/reviewed-tests.json` on the ticket branch first, so that the approval travels with the tests and the worktree can be removed without `--force`. Then merge the ticket branch into the integration branch (`git merge --no-ff`), run the project's tests on the result, push, set the ticket's `Status: resolved` and remove its worktree (step 6). Start every ticket that just became ready.
 
 **4e. Repeated mistakes.** When the reviewer marks a finding as `repeat` (the same mechanical mistake as on an earlier ticket), add one line for it to the "Known mistakes" section of the project's quality list, and log it. Each such line is meant to become a check (rule N01); propose the check to the owner in the final report (rule P25). Delete the line when its check is built.
 
-**4f. Fail.** Send the reviewer's lines back to the same builder, in the same worktree. The escalation ladder is rule M02: Sonnet tries the same thing 3 times, then Opus at medium effort 2 times, then Opus at high effort 1 time, then the owner, last. A try counts only if it differs from the one before, and no new try starts without new evidence.
+**4f. Fail.** Send the reviewer's lines back to the same builder, in the same worktree. If that builder has ended and cannot take a message, start a new builder in the same worktree with the ticket, the reviewer's lines and the earlier builder's report; it counts as the next try of the same builder. The escalation ladder is rule M02: Sonnet tries the same thing 3 times, then Opus at medium effort 2 times, then Opus at high effort 1 time, then the owner, last. A try counts only if it differs from the one before, and no new try starts without new evidence.
 
 **4g. A merge clash.** Two tickets that touched the same file were run side by side by mistake. Merge the integration branch into the ticket branch (never rebase a shared branch), let the builder fix the clash, and review again.
 

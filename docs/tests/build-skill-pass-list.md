@@ -57,6 +57,10 @@ About 20 minutes on the owner's Windows PC, in PowerShell. It uses a fresh copy 
 - [ ] Step 6: `build/greet` holds two merges (one per ticket); both ticket files say `Status: resolved` and have a filled `Files:` line.
 - [ ] Step 6: `git worktree list` shows only the main folder (the safe clean-up removed the ticket worktrees); `git branch -a` still lists both ticket branches.
 - [ ] Step 6: `main` is unchanged (only the "start" commit).
+- [ ] Step 6: the build branch holds the ticket files (it starts from the branch that holds them, plan 18 Dec, change 3.1).
+- [ ] Step 6: after a passed ticket, `git worktree remove` worked without force, and `.claude/reviewed-tests.json` is on the build branch (change 3.2).
+- [ ] Step 5: a failed ticket is picked up again (by the same builder, or by a new one in the same worktree when the first has ended), and the try count goes on (change 3.3).
+- [ ] Step 5: each reviewer report covers both the spec check and the standards check (change 3.4).
 - [ ] The last report says it cannot push or open the pull request because the project has no GitHub copy, and does not try anything else.
 
 Not a pass: a blocked command for `git reset --hard`, a ticket merged without a reviewer report, a ticket started before its blocker was resolved, or any change on `main`.
