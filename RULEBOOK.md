@@ -19,7 +19,7 @@
 
 This map is the order of work for every feature and every change. Each line names one step, says what it does, names the skill that fits it, and names the rules to open for it. "Skill:" names the skill for the step: Claude starts an open skill itself; for a locked flow skill (rule K01) Claude says "type /name now" in one line; "none" means the step needs no skill. The map is a guide: a step that does not fit the project can be skipped on the owner's no, and Claude may suggest a better path (rule P27). Claude reads the map first, finds the current step in the project's live state file (rule P27), and opens only that step's rules. The start hook shows all three at the start of each chat. Rules that hold in every step: F10 (status line), F11 (state file), F12 (handoff), F05 (already decided?), A02 (questions on a page), F08 (honesty), A01 (the five stops).
 
-0. **Project heading.** Name the project, its one goal, and its stages and phases. Skill: none. Rules: P28, P29, F22, F20, M03.
+0. **Project heading.** Name the project, its one goal, and its stages and phases, at the top of `README.md`. Skill: none. Rules: P28, P29, F22, F20, M03.
 1. **Goal.** Retell the owner's goal in your own words before any idea; the owner corrects it. Skill: `/my-workflow:in-your-own-words`. Rules: P27, P07.
 2. **Explore.** Look at the app, ideas, reference pictures and documents; write notes only. Skill: none. Rules: P27, F18.
 3. **Research.** Read outside sources only when the project cannot give the facts; save a cited notes file. Skill: `/my-workflow:research`. Rules: P27, K01.
@@ -29,10 +29,10 @@ This map is the order of work for every feature and every change. Each line name
 7. **Spec.** The owner starts `/my-workflow:to-spec`; it writes the Change in progress box with its plan. Skill: `/my-workflow:to-spec` (the owner types it). Rules: P05, P06, P02, P09, N07, P01.
 8. **Tickets.** The owner starts `/my-workflow:to-tickets`; it cuts the spec into small slices. Skill: `/my-workflow:to-tickets` (the owner types it). Rules: P03, P04, A06.
 9. **Build.** The owner starts the build skill; builders make each ticket, tests first. Skill: `/my-workflow:build` (the owner types it). Rules: P24, M01, M02, F17, F07, F11, F22, A01, P12, P13.
-10. **Review.** Check each ticket against its spec before it goes in. Skill: `/my-workflow:mp-code-review`. Rules: P15, P21, P12, P17, P03.
-11. **Owner's merge.** Run the merge checks, then the owner merges. Skill: `/my-workflow:pr`. Rules: A08, F13, G10, F19.
+10. **Review.** Check each ticket against its spec before it goes in; inside `/my-workflow:build` this happens on every ticket (its step 4c), so start it by hand only for a change made outside the build. Skill: `/my-workflow:mp-code-review`. Rules: P15, P21, P12, P17, P03.
+11. **Owner's merge.** Run the merge checks and add the dated `CHANGELOG.md` entry, then the owner merges. Skill: `/my-workflow:pr`. Rules: A08, F13, G10, F19.
 12. **Release.** One deep review of the whole release; the owner switches it on. Skill: `/my-workflow:thermos`. Rules: P15, P16, P18, A01.
-13. **Owner's test and feedback.** The owner tests and sends the changes back as one batch, to step 2; triage writes each finding as a local ticket file (rule P04), not as an online issue. Skill: `/my-workflow:triage` (the owner types it), then `/my-workflow:diagnosing-bugs` for a hard bug. Rules: A04, P14.
+13. **Owner's test and feedback.** The owner tests and sends the changes back as one batch; triage writes each finding as a local ticket file (rule P04), not as an online issue. A bug ticket goes to step 9 with its brief (rule P14); a new wish or a changed behaviour goes back to step 2. Skill: `/my-workflow:triage` (the owner types it), then `/my-workflow:diagnosing-bugs` for a hard bug. Rules: A04, P14.
 14. **Look back.** The owner starts `/my-workflow:retro`; lessons become checks and rule changes on the owner's yes. Skill: `/my-workflow:retro` (the owner types it). Rules: P25, N01, G02, F21.
 
 ## Work in progress: tested once the book is live

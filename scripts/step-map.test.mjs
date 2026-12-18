@@ -157,6 +157,13 @@ test('case 2: a git folder with no Project line is a scratch session', () => {
   }
 })
 
+// Plan 18 Dec, change 6.5: a new project's folder names the skill that prepares it.
+test('case 2: the note names the setup skill', () => {
+  const out = run(project('Current step: 0\n', null))
+  assert.match(out, /\/my-workflow:setup-project/)
+  assert.match(out, /rule P29/)
+})
+
 test('case 3: no git folder is a scratch session that saves nothing', () => {
   const out = run(mkdtempSync(join(tmpdir(), 'no-git-')))
   assert.match(out, /^Scratch session: save nothing/)

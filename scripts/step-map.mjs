@@ -172,7 +172,7 @@ export function build(cwd, text0, { source = 'startup', paths = {} } = {}) {
   const name = projectOf(root)
   if (!name)
     return scratch(
-      `The repository ${root} has no line "Project: <name>" in its CLAUDE.md.`,
+      `The repository ${root} has no line "Project: <name>" in its CLAUDE.md. If this is a new project, the setup skill (/my-workflow:setup-project, rule P29) adds that line and the default files; run it when the owner asks to start the project here.`,
     )
   const head =
     `Working in ${name} (the "Project:" line of CLAUDE.md, rule P28).` +
