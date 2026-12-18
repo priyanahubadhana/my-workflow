@@ -10,6 +10,7 @@ Project: <name>
 - **Decision home:** `<path>` (this project's decisions that are true today, for example docs/DECISIONS.md) and the rule book (how we work). Search only these for answers. Never read or use the archive `docs/ARCHIVE.md` unless the owner asks to check old decisions.
 - **Quality list:** (blank: the owner fills it; the project's own quality list, rule N07; its "Known mistakes" section, when it has one, is read by every builder, rule P24).
 - **Tool picks:** (blank: the owner fills it).
+- **Principles:** the my-workflow plugin's `PRINCIPLES.md` (its path is in the start note): the owner's working habits. Read it at the start of the work.
 
 ## Map
 

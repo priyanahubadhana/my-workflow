@@ -1,5 +1,11 @@
 # Changelog
 
+## The start note fits what a chat keeps (fix A), 18 Dec 2026
+
+- What: the start-of-chat note (`scripts/step-map.mjs`) prints each rule in short form (its ID, title and the first sentence of its rule line) instead of the full text, so every step's note is about 5,000 to 6,200 characters (Build was 18,474; Claude Code keeps 10,000). A test fails if any step passes 9,500. The note names the full rule book and the principles file by path, gives the rules for every step in short form with the status line's "Time left: not known yet", and says to read the new step's rules when the step changes. After a compact the "open your first reply with" line is left out. The work-skills menu of rule K01 is made by `scripts/skills-menu.mjs` from the skill folders (same place, same text; a test fails when it is out of date), and K01 gets a Reason line. Rule P27 says to read the new step's rules when the step changes. `templates/CLAUDE-lines.md` gets a map line for the principles file; two old app examples in `PRINCIPLES.md` are reworded (the real iPad, the hourly check-in).
+- Why: owner's go of 18 Dec 2026 for the final plan, pull request 2 (questions 6 to 12; fix A of the 17 Dec look back).
+- Files: `scripts/step-map.mjs`, `scripts/step-map.test.mjs`, `scripts/skills-menu.mjs`, `scripts/skills-menu.test.mjs`, `RULEBOOK.md` (P27, K01), `PRINCIPLES.md`, `templates/CLAUDE-lines.md`.
+
 ## Rule A02 built: picture-first question cards in /to-questionnaire, 17 Dec 2026
 
 - What: `/my-workflow:to-questionnaire` gets the owner's card page: the HTML template `skills/to-questionnaire/card-page.html` (the approved sample card's look), the owner's two answers to the setup questions shown as ticked recommended answers, a purpose line and an "Already decided" line on each card, and a "decided before" card for a question asked again because of a real problem. The check before a page is shown is built: `scripts/check-question-page.mjs`. Matt's Markdown form stays for other people. The grill skills are unchanged.

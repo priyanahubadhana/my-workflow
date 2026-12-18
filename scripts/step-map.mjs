@@ -8,14 +8,23 @@
 //
 // The map is the section "## The steps in order" of RULEBOOK.md. The current
 // step is the line "Current step: <number> <name>" in the project's live state
-// file (rule F11). The hook never blocks the session: on any error it prints
-// nothing.
+// file (rule F11). Each rule is printed in its short form (ID, title and the
+// first sentence of its rule line), with the path of the full rule book: Claude
+// Code keeps only 10,000 characters of a hook's output, and the full rules of a
+// step were up to 24,000 (look back of 17 Dec 2026, fix A). The hook never
+// blocks the session: on any error it prints nothing.
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { input, isMain, lf } from './lib.mjs'
 
-const BOOK = join(dirname(fileURLToPath(import.meta.url)), '..', 'RULEBOOK.md')
+const PLUGIN = join(dirname(fileURLToPath(import.meta.url)), '..')
+const BOOK = join(PLUGIN, 'RULEBOOK.md')
+const PRINCIPLES = join(PLUGIN, 'PRINCIPLES.md')
+
+// Claude Code keeps 10,000 characters of hook output; the test keeps every step
+// under this limit.
+export const OUTPUT_LIMIT = 9500
 
 // Where a project keeps its one live state file, first match wins.
 export const STATE_FILES = [
@@ -64,6 +73,23 @@ export function ruleText(text0, id) {
   const next = book.slice(start + head.length).search(/\n#{2,3} /)
   const end = next < 0 ? book.length : start + head.length + next
   return book.slice(start + 1, end).trim()
+}
+
+/** One rule in short form: "- [ID] Title: first sentence of the rule line." */
+export function ruleShort(text0, id) {
+  const text = ruleText(text0, id)
+  if (!text) return null
+  const title = text.match(/^### \[[^\]]+\] (.+)$/m)?.[1] ?? ''
+  const rule = (text.match(/\*\*Rule \(STE\):\*\*\s*(.+)/)?.[1] ?? '').trim()
+  const first =
+    rule.match(/^(.+?[.!?])(?=\s+[A-Z(`"]|$)/)?.[1] ?? rule.slice(0, 300)
+  return `- [${id}] ${title}: ${first}`
+}
+
+/** The rule IDs on the map's line "Rules that hold in every step: ...". */
+export function everyStepRules(mapText) {
+  const line = mapText.match(/Rules that hold in every step: ([^\n]+)/)?.[1]
+  return line ? [...line.matchAll(/\b([A-Z]\d\d)\b/g)].map((m) => m[1]) : []
 }
 
 // Where a project keeps its CLAUDE.md, first match wins (both are read by
@@ -121,8 +147,12 @@ function findGitRoot(dir) {
   }
 }
 
-/** Builds the text the new chat sees, or null when the hook stays quiet. */
-export function build(cwd, text0) {
+/** Builds the text the new chat sees, or null when the hook stays quiet.
+ * `source` is the SessionStart source: after a compact the chat is not new, so
+ * the "open your first reply with" line is left out (question 12). */
+export function build(cwd, text0, { source = 'startup', paths = {} } = {}) {
+  const bookPath = paths.book ?? BOOK
+  const principlesPath = paths.principles ?? PRINCIPLES
   const book = lf(text0)
   let root = findGitRoot(cwd)
   if (!root) {
@@ -144,18 +174,29 @@ export function build(cwd, text0) {
     return scratch(
       `The repository ${root} has no line "Project: <name>" in its CLAUDE.md.`,
     )
-  const head = `Working in ${name} (the "Project:" line of CLAUDE.md, rule P28). ${say(`Working in ${name}`)}`
+  const head =
+    `Working in ${name} (the "Project:" line of CLAUDE.md, rule P28).` +
+    (source === 'compact' ? '' : ` ${say(`Working in ${name}`)}`)
   const map = readMap(book)
   if (!map || map.steps.length === 0) return head
   const stateFile = STATE_FILES.find((f) => existsSync(join(root, f)))
   const state = stateFile ? readFileSync(join(root, stateFile), 'utf8') : ''
   const step = currentStep(state, map.steps)
+  const every = everyStepRules(map.text)
+    .map((id) => ruleShort(book, id))
+    .filter(Boolean)
   const out = [
     head,
+    '',
+    `The rule book: ${bookPath}. The principles: ${principlesPath}; read them at the start of the work. Below, each rule is in short form: read a rule in full in the rule book before you act on it. When the step changes during the chat, read the new step's rules in full there (rule P27).`,
     '',
     'Step map (my-workflow rule book, rule P27):',
     '',
     map.text,
+    '',
+    'Rules for every step (short form):',
+    ...every,
+    'Status line: until a pace is measured, write "Time left: not known yet".',
     '',
   ]
   if (!step) {
@@ -166,20 +207,20 @@ export function build(cwd, text0) {
     return out.join('\n')
   }
   out.push(
-    `Current step: ${step.number} ${step.name} (from ${stateFile}). Read these rules in full before work in this step; do not load the other steps' rules:`,
-    '',
+    `Current step: ${step.number} ${step.name} (from ${stateFile}). Read these rules in full in the rule book before work in this step; do not load the other steps' rules:`,
   )
   for (const id of step.rules) {
-    const text = ruleText(book, id)
-    if (text) out.push(text, '')
+    const short = ruleShort(book, id)
+    if (short) out.push(short)
   }
   return out.join('\n').trim()
 }
 
 if (isMain(import.meta.url)) {
   try {
-    const cwd = input().cwd || process.cwd()
-    const text = build(cwd, readFileSync(BOOK, 'utf8'))
+    const d = input()
+    const cwd = d.cwd || process.cwd()
+    const text = build(cwd, readFileSync(BOOK, 'utf8'), { source: d.source })
     if (text) process.stdout.write(text + '\n')
   } catch {
     // Never block a session start.
