@@ -76,3 +76,26 @@ Each is the option Claude marked as its pick. Recorded only: not the go.
 - 63. Three new checks for the rule book: yes (do it)
 - 64. Did the six-fix page (version 6) work for you?: left open. The owner's words on the whole page: it never names its format; it uses project words (rule numbers, pull request numbers, "checker") without saying what they are; the first-grader explanations are not clear. Questions 64 to 106 are rebuilt in the approved card format on a new page.
 - 65. Card order: not answered (it sets the card format; it waits for the rebuilt page).
+
+## Part 3 answers, questions 64 to 80 (owner, 18 Dec 2026, about 06:30 IST, via the control panel)
+
+Page: `docs/questions/final-plan-18-dec-part3.html`. Copied exactly as written. Recorded only: not the go.
+
+- 64: SKIPPED; ask him again at the end, he will judge the page by then.
+- 65: SKIPPED (not a yes); ask again at the end.
+- 66: Yes, do it.
+- 67: Yes, with his change: a repeated picture is fine only if it fully fits the context of both cards; if the fit is weak or only slight, the picture must change. Claude judges this by context; the page check program must not fail a page just for a repeated drawing.
+- 68: Yes, do it.
+- 69: Yes, do it, with his condition: when searching for earlier decisions, search by meaning too, so most repeats are found; if one still slips through, he will see it on a card and say so.
+- 70: Yes, do it.
+- 71: Yes: each card names what was read, or says why not.
+- 72: Yes, do it. His words: build the question skill in layers, as a suggestion only. The first layer frames the question; a later layer goes over the same question and adds the extras; two or three layers working together, instead of one very big file or two separate files. The goal is the best possible question page, so his answers give him the best result. If Claude finds a better way, use it, as long as the purpose stays.
+- 73: Yes, do it.
+- 74: Yes, do it. His reason: asking one question at a time was 5 to 10 times slower; a whole question page in one go did a 10-day task in one day.
+- 75: Yes, do it.
+- 76: Yes, do it.
+- 77: Yes: one note under the menu, plus a warning line inside setup-pre-commit and git-guardrails-claude-code.
+- 78: Yes, do it.
+- 79: Yes, do it.
+- 80: Yes: mark the two guides "not included, skip".
+- 81 to 106: not answered yet.
