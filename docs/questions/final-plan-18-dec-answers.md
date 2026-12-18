@@ -53,7 +53,7 @@ Question 55: the owner said yes after the control panel explained the replay sta
 - 45. The test rule repeats another rule: yes (Yes, do it.)
 - 46. The tdd skill asks you about seams: yes (Yes, do it.)
 - 47. The stop rule promises more than the hook does: yes (Yes, do it.)
-- 48. The server rule: say when it applies: waiting: re-read after the wording change
+- 48. The server rule: say when it applies: yes, with the narrowed wording (owner, 18 Dec, about 05:55 IST, after the re-read)
 - 49. "Risky tickets" has no definition: yes (Yes, do it.)
 - 50. The release rule still has finished to-dos: yes (Yes, do it.)
 - 51. The proof rule repeats the box rule: yes (Yes, do it.)
@@ -61,3 +61,18 @@ Question 55: the owner said yes after the control panel explained the replay sta
 - 53. The skill count "7" versus "8": yes (Yes: make this change.)
 - 54. One old project's history in a rule: yes (Yes, do it.)
 - 55. The replay rule: reason and starter: yes (A reason line and an optional replay starter in the templates.)
+
+## Part 2 answers (owner, 18 Dec 2026, about 05:55 IST, via the control panel)
+
+Each is the option Claude marked as its pick. Recorded only: not the go.
+
+- 56. A built item still written as a to-do: yes (do it)
+- 57. The safety lock: say what it really does: yes (do it)
+- 58. "Becomes version 1.0" is old: yes (do it)
+- 59. The old-project pieces of the book: yes (do it)
+- 60. The skill count in the inventory: yes (make this change)
+- 61. The README is out of date: yes (make this change)
+- 62. The decision-check reminder stays: yes (keep it as it is)
+- 63. Three new checks for the rule book: yes (do it)
+- 64. Did the six-fix page (version 6) work for you?: left open. The owner's words on the whole page: it never names its format; it uses project words (rule numbers, pull request numbers, "checker") without saying what they are; the first-grader explanations are not clear. Questions 64 to 106 are rebuilt in the approved card format on a new page.
+- 65. Card order: not answered (it sets the card format; it waits for the rebuilt page).
