@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
+  OUTPUT_LIMIT,
   build,
   currentStep,
   projectName,
@@ -59,9 +60,45 @@ test("a new chat sees the map, the step and only that step's rules", () => {
   const out = run(project('# State\n\nCurrent step: 2 Explore\n'))
   assert.match(out, /## The steps in order/)
   assert.match(out, /Current step: 2 Explore \(from docs\/STATE\.md\)/)
-  assert.match(out, /### \[P27\] The step map/)
-  assert.match(out, /### \[F18\] Builds on and reuse/)
-  assert.doesNotMatch(out, /### \[P05\]/, 'the spec rules stay out')
+  assert.match(out, /- \[P27\] The step map/)
+  assert.match(out, /- \[F18\] Builds on and reuse/)
+  assert.doesNotMatch(out, /- \[P05\]/, 'the spec rules stay out')
+})
+
+// Fix A (look back of 17 Dec): Claude Code keeps 10,000 characters of a hook's
+// output, so every step's note must fit, with room to spare.
+test('every step fits in what a chat keeps', () => {
+  const { steps } = readMap(book)
+  for (const step of [...steps, null]) {
+    const state = step
+      ? `Current step: ${step.number} ${step.name}\n`
+      : '# State\n'
+    const out = build(project(state), book)
+    assert.ok(
+      out.length <= OUTPUT_LIMIT,
+      `step ${step?.number ?? 'not set'}: ${out.length} characters`,
+    )
+  }
+})
+
+test('the note names the rule book, the principles and the status line', () => {
+  const out = build(project('Current step: 9 Build\n'), book, {
+    paths: { book: '/p/RULEBOOK.md', principles: '/p/PRINCIPLES.md' },
+  })
+  assert.match(out, /The rule book: \/p\/RULEBOOK\.md/)
+  assert.match(out, /The principles: \/p\/PRINCIPLES\.md/)
+  assert.match(out, /When the step changes during the chat/)
+  assert.match(out, /- \[F10\] The status line: Start each message/)
+  assert.match(out, /Time left: not known yet/)
+  assert.doesNotMatch(out, /The work-skills menu/, 'the skill menu stays out')
+})
+
+test('after a compact, the opening line is not asked for again', () => {
+  const dir = project('Current step: 2 Explore\n')
+  assert.match(build(dir, book), /Open your first reply with/)
+  const again = build(dir, book, { source: 'compact' })
+  assert.match(again, /^Working in Demo notes/)
+  assert.doesNotMatch(again, /Open your first reply with/)
 })
 
 test('with no current step, the chat is told to set one', () => {
@@ -78,7 +115,7 @@ test('a CRLF rule book and a CRLF state file still give the map', () => {
   const dir = project(crlf('# State\n\nCurrent step: 2 Explore\n'))
   const out = build(dir, crlf(book))
   assert.match(out, /Current step: 2 Explore \(from docs\/STATE\.md\)/)
-  assert.match(out, /### \[P27\] The step map/)
+  assert.match(out, /- \[P27\] The step map/)
   assert.doesNotMatch(out, /\r/)
 })
 

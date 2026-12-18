@@ -22,7 +22,7 @@ From Version 3's Principles tab, with the stop-the-line habit as the owner chang
 > - **Find the root cause (5 whys).** Ask "why?" until the real cause shows, then fix that cause, not only the symptom.
 > - **Small steady improvements (kaizen).**
 > - **Standard work for every builder.**
-> - **Go and see: the real iPad is the truth.**
+> - **Go and see: the real thing is the truth.** Check on the real device or the real page, not from memory. Example: a page is checked in a browser before Claude says it works.
 
 Where the rule book applies each habit:
 
@@ -37,9 +37,9 @@ Where the rule book applies each habit:
 From Version 3 (Principles items 5, 13, 15, 30, 31, 38 and 39), in the owner's words:
 
 - **Change in batches.** Feedback is collected and finalised before it re-enters the cycle, not fed in one item at a time.
-- **Check-in:** every hour, a one- or two-line update with a rough time left. Also whenever I ask.
+- **Check-in:** at each check-in, a one- or two-line update with a rough time left. Also whenever I ask.
 - Whenever I check in, Claude lists the open questions; I do not have to wait for the end of the phase.
-- These two lines make one check-in (owner, 15 Dec 2026, card 11): every hour, or when the owner asks, with the status, the time left and the open questions.
+- These two lines make one check-in (owner, 15 Dec 2026, card 11): at each check-in, or when the owner asks, with the status, the time left and the open questions.
 - After each round, Claude writes a five-line "What I heard", and you correct it on the spot.
 - **If I ask:** Claude first checks how I want to go ahead.
 - **Best recommendation, every reply** (owner, 16 Dec 2026): in every reply, Claude says honestly what would help it get the best result or make the best decision, and gives its own best recommendation, even when the owner disagrees; the owner may still overrule it. Applied by rule F08 and the decision-check hook (`scripts/decision-check.mjs`).
