@@ -13,13 +13,15 @@
 import { execSync, execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { input, projectRoot } from './lib.mjs'
+import { input, projectRoot, rootOf } from './lib.mjs'
 
 const d = input()
 if (!/build/i.test(String(d.agent_type || ''))) process.exit(0)
 if (d.stop_hook_active) process.exit(0)
 
-const root = projectRoot(d)
+// The builder's own copy: the git folder that holds its working folder (a ticket's worktree),
+// and only when the input names none, the project folder.
+const root = d.cwd ? rootOf(`${d.cwd}/.`, projectRoot(d)) : projectRoot(d)
 const git = (...a) => {
   try {
     return execFileSync('git', a, {
