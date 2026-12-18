@@ -232,3 +232,13 @@ Rule book improvement plan (D-0026), 18 Dec 2026:
 - Doubt: question 1 offers a hook at a helper's start (Claude Code's SubagentStart, read on code.claude.com/docs/en/hooks on 18 Dec) as Claude's pick; the plan did not know this hook. Not built. (D-0026)
 - Doubt: question 8's suggested meanings come from the older project instruction text that this chat saw at its start ("done" examples and "must never happen" lines); the closed archive and the old projects were not read. (D-0026)
 - Doubt: `CLAUDE.md` gets the map line for `docs/questions/`, which existed without one (rule P29). (D-0026)
+
+The ten answers built (D-0027), 18 Dec 2026:
+
+- Doubt: answer 1 keeps the copied five-stops line in `agents/builder.md` and `agents/area-manager.md` for now: the helper-start hook is proved only in a real build; the lines can go once a build shows the hook's text reaching a helper. (D-0027)
+- Doubt: answer 1's helper-start hook gives a helper the whole every-step list (also the status line, the state file and the other every-step rules), not only the five stops, the never-ever rules and "no token gate": one list, one source; about 2,100 characters. (D-0027)
+- Doubt: answer 2's six new first sentences are Claude's words; the owner reads them in the pull request, and the merge is his yes. (D-0027)
+- Doubt: answer 4: after the owner creates the repository with a README, the work branch starts from `origin/main` and the local setup commit is brought over with `git cherry-pick`, because GitHub cannot open a pull request between two unrelated histories. (D-0027)
+- Doubt: answer 5: the build skill's final report asks the owner to make "replay / replay" a required check; Claude cannot change a ruleset. (D-0027)
+- Doubt: answer 9 adds a fourth line to the `CLAUDE.md` starter, "Checks before a pull request", blank for the owner like the quality list and the tool picks (D-0015 (e) names those two only); until it is filled, the project's test command is the check. (D-0027)
+- Doubt: answers 6 and 10 need no change: folder-wide searches stay allowed, and every `git clean` stays blocked with the message from pull request 43. (D-0027)
