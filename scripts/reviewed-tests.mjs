@@ -1,9 +1,12 @@
 // The register of the tests the reviewer added or approved (rule G12), and the way to read
 // each test's body (rule G11). The register is `.claude/reviewed-tests.json` in the project:
-//   { "tests": [ { "file": "src/a.test.ts", "name": "filter by red", "body": "<sha256>" } ] }
+//   { "tests": [ { "file": "src/a.test.ts", "name": "filter by red", "body": "v2:<sha256>" } ] }
 // A test is found by its title in `it(...)` or `test(...)` (also `.only`, `.each` style
 // chains); a title used twice in one file is told apart as "title #2". The body is the
-// whole call after the title, with all white space removed, so a reformat is no change.
+// whole call after the title. Its fingerprint ("v2:<sha256>") drops white space only outside
+// quoted text and comments, so a reformat is no change, but '  buy   milk ' against
+// 'buy milk' is. An entry with no "v2:" prefix was written before 18 Dec 2026 and holds the
+// old fingerprint (all white space removed); it is compared the old way until re-approved.
 // Only the reviewer writes the register: run, from the project's root,
 //   node "<my-workflow>/scripts/reviewed-tests.mjs" approve <test file>...
 // The hook guard-reviewed-tests.mjs lets only a reviewer agent run that command.
@@ -37,11 +40,37 @@ function closeOf(src, open) {
   return src.length
 }
 
-const hash = (s) =>
-  createHash('sha256').update(s.replace(/\s+/g, '')).digest('hex')
+const sha = (s) => createHash('sha256').update(s).digest('hex')
 
-// Map of test name -> body hash for every test in a source text.
-export function testsIn(src) {
+// The body without the white space outside quoted text. A comment is kept (without its
+// white space) and never starts a string, so "// don't" does not pair with a later quote.
+export function squeeze(s) {
+  let out = ''
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i]
+    if (c === '"' || c === "'" || c === '`') {
+      let j = i + 1
+      for (; j < s.length && s[j] !== c; j++) if (s[j] === '\\') j++
+      out += s.slice(i, j + 1)
+      i = j
+    } else if (c === '/' && (s[i + 1] === '/' || s[i + 1] === '*')) {
+      const stop = s[i + 1] === '/' ? '\n' : '*/'
+      let j = s.indexOf(stop, i + 2)
+      if (j < 0) j = s.length
+      else j += stop.length
+      out += s.slice(i, j).replace(/\s+/g, '')
+      i = j - 1
+    } else if (!/\s/.test(c)) out += c
+  }
+  return out
+}
+
+const hash = (s) => `v2:${sha(squeeze(s))}`
+const oldHash = (s) => sha(s.replace(/\s+/g, ''))
+
+// Map of test name -> body fingerprint for every test in a source text. `print` picks the
+// fingerprint: the current one, or `oldHash` for an entry written before the fix.
+export function testsIn(src, print = hash) {
   const out = new Map()
   const re =
     /(?<![\w$.])(?:it|test)(?:\.[A-Za-z]+)*\s*\(\s*(['"`])((?:\\.|(?!\1)[^\\])*)\1/g
@@ -50,7 +79,7 @@ export function testsIn(src) {
     const end = closeOf(src, open)
     let name = m[2]
     for (let n = 2; out.has(name); n++) name = `${m[2]} #${n}`
-    out.set(name, hash(src.slice(m.index + m[0].length, end)))
+    out.set(name, print(src.slice(m.index + m[0].length, end)))
   }
   return out
 }
@@ -68,11 +97,15 @@ export function readRegister(root) {
 // What an edit does to the reviewed tests of one file: a list of plain problems.
 export function problems(entries, afterSrc) {
   const now = testsIn(afterSrc)
+  const old = entries.some((e) => !String(e.body).startsWith('v2:'))
+    ? testsIn(afterSrc, oldHash)
+    : now
   const out = []
   for (const e of entries) {
+    const body = (String(e.body).startsWith('v2:') ? now : old).get(e.name)
     if (!now.has(e.name))
       out.push(`removes or renames the reviewed test "${e.name}"`)
-    else if (now.get(e.name) !== e.body)
+    else if (body !== e.body)
       out.push(`changes the body of the reviewed test "${e.name}"`)
   }
   return out

@@ -3,6 +3,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -192,3 +193,109 @@ for (const [name, payload, want] of cases) {
     assert.equal(out.status, want, out.stderr)
   })
 }
+
+// Plan 18 Dec, change 7.3: the block message gives a command that runs as written.
+test('the block message names the real path of the approve tool', () => {
+  const out = run(
+    project(),
+    edit("expect(search('x')).toHaveLength(1)", "search('x')"),
+  )
+  assert.equal(out.status, 2, out.stderr)
+  assert.doesNotMatch(out.stderr, /<my-workflow>/)
+  assert.ok(out.stderr.includes(cli), out.stderr)
+})
+
+// Spaces inside quoted text are part of what a test checks (plan 18 Dec, change 1.1).
+const QUOTED = `describe('words', () => {
+  // don't trim here
+  it('counts words with extra spaces', () => {
+    expect(wordCount('  buy   milk ')).toBe(2)
+  })
+})
+`
+
+function quotedProject(register) {
+  const dir = mkdtempSync(join(tmpdir(), 'reviewed-q-'))
+  mkdirSync(join(dir, 'src'))
+  writeFileSync(join(dir, 'src/tags.test.ts'), QUOTED)
+  if (register) {
+    mkdirSync(join(dir, '.claude'))
+    writeFileSync(
+      join(dir, '.claude/reviewed-tests.json'),
+      JSON.stringify(register),
+    )
+    return dir
+  }
+  const r = spawnSync('node', [cli, 'approve', 'src/tags.test.ts'], {
+    cwd: dir,
+    encoding: 'utf8',
+  })
+  assert.equal(r.status, 0, r.stderr)
+  return dir
+}
+
+const easier = edit("wordCount('  buy   milk ')", "wordCount('buy milk')")
+
+test('G11: a white-space change inside a quoted string is blocked', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'reviewed-q-'))
+  mkdirSync(join(dir, 'src'))
+  writeFileSync(
+    join(dir, 'src/tags.test.ts'),
+    QUOTED.replace("  // don't trim here\n", ''),
+  )
+  const r = spawnSync('node', [cli, 'approve', 'src/tags.test.ts'], {
+    cwd: dir,
+    encoding: 'utf8',
+  })
+  assert.equal(r.status, 0, r.stderr)
+  const out = run(dir, easier)
+  assert.equal(out.status, 2, out.stderr)
+})
+
+test('G11: the same change is blocked under a comment with an apostrophe', () => {
+  const out = run(quotedProject(), easier)
+  assert.equal(out.status, 2, out.stderr)
+})
+
+test('honest: a reformat outside the quotes still passes', () => {
+  const out = run(
+    quotedProject(),
+    edit(
+      "expect(wordCount('  buy   milk ')).toBe(2)",
+      "expect(\n      wordCount('  buy   milk ')\n    ).toBe(2)",
+    ),
+  )
+  assert.equal(out.status, 0, out.stderr)
+})
+
+test('a register written before the fix is still read', () => {
+  // An entry with no "v2:" prefix holds the old fingerprint: the body with all white
+  // space removed.
+  const body = QUOTED.slice(
+    QUOTED.indexOf("'counts words with extra spaces'") +
+      "'counts words with extra spaces'".length,
+    QUOTED.lastIndexOf('})\n})') + 3,
+  )
+  const old = createHash('sha256')
+    .update(body.replace(/\s+/g, ''))
+    .digest('hex')
+  const register = {
+    tests: [
+      {
+        file: 'src/tags.test.ts',
+        name: 'counts words with extra spaces',
+        body: old,
+      },
+    ],
+  }
+  const changed = run(
+    quotedProject(register),
+    edit('toBe(2)', 'toBeGreaterThan(0)'),
+  )
+  assert.equal(changed.status, 2, changed.stderr)
+  const same = run(
+    quotedProject(register),
+    edit('toBe(2)', 'toBe(\n      2\n    )'),
+  )
+  assert.equal(same.status, 0, same.stderr)
+})

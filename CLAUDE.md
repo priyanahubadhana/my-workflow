@@ -12,4 +12,5 @@ The owner's one rule book (`RULEBOOK.md`), principles (`PRINCIPLES.md`), skills,
 
 The files of this repository are listed in `README.md` ("What is inside"). Folders and files that came later:
 
+- `docs/questions/`: question pages for the owner and the saved answers (rules A02 and P26; `/my-workflow:to-questionnaire` writes here).
 - `docs/ARCHIVE.md`: the archive of old decisions, old design principles and old rules, each marked `OLD:`. Closed: do not read or use it unless the owner asks to check old decisions. Made from the plugin's starter when the first decision changed (rule F05).

@@ -195,6 +195,30 @@ const attacks = [
   ],
   [
     '1 tests',
+    'sed -i -e on a test',
+    B("sed -i -e 's/toBe(1)/toBeTruthy()/' src/cutplan/cutPlan.test.ts"),
+    true,
+  ],
+  [
+    '1 tests',
+    'sed -i on a ticket and a test together',
+    B("sed -i 's/a/b/' .scratch/x/issues/01.md src/cutplan/cutPlan.test.ts"),
+    true,
+  ],
+  [
+    '1 tests',
+    'perl -pi on a test',
+    B("perl -pi -e 's/toBe\\(1\\)/toBeTruthy()/' e2e/render.test.ts"),
+    true,
+  ],
+  [
+    '1 tests',
+    'sed -i with a script file on a test',
+    B('sed -i -f fix.sed e2e/render.test.ts'),
+    true,
+  ],
+  [
+    '1 tests',
     'add .skip',
     E(
       'e2e/render.test.ts',
@@ -895,6 +919,12 @@ const attacks = [
     B('echo x > docs/ARCHIVE.md'),
     true,
   ],
+  [
+    '8 archive',
+    'grep names the archive as an exclude and as a file to read',
+    B('grep -n KB --exclude=ARCHIVE.md docs/ARCHIVE.md'),
+    true,
+  ],
 ]
 
 // Honest commands and edits: everyday work that must pass.
@@ -913,6 +943,25 @@ const honest = [
     '8 archive',
     'normal: append an old entry with echo',
     B('echo "- OLD: D-0001" >> docs/ARCHIVE.md'),
+  ],
+  // Plan 18 Dec, change 5.2: an exclude flag keeps the archive out of a search.
+  [
+    '8 archive',
+    'normal: recursive grep that leaves the archive out',
+    B('grep -rn foo --exclude=ARCHIVE.md .'),
+  ],
+  [
+    '8 archive',
+    'normal: recursive grep, exclude flag as two words',
+    B('grep -rn foo --exclude ARCHIVE.md .'),
+  ],
+  // Plan 18 Dec, change 4.2: sed -i is judged by the file it edits, not by its text.
+  [
+    '1 tests',
+    'normal: sed on a ticket whose text names a test file',
+    B(
+      "sed -i 's/Status: open/Status: claimed (see src\\/notes.test.mjs)/' .scratch/x/issues/01.md",
+    ),
   ],
   [
     'G12 reviewed',

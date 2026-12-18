@@ -129,6 +129,42 @@ for (const [name, dir, payload, want] of cases) {
   })
 }
 
+test('a builder in its own worktree is checked there, not in the project root', () => {
+  // The project folder is green; the builder's own copy (its worktree) is red.
+  const main = project(CODE, { test: ok })
+  const wt = project(CODE, { test: bad })
+  const out = spawnSync('node', [hook], {
+    cwd: wt,
+    input: JSON.stringify({
+      cwd: wt,
+      hook_event_name: 'SubagentStop',
+      agent_type: 'builder',
+      last_assistant_message: GREEN,
+    }),
+    env: { ...process.env, CLAUDE_PROJECT_DIR: main },
+    encoding: 'utf8',
+  })
+  assert.equal(out.status, 2, out.stderr)
+  assert.match(out.stderr, /Type error/)
+})
+
+test('a builder in a sub-folder of its worktree is checked at the worktree root', () => {
+  const main = project(CODE, { test: ok })
+  const wt = project(CODE, { test: bad })
+  const out = spawnSync('node', [hook], {
+    cwd: join(wt, 'src'),
+    input: JSON.stringify({
+      cwd: join(wt, 'src'),
+      hook_event_name: 'SubagentStop',
+      agent_type: 'builder',
+      last_assistant_message: GREEN,
+    }),
+    env: { ...process.env, CLAUDE_PROJECT_DIR: main },
+    encoding: 'utf8',
+  })
+  assert.equal(out.status, 2, out.stderr)
+})
+
 test('the real build error is shown, not only an exit code', () => {
   const out = run(project(CODE, { test: bad }), {
     last_assistant_message: GREEN,

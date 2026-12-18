@@ -69,7 +69,7 @@ Fill the pointer lines (local change, rule P04):
 - **Source:** the path (with `#heading` when it helps) of the spec this ticket comes from: the feature's "Change in progress" box once the project has one (rule P06), else wherever the spec is today. Point to it; never copy it.
 - **Files:** leave it as written in the template. The manager fills in the exact files just before hand-out (rule P03); they are the builder's limit.
 
-After saving, run the link check from the project's root: `node <my-workflow>/scripts/check-tickets.mjs`. It fails on a Picture or Source path that does not exist, and on a claimed ticket with no Files.
+After saving, run the link check from the project's root: `node <my-workflow>/scripts/check-tickets.mjs`. `<my-workflow>` means the folder where the my-workflow plugin is installed, the one that holds `RULEBOOK.md`, `scripts/` and `templates/` (hooks get it as `${CLAUDE_PLUGIN_ROOT}`). It fails on a Picture or Source path that does not exist, and on a claimed ticket with no Files.
 
 <local-ticket-template>
 

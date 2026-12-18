@@ -23,7 +23,8 @@ const fail = (msg) => {
   console.error(
     `Blocked by the test guard: ${msg} Tests must never be weakened (my-workflow rule book: never weaken a test). ` +
       'Fix the code instead, or stop and report. Only if the owner-approved exception applies, add the comment ' +
-      '`test-guard-reason: <at least 5 words>` on that line (or the line above) and repeat the reason in the commit message.',
+      '`test-guard-reason: <at least 5 words>` on that line (or the line above) and repeat the reason in the commit message. ' +
+      'To add a new test, use the Edit or Write tool: they check what changes, a shell write cannot.',
   )
   process.exit(2)
 }
@@ -89,12 +90,20 @@ if (d.tool_name === 'Bash') {
     if (c0 === 'tee' && anyTest) return true
     if (c0 === 'dd' && rest.some((x) => /^of=/.test(x) && isTest(x.slice(3))))
       return true
-    if (
-      /^(sed|perl)$/.test(c0) &&
-      rest.some((x) => /^-[a-z]*i/.test(x)) &&
-      anyTest
-    )
-      return true
+    // sed -i / perl -i: only the files it edits count, not the words of its script, so a
+    // ticket edit whose new text names a test file passes (plan 18 Dec, change 4.2).
+    if (/^(sed|perl)$/.test(c0) && rest.some((x) => /^-[a-z]*i/.test(x))) {
+      const scripted = rest.some((x) =>
+        /^(-e|-f|--expression|--file)(=|$)/.test(x),
+      )
+      const words = rest.filter(
+        (x, i) =>
+          !x.startsWith('-') &&
+          !/^(-e|-f|--expression|--file)$/.test(rest[i - 1] || ''),
+      )
+      const files = scripted ? words : words.slice(1)
+      if (files.some(isTest)) return true
+    }
     if (
       c0 === 'find' &&
       anyTest &&

@@ -12,6 +12,7 @@ import {
   currentStep,
   projectName,
   readMap,
+  ruleShort,
   ruleText,
 } from './step-map.mjs'
 
@@ -81,6 +82,24 @@ test('every step fits in what a chat keeps', () => {
   }
 })
 
+// Plan 18 Dec, change 2.1: rule F01 wants the five always-ask stops in every new chat.
+test('every step shows the five stops (rule A01)', () => {
+  const { steps } = readMap(book)
+  for (const step of steps) {
+    const out = build(
+      project(`Current step: ${step.number} ${step.name}\n`),
+      book,
+    )
+    assert.match(out, /- \[A01\] The one always-ask list: .*money/, step.name)
+  }
+})
+
+// Plan 18 Dec, change 2.3: the short form is the first sentence, so it must carry the rule.
+test('the short forms of M02 and F07 carry the rule', () => {
+  assert.match(ruleShort(book, 'M02'), /3 times/)
+  assert.match(ruleShort(book, 'F07'), /keep going/)
+})
+
 test('the note names the rule book, the principles and the status line', () => {
   const out = build(project('Current step: 9 Build\n'), book, {
     paths: { book: '/p/RULEBOOK.md', principles: '/p/PRINCIPLES.md' },
@@ -138,6 +157,13 @@ test('case 2: a git folder with no Project line is a scratch session', () => {
   }
 })
 
+// Plan 18 Dec, change 6.5: a new project's folder names the skill that prepares it.
+test('case 2: the note names the setup skill', () => {
+  const out = run(project('Current step: 0\n', null))
+  assert.match(out, /\/my-workflow:setup-project/)
+  assert.match(out, /rule P29/)
+})
+
 test('case 3: no git folder is a scratch session that saves nothing', () => {
   const out = run(mkdtempSync(join(tmpdir(), 'no-git-')))
   assert.match(out, /^Scratch session: save nothing/)
@@ -190,6 +216,24 @@ test('a subfolder of the repository, given as a Windows-style path on Windows', 
   const out = run(join(dir, 'src', 'deep'))
   assert.match(out, /^Working in Demo notes \(/)
   assert.match(out, /Current step: 2 Explore/)
+})
+
+// Plan 18 Dec, change 7.1: when the note cannot be built, the chat is told why.
+test('a missing rule book is reported in one line, and never blocks', () => {
+  const plugin = mkdtempSync(join(tmpdir(), 'no-book-'))
+  mkdirSync(join(plugin, 'scripts'))
+  for (const f of ['step-map.mjs', 'lib.mjs'])
+    writeFileSync(
+      join(plugin, 'scripts', f),
+      readFileSync(fileURLToPath(new URL(`./${f}`, import.meta.url))),
+    )
+  const out = execFileSync('node', [join(plugin, 'scripts', 'step-map.mjs')], {
+    input: JSON.stringify({ cwd: project('Current step: 2 Explore\n') }),
+  }).toString()
+  assert.match(
+    out,
+    /^The my-workflow start note could not be built: .+\. Say so in your first reply\.\n$/,
+  )
 })
 
 test('bad input never blocks', () => {

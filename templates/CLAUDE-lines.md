@@ -30,6 +30,7 @@ Plain words: every project keeps one answer book. Before Claude asks you anythin
 
 `/my-workflow:setup-project` does not copy this part. When a skill first makes one of these folders or files, it adds the line to the project's map, in the same commit (rule P29).
 
+- `.scratch/<feature-slug>/issues/`: the ticket files of one feature or bug (rule P04; `/my-workflow:to-tickets` and `/my-workflow:triage` write here).
 - `docs/features/`: one page per feature; the spec is the "Change in progress" box at the top of the page (rules P05 and P06; `/my-workflow:to-spec` writes it).
 - `docs/notes/`: notes from exploring and research (rule P27; `/my-workflow:research` writes here).
 - `docs/questions/`: question pages for the owner and the saved answers (rules A02 and P26; `/my-workflow:to-questionnaire` writes here).

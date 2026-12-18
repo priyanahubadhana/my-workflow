@@ -172,7 +172,7 @@ export function build(cwd, text0, { source = 'startup', paths = {} } = {}) {
   const name = projectOf(root)
   if (!name)
     return scratch(
-      `The repository ${root} has no line "Project: <name>" in its CLAUDE.md.`,
+      `The repository ${root} has no line "Project: <name>" in its CLAUDE.md. If this is a new project, the setup skill (/my-workflow:setup-project, rule P29) adds that line and the default files; run it when the owner asks to start the project here.`,
     )
   const head =
     `Working in ${name} (the "Project:" line of CLAUDE.md, rule P28).` +
@@ -222,8 +222,14 @@ if (isMain(import.meta.url)) {
     const cwd = d.cwd || process.cwd()
     const text = build(cwd, readFileSync(BOOK, 'utf8'), { source: d.source })
     if (text) process.stdout.write(text + '\n')
-  } catch {
-    // Never block a session start.
+  } catch (e) {
+    // Never block a session start, but say why the note is missing.
+    const why = String(e?.message || e)
+      .split('\n')[0]
+      .replace(/\.$/, '')
+    process.stdout.write(
+      `The my-workflow start note could not be built: ${why}. Say so in your first reply.\n`,
+    )
   }
   process.exit(0)
 }

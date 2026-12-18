@@ -1,6 +1,6 @@
 # Decisions
 
-Next number: D-0026
+Next number: D-0028
 
 The project's decision home: only the decisions that are true today. Before Claude asks the owner a question, it searches here first, and only here (rule F05).
 
@@ -160,6 +160,18 @@ By: owner, 18 Dec 2026, about 14:20 IST, by voice, via the control panel, on the
 Search words: skills sweep, not for the build workflow, local line, Spec Kit, chief-of-staff, wayfinder, Next number, decision number, read-back skill, skill descriptions
 Skills say what our rule book says: a "Not for the build workflow" note under the K01 menu names 19 skills (no lock, D-0021); the two kept Spec Kit skills use no scripts and list findings only (rule P01); chief-of-staff keeps its notes in `docs/notes/`, decisions in this file and tickets as files; wayfinder stays as a file; a new decision takes its number from the "Next number:" line at the top of this file, never from the archive; `/my-workflow:in-your-own-words` does the read-back (rule P07); the five near-twin skills are not merged now.
 
+## D-0026 Rule book improvement plan of 18 Dec, Parts 1 to 7 (2026-12-18)
+
+By: owner, 18 Dec 2026, about 20:15 IST, in the thread "Improve the rule book from the plan": "This message is my go to build it." Limits: "Every part of my workflow stays: tickets, proof boxes, the review of each ticket and my stops. Add no new rule unless nothing existing can hold the fix. If the plan and a past decision disagree, the decision wins."
+Search words: improvement plan, practical test, audit, reviewed-tests fingerprint, stop check worktree, five stops in every step, helper files, build branch, register commit, guard messages, git clean look, archive exclude, step 13 bug, README heading, changelog at merge
+Built as one pull request, one commit per part; the ten questions of Part 8 wait on a question page and are not built. Reason: the practical test and the audit of 18 Dec showed two holes that let wrong work pass and the five stops missing from 13 of 15 start notes.
+
+## D-0027 The ten questions of the rule book plan, Part 8 (2026-12-18)
+
+By: owner, 18 Dec 2026, about 21:15 IST, in the project chat, right after the page `docs/questions/rule-book-plan-18-dec.html` was posted: "All yes". Read as yes to Claude's pick on all ten cards. Not yet the go to build them.
+Search words: short core, helper start hook, SubagentStart, first sentence, notes only map line, first main, README, guard replay in build, folder-wide archive search, step map skill sentence, two non-negotiables, What I heard, per-ticket lines Evidence, merge checks CLAUDE.md, git clean dry run
+(1) The start note carries the whole short core (rules A01, G01, G03, G04, G05, F13, G06, G07, A06), and a SubagentStart hook gives each helper the same card; the short core is marked built. (2) The first sentence of rules A09, F16, G14, I08, K02 and P27 is reworded so that it says what to do; the owner reads each new sentence. (3) The map line for a new notes folder is part of saving the note while exploring. (4) A new repository gets main from the owner, who creates it on GitHub with a README; the setup skill says so; the push guard stays closed. (5) The build skill's start checks copy the guard replay starter when a project lacks it. (6) A folder-wide search stays allowed; the careful search with `--exclude` is the way. (7) The step map sentence on who starts a skill is reworded to match D-0021. (8) The two non-negotiables are the owner's "done" examples (saw, then expected) and "must never happen" lines; "What I heard" has five lines: the goal, the problem, what changes, what stays, what is still open; each is written once where first used. (9) The per-ticket lines go under Evidence; rule A08's merge checks are the list in the project's `CLAUDE.md`. (10) Every `git clean` stays blocked; the message names the look commands. Reason: the owner accepted each pick with its case against it.
+
 ## Decisions to review
 
 Doubts and everyday build decisions, one "Doubt:" line each, for a look back that the owner starts.
@@ -204,3 +216,19 @@ Skills sweep (D-0025), 18 Dec 2026:
 - Doubt: the to-spec fill guide (question 97) gets lines for Problem and Solution (one line), Security check and Out of scope; "Further notes" gets none. (D-0025)
 - Doubt: the ticket template keeps `Status: ready-for-agent` (question 98): it is a status word that the build pass list uses, not a tracker link. (D-0025)
 - Doubt: the seven skills of question 99 with a new description (`blast-radius`, `how`, `principle-build-the-lever`, `principle-sequence-verifiable-units`, `wizard`, `unslop`, `principle-model-the-domain`) are changed in place, because a description cannot carry a "local line" mark; the other four (`research`, `grilling`, `prototype`, `codebase-design`) get a local line. (D-0025)
+
+Rule book improvement plan (D-0026), 18 Dec 2026:
+
+- Doubt: change 1.2 makes the Stop hook test the builder's own worktree and rewrites the sentence of rule P13 that final plan question 47 ("the stop rule promises more than the hook does") had made true to the old hook. Question 47 asked for a true sentence, and the new one is true to the new hook; the owner's merge decides it. Not checked with a live helper: whether Claude Code names the worktree as the helper's `cwd`; if it names the main folder, the hook works as before. (D-0026)
+- Doubt: change 1.1 keeps a comment in the fingerprint (without its white space), as before, so a changed comment in a reviewed test still counts as a change; a regex literal with a quote inside can still mis-pair quotes, the same weakness as the bracket finder. (D-0026)
+- Doubt: change 2.2 writes rule A01's five stops in four places (rule A01, the build skill, `agents/builder.md`, `agents/area-manager.md`); the copies can drift. A hook at a helper's start would be stronger, but it is a new mechanism and was not checked against Claude Code's hook documents. (D-0026)
+- Doubt: change 2.1 prints rule A01 twice at steps 9 and 12 (once for every step, once for the step). (D-0026)
+- Doubt: change 6.2 puts the project heading at the top of `README.md`; no answer names the file (Claude's pick, from the plan and step 6 of `/my-workflow:setup-project`). (D-0026)
+- Doubt: change 7.3 also explains `<my-workflow>` in `skills/setup-matt-pocock-skills/issue-tracker-local.md`, which used it the same way; the plan named only `to-tickets`. (D-0026)
+- Doubt: change 4.2 got four extra attack cases that must stay blocked (`sed -i -e`, `sed -i` on a ticket and a test together, `perl -pi -e`, `sed -i -f`), and change 5.2 one (a grep that excludes the archive and also names it as a file). (D-0026)
+- Doubt: change 6.7 writes the triage brief as an "Agent Brief" section of the ticket; `skills/setup-matt-pocock-skills/issue-tracker-local.md` still says comments go under a "Comments" heading. Both can live in one file; left as is. (D-0026)
+- Doubt: the dated `CHANGELOG.md` entry, `docs/STATE.md` and these lines are in the Part 7 commit, not spread over each part's commit. (D-0026)
+- Doubt: the question page `docs/questions/rule-book-plan-18-dec.html` was made by following the question skill's steps by hand (it is the owner's own ask in this thread); its two setup questions were not asked again, because the owner's message named who the page is for and what he needs back (the ten questions of Part 8). (D-0026)
+- Doubt: question 1 offers a hook at a helper's start (Claude Code's SubagentStart, read on code.claude.com/docs/en/hooks on 18 Dec) as Claude's pick; the plan did not know this hook. Not built. (D-0026)
+- Doubt: question 8's suggested meanings come from the older project instruction text that this chat saw at its start ("done" examples and "must never happen" lines); the closed archive and the old projects were not read. (D-0026)
+- Doubt: `CLAUDE.md` gets the map line for `docs/questions/`, which existed without one (rule P29). (D-0026)
