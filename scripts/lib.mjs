@@ -1,7 +1,7 @@
 // Shared helpers for the guards: read the hook JSON, split shell commands into words,
 // and turn any path (Windows or POSIX, absolute or relative) into one comparable form.
 // From the video editor (branch workflow-setup, .claude/hooks/lib.mjs), owner's yes 14 Dec 2026.
-import { readFileSync, realpathSync } from 'node:fs'
+import { existsSync, readFileSync, realpathSync } from 'node:fs'
 import { posix, win32 } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -43,7 +43,9 @@ export function input() {
 }
 
 // Quote-aware word split. Backslashes stay (Windows paths); quotes are dropped.
-export function words(s) {
+// Each word also says whether it is prose: quoted text with a space in it ("see the
+// archive file"), which is a message, not a file name.
+export function wordInfo(s) {
   const out = []
   let cur = ''
   let q = ''
@@ -56,14 +58,81 @@ export function words(s) {
       q = ch
       has = true
     } else if (/\s/.test(ch)) {
-      if (cur || has) out.push(cur)
+      if (cur || has) out.push({ v: cur, prose: has && /\s/.test(cur) })
       cur = ''
       has = false
     } else cur += ch
   }
-  if (cur || has) out.push(cur)
+  if (cur || has) out.push({ v: cur, prose: has && /\s/.test(cur) })
   return out
 }
+export const words = (s) => wordInfo(s).map((x) => x.v)
+
+// Shell redirections are not arguments: `2>/dev/null`, `>out.txt`, `2>&1`, and a bare
+// `>` / `>>` / `<` / `2>` with the word after it. Returns the arguments without them.
+export function dropRedirects(args) {
+  const out = []
+  for (let i = 0; i < args.length; i++) {
+    const x = String(args[i])
+    if (/^\d*(>>?|<)(&\d+|&-)?$/.test(x)) {
+      i++
+      continue
+    }
+    if (/^\d*(>>?|<)/.test(x) || /^&>>?/.test(x)) continue
+    out.push(x)
+  }
+  return out
+}
+
+// Here-document bodies (`cat > f <<'EOF' ... EOF`) are text, not commands, unless a shell
+// reads them (`bash <<EOF`), so they are taken out before the split into commands.
+const SHELL_WORD = /^(bash|sh|zsh|dash|ksh|sudo|env|eval|xargs|source|\.)$/i
+export function stripHeredocs(cmd) {
+  const lines = String(cmd).split('\n')
+  const out = []
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i]
+    out.push(line)
+    const m = line.match(/<<-?\s*(['"]?)([A-Za-z_][\w-]*)\1/)
+    if (!m || line[m.index - 1] === '<' || line[m.index + 2] === '<') continue
+    const first = posix.basename(
+      String(words(line.slice(0, m.index))[0] || '').replace(/\\/g, '/'),
+    )
+    let j = i + 1
+    while (j < lines.length && lines[j].replace(/^\t+/, '') !== m[2]) j++
+    if (SHELL_WORD.test(first)) continue
+    i = j
+    if (j < lines.length) out.push(lines[j])
+  }
+  return out.join('\n')
+}
+
+// The repository folder a file belongs to: the nearest folder up from it that holds a
+// `.git` folder or file (a worktree has a `.git` file). Falls back to `fallback`.
+export function rootOf(file, fallback) {
+  let dir = posix.dirname(String(file).replace(/\\/g, '/'))
+  for (let k = 0; k < 64; k++) {
+    if (existsSync(`${dir}/.git`)) return dir
+    const up = posix.dirname(dir)
+    if (up === dir) break
+    dir = up
+  }
+  return fallback
+}
+
+// A glob line of an approved-pictures list as a RegExp: ** any folders, * one name part,
+// case ignored by the caller (it lower-cases both sides). Shared by the rule guard and the
+// picture check of the ticket links.
+export const globRe = (g) =>
+  new RegExp(
+    '^' +
+      g
+        .replace(/[.+^${}()|[\]\\]/g, '\\$&')
+        .replace(/\*\*/g, '§')
+        .replace(/\*/g, '[^/]*')
+        .replace(/§/g, '.*') +
+      '$',
+  )
 
 // Split a command line on ; & | newline ( ) outside quotes.
 function pieces(cmd) {
@@ -95,24 +164,26 @@ const PREFIX = /^(sudo|command|exec|nohup|time|env|nice|xargs)$/i
 
 // Every simple command in a command line as an array of words, with leading VAR=value
 // assignments and sudo/env-style prefixes removed (kept in `env`). `bash -c "..."` and
-// `eval "..."` are opened up and their inner commands are included too.
+// `eval "..."` are opened up and their inner commands are included too. Here-document bodies
+// that no shell reads are left out, and `prose` marks each quoted word with a space in it.
 export function commands(cmd, depth = 0) {
   const out = []
-  for (const piece of pieces(cmd)) {
-    let w = words(piece)
+  for (const piece of pieces(depth ? cmd : stripHeredocs(cmd))) {
+    let info = wordInfo(piece)
     const env = []
     while (
-      w.length &&
-      (/^[A-Za-z_][A-Za-z0-9_]*=/.test(w[0]) || PREFIX.test(w[0]))
+      info.length &&
+      (/^[A-Za-z_][A-Za-z0-9_]*=/.test(info[0].v) || PREFIX.test(info[0].v))
     ) {
-      if (/=/.test(w[0])) env.push(w[0])
-      w = w.slice(1)
+      if (/=/.test(info[0].v)) env.push(info[0].v)
+      info = info.slice(1)
     }
+    const w = info.map((x) => x.v)
     if (!w.length) {
-      if (env.length) out.push({ w: [], env })
+      if (env.length) out.push({ w: [], env, prose: [] })
       continue
     }
-    out.push({ w, env })
+    out.push({ w, env, prose: info.map((x) => x.prose) })
     if (depth < 4) {
       const base = posix.basename(w[0].replace(/\\/g, '/'))
       if (SHELLS.test(base)) {
