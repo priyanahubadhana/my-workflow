@@ -6,6 +6,12 @@
 - Why: owner's go of 18 Dec 2026 for the final plan, pull request 2 (questions 6 to 12; fix A of the 17 Dec look back).
 - Files: `scripts/step-map.mjs`, `scripts/step-map.test.mjs`, `scripts/skills-menu.mjs`, `scripts/skills-menu.test.mjs`, `RULEBOOK.md` (P27, K01), `PRINCIPLES.md`, `templates/CLAUDE-lines.md`.
 
+## The guard stops blocking safe commands (fix E), 18 Dec 2026
+
+- What: the rule guard now lets a branch switch pass even when a file of the same name exists (it asks git whether the word is a branch, in the folder where the command runs). Redirections such as `2>/dev/null` and `2>&1` are not arguments. Here-document text and quoted prose are not commands, unless a shell reads the here-document. `echo` and `printf` text never counts as a read of the archive. Every block message names the safe way. The reviewed-tests guard (rule G12) lets reads of its own files pass and blocks only writes and runs of the approve tool, and it takes the project folder from the file's own place, so a ticket's worktree uses its own register (question 4). The picture check of the ticket links uses the guard's glob matcher from `lib.mjs` instead of a copy (question 2). The safety lock starter allows `node` and no longer carries the owner's connectors; they are examples in `templates/project-settings-examples.md` (question 5).
+- Why: owner's go of 18 Dec 2026 for the final plan, pull request 1 (questions 1, 2, 4 and 5; fix E of the 17 Dec look back). Question 3's rule wording is in pull request 3; widening the picture guard is a later job.
+- Files: `scripts/lib.mjs`, `scripts/guard-rules.mjs`, `scripts/guard-tests.mjs`, the reviewed-tests guard and its test, `scripts/check-tickets.mjs`, `scripts/lib.test.mjs`, `scripts/sandbox/attack-hooks.mjs` (17 new cases: 237 in all), `templates/project-settings.json`, `templates/project-settings-examples.md`.
+
 ## Rule A02 built: picture-first question cards in /to-questionnaire, 17 Dec 2026
 
 - What: `/my-workflow:to-questionnaire` gets the owner's card page: the HTML template `skills/to-questionnaire/card-page.html` (the approved sample card's look), the owner's two answers to the setup questions shown as ticked recommended answers, a purpose line and an "Already decided" line on each card, and a "decided before" card for a question asked again because of a real problem. The check before a page is shown is built: `scripts/check-question-page.mjs`. Matt's Markdown form stays for other people. The grill skills are unchanged.
