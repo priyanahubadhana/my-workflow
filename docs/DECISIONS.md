@@ -1,6 +1,6 @@
 # Decisions
 
-Next number: D-0027
+Next number: D-0028
 
 The project's decision home: only the decisions that are true today. Before Claude asks the owner a question, it searches here first, and only here (rule F05).
 
@@ -165,6 +165,12 @@ Skills say what our rule book says: a "Not for the build workflow" note under th
 By: owner, 18 Dec 2026, about 20:15 IST, in the thread "Improve the rule book from the plan": "This message is my go to build it." Limits: "Every part of my workflow stays: tickets, proof boxes, the review of each ticket and my stops. Add no new rule unless nothing existing can hold the fix. If the plan and a past decision disagree, the decision wins."
 Search words: improvement plan, practical test, audit, reviewed-tests fingerprint, stop check worktree, five stops in every step, helper files, build branch, register commit, guard messages, git clean look, archive exclude, step 13 bug, README heading, changelog at merge
 Built as one pull request, one commit per part; the ten questions of Part 8 wait on a question page and are not built. Reason: the practical test and the audit of 18 Dec showed two holes that let wrong work pass and the five stops missing from 13 of 15 start notes.
+
+## D-0027 The ten questions of the rule book plan, Part 8 (2026-12-18)
+
+By: owner, 18 Dec 2026, about 21:15 IST, in the project chat, right after the page `docs/questions/rule-book-plan-18-dec.html` was posted: "All yes". Read as yes to Claude's pick on all ten cards. Not yet the go to build them.
+Search words: short core, helper start hook, SubagentStart, first sentence, notes only map line, first main, README, guard replay in build, folder-wide archive search, step map skill sentence, two non-negotiables, What I heard, per-ticket lines Evidence, merge checks CLAUDE.md, git clean dry run
+(1) The start note carries the whole short core (rules A01, G01, G03, G04, G05, F13, G06, G07, A06), and a SubagentStart hook gives each helper the same card; the short core is marked built. (2) The first sentence of rules A09, F16, G14, I08, K02 and P27 is reworded so that it says what to do; the owner reads each new sentence. (3) The map line for a new notes folder is part of saving the note while exploring. (4) A new repository gets main from the owner, who creates it on GitHub with a README; the setup skill says so; the push guard stays closed. (5) The build skill's start checks copy the guard replay starter when a project lacks it. (6) A folder-wide search stays allowed; the careful search with `--exclude` is the way. (7) The step map sentence on who starts a skill is reworded to match D-0021. (8) The two non-negotiables are the owner's "done" examples (saw, then expected) and "must never happen" lines; "What I heard" has five lines: the goal, the problem, what changes, what stays, what is still open; each is written once where first used. (9) The per-ticket lines go under Evidence; rule A08's merge checks are the list in the project's `CLAUDE.md`. (10) Every `git clean` stays blocked; the message names the look commands. Reason: the owner accepted each pick with its case against it.
 
 ## Decisions to review
 
