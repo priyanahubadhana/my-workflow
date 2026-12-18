@@ -1,0 +1,1413 @@
+<!doctype html>
+<!--
+  The card page for questions to the owner (rule A02). Copy this file to docs/questions/<slug>.html,
+  replace every {{PLACEHOLDER}}, and copy the <section data-card> block once per question (ids q1, q2, ...).
+  The look is copied from the approved sample card (docs/approved/question-card-sample.html):
+  Sketchbook, Day only. Do not add a Night look, and do not copy the design rules into the page.
+  Before the owner sees the page, run: node <my-workflow>/scripts/check-question-page.mjs <page>
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The best question card: a sample</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@700&family=Nunito:wght@700&display=swap"
+    />
+    <style>
+      :root {
+        /* Sketchbook theme, Day only by the owner's choice (rule A02). Copied from the approved sample card. */
+        --paper: #fbf8f1;
+        --card: #fffaf3;
+        --line: #d0d6dc;
+        --edge: #7c818a;
+        --ink: #141c2b;
+        --detail: #2b3445;
+        --muted: #525e70;
+        --accent: #1d65a0;
+        --onaccent: #ffffff;
+        --soft: #dae7f3;
+        --paint: #c8963e;
+        --danger: #8b2a4c;
+        --due: #f08a3c;
+        --done: #2e7d4f;
+        --dtext: #3a3566;
+        --dglow: #fbf8ef;
+        --dink: #141c2b;
+        --p1: #cceafc;
+        --p2: #f5ecc6;
+        --p3: #eadcfc;
+        --p4: #d8e9cf;
+        --read: 'Atkinson Hyperlegible', system-ui, sans-serif;
+        --hand: 'Caveat', 'Patrick Hand', cursive;
+        --num: 'Nunito', system-ui, sans-serif;
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font: 16px/1.55 var(--read);
+        overflow-x: clip;
+      }
+      h1,
+      h2 {
+        font-family: var(--read);
+        font-weight: 700;
+        line-height: 1.15;
+        margin: 0;
+        text-wrap: balance;
+      }
+      .w {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 0 16px;
+      }
+      .ic {
+        width: 20px;
+        height: 20px;
+        flex: none;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.75;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      @media (min-width: 600px) {
+        .w {
+          padding: 0 24px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      .top {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 0 4px;
+      }
+      .tagline {
+        margin: 0;
+        font: 700 22px/1.1 var(--hand);
+        color: var(--dtext);
+      }
+      .status {
+        margin: 0;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        font-weight: 700;
+        font-size: 15px;
+      }
+      .status .ic {
+        color: var(--due);
+      }
+      .title {
+        font-size: clamp(26px, 6vw, 34px);
+        margin: 12px 0 0;
+      }
+      .card {
+        margin: 40px 0 0;
+        padding-top: 8px;
+        border-top: 1px solid var(--line);
+      }
+      .card:first-of-type {
+        border-top: 0;
+      }
+      .step {
+        margin: 24px 0 8px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        font: 700 24px/1 var(--hand);
+        color: var(--dtext);
+      }
+      .dot {
+        display: grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        background: var(--paint);
+        color: #141c2b;
+        border-radius: 52% 48% 55% 45%/48% 56% 44% 52%;
+        font: 700 22px/1 var(--hand);
+      }
+      .pic {
+        margin: 0;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+      }
+      .pic svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+      .pic svg text {
+        font-family: var(--hand);
+        font-weight: 700;
+        fill: var(--dtext);
+        paint-order: stroke;
+        stroke: var(--dglow);
+        stroke-width: 4px;
+        stroke-linejoin: round;
+      }
+      .ttl {
+        font-size: 32px;
+      }
+      .hd {
+        font-size: 30px;
+        text-anchor: middle;
+      }
+      .bt {
+        font-size: 27px;
+        text-anchor: middle;
+      }
+      .nt {
+        font-size: 24px;
+        text-anchor: middle;
+      }
+      .pic svg text.nb {
+        font-size: 22px;
+        text-anchor: middle;
+        fill: var(--danger);
+      }
+      .bx {
+        stroke: var(--dink);
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .p1 {
+        fill: var(--p1);
+      }
+      .p2 {
+        fill: var(--p2);
+      }
+      .p3 {
+        fill: var(--p3);
+      }
+      .p4 {
+        fill: var(--p4);
+      }
+      .ar {
+        fill: none;
+        stroke: var(--dink);
+        stroke-width: 1.8;
+        stroke-linecap: round;
+      }
+      .ah {
+        fill: var(--dink);
+        stroke: var(--dink);
+        stroke-width: 1;
+        stroke-linejoin: round;
+      }
+      .bad {
+        fill: none;
+        stroke: var(--danger);
+        stroke-width: 2.6;
+        stroke-linecap: round;
+      }
+      .badl {
+        fill: none;
+        stroke: var(--danger);
+        stroke-width: 1.8;
+        stroke-linecap: round;
+      }
+      .badh {
+        fill: var(--danger);
+        stroke: var(--danger);
+        stroke-width: 1;
+        stroke-linejoin: round;
+      }
+      .sw {
+        fill: none;
+        stroke: var(--paint);
+        stroke-width: 3.5;
+        stroke-linecap: round;
+      }
+      figcaption {
+        margin-top: 12px;
+        font-weight: 700;
+      }
+      .legend {
+        margin: 4px 0 0;
+        font-size: 15px;
+        color: var(--muted);
+      }
+      .legend span {
+        display: inline-block;
+        margin-right: 16px;
+      }
+      .qrow {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        margin: 0 0 16px;
+      }
+      .blob {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 52px;
+        height: 52px;
+        background: var(--paint);
+        color: #141c2b;
+        border-radius: 56% 44% 52% 48%/46% 54% 46% 54%;
+      }
+      .blob .ic {
+        width: 26px;
+        height: 26px;
+      }
+      .qrow h2 {
+        font-size: clamp(24px, 5.6vw, 30px);
+      }
+      .before {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--due);
+        border-radius: 14px;
+        padding: 12px 16px;
+        margin: 0 0 16px;
+      }
+      .before p {
+        margin: 0 0 4px;
+      }
+      .opts {
+        border: 0;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .vh {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      .opt {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        cursor: pointer;
+        min-height: 56px;
+      }
+      .opt.big {
+        grid-column: 1/-1;
+        font-size: 18px;
+      }
+      .opt:has(input:checked) {
+        background: var(--soft);
+        outline: 1.5px solid var(--accent);
+        border-color: transparent;
+        animation: pop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      @keyframes pop {
+        from {
+          transform: scale(0.93);
+        }
+        to {
+          transform: scale(1);
+        }
+      }
+      .opt input {
+        flex: none;
+        width: 22px;
+        height: 22px;
+        margin: 2px 0 0;
+        accent-color: var(--accent);
+      }
+      .opt b {
+        display: block;
+      }
+      .mine {
+        display: inline-block;
+        margin-top: 4px;
+        font: 700 20px/1 var(--hand);
+        color: var(--dtext);
+        background: var(--p2);
+        border-radius: 999px;
+        padding: 4px 12px;
+      }
+      .down {
+        margin: 16px 0;
+      }
+      .lab {
+        display: block;
+        font-weight: 700;
+        margin: 0 0 4px;
+      }
+      textarea {
+        display: block;
+        width: 100%;
+        min-height: 96px;
+        font: 16px/1.5 var(--read);
+        padding: 12px;
+        border: 1px solid var(--edge);
+        border-radius: 8px;
+        background: var(--card);
+        color: var(--ink);
+      }
+      .hint {
+        margin: 4px 0 16px;
+        font-size: 15px;
+        color: var(--muted);
+      }
+      .folds {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin: 16px 0 0;
+      }
+      details {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 0 16px;
+        font-size: 15px;
+        color: var(--detail);
+      }
+      summary {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        min-height: 44px;
+        cursor: pointer;
+        font-weight: 700;
+        color: var(--ink);
+        list-style: none;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      details[open] summary .ic {
+        transform: rotate(180deg);
+      }
+      details p,
+      details ul {
+        margin: 0 0 12px;
+      }
+      details ul {
+        padding-left: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .sendbox {
+        margin: 48px 0;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+      }
+      .send {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+      }
+      .main {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        font: 700 16px var(--read);
+        background: var(--accent);
+        color: var(--onaccent);
+        border: 0;
+        border-radius: 999px;
+        padding: 12px 24px;
+        min-height: 44px;
+        cursor: pointer;
+        transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .main:active {
+        transform: scale(0.93);
+        transition-duration: 0.06s;
+      }
+      #ok {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        font-weight: 700;
+      }
+      #ok .ic {
+        color: var(--done);
+      }
+      #out {
+        display: none;
+        white-space: pre-wrap;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 12px;
+        margin: 12px 0 0;
+        font: 15px/1.45 var(--read);
+      }
+      .help {
+        margin: 16px 0 0;
+        font-weight: 700;
+      }
+      .ta {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 12px 16px;
+        margin: 16px 0 0;
+      }
+      .ta p {
+        margin: 0 0 6px;
+      }
+      .ta p:last-child {
+        margin: 0;
+      }
+      .grp {
+        margin: 48px 0 4px;
+        font: 700 28px/1.2 var(--hand);
+      }
+      .grpnote {
+        margin: 0 0 8px;
+      }
+      .ctitle {
+        margin: 0;
+        font-weight: 700;
+      }
+      .who {
+        color: var(--danger);
+      }
+      .ta ul {
+        margin: 4px 0 0;
+        padding-left: 20px;
+      }
+      .pw {
+        fill: #fffdf7;
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="w" data-question-page>
+      <div class="top">
+        <p class="tagline">my-workflow · the best card, a sample, 18 Dec</p>
+        <p class="status">One question for you</p>
+      </div>
+      <h1 class="title">The best question card: a sample</h1>
+      <div class="before" style="margin-top: 24px">
+        <p>
+          <b>The format of this page.</b> The question card you approved (the
+          card rule in the rule book, and the approved sample card, both 15
+          Dec), with the best parts of two pages: the six-fix page (a picture
+          first, drawn for its own question, and the problem, today and after)
+          and the part 3 page (the words first, the &quot;decided before&quot;
+          box and everyday stories). The old pages and the approved sample card
+          are not changed.
+        </p>
+        <p>
+          <b>The order on every card.</b> (1) the picture; (2) the words first;
+          (3) decided before, only when only your go is open; (4) the problem,
+          today and after; (5) the question, my pick first and ticked, its one
+          downside; (6) your answer box; (7) &quot;Explain this&quot;, closed;
+          (8) details for Claude, closed. The order of step 4 waits for your
+          answer to question 65; the place of step 2 is question 107 below.
+        </p>
+        <p>
+          <b>What is on this page.</b> Questions 84 and 101 are real cards from
+          part 3, redone as examples; answer them there. Only question 107 is
+          new.
+        </p>
+      </div>
+
+      <section class="card" data-card data-kind="go" id="q84">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >84</span
+          >
+          <p class="ctitle">
+            Question 84: New decision numbers come from the decision file
+          </p>
+        </div>
+        <p class="who">
+          A real card from part 3, shown here as an example. Answer it on the
+          part 3 page, not here.
+        </p>
+
+        <p class="step"><span class="dot">84</span>Question 84: look</p>
+        <figure class="pic">
+          <svg viewBox="0 0 600 470" role="img" aria-labelledby="d84t d84d">
+            <title id="d84t">Where the next decision number comes from</title>
+            <desc id="d84d">
+              The note-writing recipe today must open the locked archive
+              cupboard to count old numbers; with my pick it reads one line,
+              Next number, at the top of the decision file.
+            </desc>
+            <text x="300" y="40" style="font-size: 30px; text-anchor: middle">
+              Where does the next number come from?
+            </text>
+            <path
+              class="bx p1"
+              d="M215.0,70.2 Q298.8,67.2 384.8,70.0 Q385.7,106.1 385.3,139.7 Q299.4,142.8 215.5,138.7 Q213.0,104.2 215.5,69.0 Z"
+            />
+            <text x="300" y="100" style="font-size: 24px; text-anchor: middle">
+              the recipe that
+            </text>
+            <text x="300" y="128" style="font-size: 24px; text-anchor: middle">
+              writes decisions
+            </text>
+            <path
+              class="bx p1"
+              d="M30.2,230.0 Q144.0,226.7 261.3,231.4 Q260.9,324.8 261.4,419.1 Q144.8,422.2 30.5,419.3 Q27.0,326.5 29.8,229.2 Z"
+            />
+            <text x="145" y="270" style="font-size: 26px; text-anchor: middle">
+              Decision file
+            </text>
+            <text x="145" y="298" style="font-size: 20px; text-anchor: middle">
+              (today's decisions)
+            </text>
+            <path
+              class="bx p2"
+              d="M48.1,315.5 Q144.0,314.8 241.6,315.6 Q242.7,339.3 241.2,361.2 Q144.9,361.2 48.3,359.7 Q46.8,338.5 46.9,315.2 Z"
+            />
+            <text x="145" y="346" style="font-size: 22px; text-anchor: middle">
+              Next number: 13
+            </text>
+            <text x="145" y="400" style="font-size: 20px; text-anchor: middle">
+              decisions 12, 11, ...
+            </text>
+            <path
+              class="bx p1"
+              d="M339.9,228.8 Q453.6,227.7 570.5,230.4 Q573.4,324.5 569.8,420.0 Q454.8,423.0 339.9,419.8 Q337.3,324.2 340.7,228.9 Z"
+            />
+            <text x="455" y="270" style="font-size: 26px; text-anchor: middle">
+              Archive
+            </text>
+            <text x="455" y="298" style="font-size: 20px; text-anchor: middle">
+              (old decisions)
+            </text>
+            <path class="bx p1" d="M437,340 L473,340 L474,378 L436,377 Z" />
+            <path class="ar" d="M444,340 Q444,318 455,318 Q466,318 466,340" />
+            <text x="455" y="392" style="font-size: 20px; text-anchor: middle">
+              locked: opens only
+            </text>
+            <text x="455" y="412" style="font-size: 20px; text-anchor: middle">
+              when you say so
+            </text>
+            <path class="ar" d="M250,142 Q200,200 170,312" />
+            <path class="ah" d="M170,312 L166,300 L177,303 Z" />
+            <text x="110" y="200" style="font-size: 22px; text-anchor: middle">
+              My pick:
+            </text>
+            <text x="110" y="222" style="font-size: 22px; text-anchor: middle">
+              read one line
+            </text>
+            <path class="badl" d="M350,142 Q410,190 440,226" />
+            <path class="badh" d="M440,226 L429,221 L437,213 Z" />
+            <text
+              x="495"
+              y="180"
+              style="font-size: 22px; text-anchor: middle; fill: var(--danger)"
+            >
+              Not now: it must
+            </text>
+            <text
+              x="495"
+              y="204"
+              style="font-size: 22px; text-anchor: middle; fill: var(--danger)"
+            >
+              open this to count
+            </text>
+          </svg>
+          <figcaption>
+            Today the recipe has to open the locked archive to count; with my
+            pick it reads one line at the top of the decision file.
+          </figcaption>
+          <p class="legend">
+            <span data-colour="p1">Blue: what is there today.</span>
+            <span data-colour="p2">Yellow: my pick.</span>
+            <span data-colour="red">Red: the problem.</span>
+          </p>
+        </figure>
+
+        <div class="ta" data-words>
+          <p><b>Question 84: the words first.</b></p>
+          <ul>
+            <li>
+              <b>the decision file</b>: docs/DECISIONS.md, the one file where
+              today's decisions are written.
+            </li>
+            <li>
+              <b>the archive</b>: the closed box of old decisions; Claude may
+              open it only when you say so.
+            </li>
+            <li>
+              <b>recipe (skill)</b>: a written recipe that Claude follows for
+              one kind of job.
+            </li>
+          </ul>
+        </div>
+
+        <p class="lab">Question 84: decided before</p>
+        <div class="before" data-decided-open>
+          <p>
+            <b>Already decided:</b> The archive stays closed: Claude opens it
+            only when you say &quot;open the archive&quot;, and a safety lock
+            blocks it otherwise.
+          </p>
+          <p>
+            <b>When and where:</b> your answers number 27 and 28 in the answers
+            file (17 Dec, about 06:00 IST).
+          </p>
+          <p>
+            <b>Why it comes up now:</b> The recipe that writes decision notes
+            still counts the old numbers inside the archive, so it runs into the
+            lock.
+          </p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+
+        <p class="lab">Question 84: the problem, today and after</p>
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> The recipe says: &quot;Scan the decision file
+            and the archive for the highest number.&quot; The archive is locked,
+            so each new decision note stops at the lock or asks you.
+          </p>
+          <p data-today><b>Today:</b> It counts the numbers in both files.</p>
+          <p data-after>
+            <b>After:</b> It reads one line at the top of the decision file,
+            &quot;Next number: 13&quot;, and raises it by one with each new
+            note. The archive stays shut.
+          </p>
+        </div>
+        <p class="step"><span class="dot">84</span>Question 84: pick</p>
+        <h2 id="q84h">
+          Question 84: Let it take the next number from one line at the top of
+          the decision file instead?
+        </h2>
+
+        <fieldset class="opts" aria-labelledby="q84h">
+          <legend class="vh">Question 84: your choice</legend>
+          <label class="opt big" for="q84c1"
+            ><input
+              type="radio"
+              name="q84"
+              id="q84c1"
+              value="Yes, do it."
+              checked
+            /><span
+              ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
+            ></label
+          >
+          <label class="opt" for="q84c2"
+            ><input type="radio" name="q84" id="q84c2" value="Not now." /><span
+              ><b>Not now.</b> Keep it for later; the decision stays as it
+              is.</span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 84, the one downside of my pick:</b> One more line to keep
+          correct: the recipe must raise it in the same change as each new note.
+        </p>
+        <label class="lab" for="q84a">Anything to add to question 84?</label>
+        <textarea id="q84a"></textarea>
+        <p class="hint">
+          Type, or use your keyboard&rsquo;s microphone. &ldquo;I don&rsquo;t
+          know&rdquo; is a fine answer.
+        </p>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 84
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> At the bakery you take the next number from the
+              ticket machine at the door. You do not unlock the cupboard of old
+              tickets to count them. Example: decision 12 is written, so the
+              line says &quot;Next number: 13&quot;.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> In skills/domain-modeling/ADR-FORMAT.md, line
+              37, take the next number from a &quot;Next number: D-NNNN&quot;
+              line at the top of docs/DECISIONS.md, and raise that line by one
+              in the same change. Do not read the archive.
+            </p>
+          </details>
+          <details class="more">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Question 84: details for Claude (you can skip this)
+            </summary>
+            <p data-purpose>
+              <b>Why I ask.</b> The decision is made; your answer settles only
+              whether this goes in now.
+            </p>
+            <p data-decided>
+              Already decided: docs/questions/rule-book-fix-answers.md:65 and
+              :71-73 (answers 27 and 28, 17 Dec: the archive stays closed). Only
+              the go is open.
+            </p>
+            <p>
+              <b>In your own words.</b> You want the closed box to stay closed,
+              and new notes to work without asking you each time.
+            </p>
+            <ul>
+              <li>
+                <b>Our way today.</b> read
+                skills/domain-modeling/ADR-FORMAT.md:37: &quot;Scan
+                docs/DECISIONS.md and docs/ARCHIVE.md for the highest D-
+                number&quot;. Cost: one read of the archive per note. Worry: the
+                lock blocks that read.
+              </li>
+              <li>
+                <b>Matt.</b> read the first version of the same file in our git
+                history (commit 8a91518): &quot;Scan docs/adr/ for the highest
+                existing number and increment by one.&quot; His notes have no
+                locked archive, so counting works for him. Cost: one folder
+                listing. Worry: none for him.
+              </li>
+              <li>
+                <b>pstack.</b> not read today, because its decision skill (why)
+                answers from commits and pull requests and has no numbering rule
+                (read on 17 Dec).
+              </li>
+              <li>
+                <b>Anthropic.</b> not read today, because the numbers are our
+                own format; the Claude Code permissions page (read on 17 Dec for
+                the lock) has no rule on numbers.
+              </li>
+            </ul>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="choice" id="q101">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >101</span
+          >
+          <p class="ctitle">
+            Question 101: The helper-boss recipe: keep it, adjusted
+          </p>
+        </div>
+        <p class="who">
+          A real card from part 3, shown here as an example. Answer it on the
+          part 3 page, not here.
+        </p>
+
+        <p class="step"><span class="dot">101</span>Question 101: look</p>
+        <figure class="pic">
+          <svg viewBox="0 0 600 470" role="img" aria-labelledby="d101t d101d">
+            <title id="d101t">Two ways for the helper-boss recipe</title>
+            <desc id="d101d">
+              Today the helper-boss recipe writes notes to its own wiki and
+              posts tickets to a website list. My pick sends notes to
+              docs/notes, decisions to the decision file and tickets to files.
+              The other choice takes it off your list of seven.
+            </desc>
+            <text x="300" y="36" style="font-size: 30px; text-anchor: middle">
+              Where does the helper-boss write?
+            </text>
+            <path
+              class="bx p1"
+              d="M204.3,60.8 Q301.1,59.4 396.3,61.1 Q397.7,95.4 395.2,128.6 Q299.5,131.6 204.1,129.7 Q203.6,95.7 204.3,61.4 Z"
+            />
+            <text x="300" y="90" style="font-size: 24px; text-anchor: middle">
+              helper-boss
+            </text>
+            <text x="300" y="116" style="font-size: 20px; text-anchor: middle">
+              (chief-of-staff)
+            </text>
+            <text
+              x="110"
+              y="170"
+              style="font-size: 22px; text-anchor: middle; fill: var(--danger)"
+            >
+              Today
+            </text>
+            <path
+              class="bx p1"
+              d="M18.5,184.6 Q110.3,182.8 198.8,186.5 Q201.9,214.1 200.3,240.9 Q108.9,243.9 21.2,240.3 Q16.6,212.0 20.6,185.6 Z"
+            />
+            <text x="110" y="220" style="font-size: 21px; text-anchor: middle">
+              its own wiki folder
+            </text>
+            <path
+              class="bx p1"
+              d="M20.5,256.1 Q109.2,254.0 199.0,253.6 Q200.7,281.6 200.1,312.0 Q111.0,311.9 20.0,309.7 Q17.3,283.0 18.7,254.6 Z"
+            />
+            <text x="110" y="280" style="font-size: 21px; text-anchor: middle">
+              a website
+            </text>
+            <text x="110" y="302" style="font-size: 21px; text-anchor: middle">
+              ticket list
+            </text>
+            <path class="badl" d="M230,132 Q150,150 120,182" />
+            <path class="badh" d="M120,182 L122,170 L131,177 Z" />
+            <text x="450" y="170" style="font-size: 22px; text-anchor: middle">
+              My pick: our places
+            </text>
+            <path
+              class="bx p2"
+              d="M359.2,184.4 Q470.9,181.9 579.0,183.5 Q582.4,205.8 579.7,227.8 Q469.9,230.7 358.5,229.8 Q357.9,207.7 359.5,186.3 Z"
+            />
+            <text x="470" y="214" style="font-size: 21px; text-anchor: middle">
+              notes: docs/notes/
+            </text>
+            <path
+              class="bx p2"
+              d="M360.7,237.4 Q469.3,234.6 578.7,238.1 Q580.7,257.7 579.1,280.4 Q468.6,283.3 359.8,280.6 Q358.1,260.2 360.1,236.8 Z"
+            />
+            <text x="470" y="266" style="font-size: 21px; text-anchor: middle">
+              decisions: decision file
+            </text>
+            <path
+              class="bx p2"
+              d="M358.9,290.2 Q470.5,287.0 581.2,289.5 Q581.9,312.4 581.2,332.7 Q470.0,335.6 360.9,334.2 Q358.1,312.5 360.4,290.0 Z"
+            />
+            <text x="470" y="318" style="font-size: 21px; text-anchor: middle">
+              tickets: files
+            </text>
+            <path class="ar" d="M370,132 Q440,150 460,182" />
+            <path class="ah" d="M460,182 L450,175 L461,171 Z" />
+            <path
+              class="bx p3"
+              d="M149.8,368.7 Q301.4,368.2 450.5,369.7 Q452.8,405.8 450.0,439.8 Q301.1,442.7 148.7,439.6 Q147.9,406.5 150.5,369.0 Z"
+            />
+            <text x="300" y="398" style="font-size: 22px; text-anchor: middle">
+              Other choice: off your
+            </text>
+            <text x="300" y="424" style="font-size: 22px; text-anchor: middle">
+              list of 7 (the file stays)
+            </text>
+            <path class="ar" d="M300,132 Q300,250 300,366" />
+            <path class="ah" d="M300,366 L295,355 L305,355 Z" />
+          </svg>
+          <figcaption>
+            Today its notes and tickets go to places no other chat reads; my
+            pick moves them to our places; the other choice stops using it.
+          </figcaption>
+          <p class="legend">
+            <span data-colour="p1">Blue: what is there today.</span>
+            <span data-colour="p2">Yellow: my pick.</span>
+            <span data-colour="p3">Lilac: the other choice.</span>
+            <span data-colour="red">Red: the problem.</span>
+          </p>
+        </figure>
+
+        <div class="ta" data-words>
+          <p><b>Question 101: the words first.</b></p>
+          <ul>
+            <li>
+              <b>helper-boss (chief-of-staff)</b>: a big recipe that hands work
+              to helpers and keeps notes about what it learned.
+            </li>
+            <li>
+              <b>your list of 7</b>: the 7 big recipes that only you start, by
+              typing their name (your choice, 14 Dec).
+            </li>
+            <li><b>wiki</b>: a folder of notes the recipe keeps for itself.</li>
+            <li>
+              <b>website ticket list</b>: a task list on a website, like GitHub
+              Issues; we keep tickets as files instead.
+            </li>
+          </ul>
+        </div>
+
+        <p class="lab">Question 101: the problem, today and after</p>
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> Its recipe file says to publish specs and
+            tickets to a website ticket list (line 24) and to keep lessons in
+            its own wiki (line 28). We keep tickets as files and decisions in
+            the decision file, so its notes would sit where no other chat looks.
+          </p>
+          <p data-today><b>Today:</b> It follows its own file.</p>
+          <p data-after>
+            <b>After:</b> With my pick: notes go to docs/notes/, decisions to
+            the decision file, tickets to files. With the other choice: nobody
+            starts it; the file stays in the plugin.
+          </p>
+        </div>
+        <p class="step"><span class="dot">101</span>Question 101: pick</p>
+        <h2 id="q101h">
+          Question 101: Keep the helper-boss recipe with our local lines, or
+          take it off your list of 7?
+        </h2>
+
+        <fieldset class="opts" aria-labelledby="q101h">
+          <legend class="vh">Question 101: your choice</legend>
+          <label class="opt big" for="q101c1"
+            ><input
+              type="radio"
+              name="q101"
+              id="q101c1"
+              value="Keep it, with local lines:"
+              checked
+            /><span
+              ><b>Keep it, with local lines:</b> notes in docs/notes/, decisions
+              in the decision file, tickets as files.<br /><span class="mine"
+                >My pick</span
+              ></span
+            ></label
+          >
+          <label class="opt" for="q101c2"
+            ><input
+              type="radio"
+              name="q101"
+              id="q101c2"
+              value="Take it off the list of 7"
+            /><span
+              ><b>Take it off the list of 7</b> (the file stays).</span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 101, the one downside of my pick:</b> Our copy moves
+          further from the original, so a later update of the original needs a
+          hand merge.
+        </p>
+        <label class="lab" for="q101a">Anything to add to question 101?</label>
+        <textarea id="q101a"></textarea>
+        <p class="hint">
+          Type, or use your keyboard&rsquo;s microphone. &ldquo;I don&rsquo;t
+          know&rdquo; is a fine answer.
+        </p>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 101
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> A new helper keeps his own diary and puts his to-do
+              list on a notice board down the street. You say: &quot;write in
+              our family diary, and put the to-do list on our fridge&quot;.
+              Example: after a big job its lessons land in docs/notes/, where
+              the next chat finds them.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> In skills/chief-of-staff/SKILL.md, add local
+              lines: write notes to docs/notes/; write decisions to
+              docs/DECISIONS.md (rule N08); keep tickets as files (rule P04); do
+              not publish to an issue tracker.
+            </p>
+          </details>
+          <details class="more">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Question 101: details for Claude (you can skip this)
+            </summary>
+            <p data-purpose>
+              <b>Why I ask.</b> No rule or earlier answer settles how this
+              recipe is adjusted, so it is your choice.
+            </p>
+            <p data-decided>
+              Already decided: no (searched by meaning: chief-of-staff, wiki,
+              issue tracker, notes folder). Only its place on the list of 7 is
+              decided (RULEBOOK.md:847, rule K01, 14 Dec).
+            </p>
+            <p>
+              <b>In your own words.</b> You want this helper to follow the same
+              rules as everyone, so its work is not lost.
+            </p>
+            <ul>
+              <li>
+                <b>Our way today.</b> read RULEBOOK.md:847 (list of 7), :382
+                (decisions in the decision file), :454 (tickets as files), :374
+                (a lesson becomes a change only on your yes). Cost: three lines
+                in the recipe. Worry: none found.
+              </li>
+              <li>
+                <b>The recipe itself.</b> read skills/chief-of-staff/SKILL.md
+                lines 24, 28 and 52. Correction to part 3: the part 3 card says
+                it &quot;changes rules by itself&quot;; line 52 says every
+                change to its setup &quot;starts as an offer&quot;, so that
+                clash is not real.
+              </li>
+              <li>
+                <b>Matt.</b> not read, because this repo does not record whether
+                the recipe came from Matt, and his own repo is not reachable
+                from this cloud chat.
+              </li>
+              <li>
+                <b>pstack and Anthropic.</b> not read today, because neither has
+                a rule about where this recipe writes, as far as I know; not
+                checked again.
+              </li>
+            </ul>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-card data-kind="choice" id="q107" data-ask>
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >107</span
+          >
+          <p class="ctitle">Question 107: Where the word list sits on a card</p>
+        </div>
+
+        <p class="step"><span class="dot">107</span>Question 107: look</p>
+        <figure class="pic">
+          <svg viewBox="0 0 600 470" role="img" aria-labelledby="d107t d107d">
+            <title id="d107t">Where the word list sits on a card</title>
+            <desc id="d107d">
+              Two small cards. Left, my pick: picture, then word list, then
+              decided before, today and after, question. Right, the other
+              choice: word list first, then picture, then the rest.
+            </desc>
+            <text x="300" y="36" style="font-size: 30px; text-anchor: middle">
+              Which comes first on a card?
+            </text>
+            <text x="150" y="82" style="font-size: 22px; text-anchor: middle">
+              My pick
+            </text>
+            <path
+              class="bx p2"
+              d="M40.5,94.0 Q149.1,93.1 259.4,93.6 Q263.4,265.0 258.6,434.7 Q149.1,437.5 39.2,435.7 Q37.4,266.2 40.3,94.7 Z"
+            />
+            <path
+              class="bx pw"
+              d="M56.0,109.0 Q149.5,107.8 246.2,110.2 Q245.8,128.0 245.0,147.3 Q149.7,150.0 54.5,146.6 Q51.7,129.7 54.9,110.2 Z"
+            />
+            <text x="150" y="136" style="font-size: 20px; text-anchor: middle">
+              picture
+            </text>
+            <path
+              class="bx pw"
+              d="M56.2,156.8 Q149.7,155.2 244.7,156.6 Q245.9,177.7 246.1,194.6 Q150.1,197.3 54.5,195.2 Q53.7,177.0 54.2,158.4 Z"
+            />
+            <text x="150" y="184" style="font-size: 20px; text-anchor: middle">
+              word list
+            </text>
+            <path
+              class="bx pw"
+              d="M56.2,207.3 Q149.6,205.3 245.9,205.7 Q245.8,224.1 243.9,244.7 Q150.3,247.4 54.3,243.6 Q52.5,224.0 56.3,206.4 Z"
+            />
+            <text x="150" y="232" style="font-size: 20px; text-anchor: middle">
+              decided before
+            </text>
+            <path
+              class="bx pw"
+              d="M55.9,254.6 Q149.3,252.3 243.9,254.6 Q248.4,273.3 244.5,291.5 Q150.2,294.2 53.9,291.7 Q54.0,273.7 55.1,254.1 Z"
+            />
+            <text x="150" y="280" style="font-size: 20px; text-anchor: middle">
+              today and after
+            </text>
+            <path
+              class="bx pw"
+              d="M55.3,301.7 Q148.8,298.9 244.6,303.3 Q247.8,322.3 244.8,341.1 Q149.8,340.8 56.2,339.5 Q52.2,320.2 53.7,301.6 Z"
+            />
+            <text x="150" y="328" style="font-size: 20px; text-anchor: middle">
+              question + pick
+            </text>
+            <text x="150" y="380" style="font-size: 19px; text-anchor: middle">
+              opens with the picture
+            </text>
+            <text x="150" y="404" style="font-size: 19px; text-anchor: middle">
+              (your 15 Dec card rule)
+            </text>
+            <text x="450" y="82" style="font-size: 22px; text-anchor: middle">
+              Other choice
+            </text>
+            <path
+              class="bx p3"
+              d="M339.5,96.4 Q450.9,93.3 560.1,93.7 Q561.9,264.0 559.9,434.4 Q449.2,437.1 340.2,434.1 Q338.3,265.5 340.0,93.8 Z"
+            />
+            <path
+              class="bx pw"
+              d="M353.5,110.0 Q449.9,106.5 545.4,108.8 Q545.8,128.4 544.8,148.5 Q451.4,151.1 354.0,146.5 Q354.0,130.5 356.0,110.8 Z"
+            />
+            <text x="450" y="136" style="font-size: 20px; text-anchor: middle">
+              word list
+            </text>
+            <path
+              class="bx pw"
+              d="M355.2,159.2 Q448.6,155.4 545.3,156.7 Q547.4,176.6 544.4,197.3 Q450.3,196.9 355.5,196.6 Q351.5,176.2 353.9,157.5 Z"
+            />
+            <text x="450" y="184" style="font-size: 20px; text-anchor: middle">
+              picture
+            </text>
+            <path
+              class="bx pw"
+              d="M353.7,205.3 Q450.0,204.1 545.1,207.3 Q545.8,224.6 543.7,242.9 Q448.9,245.5 353.8,243.5 Q351.8,224.7 354.4,207.0 Z"
+            />
+            <text x="450" y="232" style="font-size: 20px; text-anchor: middle">
+              decided before
+            </text>
+            <path
+              class="bx pw"
+              d="M354.9,254.0 Q451.2,252.5 544.6,254.7 Q546.9,272.3 545.8,291.3 Q450.3,293.8 354.9,293.1 Q351.8,273.0 354.8,253.2 Z"
+            />
+            <text x="450" y="280" style="font-size: 20px; text-anchor: middle">
+              today and after
+            </text>
+            <path
+              class="bx pw"
+              d="M355.8,302.6 Q449.1,300.7 543.8,301.9 Q547.8,319.7 544.7,339.4 Q448.5,341.9 355.7,339.5 Q351.6,321.0 354.8,302.1 Z"
+            />
+            <text x="450" y="328" style="font-size: 20px; text-anchor: middle">
+              question + pick
+            </text>
+            <text x="450" y="380" style="font-size: 19px; text-anchor: middle">
+              opens with the words
+            </text>
+            <text x="450" y="404" style="font-size: 19px; text-anchor: middle">
+              (your 18 Dec words, 05:55)
+            </text>
+          </svg>
+          <figcaption>
+            Both cards hold the same parts; only the first two swap places.
+          </figcaption>
+          <p class="legend">
+            <span data-colour="p2">Yellow: my pick.</span>
+            <span data-colour="p3">Lilac: the other choice.</span>
+          </p>
+        </figure>
+
+        <div class="ta" data-words>
+          <p><b>Question 107: the words first.</b></p>
+          <ul>
+            <li>
+              <b>word list</b>: the short list on each card that says what a
+              project word means, like &quot;the archive&quot;.
+            </li>
+            <li>
+              <b>go card</b>: a card where the decision is already made and only
+              your go is open, like question 84 above.
+            </li>
+          </ul>
+        </div>
+
+        <p class="lab">Question 107: the problem, today and after</p>
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> Two of your instructions point different ways.
+            The card rule you approved on 15 Dec, and your card order of 17 Dec
+            (23:49), put the picture first. On 18 Dec (05:55) you said to
+            explain the project words first. That page had no pictures, so both
+            held. With pictures back, one of them has to come first.
+          </p>
+          <p data-today>
+            <b>Today:</b> The six-fix page: picture first, no word list. The
+            part 3 page: word list first, no picture.
+          </p>
+          <p data-after>
+            <b>After:</b> With my pick: the picture first, the word list right
+            under it, and only everyday words inside the picture, so the picture
+            never needs the list. This sample page is built that way.
+          </p>
+        </div>
+        <p class="step"><span class="dot">107</span>Question 107: pick</p>
+        <h2 id="q107h">
+          Question 107: Picture first, with the word list right under it?
+        </h2>
+
+        <fieldset class="opts" aria-labelledby="q107h">
+          <legend class="vh">Question 107: your choice</legend>
+          <label class="opt big" for="q107c1"
+            ><input
+              type="radio"
+              name="q107"
+              id="q107c1"
+              value="Picture first, then the word list."
+              checked
+            /><span
+              ><b>Picture first, then the word list.</b><br /><span class="mine"
+                >My pick</span
+              ></span
+            ></label
+          >
+          <label class="opt" for="q107c2"
+            ><input
+              type="radio"
+              name="q107"
+              id="q107c2"
+              value="Word list first, then the picture."
+            /><span><b>Word list first, then the picture.</b></span></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 107, the one downside of my pick:</b> If a picture must
+          name a project thing, you meet the word before its meaning; I keep
+          picture labels in everyday words to avoid that.
+        </p>
+        <label class="lab" for="q107a">Anything to add to question 107?</label>
+        <textarea id="q107a"></textarea>
+        <p class="hint">
+          Type, or use your keyboard&rsquo;s microphone. &ldquo;I don&rsquo;t
+          know&rdquo; is a fine answer.
+        </p>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 107
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> In a picture book you see the picture first, then
+              the teacher tells you the hard words under it. Example: on
+              question 84 you first see the locked cupboard, then read that
+              &quot;the archive&quot; is that cupboard.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> On every card, put the picture first and the
+              word list directly after it. Write the labels in the picture in
+              everyday words.
+            </p>
+          </details>
+          <details class="more">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Question 107: details for Claude (you can skip this)
+            </summary>
+            <p data-purpose>
+              <b>Why I ask.</b> Two of your own instructions disagree for pages
+              with pictures; I cannot choose between your words for you.
+            </p>
+            <p data-decided>
+              Already decided: in part. Picture first: RULEBOOK.md:180 (rule
+              A02, 15 Dec) and the retro report, lesson G (17 Dec, 23:49). Words
+              first: the retro report, lesson G addendum, point 2 (18 Dec,
+              05:55), given for a page without pictures. Where the word list
+              goes next to a picture: no (searched by meaning: words first,
+              explain terms, glossary, picture first, card order in RULEBOOK.md,
+              PRINCIPLES.md and both answers files).
+            </p>
+            <p>
+              <b>In your own words.</b> You want to see at once what a question
+              is about, and never to guess what a word means.
+            </p>
+            <ul>
+              <li>
+                <b>Our way today.</b> read RULEBOOK.md:180 (card order: picture,
+                question, options, answer box) and PRINCIPLES.md:53 (the picture
+                fits the question). Cost: none. Worry: the rule names no word
+                list yet.
+              </li>
+              <li>
+                <b>Matt.</b> read the first version of
+                skills/to-questionnaire/SKILL.md in our git history: no picture
+                and no word list, so no rule on this.
+              </li>
+              <li>
+                <b>pstack.</b> not read, because it has no question-page skill
+                as far as I know.
+              </li>
+              <li>
+                <b>Anthropic.</b> not read, because card layout is our own
+                design matter; its prompt advice does not cover pages for a
+                person.
+              </li>
+            </ul>
+          </details>
+        </div>
+      </section>
+      <section class="sendbox" aria-labelledby="sendh">
+        <p class="step" id="sendh">
+          <span class="dot">✓</span>Send all your answers
+        </p>
+        <div class="send">
+          <button class="main" id="cp" type="button">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="8" y="8" width="14" height="14" rx="2" />
+              <path
+                d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+              /></svg
+            >Copy my answers
+          </button>
+          <span id="ok" role="status"></span>
+        </div>
+        <pre id="out"></pre>
+        <p class="help" data-help>
+          How you can help: answer question 107 and press Copy my answers.
+          Questions 84 and 101 are examples only; they wait on the part 3 page.
+        </p>
+      </section>
+    </main>
+
+    <script>
+      {
+        const key = 'question-page:' + location.pathname
+        const cards = [...document.querySelectorAll('[data-card][data-ask]')]
+        const boxes = cards.map((c) => c.querySelector('textarea'))
+        try {
+          const saved = JSON.parse(localStorage.getItem(key) || '{}')
+          boxes.forEach((b) => (b.value = saved[b.id] || ''))
+        } catch (e) {}
+        const save = () => {
+          try {
+            localStorage.setItem(
+              key,
+              JSON.stringify(
+                Object.fromEntries(boxes.map((b) => [b.id, b.value])),
+              ),
+            )
+          } catch (e) {}
+        }
+        boxes.forEach((b) => b.addEventListener('input', save))
+        const tick =
+          '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
+        document.getElementById('cp').addEventListener('click', async () => {
+          const lines = cards.map((c, i) => {
+            const q = c.querySelector('h2').textContent.trim()
+            const r = c.querySelector('input[type="radio"]:checked')
+            const t = c.querySelector('textarea').value.trim()
+            return `${q}: ${r ? r.value : '(none)'}${t ? ' | My words: ' + t : ''}`
+          })
+          const txt = document.title + '\n' + lines.join('\n')
+          const out = document.getElementById('out')
+          const ok = document.getElementById('ok')
+          out.textContent = txt
+          out.style.display = 'block'
+          try {
+            await navigator.clipboard.writeText(txt)
+            ok.innerHTML = tick + 'Copied. Paste it into the chat.'
+          } catch (e) {
+            ok.textContent = 'Select the text below and copy it.'
+          }
+        })
+      }
+    </script>
+  </body>
+</html>
