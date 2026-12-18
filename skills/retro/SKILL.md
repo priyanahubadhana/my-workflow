@@ -12,6 +12,8 @@ The user has asked for a **retrospective**. You are suggesting improvements to t
 
 2. Read the primary sources for the session the user specifies. This may mean searching through session logs on this machine. If the user doesn't specify a session, default to the current one.
 
+   **In this project (local line):** the primary sources are the my-workflow rule book (`RULEBOOK.md`), the project's decision home (`docs/DECISIONS.md` with its "Decisions to review" lines), the files where the owner's answers to question pages are written down, and the thread itself: the chat is the session log. Present the candidates only. Change nothing until the owner says yes to each one; a lesson goes into the decision file and the rule book, never into a separate notes folder (rules P25 A lesson change may be made mid-phase on the owner's yes, and N08 One decision home, no separate lessons wiki).
+
 3. Look for candidates for improvement in these categories.
 
 - **Navigation**: how easy was it for the agent to find the right files? Are there hidden dependencies between files? Would a **navigation pointer** make it easier? _Use when_ the session took a long time to find a piece of information.
@@ -42,3 +44,5 @@ You have access to several files in the repo:
 - `CODING_STANDARDS.md`: this file is read during review, not implementation. Add **navigation pointers** to docs folders if the standards file gets more than 1,000 lines long.
 - Docs: use docs as references files, pointed to by other files. Look for existing docs before writing new ones.
 - Skills: use skills for docs (since their description goes into the agent's context window), or for user-invoked commands. Follow the advice in the `writing-for-agents` skill.
+
+**In this project (local line):** a project has no `AGENTS.md` or `CODING_STANDARDS.md` unless the map in its `CLAUDE.md` names one. Read "coding standards" above as the project's quality list named in `CLAUDE.md` (rule N07 Each spec carries the project's quality check), and "steering files" as `CLAUDE.md` and the rule book.

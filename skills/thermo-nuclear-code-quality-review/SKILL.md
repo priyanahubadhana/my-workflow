@@ -175,6 +175,8 @@ The deliverable is layered, never a single monolithic file:
 - Write findings as prose paragraphs. Name the file and the evidence, then explain the problem and the remedy in sentences. Do not compress findings into fragment lines, tag soup, or inline command dumps in the summary.
 - When the review fans out parallel reviewers via the **swarm** skill, this section overrides swarm's aggregation rules: per-reviewer reports are the deliverable's detail files, not raw dumps to discard. Consolidate judgment into the summary; keep the details on disk and link to them.
 
+**In this project (local line):** the review agent may not write files (rule P16 The two inspector agent files, of the my-workflow rule book). Return the whole report in the reply, never in a `/tmp` file: the summary first, then each detail report as its own section, in the layered shape above. Where this section says "directory", "on disk" or "link to them", read "in the reply". The lead saves the reply to files afterwards.
+
 ## Approval Bar
 
 Do not approve merely because behavior seems correct.

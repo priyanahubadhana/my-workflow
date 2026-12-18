@@ -10,7 +10,7 @@ Where the spec goes (rules P05 and P06): the spec is a "Change in progress" box 
 
 ## Process
 
-1. Explore the repo to understand the current state of the codebase, if you haven't already. Use the project's glossary words throughout the spec, and follow the decisions in `docs/DECISIONS.md` for the area you're touching. Do not open the archive of old decisions (rule F05).
+1. Explore the repo to understand the current state of the codebase, if you haven't already. Use the project's glossary words (its `GLOSSARY.md` at the repo root, unless the map in `CLAUDE.md` names another place) throughout the spec, and follow the decisions in `docs/DECISIONS.md` for the area you're touching. Do not open the archive of old decisions (rule F05).
 
 2. Sketch the seams at which you're going to test the feature. Prefer existing seams to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better: the ideal number is one. Write them under "Test decisions". The owner already said yes to the change in the read-back, so do not stop to ask about seams.
 
@@ -20,12 +20,15 @@ Where the spec goes (rules P05 and P06): the spec is a "Change in progress" box 
 
 How to fill it:
 
+- **Problem and Solution:** one short paragraph each, from the user's side, in the owner's words from the questions; no build detail.
 - **User lines:** a LONG, numbered list, in the form "As a <who>, I want <what>, so that <why>". Cover every part of the feature. Example: "As a mobile bank customer, I want to see the balance on my accounts, so that I can make better decisions about my spending."
 - **Build decisions:** the parts that will be built or changed, their interfaces, schema changes, API contracts, specific interactions, technical choices. No file paths or code, because they go out of date quickly. Exception: a snippet from a prototype that holds a decision more precisely than words (a state machine, a reducer, a schema, a type shape); trim it to the decision and say that it came from a prototype.
 - **Test decisions:** a good test checks only outside behaviour, not inner details. Name the parts that get tests and the similar tests that already exist.
 - **Proof lines:** the scenarios from the questions, with their names and the owner's words. 3 to 5 scenarios; at least one where something goes wrong. Each says what you will see in the real app and how it is proven (unit, live or perf), more than "the tests pass". There is no separate tasks table: the tickets are the only job list.
 - **Design and quality check:** point to the project's own quality list (named in `CLAUDE.md`) and check each item; do not copy the list (rule N07). Name the approved picture for a new or changed screen.
 - **Builds on:** the feature pages and tickets this change extends, or "none, checked on <date>".
+- **Security check:** what data the change reads, writes or sends, where it goes, and who may see it; or "no new data".
+- **Out of scope:** what this change does not do, above all what came up in the questions and was left for later (it goes on the project's ideas list, rule F22).
 
 ## When the change is done: the fold
 
