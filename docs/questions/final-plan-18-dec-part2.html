@@ -517,8 +517,10 @@
       <h1 class="title">The one final plan: every pending item</h1>
       <p class="answered">
         <b>Part 2.</b> Questions 1 to 55 are answered (yes, 18 Dec, about 05:25
-        and 05:30) and recorded in docs/questions/final-plan-18-dec-answers.md.
-        This page holds questions 56 to 106, with their first numbers.
+        and 05:30) and recorded in docs/questions/final-plan-18-dec-answers.md,
+        except question 48: its wording changed after your yes, so it is here
+        again for you to re-read. This page holds question 48 and questions 56
+        to 106, with their first numbers.
       </p>
       <div class="before" style="margin-top: 24px">
         <p>
@@ -690,9 +692,95 @@
 
       <h2 class="grp">Pull request 3: the rule book catch-up</h2>
       <p class="grpnote">
-        Decided things that were never written in, old lines, missing reasons. 8
+        Decided things that were never written in, old lines, missing reasons. 9
         items left.
       </p>
+
+      <section class="card" data-card data-kind="go" id="q48">
+        <div class="qrow">
+          <span
+            class="blob"
+            aria-hidden="true"
+            style="font: 700 30px/1 var(--hand)"
+            >48</span
+          >
+          <p class="ctitle">
+            Question 48: The server rule: say when it applies
+          </p>
+        </div>
+
+        <div class="before" data-decided-open>
+          <p>
+            <b>Already decided:</b> the rule “sync and server checks in the stop
+            hook”, from the night-test finding (AUD:180, HO:126): its first
+            check is about code that sends data to a server.
+          </p>
+          <p><b>When and where:</b> RULEBOOK.md line 698.</p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+        <div class="ta" data-compare>
+          <p data-problem-now>
+            <b>The problem:</b> A rule about data limits does not say it is for
+            apps that send data to a server.
+          </p>
+          <p data-today><b>Today:</b> Claude may apply it everywhere.</p>
+          <p data-after>
+            <b>After:</b> The plain-words line says the first check applies only
+            when a ticket changes code that sends data to a server; the
+            reviewer's scope question stays on every ticket.
+          </p>
+          <p><b>Goes in:</b> Pull request 3 (the rule book)</p>
+        </div>
+        <h2 id="q48h">Question 48: Do this in its pull request?</h2>
+        <fieldset class="opts" aria-labelledby="q48h">
+          <legend class="vh">Question 48: your choice</legend>
+          <label class="opt big" for="q48c1"
+            ><input
+              type="radio"
+              name="q48"
+              id="q48c1"
+              value="Yes, do it."
+            /><span
+              ><b>Yes, do it.</b><br /><span class="mine">My pick</span></span
+            ></label
+          >
+          <label class="opt" for="q48c2"
+            ><input type="radio" name="q48" id="q48c2" value="Not now." /><span
+              ><b>Not now.</b> Keep it for a later pull request; the decision
+              stays as it is.</span
+            ></label
+          >
+        </fieldset>
+        <p class="down" data-downside>
+          <b>Question 48, one downside of my pick:</b> None.
+        </p>
+        <label class="lab" for="q48a">Anything to add to question 48?</label>
+        <textarea id="q48a"></textarea>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 48
+            </summary>
+            <p data-simple><b>Simply.</b> Say who the rule is for.</p>
+            <p data-exact>
+              <b>Exact line.</b> Today: part, <code>:698</code>. Fit: add
+              &quot;applies to apps that send data to a server&quot; to plain
+              words.
+            </p>
+            <p data-purpose>
+              <b>Why I ask.</b> The decision is made; your answer settles only
+              whether this goes in now.
+            </p>
+            <p data-decided>
+              Already decided: Rule P17, from the night-test finding (AUD:180,
+              HO:126): its first check is about code that sends data to a
+              server.
+            </p>
+          </details>
+        </div>
+      </section>
 
       <section class="card" data-card data-kind="go" id="q56">
         <div class="qrow">

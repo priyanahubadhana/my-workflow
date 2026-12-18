@@ -1,8 +1,10 @@
 # Final plan, part 1: the owner's answers
 
-Page: `docs/questions/final-plan-18-dec.html` (106 questions). Owner, 18 Dec 2026, via the control panel: questions 1 to 54 yes, about 05:25 IST; question 55 yes, about 05:30 IST. Each answer is the option Claude marked as its pick. Recorded only: this is not the go. Nothing is built before the owner's one go after all 106 questions. Questions 56 to 106: `docs/questions/final-plan-18-dec-part2.html`.
+Page: `docs/questions/final-plan-18-dec.html` (106 questions). Owner, 18 Dec 2026, via the control panel: questions 1 to 54 yes, about 05:25 IST (except 48, see below); question 55 yes, about 05:30 IST. Each answer is the option Claude marked as its pick. Recorded only: this is not the go. Nothing is built before the owner's one go after all 106 questions. Questions 56 to 106: `docs/questions/final-plan-18-dec-part2.html`.
 
-Note on question 48: its "After" line was narrowed after the owner's yes (the reviewer's scope question stays on every ticket); the owner was told on 18 Dec, about 05:27 IST.
+Question 48 does not count yet: its "After" line was narrowed after the owner's yes (the reviewer's scope question stays on every ticket), and the owner had not seen that change when he said yes. It is on the part 2 page again.
+
+Question 55: the owner said yes after the control panel explained the replay starter as an optional file, not a default one; his yes stands.
 
 - 1. Fix E: the guard stops blocking safe commands: yes (Yes, do it.)
 - 2. Share the file-pattern matcher with the picture check: yes (Move it into the shared helper in this guard pull request.)
@@ -51,7 +53,7 @@ Note on question 48: its "After" line was narrowed after the owner's yes (the re
 - 45. The test rule repeats another rule: yes (Yes, do it.)
 - 46. The tdd skill asks you about seams: yes (Yes, do it.)
 - 47. The stop rule promises more than the hook does: yes (Yes, do it.)
-- 48. The server rule: say when it applies: yes (Yes, do it.)
+- 48. The server rule: say when it applies: waiting: re-read after the wording change
 - 49. "Risky tickets" has no definition: yes (Yes, do it.)
 - 50. The release rule still has finished to-dos: yes (Yes, do it.)
 - 51. The proof rule repeats the box rule: yes (Yes, do it.)
