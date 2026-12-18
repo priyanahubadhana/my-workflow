@@ -7,7 +7,7 @@
 // rule P24). Exit 0 when all is well, 1 with one line per problem.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
-import { isMain, lf } from './lib.mjs'
+import { globRe, isMain, lf } from './lib.mjs'
 
 const PLACEHOLDER = /^filled in by the manager/i
 
@@ -33,7 +33,7 @@ function exists(root, ticketDir, p) {
 
 // The project's approved-pictures list, read the same way as the rule guard reads it
 // (scripts/guard-rules.mjs, rule 6): one path or glob per line with /, # for a note, case ignored.
-// Like the guard, a line written with backslashes matches nothing.
+// Like the guard, a line written with backslashes matches nothing. Both use globRe from lib.mjs.
 export function approvedList(root) {
   const file = join(root, 'docs', 'design', 'approved-pictures.txt')
   if (!existsSync(file)) return null
@@ -42,17 +42,6 @@ export function approvedList(root) {
     .map((l) => l.trim().toLowerCase())
     .filter((l) => l && !l.startsWith('#'))
 }
-
-const globRe = (g) =>
-  new RegExp(
-    '^' +
-      g
-        .replace(/[.+^${}()|[\]\\]/g, '\\$&')
-        .replace(/\*\*/g, '§')
-        .replace(/\*/g, '[^/]*')
-        .replace(/§/g, '.*') +
-      '$',
-  )
 
 // The picture's path from the project root, with forward slashes, whether the ticket wrote it
 // from the root or from its own folder, with / or a backslash.

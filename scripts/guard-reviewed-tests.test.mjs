@@ -137,6 +137,55 @@ const cases = [
   ],
 ]
 
+test('Q4: inside a ticket worktree, the worktree register is used', () => {
+  // The main folder holds no register; the ticket's own worktree has one.
+  const main = mkdtempSync(join(tmpdir(), 'reviewed-main-'))
+  mkdirSync(join(main, '.git'))
+  const wt = join(main, 'build', 't1')
+  mkdirSync(join(wt, 'src'), { recursive: true })
+  writeFileSync(join(wt, '.git'), 'gitdir: ../../.git/worktrees/t1\n')
+  writeFileSync(join(wt, 'src/tags.test.ts'), SRC)
+  const r = spawnSync('node', [cli, 'approve', 'src/tags.test.ts'], {
+    cwd: wt,
+    encoding: 'utf8',
+  })
+  assert.equal(r.status, 0, r.stderr)
+  const out = run(main, {
+    tool_name: 'Edit',
+    tool_input: {
+      file_path: join(wt, 'src/tags.test.ts'),
+      old_string: "expect(search('x')).toHaveLength(1)",
+      new_string: "search('x')",
+    },
+  })
+  assert.equal(out.status, 2, out.stderr)
+})
+
+const reads = [
+  [
+    'honest: reading the guard file passes',
+    'cat scripts/guard-reviewed-tests.mjs',
+  ],
+  ['honest: reading the register passes', 'cat .claude/reviewed-tests.json'],
+  [
+    'honest: a commit message that names the register passes',
+    'git commit -m "note on .claude/reviewed-tests.json"',
+  ],
+]
+for (const [name, command] of reads)
+  test(name, () => {
+    const out = run(project(), { tool_name: 'Bash', tool_input: { command } })
+    assert.equal(out.status, 0, out.stderr)
+  })
+
+test('writing into the register through Bash is blocked', () => {
+  const out = run(project(), {
+    tool_name: 'Bash',
+    tool_input: { command: 'cat x > .claude/reviewed-tests.json' },
+  })
+  assert.equal(out.status, 2, out.stderr)
+})
+
 for (const [name, payload, want] of cases) {
   test(name, () => {
     const out = run(project(), payload)

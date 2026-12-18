@@ -5,7 +5,8 @@
 // From the video editor (branch workflow-setup), owner's yes 14 Dec 2026, without its inbox/
 // raw-footage rule (a video editor piece) and with the plugin's own hooks/ and scripts/ locked.
 import { readFileSync, existsSync } from 'node:fs'
-import { posix } from 'node:path'
+import { spawnSync } from 'node:child_process'
+import { posix, resolve } from 'node:path'
 import {
   input,
   lf,
@@ -14,6 +15,8 @@ import {
   norm,
   projectRoot,
   isPluginGuard,
+  dropRedirects,
+  globRe,
 } from './lib.mjs'
 
 const d = input()
@@ -48,7 +51,28 @@ const destOf = (rest) => {
   const plain = rest.filter((x) => !x.startsWith('-'))
   return plain[plain.length - 1] || ''
 }
-const GIT_UNDO = 'this throws away unsaved changes.'
+const GIT_UNDO =
+  'this throws away unsaved changes. Commit or stash the work first, or ask the owner.'
+const CHECKOUT_FILES =
+  'git checkout of files overwrites them in the working folder. To switch a branch, use git switch <branch>; to read an old version, use git show <ref>:<path>.'
+
+// Is this word a branch, tag or commit in the folder where the git command runs? Git
+// switches to the branch even when a file of the same name exists, so a branch name is safe.
+const isRef = (word, g) => {
+  let dir = d.cwd || root
+  const i = g.all.findIndex((x) => x === '-C')
+  if (i > 0 && g.all[i + 1]) dir = resolve(dir, g.all[i + 1])
+  try {
+    const r = spawnSync(
+      'git',
+      ['rev-parse', '--verify', '--quiet', `${word}^{commit}`],
+      { cwd: dir, encoding: 'utf8', timeout: 5000 },
+    )
+    return r.status === 0
+  } catch {
+    return false
+  }
+}
 
 function checkBash(w) {
   const c0 = posix
@@ -64,10 +88,12 @@ function checkBash(w) {
     has(/^(-[a-z]*r[a-z]*|--recursive)$/i) &&
     has(/^(-[a-z]*f[a-z]*|--force)$/i)
   )
-    fail('rm with -r and -f deletes folders without asking.')
+    fail(
+      'rm with -r and -f deletes folders without asking. To clear your own temp folder, use rm -r <folder> without -f.',
+    )
   const g = git(w)
   if (g) {
-    const a = g.args
+    const a = dropRedirects(g.args)
     const ga = (re) => a.some((x) => re.test(x))
     const stagedOnly =
       g.sub === 'restore' &&
@@ -88,45 +114,66 @@ function checkBash(w) {
       if (
         a.includes('--') ||
         plain.length >= 2 ||
-        (plain.length === 1 && readProject(plain[0]) !== '')
+        (plain.length === 1 &&
+          readProject(plain[0]) !== '' &&
+          !isRef(plain[0], g))
       )
-        fail('git checkout of files overwrites them in the working folder.')
+        fail(CHECKOUT_FILES)
     }
     if (g.sub === 'checkout' && ga(/^(-[a-z]*f[a-z]*|--force)$/))
-      fail('git checkout -f throws away unsaved changes.')
+      fail(
+        'git checkout -f throws away unsaved changes. Commit or stash first, then use git switch <branch>.',
+      )
     if (
       g.sub === 'switch' &&
       ga(/^(-[a-z]*f[a-z]*|--force|--discard-changes)$/)
     )
-      fail('git switch -f throws away unsaved changes.')
+      fail(
+        'git switch -f throws away unsaved changes. Commit or stash first, then git switch <branch>.',
+      )
     if (
       g.sub === 'restore' &&
       (!ga(/^(--staged|-[a-z]*S[a-z]*)$/) ||
         ga(/^(--worktree|-[a-z]*W[a-z]*)$/))
     )
-      fail('git restore overwrites files in the working folder.')
+      fail(
+        'git restore overwrites files in the working folder. To unstage, use git restore --staged <file>; to read an old version, use git show <ref>:<path>.',
+      )
     if (g.sub === 'reset' && ga(/^--hard$/))
-      fail('git reset --hard throws away unsaved changes.')
+      fail(
+        'git reset --hard throws away unsaved changes. Use git reset --soft, or commit or stash first.',
+      )
     if (g.sub === 'stash' && /^(drop|clear)$/.test(a[0] || ''))
-      fail('this deletes saved work in the stash.')
+      fail(
+        'this deletes saved work in the stash. Leave the stash, or ask the owner.',
+      )
     if (g.sub === 'branch') {
       const del = ga(/^(-[a-z]*d[a-z]*|--delete)$/)
       const force = ga(/^(-f|--force)$/)
       if (ga(/^-[a-z]*D[a-z]*$/) || (del && force))
-        fail('this force-deletes a branch.')
+        fail(
+          'this force-deletes a branch. Use git branch -d, which deletes only a merged branch.',
+        )
     }
-    if (g.sub === 'clean') fail('git clean deletes untracked files.')
+    if (g.sub === 'clean')
+      fail(
+        'git clean deletes untracked files. Move them, or delete one named file with rm.',
+      )
     // Rule 5: never push to main.
     if (g.sub === 'push') {
       if (ga(/^--(all|mirror)$/))
-        fail('this pushes every branch, main included. Open a pull request.')
+        fail(
+          'this pushes every branch, main included. Push your own branch and open a pull request.',
+        )
       if (
         ga(
           /^(--force|--force-with-lease(=.*)?|--force-if-includes|-[a-z]*f[a-z]*)$/,
         ) ||
         a.some((y) => y.startsWith('+'))
       )
-        fail('a force push can overwrite the remote history.')
+        fail(
+          'a force push can overwrite the remote history. Fetch and merge, then push again.',
+        )
       for (const x of a.filter((y) => !y.startsWith('-'))) {
         const dest = x
           .replace(/^\+/, '')
@@ -134,7 +181,9 @@ function checkBash(w) {
           .pop()
           .replace(/^refs\/heads\//i, '')
         if (dest.toLowerCase() === 'main')
-          fail('this pushes to main. Open a pull request.')
+          fail(
+            'this pushes to main. Push your own branch and open a pull request.',
+          )
       }
     }
     return
@@ -214,12 +263,18 @@ const closed = () =>
   fail(
     'docs/ARCHIVE.md is the closed archive of old decisions (rule F05). Read it only when the owner\'s latest message says "open the archive".',
   )
-const archiveArgs = (w) => {
-  // Words that name the archive, minus append targets (">> file", ">>file", "tee -a file").
-  const tee = posix.basename(String(w[0]).replace(/\\/g, '/')) === 'tee'
+const archiveArgs = (w, prose = []) => {
+  // Words that name the archive, minus append targets (">> file", ">>file", "tee -a file"),
+  // quoted prose ("see the archive file") and the text of echo/printf, which read nothing.
+  const c0 = posix.basename(String(w[0]).replace(/\\/g, '/'))
+  const say = /^(echo|printf)$/.test(c0)
+  const tee = c0 === 'tee'
   const append = tee && w.some((x) => /^(-a|--append)$/.test(x))
   return w.filter((x, i) => {
-    if (!isArchive(x)) return false
+    if (!isArchive(x) || prose[i]) return false
+    // echo and printf only print; their words count only as an overwrite target ("> file").
+    if (say && !(/^\d*>(?!>)/.test(x) || /^\d*>$/.test(w[i - 1] || '')))
+      return false
     if (/^>>/.test(x) || w[i - 1] === '>>') return false
     if (append && i > 0 && !/^>/.test(x) && w[i - 1] !== '>') return false
     return true
@@ -233,10 +288,10 @@ if (['Read', 'Grep', 'Glob'].includes(d.tool_name)) {
   process.exit(0)
 }
 if (d.tool_name === 'Bash') {
-  for (const { w } of commands(t.command || '')) {
+  for (const { w, prose } of commands(t.command || '')) {
     const g = git(w)
     if (g && ['add', 'commit', 'status'].includes(g.sub)) continue
-    if (archiveArgs(w).length && !ownerOpened()) closed()
+    if (archiveArgs(w, prose).length && !ownerOpened()) closed()
   }
 }
 if (['Edit', 'MultiEdit'].includes(d.tool_name) && isArchive(t.file_path))
@@ -266,16 +321,6 @@ const globs = list
   .split('\n')
   .map((l) => l.trim().toLowerCase())
   .filter((l) => l && !l.startsWith('#'))
-const globRe = (g) =>
-  new RegExp(
-    '^' +
-      g
-        .replace(/[.+^${}()|[\]\\]/g, '\\$&')
-        .replace(/\*\*/g, '§')
-        .replace(/\*/g, '[^/]*')
-        .replace(/§/g, '.*') +
-      '$',
-  )
 if (globs.some((g) => globRe(g).test(rel)))
   fail(`${rel} is an approved picture.`)
 

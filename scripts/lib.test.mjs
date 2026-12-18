@@ -1,9 +1,65 @@
 // Run: node --test scripts/*.test.mjs
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readdirSync, readFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { isMain } from './lib.mjs'
+import {
+  commands,
+  dropRedirects,
+  globRe,
+  isMain,
+  rootOf,
+  stripHeredocs,
+  wordInfo,
+} from './lib.mjs'
+
+test('redirections are not arguments', () => {
+  assert.deepEqual(dropRedirects(['-q', 'main', '2>/dev/null']), ['-q', 'main'])
+  assert.deepEqual(dropRedirects(['main', '2>&1']), ['main'])
+  assert.deepEqual(dropRedirects(['main', '>', 'out.txt']), ['main'])
+  assert.deepEqual(dropRedirects(['--', 'a.txt']), ['--', 'a.txt'])
+})
+
+test('quoted text with a space is prose; a quoted path is not', () => {
+  const info = wordInfo('echo "see the file a.md" "b.md" c.md')
+  assert.deepEqual(
+    info.map((x) => x.prose),
+    [false, true, false, false],
+  )
+})
+
+test('a here-document body is text unless a shell reads it', () => {
+  const doc = "cat > n.md <<'EOF'\ngit checkout -- x\nEOF\nls"
+  assert.equal(stripHeredocs(doc), "cat > n.md <<'EOF'\nEOF\nls")
+  const run = 'bash <<EOF\nrm -rf x\nEOF'
+  assert.equal(stripHeredocs(run), run)
+  assert.ok(commands(run).some(({ w }) => w[0] === 'rm'))
+  assert.ok(!commands(doc).some(({ w }) => w[0] === 'git'))
+})
+
+test('a file belongs to the nearest folder with .git (a worktree too)', () => {
+  const top = mkdtempSync(join(tmpdir(), 'rootof-'))
+  mkdirSync(join(top, 'main', '.git'), { recursive: true })
+  mkdirSync(join(top, 'main', 'build', 't1', 'e2e'), { recursive: true })
+  // A worktree has a .git file, not a folder; any .git entry counts.
+  mkdirSync(join(top, 'main', 'build', 't1', '.git'))
+  const file = join(top, 'main', 'build', 't1', 'e2e', 'a.test.ts')
+  assert.equal(
+    rootOf(file, 'x').replace(/\\/g, '/'),
+    join(top, 'main', 'build', 't1').replace(/\\/g, '/'),
+  )
+  assert.equal(rootOf('/no/such/place/a.ts', 'fallback'), 'fallback')
+})
+
+test('one glob matcher for the guard and the picture check', () => {
+  assert.ok(
+    globRe('docs/design/approved/**').test('docs/design/approved/a/b.png'),
+  )
+  assert.ok(globRe('docs/*.png').test('docs/a.png'))
+  assert.ok(!globRe('docs/*.png').test('docs/x/a.png'))
+})
 
 // The owner's PC test of 17 Dec: on Windows, process.argv[1] is a backslash
 // path and import.meta.url is file:///C:/..., so the old check never matched

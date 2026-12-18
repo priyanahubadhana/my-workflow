@@ -5,15 +5,14 @@
 // inside a reviewer agent (an `agent_type` with "review" in its name). There is no reason
 // comment: the way through is the reviewer's new look, that is, the reviewer re-approves.
 import { existsSync, readFileSync } from 'node:fs'
-import { relative, resolve } from 'node:path'
-import { input, projectRoot } from './lib.mjs'
+import { posix, relative, resolve } from 'node:path'
+import { input, projectRoot, commands, git, rootOf } from './lib.mjs'
 import { REGISTER, readRegister, problems } from './reviewed-tests.mjs'
 
 const d = input()
 const t = d.tool_input || {}
 if (/review/i.test(String(d.agent_type || ''))) process.exit(0)
 
-const root = projectRoot(d)
 const fail = (msg) => {
   console.error(
     `Blocked by the reviewed-tests guard (rule G12): ${msg} Only the reviewer changes a test it added or approved. ` +
@@ -23,14 +22,43 @@ const fail = (msg) => {
   process.exit(2)
 }
 
+// Commands that only read a file, and git commands that change no file.
+const READS =
+  /^(cat|head|tail|less|more|grep|egrep|rg|wc|diff|file|stat|ls|jq)$/
+const GIT_READS = /^(show|diff|log|status|blame|add|commit|grep|ls-files)$/
+const REG = /(^|[\\/])reviewed-tests\.json$/
+const TOOL = /(^|[\\/])reviewed-tests\.mjs$/
+
 if (d.tool_name === 'Bash') {
-  const c = String(t.command || '')
-  if (c.includes('reviewed-tests.json') || /reviewed-tests\.mjs\b/.test(c))
-    fail('this command touches the register of reviewed tests.')
+  for (const { w, prose } of commands(String(t.command || ''))) {
+    if (!w.length) continue
+    const c0 = posix
+      .basename(w[0].replace(/\\/g, '/'))
+      .toLowerCase()
+      .replace(/\.exe$/, '')
+    const named = (re) =>
+      w.some((x, i) => i > 0 && !prose[i] && re.test(x.replace(/^\d*>>?/, '')))
+    const intoRegister = w.some(
+      (x, i) =>
+        (/^\d*>>?./.test(x) && REG.test(x.replace(/^\d*>>?/, ''))) ||
+        (/^\d*>>?$/.test(x) && REG.test(w[i + 1] || '')),
+    )
+    if (intoRegister)
+      fail('this command writes into the register of reviewed tests.')
+    if (c0 === 'node' && named(TOOL))
+      fail('this command runs the tool that changes the register.')
+    const g = git(w)
+    const reads = READS.test(c0) || (g && GIT_READS.test(g.sub))
+    if (named(REG) && !reads)
+      fail('this command touches the register of reviewed tests.')
+  }
   process.exit(0)
 }
 
-const abs = resolve(d.cwd || root, String(t.file_path || ''))
+// The project folder is the one the file lives in (a ticket's own worktree has its own
+// register), not the folder the chat started in.
+const abs = resolve(d.cwd || projectRoot(d), String(t.file_path || ''))
+const root = rootOf(abs, projectRoot(d))
 const rel = relative(root, abs).replace(/\\/g, '/')
 if (rel === REGISTER) fail('this edit changes the register of reviewed tests.')
 
