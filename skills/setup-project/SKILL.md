@@ -13,16 +13,16 @@ The owner's rules for this skill:
 - b) Make only the seven default files, plus the `Project:` line in an existing `CLAUDE.md` that has none.
 - c) Stay inside one project folder.
 - d) Copy the safety lock (the settings file) from the plugin's starter. Never link it.
-- e) Leave project-only things blank for the owner: the quality list and the tool picks.
+- e) Leave project-only things blank for the owner: the quality list, the tool picks and the checks before a pull request. Claude proposes each of them on a question card; a line stays blank until the owner says yes or corrects it (owner, 19 Dec 2026).
 - f) End with one list: created, and skipped because it already existed.
 
 The seven default files: `CLAUDE.md` (the `Project:` line and the map), `README.md`, `CHANGELOG.md`, `docs/DECISIONS.md`, `docs/IDEAS.md`, `docs/STATE.md` and `.claude/settings.json` (the safety lock).
 
 ## Steps
 
-1. Find the project folder: the root of the git repository this chat works in (`git rev-parse --show-toplevel`). If the chat is a scratch session (rule P28: no git repository), stop and say so; make no file.
+1. Find the project folder: the root of the git repository this chat works in (`git rev-parse --show-toplevel`). If the folder is not in a git repository, stop and say so; make no file. A repository that has no `Project:` line yet is the normal case for this skill: go on.
 2. Find the project name. Use the owner's words if they named it. Otherwise use the repository folder's name. Do not ask.
-3. Run the script. It does rules a) to f) by itself:
+3. Run the script. It looks at the project's GitHub copy first, makes the work branch `setup-project` from GitHub's main, and then does rules a) to f) by itself:
 
    ```bash
    node "${CLAUDE_SKILL_DIR}/../../scripts/setup-project.mjs" "<project folder>" --name "<name>"
@@ -30,10 +30,10 @@ The seven default files: `CLAUDE.md` (the `Project:` line and the map), `README.
 
    If `${CLAUDE_SKILL_DIR}` is not filled in, use the folder that holds this `SKILL.md`: the script is `../../scripts/setup-project.mjs` from it.
 
-4. Show the owner the script's list exactly as it printed it. Add nothing to the list.
-5. If the list ends with "Do not commit yet", do not commit: show the owner the two `git config` commands from the list, and commit after the owner has run them. Otherwise commit only the files in the "Created" list, and `CLAUDE.md` if the list says a line was added. Use one commit, for example "Set up the seven default files (rule P29)". Do not push to main.
-6. Tell the owner in one line what is still blank for them: the quality list, the tool picks and the checks before a pull request in `CLAUDE.md`, and the README's opening lines.
-7. Check that the project's GitHub copy has a `main` branch: `git ls-remote --heads origin main`. If there is no `origin`, or it prints nothing, tell the owner in one line: "Create the repository on GitHub with the box 'Add a README file' ticked, so that main exists; I never push to main (rule F13)." When it exists, run `git fetch origin`, make the work branch from `origin/main`, and bring the setup commit onto it with `git cherry-pick`; then push only the work branch and open a pull request. The push guard stays closed for main (D-0027).
+4. If the script prints one line that starts with "Not set up yet:" (exit code 3), it made no file: say that line to the owner as it is, and stop. Run the script again when the owner says the thing is done. Do not make the main branch on GitHub yourself, and do not push to main (rule F13, D-0027).
+5. Otherwise show the owner the script's list exactly as it printed it: the part above the line that starts "For Claude". Add nothing to the list. The lines under "For Claude" are for you.
+6. If the list has "Do not commit yet", do not commit: show the owner the two `git config` commands from the list, and commit after the owner has run them. Otherwise commit only the files in the "Created" list, and `CLAUDE.md` if the list says a line was added, on the work branch that the list names. Use one commit, for example "Set up the default files (rule P29)". Push only the work branch, with the command the script gives, and open a pull request. Write its text yourself, short and plain (what was made, what was skipped, what is still blank, and the line "GitHub's lock on main: ..."); the `/my-workflow:pr` skill is for a feature's pull request, not for this one. Never commit on main and never push to main.
+7. Say to the owner, in this order: that this folder is now set up as the project `<name>`, so the words "save nothing" at the top of this reply held only until now; the pull request's link; the line "GitHub's lock on main: ..." from the script, as it is; what is still blank in `CLAUDE.md` (the quality list, the tool picks and the checks before a pull request) and that the README gets the project's goal, stages and phases at the first step of the work; and the two closing lines from the script, as they are: 'Press "Merge pull request" on GitHub: open the link above, press that green button, then "Confirm merge".' and "Then open a new chat in this folder and tell me in one sentence what you want to build."
 
 ## Do not
 

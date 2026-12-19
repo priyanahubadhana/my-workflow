@@ -89,7 +89,10 @@ export function ruleShort(text0, id) {
 /** The rule IDs on the map's line "Rules that hold in every step: ...". */
 export function everyStepRules(mapText) {
   const line = mapText.match(/Rules that hold in every step: ([^\n]+)/)?.[1]
-  return line ? [...line.matchAll(/\b([A-Z]\d\d)\b/g)].map((m) => m[1]) : []
+  // Each rule once, also when the line names it twice.
+  return line
+    ? [...new Set([...line.matchAll(/\b([A-Z]\d\d)\b/g)].map((m) => m[1]))]
+    : []
 }
 
 // Where a project keeps its CLAUDE.md, first match wins (both are read by
@@ -127,7 +130,8 @@ function childRepos(dir) {
   }
 }
 
-const say = (words) => `Open your first reply with "${words}".`
+const say = (words) =>
+  `Open your first reply with "${words}", then the status line (rule F10).`
 
 function scratch(why) {
   return [
@@ -153,6 +157,7 @@ function findGitRoot(dir) {
 export function build(cwd, text0, { source = 'startup', paths = {} } = {}) {
   const bookPath = paths.book ?? BOOK
   const principlesPath = paths.principles ?? PRINCIPLES
+  const pluginPath = paths.plugin ?? PLUGIN
   const book = lf(text0)
   let root = findGitRoot(cwd)
   if (!root) {
@@ -171,9 +176,11 @@ export function build(cwd, text0, { source = 'startup', paths = {} } = {}) {
   }
   const name = projectOf(root)
   if (!name)
-    return scratch(
-      `The repository ${root} has no line "Project: <name>" in its CLAUDE.md. If this is a new project, the setup skill (/my-workflow:setup-project, rule P29) adds that line and the default files; run it when the owner asks to start the project here.`,
-    )
+    return [
+      'Scratch session: save nothing (rule P28).',
+      '',
+      `The repository ${root} has no line "Project: <name>" in its CLAUDE.md, so it is not set up as a project yet. ${say('Scratch session: save nothing')} Add "(this folder is not set up as a project yet)" to that line, so that the owner knows why. Do not commit, push or keep any file; answer in the chat only. The one exception is the set-up: when the owner asks to set up or start the project here, run the setup skill (/my-workflow:setup-project, rule P29); it makes the default files and that line, and its last step tells the owner that the folder is then a project.`,
+    ].join('\n')
   const head =
     `Working in ${name} (the "Project:" line of CLAUDE.md, rule P28).` +
     (source === 'compact' ? '' : ` ${say(`Working in ${name}`)}`)
@@ -182,13 +189,12 @@ export function build(cwd, text0, { source = 'startup', paths = {} } = {}) {
   const stateFile = STATE_FILES.find((f) => existsSync(join(root, f)))
   const state = stateFile ? readFileSync(join(root, stateFile), 'utf8') : ''
   const step = currentStep(state, map.steps)
-  const every = everyStepRules(map.text)
-    .map((id) => ruleShort(book, id))
-    .filter(Boolean)
+  const everyIds = everyStepRules(map.text)
+  const every = everyIds.map((id) => ruleShort(book, id)).filter(Boolean)
   const out = [
     head,
     '',
-    `The rule book: ${bookPath}. The principles: ${principlesPath}; read them at the start of the work. Below, each rule is in short form: read a rule in full in the rule book before you act on it. When the step changes during the chat, read the new step's rules in full there (rule P27).`,
+    `The rule book: ${bookPath}. The principles: ${principlesPath}; read them at the start of the work. The my-workflow folder (written <my-workflow> in the skills): ${pluginPath}. Below, each rule is in short form. The short form of an every-step rule is enough to act on; read it in full in the rule book when it does not settle your case. When the step changes during the chat, read the new step's rules in full there (rule P27). The step below is the step of this folder as it is now: when the owner says "continue on <branch>", fetch that branch, switch to it and read its state file first (rule F12).`,
     '',
     'Step map (my-workflow rule book, rule P27):',
     '',
@@ -209,10 +215,17 @@ export function build(cwd, text0, { source = 'startup', paths = {} } = {}) {
   out.push(
     `Current step: ${step.number} ${step.name} (from ${stateFile}). Read these rules in full in the rule book before work in this step; do not load the other steps' rules:`,
   )
+  // A rule of the step that is also an every-step rule is printed once, above.
+  const above = step.rules.filter((id) => everyIds.includes(id))
   for (const id of step.rules) {
+    if (above.includes(id)) continue
     const short = ruleShort(book, id)
     if (short) out.push(short)
   }
+  if (above.length)
+    out.push(
+      `Also rules of this step (printed above): ${above.map((id) => `[${id}]`).join(', ')}.`,
+    )
   return out.join('\n').trim()
 }
 

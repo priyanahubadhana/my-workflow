@@ -70,6 +70,8 @@ Be specific about edge cases and error conditions.
 - Adjacent feature that might seem related but is separate
 ```
 
+Local line (rule P14 of the my-workflow rule book): a bug's brief has two more lines after "Desired behavior". `**Where it first goes wrong:**` names the first place where the system goes wrong (the faulty step itself, not a caller of it), as a behaviour or an interface, not a file path. `**Other places with the same fault:**` names each one, or says "none found; looked in: ...". Either line may say "not found yet" when the sorting cannot show it; the builder then finds it by the steps of rule P14 and writes it here with the evidence. The builder fixes the first wrong place, and the reviewer checks that.
+
 ## Examples
 
 ### Good agent brief (bug)

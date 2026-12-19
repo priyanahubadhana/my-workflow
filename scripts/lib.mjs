@@ -109,9 +109,29 @@ export function stripHeredocs(cmd) {
 
 // The repository folder a file belongs to: the nearest folder up from it that holds a
 // `.git` folder or file (a worktree has a `.git` file). Falls back to `fallback`.
+/**
+ * Every folder above a file that holds a `.git` (a repository, a worktree, a submodule, or
+ * a made-up `.git`), nearest first. A guard checks its rules for each of them, so that a
+ * `.git` put into a subfolder cannot take that subfolder out of the project.
+ */
+export function rootsOf(file) {
+  const out = []
+  let dir = posix.dirname(String(file).replace(/\\/g, '/'))
+  for (let k = 0; k < 64; k++) {
+    if (dir === '.' || dir === '') break
+    if (existsSync(`${dir}/.git`)) out.push(dir)
+    const up = posix.dirname(dir)
+    if (up === dir) break
+    dir = up
+  }
+  return out
+}
+
 export function rootOf(file, fallback) {
   let dir = posix.dirname(String(file).replace(/\\/g, '/'))
   for (let k = 0; k < 64; k++) {
+    // "." is the folder this script runs in, not a folder of the file: stop there.
+    if (dir === '.' || dir === '') break
     if (existsSync(`${dir}/.git`)) return dir
     const up = posix.dirname(dir)
     if (up === dir) break

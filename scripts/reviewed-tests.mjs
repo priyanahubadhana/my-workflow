@@ -5,8 +5,14 @@
 // chains); a title used twice in one file is told apart as "title #2". The body is the
 // whole call after the title. Its fingerprint ("v2:<sha256>") drops white space only outside
 // quoted text and comments, so a reformat is no change, but '  buy   milk ' against
-// 'buy milk' is. An entry with no "v2:" prefix was written before 18 Dec 2026 and holds the
-// old fingerprint (all white space removed); it is compared the old way until re-approved.
+// 'buy milk' is. A test can take its cases from outside its body: a table that a loop
+// walks, the list given to `test.each(...)`, a condition around it. For such a test the
+// "v3:" fingerprint holds the body and the rest of the file (everything but the plain
+// tests), so a cut row, a shorter loop or a skipped case is a change (beginner test of
+// 18 Dec 2026, problem 10; review of 19 Dec). A list that comes from another file is not
+// seen; `approve` says so. An entry with a "v2:" prefix holds the body only, and one with
+// no prefix the oldest form (all white space removed); each is compared its own way until
+// the reviewer approves the file again.
 // Only the reviewer writes the register: run, from the project's root,
 //   node "<my-workflow>/scripts/reviewed-tests.mjs" approve <test file>...
 // The hook guard-reviewed-tests.mjs lets only a reviewer agent run that command.
@@ -65,23 +71,198 @@ export function squeeze(s) {
   return out
 }
 
-const hash = (s) => `v2:${sha(squeeze(s))}`
-const oldHash = (s) => sha(s.replace(/\s+/g, ''))
+// The three fingerprints. The newest takes the test's body and, for a test that takes its
+// cases from outside its own body, the rest of its file (`around`).
+const hash = (body, around = []) =>
+  `v3:${sha(JSON.stringify([squeeze(body), ...around]))}`
+const v2Hash = (body) => `v2:${sha(squeeze(body))}`
+const oldHash = (body) => sha(body.replace(/\s+/g, ''))
+const printOf = (entryBody) =>
+  String(entryBody).startsWith('v3:')
+    ? hash
+    : String(entryBody).startsWith('v2:')
+      ? v2Hash
+      : oldHash
 
-// Map of test name -> body fingerprint for every test in a source text. `print` picks the
-// fingerprint: the current one, or `oldHash` for an entry written before the fix.
-export function testsIn(src, print = hash) {
-  const out = new Map()
-  const re =
-    /(?<![\w$.])(?:it|test)(?:\.[A-Za-z]+)*\s*\(\s*(['"`])((?:\\.|(?!\1)[^\\])*)\1/g
-  for (const m of String(src).matchAll(re)) {
-    const open = src.indexOf('(', m.index)
-    const end = closeOf(src, open)
-    let name = m[2]
-    for (let n = 2; out.has(name); n++) name = `${m[2]} #${n}`
-    out.set(name, print(src.slice(m.index + m[0].length, end)))
+const skipSpace = (src, i) => {
+  while (i < src.length && /\s/.test(src[i])) i++
+  return i
+}
+// A quoted title that starts at `i` (after white space): { name, end } or null.
+const TITLE = /\s*(['"`])((?:\\.|(?!\1)[^\\])*)\1/y
+function titleAt(src, i) {
+  TITLE.lastIndex = i
+  const m = TITLE.exec(src)
+  return m ? { name: m[2], end: TITLE.lastIndex } : null
+}
+// Index just past the quoted text that opens at `i`.
+function quoteEnd(src, i) {
+  const q = src[i]
+  for (i++; i < src.length && src[i] !== q; i++) if (src[i] === '\\') i++
+  return i + 1
+}
+// Index of the comma that ends the first argument of the call whose bracket opens at `open`.
+function firstArgEnd(src, open) {
+  for (let i = open + 1; i < src.length; i++) {
+    const c = src[i]
+    if (c === '"' || c === "'" || c === '`') i = quoteEnd(src, i) - 1
+    else if ('([{'.includes(c)) i = closeOf(src, i) - 1
+    else if (c === ',' || c === ')') return i
   }
-  return out
+  return src.length
+}
+
+// Every `it(` and `test(` call that stands in code (not in quoted text or a comment), with
+// the brackets that are open around it, outermost first.
+const CALL = /(?:it|test)((?:\.[A-Za-z]+)*)\s*(?=[(`])/y
+function callsIn(src) {
+  const calls = []
+  const stack = []
+  for (let i = 0; i < src.length; i++) {
+    const c = src[i]
+    if (c === '"' || c === "'" || c === '`') i = quoteEnd(src, i) - 1
+    else if (c === '/' && src[i + 1] === '/') {
+      while (i < src.length && src[i] !== '\n') i++
+    } else if (c === '/' && src[i + 1] === '*') {
+      i = src.indexOf('*/', i + 2)
+      if (i < 0) break
+      i++
+    } else if ('([{'.includes(c)) stack.push(i)
+    else if (')]}'.includes(c)) stack.pop()
+    else if ((c === 'i' || c === 't') && !/[\w$.]/.test(src[i - 1] ?? '')) {
+      CALL.lastIndex = i
+      const m = CALL.exec(src)
+      if (m)
+        calls.push({
+          at: i,
+          open: CALL.lastIndex,
+          chain: m[1],
+          stack: stack.slice(),
+        })
+    }
+  }
+  return calls
+}
+
+const GROUP =
+  /^(?:describe|suite|context)(?:\.(?:only|skip|todo|concurrent|sequential|shuffle))*$/
+const plainTitle = (t) => Boolean(t) && !t.name.includes('${')
+// Is the bracket at `o` a plain `describe('title', ...)` call?
+function isGroupCall(src, o) {
+  if (src[o] !== '(') return false
+  const callee = src.slice(0, o).match(/([A-Za-z_$][\w$.]*)\s*$/)?.[1] ?? ''
+  return GROUP.test(callee) && plainTitle(titleAt(src, o + 1))
+}
+// A test stands plain when it starts a statement of the file, or of the function given to a
+// plain `describe`. In a loop, a condition, another call or any other block it takes its
+// cases, or whether it runs at all, from outside its own body.
+function standsPlain(src, call) {
+  const st = call.stack
+  for (let k = 0; k < st.length; k++) {
+    const o = st[k]
+    if (src[o] === '(') {
+      if (!isGroupCall(src, o)) return false
+    } else if (src[o] === '{') {
+      const before = src.slice(Math.max(0, o - 80), o).trimEnd()
+      const isBody = before.endsWith('=>') || before.endsWith(')')
+      if (!isBody || k === 0 || !isGroupCall(src, st[k - 1])) return false
+    } else return false
+  }
+  // What stands just before the call, on the same statement level.
+  let p = call.at - 1
+  while (p >= 0 && /\s/.test(src[p])) p--
+  if (p < 0) return true
+  const c = src[p]
+  if ('&|?:,=(+-*/!<>['.includes(c)) return false
+  if (c === ')') {
+    // `for (...) test(...)`, `if (...) test(...)`, `while (...) test(...)` without braces.
+    let depth = 0
+    let o = p
+    for (; o >= 0; o--) {
+      if (src[o] === ')') depth++
+      else if (src[o] === '(' && --depth === 0) break
+    }
+    const word = src
+      .slice(0, Math.max(o, 0))
+      .match(/([A-Za-z_$][\w$]*)\s*$/)?.[1]
+    if (/^(?:for|while|if|with|await|catch|switch)$/.test(word ?? ''))
+      return false
+  }
+  if (/(?<![\w$.])(?:else|do|return|case|default)$/.test(src.slice(0, p + 1)))
+    return false
+  return true
+}
+
+// Every test in a source text: its name, its body and, for a test that takes its cases from
+// outside its own body (`fed`), the rest of the file. The rest of the file is the whole text
+// without the plain tests, so a new plain test beside it changes nothing.
+export function testsOf(src0) {
+  const src = String(src0)
+  const found = []
+  for (const call of callsIn(src)) {
+    let open = call.open
+    let fed = /\.each\b/.test(call.chain)
+    if (src[open] === '`') {
+      // test.each`a | b ...`('title', fn): the table is a template.
+      open = skipSpace(src, quoteEnd(src, open))
+      if (src[open] !== '(') continue
+      fed = true
+    }
+    let title = titleAt(src, open + 1)
+    let bodyFrom
+    let name
+    if (!title) {
+      const close = closeOf(src, open)
+      const next = skipSpace(src, close)
+      if (src[next] === '(') {
+        // test.each(table)('title', fn): the first brackets hold the table.
+        open = next
+        title = titleAt(src, open + 1)
+        fed = true
+      }
+    }
+    if (title) {
+      name = title.name
+      bodyFrom = title.end
+      if (!plainTitle(title)) fed = true
+    } else {
+      // test(name, fn): the title is a name or another expression, not quoted text.
+      const end = firstArgEnd(src, open)
+      if (src[end] !== ',') continue
+      name = `(title: ${squeeze(src.slice(open + 1, end))})`
+      bodyFrom = end
+      fed = true
+    }
+    if (!fed && !standsPlain(src, call)) fed = true
+    let to = closeOf(src, open)
+    found.push({ name, body: src.slice(bodyFrom, to), fed, at: call.at, to })
+  }
+  // The rest of the file: everything but the plain tests (and the `;` after each).
+  let rest = ''
+  let from = 0
+  for (const t of found) {
+    if (t.fed || t.at < from) continue
+    rest += src.slice(from, t.at)
+    from = src[t.to] === ';' ? t.to + 1 : t.to
+  }
+  const around = squeeze(rest + src.slice(from))
+  const seen = new Map()
+  return found.map((t) => {
+    const n = (seen.get(t.name) || 0) + 1
+    seen.set(t.name, n)
+    return {
+      name: n > 1 ? `${t.name} #${n}` : t.name,
+      body: t.body,
+      fed: t.fed,
+      around: t.fed ? [around] : [],
+    }
+  })
+}
+
+// Map of test name -> fingerprint for every test in a source text. `print` picks the
+// fingerprint: the current one, or an older one for an entry written before a fix.
+export function testsIn(src, print = hash) {
+  return new Map(testsOf(src).map((t) => [t.name, print(t.body, t.around)]))
 }
 
 export function readRegister(root) {
@@ -96,17 +277,26 @@ export function readRegister(root) {
 
 // What an edit does to the reviewed tests of one file: a list of plain problems.
 export function problems(entries, afterSrc) {
-  const now = testsIn(afterSrc)
-  const old = entries.some((e) => !String(e.body).startsWith('v2:'))
-    ? testsIn(afterSrc, oldHash)
-    : now
+  const tests = testsOf(afterSrc)
+  const byName = new Map(tests.map((t) => [t.name, t]))
   const out = []
   for (const e of entries) {
-    const body = (String(e.body).startsWith('v2:') ? now : old).get(e.name)
-    if (!now.has(e.name))
+    const t = byName.get(e.name)
+    if (!t) {
       out.push(`removes or renames the reviewed test "${e.name}"`)
-    else if (body !== e.body)
-      out.push(`changes the body of the reviewed test "${e.name}"`)
+      continue
+    }
+    if (printOf(e.body)(t.body, t.around) === e.body) continue
+    // Say which part changed: the body, or what the test takes from outside its body.
+    const bodySame =
+      String(e.body).startsWith('v3:') &&
+      e.bodyOnly !== undefined &&
+      e.bodyOnly === v2Hash(t.body)
+    out.push(
+      bodySame
+        ? `changes the cases (the table) of the reviewed test "${e.name}": its list, its loop or other code of the file outside the plain tests`
+        : `changes the body of the reviewed test "${e.name}"`,
+    )
   }
   return out
 }
@@ -122,9 +312,30 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const rels = files.map((f) => relative(root, resolve(f)).replace(/\\/g, '/'))
   const keep = readRegister(root).filter((e) => !rels.includes(e.file))
   for (const file of rels) {
-    const tests = testsIn(readFileSync(join(root, file), 'utf8'))
-    for (const [name, body] of tests) keep.push({ file, name, body })
-    console.log(`approved ${tests.size} tests in ${file}`)
+    const text = readFileSync(join(root, file), 'utf8')
+    const tests = testsOf(text)
+    for (const t of tests) {
+      const entry = { file, name: t.name, body: hash(t.body, t.around) }
+      // For a test that takes its cases from outside its body, the body's own fingerprint is
+      // kept too, so a later message can say whether the body or the rest changed.
+      if (t.fed) entry.bodyOnly = v2Hash(t.body)
+      keep.push(entry)
+    }
+    console.log(`approved ${tests.length} tests in ${file}`)
+    const fed = tests.filter((t) => t.fed).length
+    if (fed) {
+      const from = [
+        ...text.matchAll(
+          /(?:from|require\(|import\()\s*['"](\.{1,2}\/[^'"]+)['"]/g,
+        ),
+      ].map((m) => m[1])
+      console.log(
+        `NOTE   ${file}: ${fed} test${fed > 1 ? 's' : ''} here take${fed > 1 ? '' : 's'} ${fed > 1 ? 'their' : 'its'} cases from outside ${fed > 1 ? 'their' : 'its'} own body (a loop, a table, a condition). The fingerprint holds the rest of this file too` +
+          (from.length
+            ? `, but not a list that comes from another file (${[...new Set(from)].join(', ')}): review that file as well.`
+            : '.'),
+      )
+    }
   }
   keep.sort(
     (a, b) => a.file.localeCompare(b.file) || a.name.localeCompare(b.name),

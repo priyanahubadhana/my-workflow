@@ -192,6 +192,15 @@ test('case 2: the note names the setup skill', () => {
   assert.match(out, /rule P29/)
 })
 
+// Final plan (19 Dec), first chat of the real run: "save nothing" and "run the set-up, which
+// makes files" stood side by side, and the owner was told only "Scratch session".
+test('case 2: the note says that the set-up is the one exception to "save nothing"', () => {
+  const out = run(project('Current step: 0\n', null))
+  assert.match(out, /^Scratch session: save nothing/)
+  assert.match(out, /The one exception is the set-up/)
+  assert.match(out, /\(this folder is not set up as a project yet\)/)
+})
+
 test('case 3: no git folder is a scratch session that saves nothing', () => {
   const out = run(mkdtempSync(join(tmpdir(), 'no-git-')))
   assert.match(out, /^Scratch session: save nothing/)
@@ -270,4 +279,48 @@ test('bad input never blocks', () => {
     cwd: mkdtempSync(join(tmpdir(), 'no-git-')),
   }).toString()
   assert.match(out, /^Scratch session: save nothing/)
+})
+
+// Final plan (19 Dec), problem 14: the note told Claude to read every rule in full
+// before acting on it; rule P27 asks that only for the current step's rules.
+test('the note asks for a full read only of the current step (rule P27)', () => {
+  const out = build(project('Current step: 9 Build\n'), book)
+  assert.doesNotMatch(
+    out,
+    /read a rule in full in the rule book before you act/,
+  )
+  assert.match(out, /The short form of an every-step rule is enough to act on/)
+  assert.match(out, /Read these rules in full in the rule book before work/)
+})
+
+// Final plan (19 Dec), problem 14: no rule is printed twice (the "Doubt" line of
+// D-0026: rule A01 came twice at steps 9 and 12).
+test('no rule is printed twice in a note', () => {
+  const { steps } = readMap(book)
+  for (const step of steps) {
+    const out = build(
+      project(`Current step: ${step.number} ${step.name}\n`),
+      book,
+    )
+    const ids = [...out.matchAll(/^- \[([A-Z]\d\d)\] \S/gm)].map((m) => m[1])
+    const twice = ids.filter((id, i) => ids.indexOf(id) !== i)
+    assert.deepEqual(twice, [], `step ${step.number} ${step.name}`)
+    for (const id of step.rules)
+      assert.match(out, new RegExp(`\\[${id}\\]`), `${step.name}: ${id}`)
+  }
+  // A rule of the step that is also an every-step rule is still named there.
+  const build9 = build(project('Current step: 9 Build\n'), book)
+  assert.match(build9, /Also rules of this step \(printed above\): .*\[A01\]/)
+})
+
+// Final plan (19 Dec), problem 15: the skills write the plugin's folder as
+// <my-workflow>; the note says once where that folder is.
+test('the note says where the my-workflow folder is', () => {
+  const out = build(project('Current step: 0 Project heading\n'), book, {
+    paths: { plugin: '/p' },
+  })
+  assert.match(
+    out,
+    /The my-workflow folder \(written <my-workflow> in the skills\): \/p\./,
+  )
 })

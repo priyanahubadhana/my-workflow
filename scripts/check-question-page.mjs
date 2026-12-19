@@ -119,9 +119,14 @@ export function realTerm(term, root = process.cwd(), book = termBook(root)) {
     .replace(/[:.]+$/, '')
     .trim()
   if (!t) return false
-  // A path in the project or in the plugin.
-  if (/[/\\]|\.\w{1,5}$/.test(t))
-    return [root, PLUGIN].some((b) => existsSync(join(b, t)))
+  // A path in the project or in the plugin. A term with a slash is always a path. A term that
+  // only ends like a file ending ("Node.js") may be a name: when no such file exists, look
+  // for it in the books below, as for any other term.
+  const slash = /[/\\]/.test(t)
+  if (slash || /\.\w{1,5}$/.test(t)) {
+    if ([root, PLUGIN].some((b) => existsSync(join(b, t)))) return true
+    if (slash) return false
+  }
   // A skill folder: "build", "/build", "/my-workflow:build", "the build skill".
   const skill = t
     .toLowerCase()
@@ -143,10 +148,13 @@ export function realTerm(term, root = process.cwd(), book = termBook(root)) {
     .replace(/^(?:the|a|an)\s+/, '')
     .replace(/\s+/g, ' ')
   const forms = new Set([phrase, phrase.replace(/s$/, ''), `${phrase}s`])
+  // The quote marks go out of the book as they went out of the term: the rule book writes
+  // `"done" examples`, and the term `"Done" example` names the same thing.
+  const plain = String(book).replace(/[`"“”‘’]/g, '')
   return [...forms].some(
     (f) =>
       f.length > 1 &&
-      new RegExp(`(?<![\\w-])${escape(f)}(?![\\w-])`).test(book),
+      new RegExp(`(?<![\\w-])${escape(f)}(?![\\w-])`).test(plain),
   )
 }
 

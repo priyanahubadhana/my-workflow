@@ -53,6 +53,16 @@ test('a file belongs to the nearest folder with .git (a worktree too)', () => {
   assert.equal(rootOf('/no/such/place/a.ts', 'fallback'), 'fallback')
 })
 
+test('a path that leads nowhere never falls back to the folder the script runs in', () => {
+  // These tests run in the plugin's own git folder. A Windows drive path on Linux, or a
+  // path with no folder part, must give the fallback, never "." (the current folder).
+  assert.equal(
+    rootOf('C:\\Users\\o\\project\\docs\\a.png', 'fallback'),
+    'fallback',
+  )
+  assert.equal(rootOf('a.png', 'fallback'), 'fallback')
+})
+
 test('one glob matcher for the guard and the picture check', () => {
   assert.ok(
     globRe('docs/design/approved/**').test('docs/design/approved/a/b.png'),

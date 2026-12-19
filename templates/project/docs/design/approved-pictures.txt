@@ -6,5 +6,8 @@
 #   docs/design/approved/*.png
 # Case is ignored. A line that starts with # is a note.
 #
-# The rule guard blocks a change made with the Edit, Write or MultiEdit tool to a listed path
-# without the owner's yes. A change made with a shell command is seen by the guard replay at merge.
+# The rule guard blocks a change made with the Edit, Write or MultiEdit tool to a picture that is
+# already at a listed path, without the owner's yes. A new picture file at a listed path is not a
+# change. A change made with a shell command is seen by the guard replay at merge; the replay
+# checks each picture against this list as it was before the pull request, and shows a line that
+# was taken off the list.

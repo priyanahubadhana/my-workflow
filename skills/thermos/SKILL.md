@@ -15,7 +15,7 @@ Run the two thermo review passes as async background subagents in parallel, then
    - `subagent_type: "my-workflow:thermo-nuclear-review-subagent"` for bugs, breakages, security, devex regressions, feature-flag leaks, and other branch-audit risks.
    - `subagent_type: "my-workflow:thermo-nuclear-code-quality-review-subagent"` for maintainability, structure, file-size growth, spaghetti, abstractions, and codebase-health risks.
 
-   Set `model: "opus"` on both and no effort field (our project: reviewers are Opus at medium effort; local change: the two agents ship in the my-workflow plugin, so their names carry the `my-workflow:` prefix, rule I05). The base branch is the one the task names, never assumed to be `main`.
+   Set `model: "opus"` on both and no effort field (our project: reviewers are Opus at medium effort; local change: the two agents ship in the my-workflow plugin, so their names carry the `my-workflow:` prefix, rule I05). The base branch is the one the task names, never assumed to be `main`. Local change: `run_in_background: true` means "side by side"; a session whose agent tool has no such setting starts both in one message, or one after the other, and says so. The lead saves the two reports and sorts the findings as rule P16 says (must-fix and can-wait, with its yardstick).
 
 4. Pass each subagent the same scoped diff/file context and ask it to return prioritized findings with file references and evidence.
 5. After both finish, synthesize the results with findings first, deduplicated across reviewers. Weight overlapping findings more heavily, resolve disagreements with your own judgment, and keep summaries brief.

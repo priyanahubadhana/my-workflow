@@ -2,13 +2,17 @@
 
 The one live state file: where the work is now, and the handoff for the next chat (rule F12).
 
-Current step: 14 Look back
+Current step: 1 Goal
 
 Plan changes since the last plan: 0
 
 ## Next
 
-The rule book improvement plan of 18 Dec is merged (pull request 43), and its ten answers (D-0027) are built on branch `claude/build-ten-answers`, in one pull request that waits for the owner's merge. Then the owner tests the whole rule book. Proved only by a real build: the helper-start hook (answer 1), the build skill's start checks and the lines in `docs/tests/build-skill-pass-list.md`; by a new project: the first-main step in `docs/tests/setup-project-pass-list.md`.
+True once this pull request is merged.
+
+The final plan of 19 Dec (a paid outside audit: 31 beginner problems, each now guarded by a check) is in force: the owner took Claude's pick on all 25 cards of `docs/questions/final-plan-19-dec.html` (D-0028). Nothing is in work. Next: build the first real feature of any project the normal way, from step 1, and watch what PLAN.md could not check: steps 7 to 14 with a fresh Claude, the fixed guards live in a chat, Windows, GitHub's "main is locked" answer, and the artifact copy of a question page. Sort each problem first (A: blocks a beginner, loses work or says something untrue; B: a safety net that does not hold: fix at once with a check; C: costs a round; D: unclear words: wait for the look back). Open no new audit round for C or D.
+
+Still open from before: the copied five-stops lines in `agents/builder.md` and `agents/area-manager.md` go once a real build shows the helper-start hook reaching a helper (`docs/tests/build-skill-pass-list.md`).
 
 ## The last handoff (16 Dec 2026)
 

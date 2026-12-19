@@ -1,10 +1,10 @@
 # Test: the "Working in" start line (rule P28, build 4)
 
-The owner's PC test, about 5 minutes, in PowerShell, on a fresh clone of the pull request branch.
+The owner's PC test, about 5 minutes, in PowerShell, on a fresh clone of main (for a branch under test add `-b <branch>` to the clone).
 
 ```powershell
 cd $HOME\Downloads
-git clone -b claude/project-thread-o2zubi https://github.com/priyanahubadhana/my-workflow mw-test3
+git clone https://github.com/priyanahubadhana/my-workflow mw-test3
 Copy-Item -Recurse mw-test3\docs\tests\step-map-demo project-demo3
 cd project-demo3
 git init

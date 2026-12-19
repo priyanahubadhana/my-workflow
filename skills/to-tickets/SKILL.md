@@ -47,11 +47,11 @@ Present the proposed breakdown as a numbered list. For each ticket, show:
 - **Blocked by**: which other tickets (if any) must complete first
 - **What it delivers**: the end-to-end behaviour this ticket makes work
 
-Ask the user:
+Ask the user (local change, beginner test of 18 Dec 2026: the owner judges what they get; the size and the order of the tickets are the manager's call, rule M01):
 
-- Does the granularity feel right? (too coarse / too fine)
-- Are the blocking edges correct: does each ticket only depend on tickets that genuinely gate it?
-- Should any tickets be merged or split further?
+- Is each ticket a thing you can try when it is done?
+- Is anything you wanted missing?
+- Is anything here that you did not ask for?
 
 Iterate until the user approves the breakdown.
 
@@ -69,7 +69,7 @@ Fill the pointer lines (local change, rule P04):
 - **Source:** the path (with `#heading` when it helps) of the spec this ticket comes from: the feature's "Change in progress" box once the project has one (rule P06), else wherever the spec is today. Point to it; never copy it.
 - **Files:** leave it as written in the template. The manager fills in the exact files just before hand-out (rule P03); they are the builder's limit.
 
-After saving, run the link check from the project's root: `node <my-workflow>/scripts/check-tickets.mjs`. `<my-workflow>` means the folder where the my-workflow plugin is installed, the one that holds `RULEBOOK.md`, `scripts/` and `templates/` (hooks get it as `${CLAUDE_PLUGIN_ROOT}`). It fails on a Picture or Source path that does not exist, and on a claimed ticket with no Files.
+After saving, run the link check from the project's root: `node <my-workflow>/scripts/check-tickets.mjs`. `<my-workflow>` means the folder where the my-workflow plugin is installed, the one that holds `RULEBOOK.md`, `scripts/` and `templates/` (hooks get it as `${CLAUDE_PLUGIN_ROOT}`). It fails on a Picture or Source path that does not exist, on a claimed ticket with no Files, and on a Change in progress box with no `Size:` line (rule P02).
 
 <local-ticket-template>
 
@@ -96,9 +96,13 @@ After saving, run the link check from the project's root: `node <my-workflow>/sc
 
 ## Proof
 
-- [ ] Unit: the tests that cover this ticket pass (tests alone are not proof).
-- [ ] Live: a named scenario on the real app, and its pass line.
+- [ ] Unit: the tests that cover this ticket pass, each quoted by its name (tests alone are not proof).
+- [ ] Live: a named scenario on the real app: how its start state is made, the steps, and its pass line. If no person can make the start state by hand, use a stand-in inside the real app and write what was not real.
 - [ ] Perf: the measure, the baseline, and the number that fails; or "none (no speed risk)".
+
+## Review rounds
+
+None yet. After each review the manager adds the reviewer's lines here, word for word (`/my-workflow:build`, step 4c).
 
 </local-ticket-template>
 

@@ -9,6 +9,10 @@ The one blank form for every project (rule P05; owner, 16 Dec 2026, answer 7). `
 
 Builds on: {the feature pages and tickets this change extends, or "none, checked on {date}"}
 
+Size: {big, small or tiny, and the reason (rule P02)}
+
+Time guide: {the guide from the size and the importance; a guide, not a limit (rule P02)}
+
 ### Problem
 
 {The problem, from the user's side.}
@@ -23,6 +27,7 @@ Builds on: {the feature pages and tickets this change extends, or "none, checked
 
 ### Build decisions
 
+- Shape: {big work only (rule P02): the systems touched, the two shapes sketched and the one picked; else "none (small work)"}.
 - {What gets built or changed, its interfaces, data shape, contracts. No file paths and no code, except a decision-rich snippet from a prototype.}
 
 ### Test decisions
@@ -35,6 +40,7 @@ Builds on: {the feature pages and tickets this change extends, or "none, checked
 3 to 5 scenarios, and at least one where something goes wrong. Keep each scenario's name and the owner's words.
 
 - **{Scenario name}:** {saw} → {expected}. Proof: {what you see in the real app, and how it is proven: unit, live, perf}.
+- **Must never happen:** {the owner's line, in the owner's words; or "none given"}. Proof: {the test that guards it}.
 
 ### Design and quality check
 

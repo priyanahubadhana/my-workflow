@@ -43,6 +43,37 @@ test('a helper gets the short core as added context', () => {
   assert.ok(text.length <= OUTPUT_LIMIT, `${text.length} characters`)
 })
 
+// Beginner test, 18 Dec 2026, problem 13: a helper gets limits, not the main chat's duties.
+// D-0027 (1) names the short core: the five stops (A01), the never-ever rules of section S1
+// and "no token gate" (A06). "Push a small commit after each step" (F11) told a read-only
+// research helper to commit.
+test('a helper gets only the short core, not the duties of the main chat', () => {
+  const text = JSON.parse(run(hook, START)).hookSpecificOutput.additionalContext
+  for (const id of ['F10', 'F11', 'F12', 'F05', 'A02', 'F08'])
+    assert.doesNotMatch(text, new RegExp(`- \\[${id}\\] `), id)
+  assert.doesNotMatch(text, /Push a small commit after each step/)
+  assert.match(text, /Your brief says what you may change, commit and push/)
+})
+
+test('the short core is rule A01, every rule of section S1 and rule A06', async () => {
+  const { shortCoreRules } = await import('./helper-start.mjs')
+  const book = readFileSync(
+    fileURLToPath(new URL('../RULEBOOK.md', import.meta.url)),
+    'utf8',
+  )
+  assert.deepEqual(shortCoreRules(book), [
+    'A01',
+    'G01',
+    'G03',
+    'G04',
+    'G05',
+    'F13',
+    'G06',
+    'G07',
+    'A06',
+  ])
+})
+
 test('a missing rule book is reported in one line, and never blocks', () => {
   const plugin = mkdtempSync(join(tmpdir(), 'no-book-'))
   mkdirSync(join(plugin, 'scripts'))

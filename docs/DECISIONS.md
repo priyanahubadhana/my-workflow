@@ -1,6 +1,6 @@
 # Decisions
 
-Next number: D-0028
+Next number: D-0029
 
 The project's decision home: only the decisions that are true today. Before Claude asks the owner a question, it searches here first, and only here (rule F05).
 
@@ -56,7 +56,7 @@ The dashboard was for a separate Claude Duet project. No rule change; ignore it.
 
 By: owner, 16 Dec 2026, 14:39 and 14:40 UTC, question 4; correction, 19:09 UTC: `/retro` stays, and only the owner starts it.
 Search words: doubt, Decisions to review, build stop, check-in, safest option, waiting doubts, retro
-In planning, Claude asks the owner directly. In building, Claude decides freely inside the specs and the rules and keeps going, and never contradicts an owner decision; every everyday build decision is logged in "Decisions to review" for a look back that the owner starts, and these lines are not shown at check-in. Only a doubt that goes against a rule, or that the rules cannot settle, waits for the owner's approval; on the owner's return Claude shows only those waiting doubts. This replaced "take the safest option, log it and carry on" for such doubts (rules A01, F07). Was answer 9.
+In planning, Claude asks the owner directly; the one exception (owner, 19 Dec 2026, final plan card 11): where a planning step (steps 0 to 4) says "the owner corrects it", Claude writes its proposal, marks it "not corrected by the owner yet" in the state file and goes on, and the read-back lists each such line, so the owner's yes to the read-back covers it (rule A03). In building, Claude decides freely inside the specs and the rules and keeps going, and never contradicts an owner decision; every everyday build decision is logged in "Decisions to review" for a look back that the owner starts, and these lines are not shown at check-in. Only a doubt that goes against a rule, or that the rules cannot settle, waits for the owner's approval; on the owner's return Claude shows only those waiting doubts. This replaced "take the safest option, log it and carry on" for such doubts (rules A01, F07). Was answer 9.
 
 ## D-0009 No log of every answer, and no stop check that holds back replies (2026-12-16)
 
@@ -98,7 +98,7 @@ Claude wrote that line in the goal line of the 15 Dec brief. It is not a decisio
 
 By: owner, 17 Dec 2026, about 02:35 IST, control-panel note (retold in the old answer): it runs on auto only, with no "do it yourself" question.
 Search words: setup-project, auto setup, missing files, never overwrite, created and skipped
-(a) Only add missing files, never overwrite; (b) only the seven default files plus the `Project:` line; (c) stay inside one project folder; (d) copy the safety lock from the plugin starter, never link it; (e) the quality list and the tool picks stay blank for the owner; (f) end with one list: created, and skipped because it already existed (rule P29). Was answer 22.
+(a) Only add missing files, never overwrite; (b) only the seven default files plus the `Project:` line; (c) stay inside one project folder; (d) copy the safety lock from the plugin starter, never link it; (e) the quality list, the tool picks and the checks before a pull request stay blank for the owner; Claude proposes each on a question card, and a line stays blank until the owner says yes or corrects it (owner, 19 Dec 2026, final plan card 24); (f) end with one list: created, and skipped because it already existed (rule P29). Was answer 22.
 
 ## D-0016 This repository's project name is "my-workflow" (2026-12-17)
 
@@ -134,7 +134,7 @@ Search by meaning, not only by rule ID or exact words, and open every source tha
 
 By: owner, 17 Dec 2026, about 10:45 IST, by voice: "We don't need to lock it."
 Search words: work skills, lock, disable-model-invocation, work-skills menu, flow skills
-Claude suggests a work skill from the step map's Skill: line or the work-skills menu, and runs it after the owner's yes; no extra mechanism. Only the flow skills are locked: 7 since pull request 36 (rule K01). Was answer 34.
+Claude suggests a work skill from the step map's Skill: line or the work-skills menu, and runs it after the owner's yes; no extra mechanism. Only the flow skills are locked: 7 since pull request 36 (rule K01). Was answer 34. Since 19 Dec 2026 (owner, final plan card 25, by voice: more freedom for a beginner) the question-page skill `to-questionnaire` has no lock either: the grill skill starts it (rule K01).
 
 ## D-0022 The build skill (2026-12-17)
 
@@ -172,6 +172,12 @@ By: owner, 18 Dec 2026, about 21:15 IST, in the project chat, right after the pa
 Search words: short core, helper start hook, SubagentStart, first sentence, notes only map line, first main, README, guard replay in build, folder-wide archive search, step map skill sentence, two non-negotiables, What I heard, per-ticket lines Evidence, merge checks CLAUDE.md, git clean dry run
 (1) The start note carries the whole short core (rules A01, G01, G03, G04, G05, F13, G06, G07, A06), and a SubagentStart hook gives each helper the same card; the short core is marked built. (2) The first sentence of rules A09, F16, G14, I08, K02 and P27 is reworded so that it says what to do; the owner reads each new sentence. (3) The map line for a new notes folder is part of saving the note while exploring. (4) A new repository gets main from the owner, who creates it on GitHub with a README; the setup skill says so; the push guard stays closed. (5) The build skill's start checks copy the guard replay starter when a project lacks it. (6) A folder-wide search stays allowed; the careful search with `--exclude` is the way. (7) The step map sentence on who starts a skill is reworded to match D-0021. (8) The two non-negotiables are the owner's "done" examples (saw, then expected) and "must never happen" lines; "What I heard" has five lines: the goal, the problem, what changes, what stays, what is still open; each is written once where first used. (9) The per-ticket lines go under Evidence; rule A08's merge checks are the list in the project's `CLAUDE.md`. (10) Every `git clean` stays blocked; the message names the look commands. Reason: the owner accepted each pick with its case against it.
 
+## D-0028 The final plan of 19 Dec (outside audit): all 25 picks (2026-12-19)
+
+By: owner, 19 Dec 2026, about 09:16 IST, by voice, on the page `docs/questions/final-plan-19-dec.html`: "Take your pick on all 25. Then once it's done, merge them. No need to ask me separately for merge for this particular case."
+Search words: final plan, outside audit, 19 Dec, PLAN.md, RULE-EDITS, short core for helpers, README Goal heading, ideas list taken, research done not skipped, time guide, architect sketch, proposed done examples, deep review before merge, new wish ideas list, GitHub rulesets free plan, approved picture guard, not corrected by the owner yet, Doubt line, look-back-cards, read-back states, state file true after merge, continue on branch, outside auditors when the owner has them, release-review, must-fix, Size line, Time guide line, Shape line, Must never happen line, stage, phase, blank CLAUDE.md lines proposed, to-questionnaire lock
+The audit's patch goes in whole: the 40 rule-book edits of its RULE-EDITS.md (cards 1 to 18) and the four new lines of the spec form (Size, Time guide, Shape, Must never happen; cards 19 to 22). Card 23: a phase is one pass through steps 1 to 14 for one feature or change; a stage is a group of phases that ends with something the owner can use (the "Words" line of "How to read this book"). Card 24: Claude proposes the blank `CLAUDE.md` lines; they stay blank until the owner's yes (D-0015 (e), rule P29). Card 25: the question-page skill has no lock (D-0021, rule K01). Card 11 narrows D-0008 for marked planning proposals. Reason: the audit found 31 problems that stop a beginner, open safety holes or cost rounds, each now guarded by a check; Claude's pick on every card.
+
 ## Decisions to review
 
 Doubts and everyday build decisions, one "Doubt:" line each, for a look back that the owner starts.
@@ -201,7 +207,6 @@ Lesson G (18 Dec 2026), details Claude decided:
 - Doubt: a word-list term counts as real when it is a file or folder in the project or the plugin, a skill folder, or a word written in the plugin's `RULEBOOK.md`, `PRINCIPLES.md` or `README.md`, or the project's `GLOSSARY.md`, `docs/GLOSSARY.md`, `CLAUDE.md` or `README.md`. A real everyday word that none of these hold (for example "thread") fails; write the real file or skill instead. (D-0024)
 - Doubt: the bare-count and old-text warnings are simple word patterns; they miss some cases and flag a few fine ones. They warn only and never fail a page. (D-0024)
 - Doubt: Claude's pick (the go list): the real-names line and the Feynman line live in `PRINCIPLES.md`, and rules A02, P07 and K02 point to them; the case against: one more file to open. (D-0024)
-- Doubt: step 5 names both skills with "(the owner types it)", because both carry the lock flag today; whether the question skill keeps its lock is not part of this change (rule K01 lists 7 locked flow skills). (D-0024)
 
 Skills sweep (D-0025), 18 Dec 2026:
 
@@ -222,7 +227,6 @@ Rule book improvement plan (D-0026), 18 Dec 2026:
 - Doubt: change 1.2 makes the Stop hook test the builder's own worktree and rewrites the sentence of rule P13 that final plan question 47 ("the stop rule promises more than the hook does") had made true to the old hook. Question 47 asked for a true sentence, and the new one is true to the new hook; the owner's merge decides it. Not checked with a live helper: whether Claude Code names the worktree as the helper's `cwd`; if it names the main folder, the hook works as before. (D-0026)
 - Doubt: change 1.1 keeps a comment in the fingerprint (without its white space), as before, so a changed comment in a reviewed test still counts as a change; a regex literal with a quote inside can still mis-pair quotes, the same weakness as the bracket finder. (D-0026)
 - Doubt: change 2.2 writes rule A01's five stops in four places (rule A01, the build skill, `agents/builder.md`, `agents/area-manager.md`); the copies can drift. A hook at a helper's start would be stronger, but it is a new mechanism and was not checked against Claude Code's hook documents. (D-0026)
-- Doubt: change 2.1 prints rule A01 twice at steps 9 and 12 (once for every step, once for the step). (D-0026)
 - Doubt: change 6.2 puts the project heading at the top of `README.md`; no answer names the file (Claude's pick, from the plan and step 6 of `/my-workflow:setup-project`). (D-0026)
 - Doubt: change 7.3 also explains `<my-workflow>` in `skills/setup-matt-pocock-skills/issue-tracker-local.md`, which used it the same way; the plan named only `to-tickets`. (D-0026)
 - Doubt: change 4.2 got four extra attack cases that must stay blocked (`sed -i -e`, `sed -i` on a ticket and a test together, `perl -pi -e`, `sed -i -f`), and change 5.2 one (a grep that excludes the archive and also names it as a file). (D-0026)
@@ -236,9 +240,11 @@ Rule book improvement plan (D-0026), 18 Dec 2026:
 The ten answers built (D-0027), 18 Dec 2026:
 
 - Doubt: answer 1 keeps the copied five-stops line in `agents/builder.md` and `agents/area-manager.md` for now: the helper-start hook is proved only in a real build; the lines can go once a build shows the hook's text reaching a helper. (D-0027)
-- Doubt: answer 1's helper-start hook gives a helper the whole every-step list (also the status line, the state file and the other every-step rules), not only the five stops, the never-ever rules and "no token gate": one list, one source; about 2,100 characters. (D-0027)
 - Doubt: answer 2's six new first sentences are Claude's words; the owner reads them in the pull request, and the merge is his yes. (D-0027)
 - Doubt: answer 4: after the owner creates the repository with a README, the work branch starts from `origin/main` and the local setup commit is brought over with `git cherry-pick`, because GitHub cannot open a pull request between two unrelated histories. (D-0027)
 - Doubt: answer 5: the build skill's final report asks the owner to make "replay / replay" a required check; Claude cannot change a ruleset. (D-0027)
-- Doubt: answer 9 adds a fourth line to the `CLAUDE.md` starter, "Checks before a pull request", blank for the owner like the quality list and the tool picks (D-0015 (e) names those two only); until it is filled, the project's test command is the check. (D-0027)
 - Doubt: answers 6 and 10 need no change: folder-wide searches stay allowed, and every `git clean` stays blocked with the message from pull request 43. (D-0027)
+
+The final plan of 19 Dec (D-0028), 19 Dec 2026:
+
+- Doubt: the guard replay reads every changed file as one whole Write, so it blocks even a pure append to the archive that rule F05 asks for. The owner chose to approve only this one change (decision card, 19 Dec 2026, 10:00 UTC): the newest commit of pull request 45 carries the "guard-change-approved:" line of rule G14. The same block comes back at the next changed decision, until the replay learns an append. (D-0028)

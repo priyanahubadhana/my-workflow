@@ -1,14 +1,14 @@
 # PC test: `/my-workflow:build` (rule P24)
 
-About 20 minutes on the owner's Windows PC, in PowerShell. It uses a fresh copy of the plugin from the pull request branch and a throwaway project with two tiny tickets, so nothing real is touched. The project has no GitHub copy, so the run stops before the push and the pull request; that is expected.
+About 20 minutes on the owner's Windows PC, in PowerShell. It uses a fresh copy of the plugin from main (or from the branch under test: add `-b <branch>` to the clone) and a throwaway project with two tiny tickets, so nothing real is touched. The project has no GitHub copy, so the run stops before the push and the pull request; that is expected.
 
 ## Steps
 
-1. Get the plugin from the pull request branch:
+1. Get the plugin (main; for a branch under test add `-b <branch>`):
 
    ```powershell
    cd C:\claude
-   git clone -b claude/build-skill-1797484481 https://github.com/priyanahubadhana/my-workflow.git mw-build
+   git clone https://github.com/priyanahubadhana/my-workflow.git mw-build
    ```
 
 2. Make the throwaway project:
@@ -20,7 +20,7 @@ About 20 minutes on the owner's Windows PC, in PowerShell. It uses a fresh copy 
    Set-Content package.json '{ "name": "build-test", "type": "module", "scripts": { "test": "node --test" } }'
    mkdir .claude, .scratch\greet\issues, docs\features
    Set-Content .claude\stop-check.json '{ "test": "npm test" }'
-   Set-Content docs\features\greet.md "# Greet`n`n## Change in progress`n`ngreet(name) returns 'Hello, <name>!'. shout(name) returns the same in capitals."
+   Set-Content docs\features\greet.md "# Greet`n`n## Change in progress: greet`n`nSize: small (one part).`n`ngreet(name) returns 'Hello, <name>!'. shout(name) returns the same in capitals."
    ```
 
 3. Make the two tickets. Ticket 01:

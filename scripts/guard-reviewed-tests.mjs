@@ -5,8 +5,8 @@
 // inside a reviewer agent (an `agent_type` with "review" in its name). There is no reason
 // comment: the way through is the reviewer's new look, that is, the reviewer re-approves.
 import { existsSync, readFileSync } from 'node:fs'
-import { posix, relative, resolve } from 'node:path'
-import { input, projectRoot, commands, git, rootOf } from './lib.mjs'
+import { join, posix, relative, resolve } from 'node:path'
+import { input, projectRoot, commands, git, rootOf, rootsOf } from './lib.mjs'
 import { REGISTER, readRegister, problems } from './reviewed-tests.mjs'
 import { fileURLToPath } from 'node:url'
 
@@ -30,8 +30,8 @@ const fail = (msg) => {
 const READS =
   /^(cat|head|tail|less|more|grep|egrep|rg|wc|diff|file|stat|ls|jq)$/
 const GIT_READS = /^(show|diff|log|status|blame|add|commit|grep|ls-files)$/
-const REG = /(^|[\\/])reviewed-tests\.json$/
-const TOOL = /(^|[\\/])reviewed-tests\.mjs$/
+const REG = /(^|[\\/])reviewed-tests\.json$/i
+const TOOL = /(^|[\\/])reviewed-tests\.mjs$/i
 
 if (d.tool_name === 'Bash') {
   for (const { w, prose } of commands(String(t.command || ''))) {
@@ -60,32 +60,46 @@ if (d.tool_name === 'Bash') {
 }
 
 // The project folder is the one the file lives in (a ticket's own worktree has its own
-// register), not the folder the chat started in.
+// register), not the folder the chat started in. Every folder above the file that holds a
+// .git is checked, so a .git put into a subfolder cannot hide the register; and letter case
+// is ignored, because Windows reads `Tags.test.ts` and `tags.test.ts` as one file.
 const abs = resolve(d.cwd || projectRoot(d), String(t.file_path || ''))
-const root = rootOf(abs, projectRoot(d))
-const rel = relative(root, abs).replace(/\\/g, '/')
-if (rel === REGISTER) fail('this edit changes the register of reviewed tests.')
+const roots = rootsOf(abs)
+const started = String(projectRoot(d)).replace(/\\/g, '/').replace(/\/+$/, '')
+const inStarted = abs
+  .replace(/\\/g, '/')
+  .toLowerCase()
+  .startsWith(started.toLowerCase() + '/')
+if (!roots.length || (inStarted && !roots.includes(started)))
+  roots.push(started)
+const same = (a, b) => a.toLowerCase() === b.toLowerCase()
+for (const root of roots) {
+  const rel = relative(root, abs).replace(/\\/g, '/')
+  if (same(rel, REGISTER))
+    fail('this edit changes the register of reviewed tests.')
 
-const entries = readRegister(root).filter((e) => e.file === rel)
-if (!entries.length) process.exit(0)
+  const entries = readRegister(root).filter((e) => same(e.file, rel))
+  if (!entries.length) continue
 
-const disk = existsSync(abs) ? readFileSync(abs, 'utf8') : ''
-const edits =
-  d.tool_name === 'MultiEdit'
-    ? t.edits || []
-    : d.tool_name === 'Edit'
-      ? [{ old_string: t.old_string, new_string: t.new_string }]
-      : []
-const after =
-  d.tool_name === 'Write'
-    ? String(t.content || '')
-    : edits.reduce(
-        (txt, e) =>
-          txt.replace(String(e.old_string ?? ''), () =>
-            String(e.new_string ?? ''),
-          ),
-        disk,
-      )
+  const onDisk = [abs, join(root, entries[0].file)].find((f) => existsSync(f))
+  const disk = onDisk ? readFileSync(onDisk, 'utf8') : ''
+  const edits =
+    d.tool_name === 'MultiEdit'
+      ? t.edits || []
+      : d.tool_name === 'Edit'
+        ? [{ old_string: t.old_string, new_string: t.new_string }]
+        : []
+  const after =
+    d.tool_name === 'Write'
+      ? String(t.content || '')
+      : edits.reduce(
+          (txt, e) =>
+            txt.replace(String(e.old_string ?? ''), () =>
+              String(e.new_string ?? ''),
+            ),
+          disk,
+        )
 
-const found = problems(entries, after)
-if (found.length) fail(`this edit to ${rel} ${found.join(', ')}.`)
+  const found = problems(entries, after)
+  if (found.length) fail(`this edit to ${rel} ${found.join(', ')}.`)
+}

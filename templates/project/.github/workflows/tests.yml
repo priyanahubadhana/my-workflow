@@ -1,0 +1,28 @@
+# Optional starter (rule P13 of the my-workflow rule book): GitHub runs the project's tests on
+# every pull request and on main, so that "a green run on GitHub Actions" can exist. It reads the
+# test command from .claude/stop-check.json ("test"), so the command lives in one place. Copy it
+# to the project's .github/workflows/tests.yml. A project that needs more set-up before its
+# tests (another language, a browser) adds its own steps above the last one.
+name: Tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 22
+      - name: Install (only when the project has a lock file)
+        run: if [ -f package-lock.json ]; then npm ci; fi
+      - name: Tests (the command of .claude/stop-check.json)
+        run: |
+          cmd=$(node -e "process.stdout.write(String(JSON.parse(require('fs').readFileSync('.claude/stop-check.json','utf8')).test||''))")
+          if [ -z "$cmd" ]; then echo 'No "test" command in .claude/stop-check.json'; exit 1; fi
+          echo "Running: $cmd"
+          bash -c "$cmd"

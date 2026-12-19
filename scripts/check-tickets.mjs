@@ -4,10 +4,14 @@
 // and fails when a Picture or Source line is missing or points to a path that does not exist,
 // or when a claimed ticket has no Files. A Picture must also be listed in
 // docs/design/approved-pictures.txt, so that the picture guard protects it (rule G06; build skill,
-// rule P24). Exit 0 when all is well, 1 with one line per problem.
+// rule P24). It also fails when a ticket's spec is a Change in progress box with no "Size:" line
+// (rule P02), and when every ticket is resolved but the live state file still names step 8 or 9
+// (rule P27: a pull request carries the state file as it will be true after its merge).
+// Exit 0 when all is well, 1 with one line per problem.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
 import { globRe, isMain, lf } from './lib.mjs'
+import { STATE_FILES } from './step-map.mjs'
 
 const PLACEHOLDER = /^filled in by the manager/i
 
@@ -71,11 +75,21 @@ export function tickets(root) {
   return out
 }
 
+// The file a Source line points to, from the root or from the ticket's own folder.
+function sourceFile(root, ticketDir, p) {
+  const clean = p.split('\\').join('/')
+  return [resolve(root, clean), resolve(ticketDir, clean)].find(
+    (f) => existsSync(f) && statSync(f).isFile(),
+  )
+}
+
 export function check(root) {
   const problems = []
   const approved = approvedList(root)
+  const sized = new Set()
   let open = 0
-  for (const file of tickets(root)) {
+  const all = tickets(root)
+  for (const file of all) {
     const text = lf(readFileSync(file, 'utf8'))
     const name = relative(root, file).split('\\').join('/')
     const status = (field(text, 'Status') || '').toLowerCase()
@@ -94,7 +108,18 @@ export function check(root) {
         problems.push(
           `${name}: ${key}: ${p} does not exist (moved or renamed?)`,
         )
-      else if (key === 'Picture') {
+      else if (key === 'Source') {
+        // Rule P02: the size and its reason stand at the top of the plan.
+        const src = sourceFile(root, dirname(file), p)
+        if (src && !sized.has(src)) {
+          sized.add(src)
+          const spec = lf(readFileSync(src, 'utf8'))
+          if (/^## Change in progress/m.test(spec) && !field(spec, 'Size'))
+            problems.push(
+              `${relative(root, src).split('\\').join('/')}: the Change in progress box has no "Size:" line. Write the size (big, small or tiny) and its reason at the top of the box (rule P02).`,
+            )
+        }
+      } else if (key === 'Picture') {
         const k = pictureKey(root, dirname(file), p)
         if (!approved)
           problems.push(
@@ -113,6 +138,19 @@ export function check(root) {
           `${name}: claimed, but Files: is not filled in (rule P03)`,
         )
     }
+  }
+  // Rule P27: when the last ticket is resolved, the state file moves on in the same pull request.
+  if (all.length && open === 0) {
+    const stateName = STATE_FILES.find((f) => existsSync(join(root, f)))
+    const line = stateName
+      ? lf(readFileSync(join(root, stateName), 'utf8')).match(
+          /^[\s>*_-]*Current step:[*_]*[ \t]*((8|9)\b[^\n]*)$/im,
+        )
+      : null
+    if (line)
+      problems.push(
+        `${stateName} still says "Current step: ${line[1].trim()}", and every ticket is resolved. Write the step that comes next and take the finished build plan out of "Next" (rule P27).`,
+      )
   }
   return { open, problems }
 }

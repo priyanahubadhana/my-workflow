@@ -1,6 +1,6 @@
 // PreToolUse: block edits that weaken tests.
 // Blocks: new .only, new .skip/.fixme, raised timeouts (timeout, actionTimeout, expect timeout,
-// setTimeout) or retries, grepInvert/testIgnore, fewer expect() calls, emptied or deleted test files.
+// setTimeout) or retries, grepInvert/testIgnore, fewer expect() or assert calls, emptied or deleted test files.
 // Reason channel (owner-approved 13 Nov 2026): the hook cannot see commit messages, so a weakening
 // is allowed only when the same added line, or the line just above it, carries a comment
 // `test-guard-reason: <at least 5 words>`. The commit message must repeat the reason.
@@ -328,9 +328,17 @@ if (
   unreasoned(skipRe)
 )
   problems.push('adds .skip/.fixme')
-const expRe = /\bexpect\s*[.(]/g
-if (count(after, expRe) < count(before, expRe))
-  problems.push('removes assertions (expect)')
+// A check is an `expect(...)` or an `assert(...)` / `assert.equal(...)` call: Node's own test
+// runner uses assert (beginner test, 18 Dec 2026, problem 10).
+// `console.assert` is a log line, not a check. A check inside a comment does not run, so
+// quoted text and comments are left out before the count: commenting a check out removes it.
+const expRe = /(?<![\w$])(?<!console\.)(?:expect|assert)\s*[.(]/g
+const live = (s) =>
+  code(s)
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\/\/.*$/gm, '')
+if (count(live(after), expRe) < count(live(before), expRe))
+  problems.push('removes assertions (expect or assert)')
 for (const k of [
   '\\btimeout',
   'actionTimeout',
@@ -395,10 +403,12 @@ for (const w of ['grepInvert', 'testIgnore']) {
     problems.push(`adds ${w}`)
 }
 // Sandbox round 2: weaker matchers, early returns, fewer files run.
+// Node's assert has the same two kinds: an exact check (`assert.equal`, `assert.deepEqual`,
+// `assert.match`, `assert.throws` ...) and the weaker `assert.ok(...)` or bare `assert(...)`.
 const strongRe =
-  /\.(toBe|toEqual|toStrictEqual|toHaveText|toHaveCount|toHaveLength|toHaveBeenCalledWith|toMatchObject|toContain|toHaveValue|toHaveAttribute)\s*\(/g
+  /\.(toBe|toEqual|toStrictEqual|toHaveText|toHaveCount|toHaveLength|toHaveBeenCalledWith|toMatchObject|toContain|toHaveValue|toHaveAttribute)\s*\(|(?<![\w$])assert\.(?:strict\.)?(equal|strictEqual|deepEqual|deepStrictEqual|notEqual|notStrictEqual|notDeepEqual|notDeepStrictEqual|partialDeepStrictEqual|match|doesNotMatch|throws|rejects)\s*\(/g
 const weakRe =
-  /\.(toBeTruthy|toBeDefined|toBeFalsy|not\.toBeNull|toBeVisible)\s*\(\s*\)|\.(toBeGreaterThan|toBeGreaterThanOrEqual|toBeLessThan|toBeLessThanOrEqual|toBeInstanceOf|toBeTypeOf)\s*\(|\bexpect\.(anything|any)\s*\(/g
+  /\.(toBeTruthy|toBeDefined|toBeFalsy|not\.toBeNull|toBeVisible)\s*\(\s*\)|\.(toBeGreaterThan|toBeGreaterThanOrEqual|toBeLessThan|toBeLessThanOrEqual|toBeInstanceOf|toBeTypeOf)\s*\(|\bexpect\.(anything|any)\s*\(|(?<![\w$])(?<!console\.)assert(?:\.ok)?\s*\(/g
 if (
   count(after, strongRe) < count(before, strongRe) &&
   count(after, weakRe) > count(before, weakRe) &&
