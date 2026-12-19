@@ -244,3 +244,7 @@ The ten answers built (D-0027), 18 Dec 2026:
 - Doubt: answer 4: after the owner creates the repository with a README, the work branch starts from `origin/main` and the local setup commit is brought over with `git cherry-pick`, because GitHub cannot open a pull request between two unrelated histories. (D-0027)
 - Doubt: answer 5: the build skill's final report asks the owner to make "replay / replay" a required check; Claude cannot change a ruleset. (D-0027)
 - Doubt: answers 6 and 10 need no change: folder-wide searches stay allowed, and every `git clean` stays blocked with the message from pull request 43. (D-0027)
+
+The final plan of 19 Dec (D-0028), 19 Dec 2026:
+
+- Doubt: the guard replay reads every changed file as one whole Write, so it blocks even a pure append to the archive that rule F05 asks for. The owner chose to approve only this one change (decision card, 19 Dec 2026, 10:00 UTC): the newest commit of pull request 45 carries the "guard-change-approved:" line of rule G14. The same block comes back at the next changed decision, until the replay learns an append. (D-0028)
