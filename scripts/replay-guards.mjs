@@ -44,16 +44,22 @@ const show = (ref, f) => {
 
 const from = git('merge-base', base, head)
 // --no-renames: a renamed test shows as deleted plus added, so a test that moved away is seen.
-const changes = git('diff', '--no-renames', '--name-status', from, head)
-  .split('\n')
+// -z: names are split by a zero byte and come as they are. Without it git writes a name with
+// other letters than plain English in quotes ("caf\303\251.svg"), and such a file was skipped.
+const parts = git('diff', '-z', '--no-renames', '--name-status', from, head)
+  .split('\0')
   .filter(Boolean)
-  .map((l) => {
-    const [status, f] = l.split('\t')
-    return { status: status[0], f }
-  })
-const approvedLine = /^guard-change-approved: ([^ ]+ ){4,}/m.test(
-  git('log', '-1', '--format=%B', head),
-)
+const changes = []
+for (let i = 0; i + 1 < parts.length; i += 2)
+  changes.push({ status: parts[i][0], f: parts[i + 1] })
+const APPROVED = /^guard-change-approved: ([^ ]+ ){4,}/m
+const approvedLine = APPROVED.test(git('log', '-1', '--format=%B', head))
+// The line also counts in a commit of this change that touched the file itself. A later
+// commit on the same pull request (a ticket merge, the handoff) must not take an approval
+// away: found in a real run of 19 Dec 2026, where the picture commit was not the newest one.
+const approvedFor = (f) =>
+  approvedLine ||
+  APPROVED.test(git('log', '--format=%B', `${from}..${head}`, '--', f))
 
 // A clean copy of the base: the guards read "before" from disk.
 const dir = mkdtempSync(join(tmpdir(), 'replay-'))
@@ -72,16 +78,35 @@ const guard = (name, input) =>
   })
 
 // Files that are not tests first, written into the copy as they go, so a test that imports
-// a changed constant reads the new value.
+// a changed constant reads the new value. The list of approved pictures goes last: every
+// picture is checked against the list as it was before the change, so a change cannot take a
+// picture off the list and redraw it in the same breath (rule G06).
+const PICTURES = 'docs/design/approved-pictures.txt'
 const order = [
-  ...changes.filter((c) => !testPathRe.test(c.f)),
+  ...changes.filter((c) => !testPathRe.test(c.f) && c.f !== PICTURES),
   ...changes.filter((c) => testPathRe.test(c.f)),
+  ...changes.filter((c) => c.f === PICTURES),
 ]
+const listLines = (buf) =>
+  String(buf ?? '')
+    .replace(/\r\n?/g, '\n')
+    .split('\n')
+    .map((l) => l.trim())
+    .filter((l) => l && !l.startsWith('#'))
 let bad = 0
 try {
   for (const { status, f } of order) {
     const after = status === 'D' ? Buffer.alloc(0) : show(head, f)
-    if (after === null) continue
+    if (after === null) {
+      // A changed file is never skipped without a word. A submodule is a link, not a file.
+      const link = git('ls-tree', head, '--', f).startsWith('160000')
+      if (link) console.log(`NOTE   ${f} (a submodule link: not replayed)`)
+      else {
+        bad++
+        console.log(`BLOCK  ${f}\n       it could not be read from the change.`)
+      }
+      continue
+    }
     const path = join(dir, f)
     const input = { file_path: path, content: after.toString('utf8') }
     // The register of reviewed tests (rule G12): a change is shown, not blocked, because the
@@ -91,6 +116,16 @@ try {
       console.log(
         `NOTE   ${f} (reviewed tests re-approved: check who approved)`,
       )
+    // A line that leaves the list of approved pictures takes a picture out of the guard.
+    // It is shown, not blocked: the owner sees it before the merge.
+    if (f === PICTURES) {
+      const now = listLines(after)
+      const gone = listLines(show(from, f)).filter((l) => !now.includes(l))
+      if (gone.length)
+        console.log(
+          `NOTE   ${f} (no longer listed: ${gone.join(', ')}; check that the owner said so)`,
+        )
+    }
     for (const name of [
       'guard-tests.mjs',
       'guard-rules.mjs',
@@ -104,7 +139,7 @@ try {
       const r = guard(name, input)
       if (r.status !== 2) continue
       const why = r.stderr.trim().split('\n')[0]
-      if (name === 'guard-rules.mjs' && approvedLine) {
+      if (name === 'guard-rules.mjs' && approvedFor(f)) {
         console.log(`SKIP   ${f} (guard-change-approved line)\n       ${why}`)
         continue
       }

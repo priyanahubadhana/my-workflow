@@ -16,7 +16,8 @@ function project(files) {
     'docs/approved/tags.png': 'png',
     'docs/design/approved-pictures.txt':
       '# approved pictures\ndocs/approved/**\n',
-    'docs/features/tags.md': '# Tags\n\n## Change in progress\n',
+    'docs/features/tags.md':
+      '# Tags\n\n## Change in progress: tag field\n\nSize: small (one part).\n',
   }
   for (const [f, body] of Object.entries({ ...base, ...files })) {
     if (body === null) continue
@@ -161,4 +162,68 @@ test('a resolved ticket skips the picture lock too', () => {
     l.startsWith('**Status:**') ? '**Status:** resolved' : l,
   )
   assert.equal(run(project({ [T]: ticket(lines), [LIST]: null })).status, 0)
+})
+
+// Final plan (19 Dec), problem 17: rule P02 wants the size at the top of the plan; a blank
+// form line is seen, and the check fails when it was left out.
+test('a spec box with no Size line fails, once for each box', () => {
+  const T2 = '.scratch/tags/issues/02-tag-list.md'
+  const r = run(
+    project({
+      [T]: ticket(GOOD),
+      [T2]: ticket(GOOD),
+      'docs/features/tags.md': '# Tags\n\n## Change in progress: tags\n',
+    }),
+  )
+  assert.equal(r.status, 1)
+  const hits = r.stderr.match(/has no "Size:" line/g) ?? []
+  assert.equal(hits.length, 1, r.stderr)
+  assert.match(r.stderr, /docs\/features\/tags\.md/)
+})
+
+test('a spec that is not a Change in progress box needs no Size line', () => {
+  const lines = GOOD.map((l) =>
+    l.startsWith('**Source:**') ? '**Source:** docs/old-spec.md' : l,
+  )
+  const r = run(
+    project({ [T]: ticket(lines), 'docs/old-spec.md': '# Old spec\n' }),
+  )
+  assert.equal(r.status, 0, r.stderr)
+})
+
+// Final plan (19 Dec), problem 12: at the hand-over every ticket is resolved, and the state
+// file must not still say that the build is running.
+const RESOLVED = GOOD.map((l) =>
+  l.startsWith('**Status:**') ? '**Status:** resolved' : l,
+)
+
+test('every ticket resolved and the state file still at Build: fails', () => {
+  const r = run(
+    project({
+      [T]: ticket(RESOLVED),
+      'docs/STATE.md': '# State\n\nCurrent step: 9 Build\n',
+    }),
+  )
+  assert.equal(r.status, 1)
+  assert.match(r.stderr, /docs\/STATE\.md still says "Current step: 9 Build"/)
+})
+
+test('every ticket resolved and the state file moved on: passes', () => {
+  const r = run(
+    project({
+      [T]: ticket(RESOLVED),
+      'docs/STATE.md': '# State\n\nCurrent step: 12 Release\n',
+    }),
+  )
+  assert.equal(r.status, 0, r.stderr)
+})
+
+test('an open ticket and the state file at Build: passes', () => {
+  const r = run(
+    project({
+      [T]: ticket(GOOD),
+      'docs/STATE.md': '# State\n\nCurrent step: 9 Build\n',
+    }),
+  )
+  assert.equal(r.status, 0, r.stderr)
 })

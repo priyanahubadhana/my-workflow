@@ -76,7 +76,11 @@ jobs:
           git -C $proj init -q
           Set-Content -Path (Join-Path $proj 'README.md') -Value 'mine'
           $setup = Join-Path $PWD 'scripts\setup-project.mjs'
-          $out4 = (node $setup $proj --name 'Setup demo') -join "`n"
+          $out5 = (node $setup $proj --name 'Setup demo') -join "`n"
+          if ($LASTEXITCODE -ne 3) { Write-Output $out5; throw 'setup-project did not stop for a folder with no GitHub copy' }
+          if ($out5 -notmatch '^Not set up yet: ') { Write-Output $out5; throw 'setup-project gave no one line for the owner' }
+          if (Test-Path (Join-Path $proj 'CLAUDE.md')) { throw 'setup-project made a file before it looked at GitHub' }
+          $out4 = (node $setup $proj --name 'Setup demo' --local) -join "`n"
           if ($LASTEXITCODE -ne 0) { Write-Output $out4; throw 'setup-project failed' }
           if ($out4 -notmatch 'Skipped, because it already existed:\n- README.md') { Write-Output $out4; throw 'setup-project overwrote or missed README.md' }
           if ((Get-Content (Join-Path $proj 'README.md') -Raw).Trim() -ne 'mine') { throw 'setup-project changed README.md' }

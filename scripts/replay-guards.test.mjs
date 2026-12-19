@@ -120,6 +120,67 @@ for (const [name, files, want] of cases) {
   })
 }
 
+// Beginner test, 18 Dec 2026, problems 4 and 11: a new approved picture is not a changed
+// one, and the list of approved pictures counts as it was before the change.
+test('a new picture in a listed folder passes', () => {
+  const r = repo()
+  r.put({ 'docs/design/approved/todo-page.svg': '<svg/>' })
+  r.commit('first picture of the to-do page')
+  const out = r.replay()
+  assert.equal(out.status, 0, out.stdout + out.stderr)
+})
+
+test('a new list of approved pictures with its first picture passes', () => {
+  const r = repo({
+    'docs/design/approved-pictures.txt': '# no picture yet\n',
+  })
+  r.put({
+    'docs/design/approved-pictures.txt': 'docs/design/todo-page.svg\n',
+    'docs/design/todo-page.svg': '<svg/>',
+  })
+  r.commit('the approved picture and its line in the list')
+  const out = r.replay()
+  assert.equal(out.status, 0, out.stdout + out.stderr)
+})
+
+test('a picture taken off the list and redrawn in one change is blocked', () => {
+  const r = repo({
+    'docs/design/approved-pictures.txt': 'docs/design/approved/cover.png\n',
+  })
+  r.put({
+    'docs/design/approved-pictures.txt': '# nothing is approved any more\n',
+    'docs/design/approved/cover.png': 'redrawn',
+  })
+  r.commit('redraw')
+  const out = r.replay()
+  assert.equal(out.status, 2, out.stdout + out.stderr)
+  assert.match(out.stdout, /BLOCK {2}docs\/design\/approved\/cover\.png/)
+})
+
+test('a line taken off the list of approved pictures is shown as a NOTE', () => {
+  const r = repo({
+    'docs/design/approved-pictures.txt':
+      'docs/design/approved/cover.png\ndocs/design/approved/old.png\n',
+  })
+  r.put({
+    'docs/design/approved-pictures.txt': 'docs/design/approved/cover.png\n',
+  })
+  r.commit('one picture is no longer approved')
+  const out = r.replay()
+  assert.equal(out.status, 0, out.stdout + out.stderr)
+  assert.match(
+    out.stdout,
+    /NOTE {3}docs\/design\/approved-pictures\.txt \(no longer listed: docs\/design\/approved\/old\.png; check that the owner said so\)/,
+  )
+})
+
+test('a deleted approved picture is blocked', () => {
+  const r = repo()
+  r.put({ 'docs/design/approved/cover.png': null })
+  r.commit('drop the cover')
+  assert.equal(r.replay().status, 2)
+})
+
 test('the guard-change-approved line in the head commit lets an approved picture change through', () => {
   const r = repo()
   r.put({ 'docs/design/approved/cover.png': 'new' })
@@ -128,6 +189,37 @@ test('the guard-change-approved line in the head commit lets an approved picture
   )
   const out = r.replay()
   assert.equal(out.status, 0, out.stdout + out.stderr)
+})
+
+// Real run of 19 Dec 2026: the commit that changed the approved picture carried the line, then
+// the chat pushed one more commit (the handoff). The replay read only the newest commit, so
+// every later push of the same pull request needed the line again or went red.
+test('the line in the commit that changed the picture still counts after later commits', () => {
+  const r = repo()
+  r.put({ 'docs/design/approved/cover.png': 'new' })
+  r.commit(
+    'new cover\n\nguard-change-approved: the owner approved the new cover picture',
+  )
+  r.put({ 'docs/STATE.md': 'the handoff\n' })
+  r.commit('the handoff for the next chat')
+  const out = r.replay()
+  assert.equal(out.status, 0, out.stdout + out.stderr)
+  assert.match(out.stdout, /SKIP {3}docs\/design\/approved\/cover\.png/)
+})
+
+test('a line in a commit that did not touch the picture does not approve it', () => {
+  const r = repo()
+  r.put({ 'docs/notes.md': 'a note\n' })
+  r.commit(
+    'a note\n\nguard-change-approved: the owner approved the new cover picture',
+  )
+  r.put({ 'docs/design/approved/cover.png': 'new' })
+  r.commit('new cover, with no approval line')
+  r.put({ 'docs/STATE.md': 'the handoff\n' })
+  r.commit('the handoff for the next chat')
+  const out = r.replay()
+  assert.equal(out.status, 2, out.stdout + out.stderr)
+  assert.match(out.stdout, /BLOCK {2}docs\/design\/approved\/cover\.png/)
 })
 
 test('the guard-change-approved line does not cover a weakened test', () => {
@@ -169,4 +261,26 @@ test('G12: a reviewed test re-approved in the register passes, with a NOTE line'
   const out = r.replay()
   assert.equal(out.status, 0, out.stdout + out.stderr)
   assert.match(out.stdout, /NOTE {3}\.claude\/reviewed-tests\.json/)
+})
+
+// Review of the final plan, 19 Dec 2026: git writes a file name with other letters than
+// plain English in quotes ("caf\303\251.svg"); the replay then could not read the file and
+// skipped it without a word.
+test('a redrawn approved picture with a name outside plain English letters is blocked', () => {
+  const r = repo({ 'docs/design/approved/café.svg': '<svg>old</svg>' })
+  r.put({ 'docs/design/approved/café.svg': '<svg>new</svg>' })
+  r.commit('redraw')
+  const out = r.replay()
+  assert.equal(out.status, 2, out.stdout + out.stderr)
+  assert.match(
+    out.stdout + out.stderr,
+    /BLOCK\s+docs\/design\/approved\/café\.svg/,
+  )
+})
+
+test('a changed file with a space or a Hindi name is replayed, not skipped', () => {
+  const r = repo({ 'docs/design/approved/मुख्य पृष्ठ.svg': '<svg>old</svg>' })
+  r.put({ 'docs/design/approved/मुख्य पृष्ठ.svg': '<svg>new</svg>' })
+  r.commit('redraw')
+  assert.equal(r.replay().status, 2)
 })

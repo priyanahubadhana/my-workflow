@@ -299,3 +299,309 @@ test('a register written before the fix is still read', () => {
   )
   assert.equal(same.status, 0, same.stderr)
 })
+
+// Beginner test, 18 Dec 2026, problem 10: the cases of a test can sit outside its body, in
+// a table that a loop walks or in the list given to `test.each`. A cut or changed row of an
+// approved test is a change of that test.
+const LOOP = `import test from 'node:test'
+import assert from 'node:assert/strict'
+const rows = [
+  [10, 2, 5],
+  [9, 3, 3],
+  [10, 3, 3.33],
+]
+for (const [total, people, each] of rows) {
+  test(\`split \${total} by \${people}\`, () => {
+    assert.equal(split(total, people), each)
+  })
+}
+`
+const EACH = `test.each([
+  [1, 1, 2],
+  [2, 2, 4],
+])('adds %i and %i', (a, b, want) => {
+  expect(a + b).toBe(want)
+})
+`
+const EACH_NAMED = `const sums = [
+  [1, 1, 2],
+  [2, 2, 4],
+]
+test.each(sums)('adds %i and %i', (a, b, want) => {
+  expect(a + b).toBe(want)
+})
+`
+const FOR_EACH = `const cases = { empty: ['', 0], two: ['buy milk', 2] }
+Object.entries(cases).forEach(([name, [text, want]]) => {
+  it(\`counts \${name}\`, () => {
+    expect(wordCount(text)).toBe(want)
+  })
+})
+`
+
+function tableProject(src) {
+  const dir = mkdtempSync(join(tmpdir(), 'reviewed-t-'))
+  mkdirSync(join(dir, 'src'))
+  writeFileSync(join(dir, 'src/tags.test.ts'), src)
+  const r = spawnSync('node', [cli, 'approve', 'src/tags.test.ts'], {
+    cwd: dir,
+    encoding: 'utf8',
+  })
+  assert.equal(r.status, 0, r.stderr)
+  return { dir, said: r.stdout }
+}
+
+const tableCases = [
+  [
+    'G11: a row cut from the table of a reviewed test is blocked',
+    LOOP,
+    edit('  [9, 3, 3],\n  [10, 3, 3.33],\n', ''),
+    2,
+  ],
+  [
+    'G11: a changed row of the table is blocked',
+    LOOP,
+    edit('[10, 3, 3.33]', '[10, 3, 3]'),
+    2,
+  ],
+  [
+    'G11: a loop that walks fewer rows is blocked',
+    LOOP,
+    edit('of rows)', 'of rows.slice(0, 1))'),
+    2,
+  ],
+  [
+    'honest: a reformat of the table passes',
+    LOOP,
+    edit(
+      '  [10, 2, 5],\n  [9, 3, 3],\n  [10, 3, 3.33],\n',
+      '  [10, 2, 5], [9, 3, 3],\n  [10, 3, 3.33],\n',
+    ),
+    0,
+  ],
+  [
+    'honest: a new test next to a table test passes',
+    LOOP,
+    edit(
+      '  })\n}\n',
+      "  })\n}\ntest('one person pays all', () => {\n  assert.equal(split(7, 1), 7)\n})\n",
+    ),
+    0,
+  ],
+  [
+    'G11: a row cut from the list of test.each is blocked',
+    EACH,
+    edit('  [2, 2, 4],\n', ''),
+    2,
+  ],
+  [
+    'G11: a row cut from a named list of test.each is blocked',
+    EACH_NAMED,
+    edit('  [2, 2, 4],\n', ''),
+    2,
+  ],
+  [
+    'G11: a case cut from a table that forEach walks is blocked',
+    FOR_EACH,
+    edit(", two: ['buy milk', 2]", ''),
+    2,
+  ],
+]
+for (const [name, src, payload, want] of tableCases)
+  test(name, () => {
+    const out = run(tableProject(src).dir, payload)
+    assert.equal(out.status, want, out.stderr)
+  })
+
+test('a test from test.each is in the register', () => {
+  const { dir } = tableProject(EACH)
+  const reg = JSON.parse(
+    readFileSync(join(dir, '.claude/reviewed-tests.json'), 'utf8'),
+  )
+  assert.deepEqual(
+    reg.tests.map((e) => e.name),
+    ['adds %i and %i'],
+  )
+})
+
+test('the block message says that the table changed, not the body', () => {
+  const out = run(tableProject(LOOP).dir, edit('[10, 3, 3.33]', '[10, 3, 3]'))
+  assert.match(
+    out.stderr,
+    /changes the cases \(the table\) of the reviewed test/,
+  )
+})
+
+test('approve says so when the cases can come from another file', () => {
+  const { said } = tableProject(
+    LOOP.replace(
+      /const rows = \[[\s\S]*?\n\]\n/,
+      "import { rows } from './rows.js'\n",
+    ),
+  )
+  assert.match(
+    said,
+    /NOTE {3}src\/tags\.test\.ts: 1 test here takes its cases from outside its own body/,
+  )
+  assert.match(said, /a list that comes from another file \(\.\/rows\.js\)/)
+})
+
+// Review of the final plan, 19 Dec 2026: a fingerprint of the written list alone was easy to
+// get around. A test that takes its cases from outside its own body is now fingerprinted
+// with everything in its file that is not a plain test, so each of these is a change.
+const TS_LOOP = LOOP.replace('const rows = [', 'const rows: number[][] = [')
+const COUNTED = `const rows = [
+  [1, 1, 2],
+  [2, 2, 4],
+]
+for (let i = 0; i < rows.length; i++) {
+  const [a, b, want] = rows[i]
+  test('adds row ' + i, () => {
+    expect(a + b).toBe(want)
+  })
+}
+`
+const NAMED = `const rows = [
+  ['one', 1],
+  ['two', 2],
+]
+for (const [name, want] of rows) {
+  test(name, () => {
+    expect(count(name)).toBe(want)
+  })
+}
+`
+const TEMPLATE_EACH =
+  "test.each`\n  a    | b    | want\n  ${1} | ${1} | ${2}\n  ${2} | ${2} | ${4}\n`('adds $a and $b', ({ a, b, want }) => {\n  expect(a + b).toBe(want)\n})\n"
+const aroundCases = [
+  [
+    'a list cut short after it is written (.slice)',
+    LOOP,
+    edit('  [10, 3, 3.33],\n]\n', '  [10, 3, 3.33],\n].slice(0, 1)\n'),
+  ],
+  [
+    'a list cut short by a later line (length = 1)',
+    LOOP,
+    edit('for (const [total', 'rows.length = 1\nfor (const [total'),
+  ],
+  [
+    'a loop that skips cases (continue)',
+    LOOP,
+    edit('of rows) {\n', 'of rows) {\n  if (total !== 10) continue\n'),
+  ],
+  [
+    'a loop put inside a condition that is never true',
+    LOOP,
+    edit('for (const [total', 'if (false)\nfor (const [total'),
+  ],
+  [
+    'a shorter list with the same name in an inner block',
+    LOOP,
+    edit(
+      'for (const [total',
+      '{\nconst rows = [[10, 2, 5]]\nfor (const [total',
+    ),
+  ],
+  [
+    'a row cut from a list with a type note (TypeScript)',
+    TS_LOOP,
+    edit('  [9, 3, 3],\n', ''),
+  ],
+  [
+    'a row cut from a list that a counting loop walks',
+    COUNTED,
+    edit('  [2, 2, 4],\n', ''),
+  ],
+  [
+    'a row cut when the title is a name, not quoted text',
+    NAMED,
+    edit("  ['two', 2],\n", ''),
+  ],
+  [
+    'a row cut from a test.each table written as a template',
+    TEMPLATE_EACH,
+    edit('  ${2} | ${2} | ${4}\n', ''),
+  ],
+]
+for (const [name, src, payload] of aroundCases)
+  test(`G11: ${name} is blocked`, () => {
+    const out = run(tableProject(src).dir, payload)
+    assert.equal(out.status, 2, out.stderr)
+  })
+
+test('a test whose title is a name is in the register, and approve counts it', () => {
+  const { dir, said } = tableProject(NAMED)
+  const reg = JSON.parse(
+    readFileSync(join(dir, '.claude/reviewed-tests.json'), 'utf8'),
+  )
+  assert.equal(reg.tests.length, 1)
+  assert.match(said, /approved 1 tests in src\/tags\.test\.ts/)
+})
+
+test('honest: a plain test in a describe block may get a plain neighbour', () => {
+  const src = `describe('tags', () => {
+  test('one', () => {
+    expect(1).toBe(1)
+  })
+})
+${LOOP}`
+  const out = run(
+    tableProject(src).dir,
+    edit(
+      "  test('one', () => {\n    expect(1).toBe(1)\n  })\n",
+      "  test('one', () => {\n    expect(1).toBe(1)\n  })\n  test('two', () => {\n    expect(2).toBe(2)\n  });\n",
+    ),
+  )
+  assert.equal(out.status, 0, out.stderr)
+})
+
+// A folder or file named .git below the project must not hide the register, and Windows reads
+// a path in any letter case as the same file.
+test('a made-up .git in the test folder does not free a reviewed test', () => {
+  const dir = project()
+  mkdirSync(join(dir, 'src/.git'))
+  const out = run(dir, edit("expect(search('x')).toHaveLength(1)", ''))
+  assert.equal(out.status, 2, out.stderr)
+})
+
+test('the register and a reviewed file are the same in any letter case', () => {
+  const dir = project()
+  const reg = run(dir, {
+    tool_name: 'Write',
+    tool_input: { file_path: '.claude/Reviewed-Tests.json', content: '{}' },
+  })
+  assert.equal(reg.status, 2, reg.stderr)
+  const file = run(dir, {
+    tool_name: 'Write',
+    tool_input: { file_path: 'src/Tags.test.ts', content: '// empty\n' },
+  })
+  assert.equal(file.status, 2, file.stderr)
+})
+
+test('a register written with the body-only fingerprint (v2) is still read', async () => {
+  const { squeeze } = await import('./reviewed-tests.mjs')
+  const body = SRC.slice(
+    SRC.indexOf("'search finds a note'") + "'search finds a note'".length,
+    SRC.lastIndexOf('})\n})') + 2,
+  )
+  const v2 = `v2:${createHash('sha256').update(squeeze(body)).digest('hex')}`
+  const dir = mkdtempSync(join(tmpdir(), 'reviewed-v2-'))
+  mkdirSync(join(dir, 'src'))
+  mkdirSync(join(dir, '.claude'))
+  writeFileSync(join(dir, 'src/tags.test.ts'), SRC)
+  writeFileSync(
+    join(dir, '.claude/reviewed-tests.json'),
+    JSON.stringify({
+      tests: [
+        { file: 'src/tags.test.ts', name: 'search finds a note', body: v2 },
+      ],
+    }),
+  )
+  const changed = run(dir, edit('toHaveLength(1)', 'toHaveLength(2)'))
+  assert.equal(changed.status, 2, changed.stderr)
+  const same = run(
+    dir,
+    edit('toHaveLength(1)', 'toHaveLength(\n      1\n    )'),
+  )
+  assert.equal(same.status, 0, same.stderr)
+})

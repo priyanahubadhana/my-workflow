@@ -8,7 +8,7 @@ In PowerShell. Run 2 (17 Dec, after the Windows fix), in a fresh clone so every 
 
 ```powershell
 cd $HOME\Downloads
-git clone -b claude/project-thread-fgyqzf https://github.com/priyanahubadhana/my-workflow mw-test2
+git clone https://github.com/priyanahubadhana/my-workflow mw-test2
 Copy-Item -Recurse mw-test2\docs\tests\step-map-demo step-map-demo2
 cd step-map-demo2
 git init

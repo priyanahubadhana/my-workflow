@@ -585,3 +585,26 @@ test('the command line prints ok, the warnings or the problems, and exits 0 or 1
   assert.equal(no.status, 1)
   assert.match(no.stderr, /no picture/)
 })
+
+// Real run of 19 Dec 2026: the rule book writes `"done" examples` with quote marks. The check
+// took the marks out of the word-list term but not out of the book, so the book's own term
+// was refused.
+test('a term that the rule book writes with quote marks is a real term', async () => {
+  const { realTerm } = await import('./check-question-page.mjs')
+  const book = 'the owner gives "done" examples and "must never happen" lines'
+  assert.equal(realTerm('"Done" example', '/nowhere', book), true)
+  assert.equal(realTerm('“Must never happen” line', '/nowhere', book), true)
+  assert.equal(realTerm('"Half done" example', '/nowhere', book), false)
+})
+
+// Real run of 19 Dec 2026 (the word count tool): "Node.js" ends like a file ending, so the
+// check took it for a file path, found no such file, and never looked in the project's books.
+test('a name that only ends like a file ending is looked up as a term', async () => {
+  const { realTerm } = await import('./check-question-page.mjs')
+  const book =
+    'tool picks: node.js runs the tool; the answers live in docs/decisions.md'
+  assert.equal(realTerm('Node.js', '/nowhere', book), true)
+  // A name that no book holds is still refused, and so is a path that does not exist.
+  assert.equal(realTerm('Deno.js', '/nowhere', book), false)
+  assert.equal(realTerm('docs/missing.md', '/nowhere', book), false)
+})

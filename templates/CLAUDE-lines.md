@@ -32,6 +32,7 @@ Plain words: every project keeps one answer book. Before Claude asks you anythin
 `/my-workflow:setup-project` does not copy this part. When a skill first makes one of these folders or files, it adds the line to the project's map, in the same commit (rule P29).
 
 - `.scratch/<feature-slug>/issues/`: the ticket files of one feature or bug (rule P04; `/my-workflow:to-tickets` and `/my-workflow:triage` write here).
+- `.scratch/<feature-slug>/proof/`: the screenshots of the hand-over, one per screen ticket (`/my-workflow:build` writes here).
 - `docs/features/`: one page per feature; the spec is the "Change in progress" box at the top of the page (rules P05 and P06; `/my-workflow:to-spec` writes it).
 - `docs/notes/`: notes from exploring and research (rule P27; `/my-workflow:research` writes here).
 - `docs/questions/`: question pages for the owner and the saved answers (rules A02 and P26; `/my-workflow:to-questionnaire` writes here).
@@ -40,3 +41,4 @@ Plain words: every project keeps one answer book. Before Claude asks you anythin
 - `docs/design/approved-pictures.txt`: the list of approved pictures that the rule guard protects (rule G06); copied from the plugin's optional starter by `/my-workflow:build` when a ticket first has a picture.
 - `.claude/stop-check.json`: the test command and the watched folders of the Stop hook (rules P13 and P17); copied from the plugin's optional starter by `/my-workflow:build`.
 - `.github/workflows/guard-replay.yml`: the guard replay on every pull request (rule G10); copied from the plugin's optional starter by `/my-workflow:build` at its start checks when it is missing.
+- `.github/workflows/tests.yml`: GitHub runs the project's test command on every pull request (rule P13); copied from the plugin's optional starter by `/my-workflow:build` at its start checks when the project has no such workflow.
