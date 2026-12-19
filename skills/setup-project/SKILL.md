@@ -13,7 +13,7 @@ The owner's rules for this skill:
 - b) Make only the seven default files, plus the `Project:` line in an existing `CLAUDE.md` that has none.
 - c) Stay inside one project folder.
 - d) Copy the safety lock (the settings file) from the plugin's starter. Never link it.
-- e) Leave project-only things blank for the owner: the quality list and the tool picks.
+- e) Leave project-only things blank for the owner: the quality list, the tool picks and the checks before a pull request. Claude proposes each of them on a question card; a line stays blank until the owner says yes or corrects it (owner, 19 Dec 2026).
 - f) End with one list: created, and skipped because it already existed.
 
 The seven default files: `CLAUDE.md` (the `Project:` line and the map), `README.md`, `CHANGELOG.md`, `docs/DECISIONS.md`, `docs/IDEAS.md`, `docs/STATE.md` and `.claude/settings.json` (the safety lock).

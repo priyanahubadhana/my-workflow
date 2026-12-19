@@ -167,3 +167,21 @@ OLD: **Reason:** approved answers (rules K01 and A02) already settle three of th
 OLD: **In plain words:** The video editor changed a few things by hand. An approved answer says otherwise for some, and the others belong only to the video editor, so the plugin does not take them. Example: the video editor had locked about 20 helper skills; the rule is that only the 8 big-button skills are locked.
 
 OLD: _In force: now. Source: VEL 9-12._
+
+## OLD: D-0008 Doubts during a build (2026-12-16)
+
+By: owner, 16 Dec 2026, 14:39 and 14:40 UTC, question 4; correction, 19:09 UTC: `/retro` stays, and only the owner starts it.
+Search words: doubt, Decisions to review, build stop, check-in, safest option, waiting doubts, retro
+In planning, Claude asks the owner directly. In building, Claude decides freely inside the specs and the rules and keeps going, and never contradicts an owner decision; every everyday build decision is logged in "Decisions to review" for a look back that the owner starts, and these lines are not shown at check-in. Only a doubt that goes against a rule, or that the rules cannot settle, waits for the owner's approval; on the owner's return Claude shows only those waiting doubts. This replaced "take the safest option, log it and carry on" for such doubts (rules A01, F07). Was answer 9.
+
+## OLD: D-0015 /setup-project runs on auto, by six setup rules (2026-12-17)
+
+By: owner, 17 Dec 2026, about 02:35 IST, control-panel note (retold in the old answer): it runs on auto only, with no "do it yourself" question.
+Search words: setup-project, auto setup, missing files, never overwrite, created and skipped
+(a) Only add missing files, never overwrite; (b) only the seven default files plus the `Project:` line; (c) stay inside one project folder; (d) copy the safety lock from the plugin starter, never link it; (e) the quality list and the tool picks stay blank for the owner; (f) end with one list: created, and skipped because it already existed (rule P29). Was answer 22.
+
+## OLD: D-0021 The other work skills get no lock (2026-12-17)
+
+By: owner, 17 Dec 2026, about 10:45 IST, by voice: "We don't need to lock it."
+Search words: work skills, lock, disable-model-invocation, work-skills menu, flow skills
+Claude suggests a work skill from the step map's Skill: line or the work-skills menu, and runs it after the owner's yes; no extra mechanism. Only the flow skills are locked: 7 since pull request 36 (rule K01). Was answer 34.

@@ -13,7 +13,7 @@
 - **In force:** says from when the rule holds. "Now" means today. "Now (since 14 Dec)" means: the owner decided it earlier, only its timing was open, and the owner's merge of this book on 14 Dec 2026 started it. Where a tool (a hook, a setting, a skill edit, a skill or a project ticket) must still be built, the line says "not built yet", and the rule is listed under "Work in progress" below. A project follows this book from the day it takes the book (rule F03).
 - **Source:** the short names of `docs/RULEBOOK-INVENTORY.md` (AUD, HO, CM, PH, DEC, NT, VE1, VEL, MW, OWN) and, where the inventory names them, the project goal, the README, the upstream licence files and project memory. The source holds the owner's words, the date and the case against each pick.
 - **"See" lines:** a rule that belongs to two sections is written once, in its first section. The other section has one line that points to it.
-- **Words:** "the owner" is the person who owns the project. "Ticket" is one small piece of work; older sources say "part" or "task", and tickets replace both (rule P03). "The decision home" is the one place where a project keeps its decisions (rule F05). Tool names in a universal rule are examples; each project picks its own tools.
+- **Words:** "the owner" is the person who owns the project. "Ticket" is one small piece of work; older sources say "part" or "task", and tickets replace both (rule P03). "The decision home" is the one place where a project keeps its decisions (rule F05). Tool names in a universal rule are examples; each project picks its own tools. "Phase" is one pass through steps 1 to 14 of the step map for one feature or change; "stage" is a group of phases that ends with something the owner can use (owner, 19 Dec 2026, D-0028).
 
 ## The steps in order
 
@@ -24,7 +24,7 @@ This map is the order of work for every feature and every change. Each line name
 2. **Explore.** Look at the app, ideas, reference pictures and documents; write notes only. Skill: none. Rules: P27, F18.
 3. **Research.** Read outside sources only when the plan needs a fact that neither the project nor a run of the real tool on this machine gives; save a cited notes file. When no outside fact is needed, say so in one line in the notes and go on: that is the step done, not skipped. Skill: `/my-workflow:research`. Rules: P27, K01.
 4. **Planning talk.** Talk the plan through with the owner, with a five-line "What I heard" after each round (`PRINCIPLES.md` names the five lines); set the size, the time guide (in tickets, marked "no pace measured yet", until the project has a measured pace) and the doors. Skill: none; for big work suggest `/my-workflow:architect`, and keep its sketch as `docs/notes/<feature-slug>-shape.md`. Rules: A02, P02, P08, F18, A03.
-5. **Grill.** Ask every open question on a question page until each one has an answer; the first page also carries Claude's proposed "done" examples and "must never happen" lines; the owner starts the grill skill or the question skill. Skill: `/my-workflow:grill-with-docs` (the owner types it), and `/my-workflow:to-questionnaire` for the question page (the owner types it). Rules: K01, A02, A04, F05, F06, P06, P10.
+5. **Grill.** Ask every open question on a question page until each one has an answer; the first page also carries Claude's proposed "done" examples and "must never happen" lines; the owner starts the grill skill, and the grill starts the question skill for the page. Skill: `/my-workflow:grill-with-docs` (the owner types it), and `/my-workflow:to-questionnaire` for the question page (the grill starts it, rule K01). Rules: K01, A02, A04, F05, F06, P06, P10.
 6. **Read-back.** Read the settled change back once, in three layers; the owner's yes is the go. Skill: `/my-workflow:in-your-own-words` (its read-back mode). Rules: P07, N07, A04, P18, P08.
 7. **Spec.** The owner starts `/my-workflow:to-spec`; it writes the Change in progress box with its plan. Skill: `/my-workflow:to-spec` (the owner types it). Rules: P05, P06, P02, P09, N07, P01.
 8. **Tickets.** The owner starts `/my-workflow:to-tickets`; it cuts the spec into small slices. Skill: `/my-workflow:to-tickets` (the owner types it). Rules: P03, P04, A06.
@@ -118,7 +118,7 @@ _In force: the rule, now. The ask list that matches every surface: now (since 14
 
 **In plain words:** Main is the clean copy. Claude writes on a side copy and shows it to you; only your yes puts it into main. Example: this rule book came as a pull request in `my-workflow` and waited for your yes.
 
-_In force: now. Source: AUD:123 (R2 rule 5); project goal._
+_In force: now. Source: AUD:123 (R2 rule 5); project goal. Changed 19 Dec 2026: final plan of 19 Dec, card 9 (D-0028)._
 
 ### [G06] Never change an approved picture without asking
 
@@ -128,7 +128,7 @@ _In force: now. Source: AUD:123 (R2 rule 5); project goal._
 
 **In plain words:** When you approve a picture of a screen, that picture is the promise of how the screen will look. Nobody may quietly redraw it. Example: the approved picture of a side bar is on the project's list, so Claude's edit tools cannot change it, and a change made in another way shows up in the check before the merge.
 
-_In force: the rule, now; the guard is built (MW #6) for the Edit, Write and MultiEdit tools and the paths listed in the project's `docs/design/approved-pictures.txt`. A guard that also watches shell commands waits for its own guard pull request. Source: AUD:124 (R2 rule 6); VEL 4; owner, 18 Dec 2026, final plan question 3 (say what the guard covers today)._
+_In force: the rule, now; the guard is built (MW #6) for the Edit, Write and MultiEdit tools and the paths listed in the project's `docs/design/approved-pictures.txt`. A guard that also watches shell commands waits for its own guard pull request. Source: AUD:124 (R2 rule 6); VEL 4; owner, 18 Dec 2026, final plan question 3 (say what the guard covers today). Changed 19 Dec 2026: final plan of 19 Dec, card 10 (D-0028)._
 
 ### [G07] Never sneak around a safety check
 
@@ -200,7 +200,7 @@ _In force: now (since 14 Dec); the card format of lesson G since 18 Dec 2026 (D-
 
 **In plain words:** If you are not there, Claude does not wait. It takes the answer it would have recommended and writes that down so you can change it later. Example: the video editor had added this line by hand to four skills; now it lives in one place.
 
-_In force: now (since 14 Dec). Source: VEL 8; AUD:160 (Point 5)._
+_In force: now (since 14 Dec). Source: VEL 8; AUD:160 (Point 5). Changed 19 Dec 2026: final plan of 19 Dec, card 11 (D-0028)._
 
 ### [A04] Claude tests, the owner judges
 
@@ -282,7 +282,7 @@ _In force: now (the hook is built, MW #4). The skill method and the read before 
 
 **In plain words:** Every project keeps one answer book. Before Claude asks you anything, it looks there first. Example: "how big may the first download be?" is already answered (320 KB), so Claude writes where it found the answer and does not ask you. Claude searches by what a question means and opens the older answers and audits a rule points to; a small detail they leave out, Claude decides and writes down. The answer book holds only today's answers. When an answer changes, the new one takes its place, and the old one goes, word for word, into a closed archive that Claude opens only when you ask. Example: the first-download limit goes from 320 KB to 400 KB; `docs/DECISIONS.md` now says 400 KB, and the archive keeps "OLD: ... 320 KB".
 
-_In force: now (template lines MW #3, hook MW #4); the decision file shape and the archive: since 17 Dec 2026 (starters in `templates/project/docs/`). Source: CM:45-46; DEC 14 Dec; MW #3, #4; AUD:209 (D14); owner, 17 Dec 2026 IST, by voice (`docs/DECISIONS.md`, D-0018 (answer 27)); search by meaning and open cited sources: owner, 17 Dec 2026, by voice (answer 32)._
+_In force: now (template lines MW #3, hook MW #4); the decision file shape and the archive: since 17 Dec 2026 (starters in `templates/project/docs/`). Source: CM:45-46; DEC 14 Dec; MW #3, #4; AUD:209 (D14); owner, 17 Dec 2026 IST, by voice (`docs/DECISIONS.md`, D-0018 (answer 27)); search by meaning and open cited sources: owner, 17 Dec 2026, by voice (answer 32). Changed 19 Dec 2026: final plan of 19 Dec, card 12 (D-0028)._
 
 ### [F06] "Later, on the owner's yes" counts as decided
 
@@ -296,13 +296,13 @@ _In force: now. Source: VEL lesson 6; MW #5._
 
 ### [F07] A doubt never stops a build
 
-**Rule (STE):** During a build, decide freely inside the specs and the rules, and keep going; in planning, ask the owner directly. Never contradict an owner decision. Log each everyday build decision and each doubt as a "Doubt:" line in "Decisions to review" in the decision home. These lines wait for a look back that the owner starts (step 14); do not show them at check-in. Only a doubt that goes against a rule, or that the rules cannot settle, waits for the owner's approval. When the owner returns, show only those waiting doubts. The always-ask list (rule A01) still stops that ticket. When a request conflicts with a rule: for money, data loss, secrets or a rule change, stop and ask (rule A01); any other conflict with a rule is a doubt that waits for the owner's approval.
+**Rule (STE):** During a build, decide freely inside the specs and the rules, and keep going; in planning, ask the owner directly. The one exception in planning is a marked proposal of rule A03. Never contradict an owner decision. Log each everyday build decision and each doubt as a "Doubt:" line in "Decisions to review" in the decision home. These lines wait for a look back that the owner starts (step 14); do not show them at check-in. Only a doubt that goes against a rule, or that the rules cannot settle, waits for the owner's approval. When the owner returns, show only those waiting doubts. The always-ask list (rule A01) still stops that ticket. When a request conflicts with a rule: for money, data loss, secrets or a rule change, stop and ask (rule A01); any other conflict with a rule is a doubt that waits for the owner's approval.
 
 **Reason:** the owner does not need to see everyday build decisions, and a build that stops for each doubt stalls; a doubt that goes against a rule, or that no rule settles, is the owner's call (D-0008 (answer 9)).
 
 **In plain words:** If Claude is unsure about a small thing while it is building, it decides inside the rules, writes "Doubt: ..." in the answer book and keeps going; you look at those lines at a look back that you start. Only a doubt that goes against a rule, or that no rule settles, waits for you, and when you come back Claude shows you only those. Example: the pull request of this rule book lists its "Doubt:" lines instead of changing a row that looked wrong.
 
-_In force: now; the waiting doubts since 16 Dec 2026 (D-0008 (answer 9)), written into this rule on 18 Dec 2026 (final plan question 15). Source: CM:45; CM:3; D-0008 (answer 9)._
+_In force: now; the waiting doubts since 16 Dec 2026 (D-0008 (answer 9)), written into this rule on 18 Dec 2026 (final plan question 15). Source: CM:45; CM:3; D-0008 (answer 9). Changed 19 Dec 2026: final plan of 19 Dec, card 11 (D-0028)._
 
 ### [F16] A trial branch never overrides the approved book
 
@@ -322,7 +322,7 @@ _In force: now. Source: AUD:174._
 
 **In plain words:** At a look back that you start, you get one small card with the numbers about how the work went, and you add one line. The rules are changed at the end of a phase, by looking at those numbers, not in the middle of the work. Example: after the Tags feature, the card counts its tickets and review rounds from the ticket files and the git history; no extra log is kept.
 
-_In force: now (reworded 18 Dec 2026, final plan question 32: the card is made at a look back that the owner starts, from the numbers that exist; there is no Saturday clock and no task log). Source: CM:27; owner, 15 Dec 2026, page "Rule book version 1 answers", card 10 (limits and log)._
+_In force: now (reworded 18 Dec 2026, final plan question 32: the card is made at a look back that the owner starts, from the numbers that exist; there is no Saturday clock and no task log). Source: CM:27; owner, 15 Dec 2026, page "Rule book version 1 answers", card 10 (limits and log). Changed 19 Dec 2026: final plan of 19 Dec, card 13 (D-0028)._
 
 ### [A07] An answer says when it takes effect
 
@@ -406,7 +406,7 @@ _In force: now. Source: AUD:127-129 (D5, D6, D7)._
 
 **In plain words:** A big job gets a big plan: first the whole map, then the building decisions, then the small details. A small job skips the map. Example: adding Boards to Learning Notes changes how notes are stored, so it is big; a new label on a button is small; a spelling fix in two text files, with no screen change, is tiny. Each feature also gets a time guide when it is planned. Example: if the Tags feature runs past its guide, Claude keeps going, tells you, and still runs every check.
 
-_In force: now (since 14 Dec); the spec template changes at a phase end, on the owner's OK. Went ahead, 14 Dec. Rule: two-way door, see rule P08 (the alignment of "tiny"). Source: AUD:130; HO:126; CM:29; owner, 14 Dec; owner, 15 Dec 2026, page "Rule book version 1 answers", card 10 (limits and log)._
+_In force: now (since 14 Dec); the spec template changes at a phase end, on the owner's OK. Went ahead, 14 Dec. Rule: two-way door, see rule P08 (the alignment of "tiny"). Source: AUD:130; HO:126; CM:29; owner, 14 Dec; owner, 15 Dec 2026, page "Rule book version 1 answers", card 10 (limits and log). Changed 19 Dec 2026: final plan of 19 Dec, card 19 to 22 (the spec form lines) (D-0028)._
 
 ### [P03] Tickets replace parts and tasks; part cards stay
 
@@ -456,7 +456,7 @@ _In force: now (since 14 Dec); built 17 Dec 2026 (`/my-workflow:to-spec` writes 
 
 **In plain words:** At the end of the questions, Claude tells you back what you decided: first in your own words, then in exact words, then in very simple words. Your yes there is the go. Example: "You want a colour on each tag so you can find red-tagged pages. Exact words: ... Simply: tags get colours, and you can show only the red ones."
 
-_In force: now (since 14 Dec). Source: AUD:135 (D20 /to-spec); AUD:155 (Point 4c)._
+_In force: now (since 14 Dec). Source: AUD:135 (D20 /to-spec); AUD:155 (Point 4c). Changed 19 Dec 2026: final plan of 19 Dec, card 14 (D-0028)._
 
 ### [P10] /prototype, as Matt has it
 
@@ -486,7 +486,7 @@ _In force: now. Source: CM:39._
 
 **In plain words:** The rule book now starts with a map of 15 steps, from "Project heading" to "Look back". Your project's state file says which step you are on, for example "Current step: 2 Explore". At the start of every chat Claude sees the map, the step and only the rules for that step. When a step is done, Claude moves the line on and tells you. Each step names the skill that fits it, so you never have to remember skills; a big flow skill you type yourself when Claude names it. The map is a guide, not a cage: if a step may not fit, Claude asks "Next step is X, do we need it?" and skips it on your no. Example: an Obsidian notes project may not need tickets, so Claude asks before step 8. If Claude sees a better path, it says so in one line. While exploring, Claude only writes notes. Example: during exploring for a dark-mode button, Claude spots a typo in a code file; it writes "fix the typo in Settings" as a note and leaves the code alone.
 
-_In force: now (since 16 Dec, rule book version 1.1). Since 17 Dec 2026 `/my-workflow:research` saves in `docs/notes/`. The notes-only guard is left out on purpose until a test needs it. Source: owner, 15 Dec 2026, page "Rule book fix: three questions" (D-0002 (answer 2): a written rule now; answer 3: test, then version 1.1); owner, 16 Dec 2026, "grill first" (D-0001, step map page, question 1); ARIA test log line 25 (explore, then outside research, then the grill), quoted in the 16 Dec handoff (the git history of `docs/HANDOFF.md`); owner, 16 Dec 2026, by voice: a "Skill:" word on each step line, the skip question and the better-path line (`docs/DECISIONS.md`, D-0003 (answer 4))._
+_In force: now (since 16 Dec, rule book version 1.1). Since 17 Dec 2026 `/my-workflow:research` saves in `docs/notes/`. The notes-only guard is left out on purpose until a test needs it. Source: owner, 15 Dec 2026, page "Rule book fix: three questions" (D-0002 (answer 2): a written rule now; answer 3: test, then version 1.1); owner, 16 Dec 2026, "grill first" (D-0001, step map page, question 1); ARIA test log line 25 (explore, then outside research, then the grill), quoted in the 16 Dec handoff (the git history of `docs/HANDOFF.md`); owner, 16 Dec 2026, by voice: a "Skill:" word on each step line, the skip question and the better-path line (`docs/DECISIONS.md`, D-0003 (answer 4)). Changed 19 Dec 2026: final plan of 19 Dec, card 15 (D-0028)._
 
 ### [P28] One repository is one project; every chat says where it works
 
@@ -500,13 +500,13 @@ _In force: now (built: the start-of-chat hook `scripts/step-map.mjs` and the `Pr
 
 ### [P29] Seven default files in every project; every other file has a map line
 
-**Rule (STE):** Every project starts with seven default files: `CLAUDE.md` (with the `Project:` line of rule P28 and the map), `README.md`, `CHANGELOG.md`, `docs/DECISIONS.md`, `docs/IDEAS.md`, `docs/STATE.md` and `.claude/settings.json`, the safety lock (the settings file) of rule I08. Make them with `/my-workflow:setup-project`. The skill runs without a question. It adds only missing files and never overwrites a file. It makes only the seven files, plus the `Project:` line in a `CLAUDE.md` that has none. It stays inside one project folder. It copies the safety lock from the plugin's starter and never links it. It leaves the quality list and the tool picks blank for the owner. It ends with one list: created, and skipped because it already existed. Every other file or folder gets one line in the map of `CLAUDE.md`, in the commit that adds it. The archive `docs/ARCHIVE.md` (rule F05) is not a default file: a skill makes it when the first decision changes, with its map line. The optional starters in `templates/project/` are not default files either: `docs/design/approved-pictures.txt` and `.claude/stop-check.json`, which the build skill copies when a project needs them (rules G06, P13), and `.github/workflows/guard-replay.yml` (rule G10). Each gets its map line when it is copied.
+**Rule (STE):** Every project starts with seven default files: `CLAUDE.md` (with the `Project:` line of rule P28 and the map), `README.md`, `CHANGELOG.md`, `docs/DECISIONS.md`, `docs/IDEAS.md`, `docs/STATE.md` and `.claude/settings.json`, the safety lock (the settings file) of rule I08. Make them with `/my-workflow:setup-project`. The skill runs without a question. It adds only missing files and never overwrites a file. It makes only the seven files, plus the `Project:` line in a `CLAUDE.md` that has none. It stays inside one project folder. It copies the safety lock from the plugin's starter and never links it. It leaves the quality list, the tool picks and the checks before a pull request blank for the owner; Claude proposes each of them on a question card, and a line stays blank until the owner says yes or corrects it. It ends with one list: created, and skipped because it already existed. Every other file or folder gets one line in the map of `CLAUDE.md`, in the commit that adds it. The archive `docs/ARCHIVE.md` (rule F05) is not a default file: a skill makes it when the first decision changes, with its map line. The optional starters in `templates/project/` are not default files either: `docs/design/approved-pictures.txt` and `.claude/stop-check.json`, which the build skill copies when a project needs them (rules G06, P13), and `.github/workflows/guard-replay.yml` (rule G10). Each gets its map line when it is copied.
 
 **Reason:** a plugin install runs no code, so the default files need a skill; one fixed set and one map let Claude and the owner find every file without a search.
 
 **In plain words:** Every project gets the same seven files, so you always know where things are. You type `/setup-project`, and Claude makes only the files that are missing; it never changes a file you already have. Any other file gets one line in the map in `CLAUDE.md`. Example: in a new repository it makes all seven files; in Learning Notes it would make only the files that are missing and list the others as "skipped, because it already existed".
 
-_In force: now (built: the skill `/my-workflow:setup-project`, the script `scripts/setup-project.mjs` and the starters in `templates/`; since 17 Dec 2026 the script checks git's user name and email before the commit, and `templates/CLAUDE-lines.md` holds the map lines for `docs/features/`, `docs/notes/`, `docs/questions/` and `GLOSSARY.md`). Source: owner, 16 Dec 2026, folder layout Pick 1 and the settings answer E (`docs/DECISIONS.md`, D-0011 (answers 10 and 15)); owner, 17 Dec 2026 IST, the setup rules a) to f) (D-0015 (answer 22)) and the go for build 5._
+_In force: now (built: the skill `/my-workflow:setup-project`, the script `scripts/setup-project.mjs` and the starters in `templates/`; since 17 Dec 2026 the script checks git's user name and email before the commit, and `templates/CLAUDE-lines.md` holds the map lines for `docs/features/`, `docs/notes/`, `docs/questions/` and `GLOSSARY.md`). Source: owner, 16 Dec 2026, folder layout Pick 1 and the settings answer E (`docs/DECISIONS.md`, D-0011 (answers 10 and 15)); owner, 17 Dec 2026 IST, the setup rules a) to f) (D-0015 (answer 22)) and the go for build 5. Changed 19 Dec 2026: final plan of 19 Dec, card 24 (D-0028)._
 
 ## S5 Building
 
@@ -528,7 +528,7 @@ _In force: now. Source: CM:53._
 
 **In plain words:** When one chat hands work to the next, there is one note, in one known place, always the newest version. Example: this repository's `docs/STATE.md` is rewritten in place after each chat; the old `docs/HANDOFF.md` now holds only a pointer to it. Each handoff note has the same six parts, so "what failed" and "what must not change" are never left out.
 
-_In force: now (built 17 Dec 2026: `/my-workflow:handoff` and `/my-workflow:claude-handoff` rewrite `docs/STATE.md` in place, not a temp file; since 18 Dec 2026 the rule names the file, final plan question 41). Source: AUD:208 (D13, clash 8); owner, 15 Dec 2026, page "Rule book version 1 answers", card 14 (handoffs and the dropped list)._
+_In force: now (built 17 Dec 2026: `/my-workflow:handoff` and `/my-workflow:claude-handoff` rewrite `docs/STATE.md` in place, not a temp file; since 18 Dec 2026 the rule names the file, final plan question 41). Source: AUD:208 (D13, clash 8); owner, 15 Dec 2026, page "Rule book version 1 answers", card 14 (handoffs and the dropped list). Changed 19 Dec 2026: final plan of 19 Dec, card 16 (D-0028)._
 
 ### [F19] Statuses are set by programs
 
@@ -736,7 +736,7 @@ _In force: now (since 14 Dec). Source: NT 9._
 
 **In plain words:** Every small ticket gets a quick check before it goes in, so a crack is found before more is built on it. The big, deep inspection happens once, before a release. Example: the Tags spec has three tickets; a crack in the tag field is caught before the chip and the search are built on it.
 
-_In force: the reviewer on every ticket, the five notes and `/thermos` at release: now. The change for the outside auditors: now (since 14 Dec). Source: AUD:131 (D8); AUD:149, 150 (Point 2a, 2b)._
+_In force: the reviewer on every ticket, the five notes and `/thermos` at release: now. The change for the outside auditors: now (since 14 Dec). Source: AUD:131 (D8); AUD:149, 150 (Point 2a, 2b). Changed 19 Dec 2026: final plan of 19 Dec, card 17 (D-0028)._
 
 ### [P16] The two inspector agent files
 
@@ -746,7 +746,7 @@ _In force: the reviewer on every ticket, the five notes and `/thermos` at releas
 
 **In plain words:** The two deep inspectors think at medium depth, can read and run things but have no edit tools (the shell stays, so the lock is partial), and give their report to the lead, who saves it. Example: before a Learning Notes release, one inspector hunts bugs and security holes and the other judges code quality; neither has the edit tools.
 
-_In force: now (since 14 Dec). Source: AUD:163 (Point 8); the edits of the two agent files were made on 16 Dec 2026, on their own branch: `effort: medium` (`high` for a big or risky release), `disallowedTools: Edit, Write, NotebookEdit`, Bash and both rubrics kept, and the note "default base `main`" removed (moved out of the rule on 18 Dec 2026, final plan question 50)._
+_In force: now (since 14 Dec). Source: AUD:163 (Point 8); the edits of the two agent files were made on 16 Dec 2026, on their own branch: `effort: medium` (`high` for a big or risky release), `disallowedTools: Edit, Write, NotebookEdit`, Bash and both rubrics kept, and the note "default base `main`" removed (moved out of the rule on 18 Dec 2026, final plan question 50). Changed 19 Dec 2026: final plan of 19 Dec, card 18 (D-0028)._
 
 ### [P18] A storage change makes the next release a must-have update
 
@@ -819,13 +819,13 @@ _In force: now. Source: AUD:173._
 
 ### [K01] Only the 7 flow skills are locked
 
-**Rule (STE):** (1) The 7 flow-starting skills keep their lock (`disable-model-invocation: true`): `to-spec`, `to-tickets`, `build`, `triage`, `retro`, `grill-with-docs`, `chief-of-staff`. Only the owner starts them, by typing `/name`. At each point Claude recommends the next one in one line ("type /to-tickets now") and the owner types it. (2) A skill that a flow skill, the manager or a helper agent calls has no lock, so Claude can start it itself: `tdd`, `mp-code-review`, `grilling`, `domain-modeling`, `codebase-design`, `research`, `prototype`, `thermos`, `thermo-nuclear-review`, `thermo-nuclear-code-quality-review`, `verify-app`. (3) The plan (the spec and the tickets, made with the owner) names which helper runs at which step; the manager runs them as the plan says. In planning, Claude says in one line which helper it runs. (4) Always open Claude Code at the repo root, so that the custom helper agents exist. (5) Every other plugin skill follows the older rule (R3). An advice skill (its description says to apply it as guidance, for example the `principle-*` skills and best-practice or writing-style standards) loads by itself and is not on the menu; the advice skills are listed below the menu. A work skill (it does a job when it is called: review, write, rewrite, post, set up) runs only by name, or Claude suggests it in one line from the work-skills menu below and waits for a yes. The flag on the 7 flow skills is settled, and the helpers they call have none. The other work skills get no lock and no setting (owner, D-0021 (answer 34)): the written menu rule is the mechanism. Claude suggests one of them from the step map's Skill: line or from the work-skills menu, and runs it only after the owner's yes. 19 menu skills keep the lock flag they came with from upstream; Claude cannot start those, so after the yes Claude says "type /name now" and the owner types it. No flag is added or removed. The owner's "continue" becomes "continue, plus the one command Claude names at each mode start".
+**Rule (STE):** (1) The 7 flow-starting skills keep their lock (`disable-model-invocation: true`): `to-spec`, `to-tickets`, `build`, `triage`, `retro`, `grill-with-docs`, `chief-of-staff`. Only the owner starts them, by typing `/name`. At each point Claude recommends the next one in one line ("type /to-tickets now") and the owner types it. (2) A skill that a flow skill, the manager or a helper agent calls has no lock, so Claude can start it itself: `tdd`, `mp-code-review`, `grilling`, `domain-modeling`, `codebase-design`, `research`, `prototype`, `thermos`, `thermo-nuclear-review`, `thermo-nuclear-code-quality-review`, `verify-app`, `to-questionnaire` (the grill calls it). (3) The plan (the spec and the tickets, made with the owner) names which helper runs at which step; the manager runs them as the plan says. In planning, Claude says in one line which helper it runs. (4) Always open Claude Code at the repo root, so that the custom helper agents exist. (5) Every other plugin skill follows the older rule (R3). An advice skill (its description says to apply it as guidance, for example the `principle-*` skills and best-practice or writing-style standards) loads by itself and is not on the menu; the advice skills are listed below the menu. A work skill (it does a job when it is called: review, write, rewrite, post, set up) runs only by name, or Claude suggests it in one line from the work-skills menu below and waits for a yes. The flag on the 7 flow skills is settled, and the helpers they call have none. The other work skills get no lock and no setting (owner, D-0021 (answer 34)): the written menu rule is the mechanism. Claude suggests one of them from the step map's Skill: line or from the work-skills menu, and runs it only after the owner's yes. 18 menu skills keep the lock flag they came with from upstream; Claude cannot start those, so after the yes Claude says "type /name now" and the owner types it. No other flag is added or removed. The owner's "continue" becomes "continue, plus the one command Claude names at each mode start".
 
 **Reason:** the owner starts each big flow himself, so no big job starts without his word, and the helpers that the plan names run without a stop; a menu made by a script from the skill folders stays true when a skill is added or changed, and the start note leaves it out so the note stays short.
 
 **In plain words:** You press the big buttons yourself (plan, build, look back). Once a big button is pressed, the manager may pick up any tool it needs, the ones the plan already listed. Example: you type `/my-workflow:build` for the Tags colour filter; it calls `/tdd` to write the test first and the code review on every ticket, without getting stuck.
 
-**The work-skills menu** (49 skills: every plugin skill that does a job when it is called and is not one of the 7 flow skills in (1) or one of the helpers in (2); each line is the first sentence of the skill's own description; made by `scripts/skills-menu.mjs` from the skill folders):
+**The work-skills menu** (48 skills: every plugin skill that does a job when it is called and is not one of the 7 flow skills in (1) or one of the helpers in (2); each line is the first sentence of the skill's own description; made by `scripts/skills-menu.mjs` from the skill folders):
 
 - `/architect`: Sketch types, signatures, and module structure before code, then stay in the loop while implementation fills in.
 - `/arena`: Spawn N parallel candidates at the same task, pick a base, graft the strongest parts of the losers into it.
@@ -867,7 +867,6 @@ _In force: now. Source: AUD:173._
 - `/speckit-tasks`: Generate an actionable, dependency-ordered tasks.md for the feature based on available design artifacts.
 - `/swarm`: Fan out N parallel workers, drain them, and return one report.
 - `/teach`: Teach the user a new skill or concept, within this workspace.
-- `/to-questionnaire`: Turn a decision you can't fully answer into a questionnaire for someone else to fill in.
 - `/unslop`: Cut AI tells from any writing.
 - `/wait-what`: Stop. That last message did not land: re-pitch it.
 - `/wayfinder`: Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear.
@@ -881,7 +880,7 @@ _In force: now. Source: AUD:173._
 
 **Not for the build workflow** (19 skills; owner, 18 Dec 2026, D-0025): Claude does not suggest or use these in the build workflow, even when the menu above lists them; the files stay in the plugin, and the owner may still type one by name. `git-guardrails-claude-code` and `setup-pre-commit` (each carries a warning: the first blocks every push, the second takes over the git hooks folder that the push guard uses); `loop-me` (personal life and work loops); `migrate-to-shoehorn` (one TypeScript test library); `perfect-docs` (a library's documentation site); `scaffold-exercises` (Matt Pocock's course exercises); `setup-ts-deep-modules` (a TypeScript-only project scaffold); `software-factory` (a different build system next to `/my-workflow:build`); `wayfinder` (a second planning method, a map of decision tickets on an issue tracker, next to our steps: grill, spec, tickets); `writing-beats`, `writing-fragments` and `writing-shape` (article writing); and the seven Spec Kit skills that rule P01 turns off: `speckit-analyze`, `speckit-checklist`, `speckit-constitution`, `speckit-converge`, `speckit-implement`, `speckit-plan` and `speckit-tasks`. The two kept Spec Kit skills, `speckit-specify` and `speckit-clarify`, run by name only, with no scripts, and list findings only (rule P01). No lock is added (D-0021 (answer 34)).
 
-_In force: now (since 14 Dec); the mechanism for the other work skills is chosen: none, the written menu rule (D-0021 (answer 34)). Source: AUD:126 (R3); AUD:182 (5); AUD:151 (2c); AUD:181 (NT finding 2); HO:122 item 3; VEL 9; D-0021 (answer 34); the "Not for the build workflow" note: D-0025._
+_In force: now (since 14 Dec); the mechanism for the other work skills is chosen: none, the written menu rule (D-0021 (answer 34)). Source: AUD:126 (R3); AUD:182 (5); AUD:151 (2c); AUD:181 (NT finding 2); HO:122 item 3; VEL 9; D-0021 (answer 34); the "Not for the build workflow" note: D-0025. Changed 19 Dec 2026: final plan of 19 Dec, card 25 (D-0028)._
 
 ### [K02] Our own /explain and verify-app
 

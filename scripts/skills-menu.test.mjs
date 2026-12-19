@@ -30,7 +30,7 @@ test('a new skill shows up on the menu by itself', () => {
   const skills = { ...readSkills(), 'zz-new': 'Do a new job. More words.' }
   const next = update(book, skills)
   assert.match(next, /- `\/zz-new`: Do a new job\./)
-  assert.match(next, /\*\*The work-skills menu\*\* \(50 skills/)
+  assert.match(next, /\*\*The work-skills menu\*\* \(49 skills/)
 })
 
 test('descriptions are read from the front matter, quotes and all', () => {
