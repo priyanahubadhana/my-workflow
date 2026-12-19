@@ -8,6 +8,8 @@
 // It only prints text: it writes no file. The same numbers give the same path every time, so
 // a page that is made again does not change. Paste the printed line into the card's <svg>.
 
+import { isMain } from '../../scripts/lib.mjs'
+
 // A small fixed random source: the same seed gives the same numbers.
 const source = (seed) => {
   let a = seed >>> 0
@@ -66,7 +68,7 @@ const USAGE =
   'Use: node wobbly-box.mjs box <x> <y> <width> <height> [p1|p2|p3|p4] [seed]\n' +
   '     node wobbly-box.mjs arrow <x1> <y1> <x2> <y2> [seed]'
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   const [kind, ...rest] = process.argv.slice(2)
   const n = rest.slice(0, 4).map(Number)
   if (

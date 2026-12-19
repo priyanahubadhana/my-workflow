@@ -238,6 +238,9 @@ const GIT = [
   'user.email=t@t',
   '-c',
   'init.defaultBranch=main',
+  // Windows runners check files out with CRLF; GitHub's README must stay byte for byte.
+  '-c',
+  'core.autocrlf=false',
 ]
 const git = (cwd, ...a) => {
   const r = spawnSync('git', [...GIT, ...a], { cwd, encoding: 'utf8' })
