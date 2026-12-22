@@ -36,7 +36,7 @@ The rest of the rule stays. The sentence on `PRINCIPLES.md` gets one addition: "
 ## 3. The nine design principles
 
 1. **Your content comes first.** Show the user's own content largest and clearest. Keep buttons and bars quiet.
-2. **Simple first.** One look tells what the screen is for. What most people need is visible; the rest is one tap away. No feature is dropped to look simple (rule G03).
+2. **Simple outside, powerful inside.** One look tells what the screen is for. What most people need is visible; every other function is one step away or easy to find. No feature is dropped to look simple (rule G03). (From the owner's words on Apple, 23 Dec 2026, 02:29 IST.)
 3. **One job, one place, one name.** The same job is done in the same place, with the same word, on every screen.
 4. **Every change shows at once and has one Undo.**
 5. **Nothing covers the content.** A floating bar can be moved or put away.
