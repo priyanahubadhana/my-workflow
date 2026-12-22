@@ -19,7 +19,8 @@ const START = new RegExp(`^\\s*${CALL}`)
 const SECOND = new RegExp(`[)}\\];,][ \\t]*${CALL}`)
 const LINE = /^\s*\/\/\s*test-guard-reason:\s*removed test "/
 
-const depth = (line) => line.match(/^\s*/)[0].length
+// A tab counts as four spaces, for a file that holds both.
+const depth = (line) => line.match(/^\s*/)[0].replace(/\t/g, '    ').length
 
 // Reads one line of code: is a text in backticks open at its end, and how many brackets does
 // it open and not close?
@@ -90,7 +91,8 @@ export function readTests(source) {
       continue
     }
     const to = endOf(lines, i)
-    const text = lines.slice(i, to).join('\n')
+    // Empty lines after a test are not a part of it: an edit does not name them.
+    const text = lines.slice(i, to).join('\n').trimEnd()
     if (SECOND.test(text)) outside.push(text)
     else tests.push({ title: titleOf(text), text })
     i = to

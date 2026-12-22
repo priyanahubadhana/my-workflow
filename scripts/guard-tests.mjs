@@ -196,7 +196,8 @@ if (d.tool_name === 'Bash') {
   if (whole)
     fail(
       `this command deletes a whole test file that main already has (${whole}).`,
-      goneWay('<its title>'),
+      goneWay('<its title>') +
+        " A file with no test left, which vitest and jest call an error, takes a `test.todo('<what went>')`.",
     )
   if (bad && !hasReason(c))
     fail(
@@ -324,11 +325,10 @@ const code = (s) =>
 // runner uses assert (beginner test, 18 Dec 2026, problem 10).
 // `console.assert` is a log line, not a check. A check inside a comment does not run, so
 // quoted text and comments are left out before the count: commenting a check out removes it.
+// Both kinds of comment are read in one go: the star in `// Run: node --test scripts/*.test.mjs`
+// opens no comment that hides the checks below it.
 const expRe = /(?<![\w$])(?<!console\.)(?:expect|assert)\s*[.(]/g
-const live = (s) =>
-  code(s)
-    .replace(/\/\*[\s\S]*?\*\//g, '')
-    .replace(/\/\/.*$/gm, '')
+const live = (s) => code(s).replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '')
 
 // A test that goes with its own line is taken out of the old text, and all the rest is compared
 // as always: the line excuses this test and nothing else. It is no code, and no reason for the

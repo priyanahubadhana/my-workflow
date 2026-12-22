@@ -95,6 +95,13 @@ test('without its line the test stays, and the message holds the line to write',
   assert.doesNotMatch(out.stderr, /on that line \(or the line above\)/)
 })
 
+test('a comment line with a star in it does not hide the tests below it', () => {
+  // The first line of the test files here. All up to the next star and slash counted as a comment.
+  const src = `// Run: node --test scripts/*.test.mjs\n${SRC}const end = /x.*/\n`
+  blocks(write(src.replace(WORD, ''), src), /removes assertions/)
+  passes(write(src.replace(WORD, GONE), src))
+})
+
 for (const [name, text] of [
   [
     'the bare form of the message',
@@ -304,6 +311,8 @@ test('an emptied test file stays blocked; a file whose tests all went with their
   const one = file(WORD)
   passes(write(GONE + '\n', one))
   passes(change([swap(WORD, GONE)], one))
+  // vitest and jest call a file with no test an error.
+  passes(write(`${GONE}\ntest.todo('nothing is left to check here')\n`, one))
 })
 
 // Honest changes beside a removal.
@@ -396,6 +405,7 @@ test('a whole test file of main never goes in one command, also with a reason', 
     const out = run(dir, 'Bash', { command })
     blocks(out, /deletes a whole test file that main already has/)
     assert.match(out.stderr, /removed test "<its title>"/, command)
+    assert.match(out.stderr, /takes a `test\.todo\('<what went>'\)`/)
   }
 })
 
@@ -474,6 +484,23 @@ test('no test, only words')
   )
   const out = change([swap(src.trimEnd(), line('a'))], file(src, LAST))
   blocks(out, /takes checks out of the code outside the tests/)
+})
+
+test('a line with tabs in a file with spaces does not end a test', () => {
+  const src = `test.describe('group', () => {
+  test('a', () => {
+\t\tselection.empty()
+    assert.equal(1, 1)
+  })
+})
+`
+  assert.equal(readTests(src).tests[0].text.split('\n').length, 4)
+})
+
+test('a test without braces ends before the empty lines under it', () => {
+  const own = `test('a', () =>\n  assert.equal(1, 1))`
+  assert.equal(readTests(`${own}\n\n${LAST}\n`).tests[0].text, own)
+  passes(change([swap(own, line('a'))], file(own, '', LAST)))
 })
 
 test('one-line tests, tests in a loop and tests with settings are read whole', () => {
