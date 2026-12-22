@@ -1,5 +1,11 @@
 # Changelog
 
+## Approved tests match on Windows and on GitHub, 21 Dec 2026
+
+- What: the register of reviewed tests now reads every test with the same line ends, so a test that the reviewer approved on Windows (CRLF) is the same test on GitHub (LF), and the other way round. A register made on Windows before this fix is still read. A real change of a test is still caught, on both sides (3 new tests, red before the fix).
+- Why: owner, 21 Dec 2026, by voice: "Make sure they are fixed at the root cause." In photo-cleaner (pull request 5), the guard replay was red on GitHub for two test files that nobody had changed. `scripts/lib.mjs` already had `lf` for this; `reviewed-tests.mjs` did not use it.
+- Files: `scripts/reviewed-tests.mjs`, `scripts/guard-reviewed-tests.test.mjs`, `CHANGELOG.md`.
+
 ## The final plan of 19 Dec (outside audit), 19 Dec 2026
 
 - What: the audit's patch, applied whole and tested as one: the set-up script checks GitHub first and stops with "Not set up yet" in 11 cases; guards read the real branch and the file's own repository (a bare push from a folder on main no longer reaches main; approved pictures are guarded in a ticket's own copy, against the list as it was before the change); the replay reads non-English file names; helpers get only the short core; `check-tickets.mjs` fails on a missing Size line and on a state file that lags; `scripts/whole-line.test.mjs` walks 11 steps from an empty repository; 40 rule-book edits (step map steps 0, 1, 3, 4, 5, 12, 13 and rules F13, G06, A03, F05, F21, P07, P27, F12, P15, P16) and four new spec-form lines (Size, Time guide, Shape, Must never happen). The owner's three choices: a phase is one pass through steps 1 to 14 for one feature, a stage a group of phases that ends with something usable (the "Words" line of the rule book); Claude proposes the blank `CLAUDE.md` lines and they stay blank until the owner's yes (rule P29, D-0015 (e)); the question-page skill `to-questionnaire` has no lock and the grill skill starts it (rule K01, D-0021). D-0008, D-0015 and D-0021 are rewritten in place; their old entries are in the archive. Four Doubt lines that these changes settle are removed.

@@ -578,6 +578,60 @@ test('the register and a reviewed file are the same in any letter case', () => {
   assert.equal(file.status, 2, file.stderr)
 })
 
+// Windows ends lines with CRLF and GitHub with LF; the text of a template literal and a
+// `//` comment in a table both cross a line end (photo-cleaner, 21 Dec 2026).
+const LINES = [
+  "test('reads two lines', () => {",
+  '  assert.equal(read(`one',
+  'two`), 2)',
+  '})',
+  'for (const [name, n] of [',
+  "  ['a', 1], // the first",
+  "  ['b', 2],",
+  ']) test(name, () => assert.equal(read(name), n))',
+  '',
+]
+const [LF, CRLF] = [LINES.join('\n'), LINES.join('\r\n')]
+
+for (const [from, approved, to, now] of [
+  ['Windows', CRLF, 'GitHub', LF],
+  ['GitHub', LF, 'Windows', CRLF],
+])
+  test(`tests approved on ${from} are the same tests on ${to}`, async () => {
+    const { problems } = await import('./reviewed-tests.mjs')
+    const dir = mkdtempSync(join(tmpdir(), 'reviewed-eol-'))
+    writeFileSync(join(dir, 'a.test.mjs'), approved)
+    const r = spawnSync('node', [cli, 'approve', 'a.test.mjs'], {
+      cwd: dir,
+      encoding: 'utf8',
+    })
+    assert.equal(r.status, 0, r.stderr)
+    const { tests } = JSON.parse(
+      readFileSync(join(dir, '.claude/reviewed-tests.json'), 'utf8'),
+    )
+    assert.equal(tests.length, 2)
+    assert.deepEqual(problems(tests, now), [])
+    // A real change is still caught, on either side.
+    assert.equal(problems(tests, now.replace('), 2)', '), 3)')).length, 1)
+    assert.equal(problems(tests, now.replace("['b', 2]", '')).length, 1)
+  })
+
+test('a register made on Windows before this fix is still read', async () => {
+  const { problems, squeeze } = await import('./reviewed-tests.mjs')
+  const body = CRLF.slice(
+    CRLF.indexOf("'reads two lines'") + "'reads two lines'".length,
+    CRLF.indexOf('})') + 2,
+  )
+  const sha = createHash('sha256')
+    .update(JSON.stringify([squeeze(body)]))
+    .digest('hex')
+  const old = [{ name: 'reads two lines', body: `v3:${sha}` }]
+  for (const now of [LF, CRLF]) {
+    assert.deepEqual(problems(old, now), [])
+    assert.equal(problems(old, now.replace('), 2)', '), 3)')).length, 1)
+  }
+})
+
 test('a register written with the body-only fingerprint (v2) is still read', async () => {
   const { squeeze } = await import('./reviewed-tests.mjs')
   const body = SRC.slice(

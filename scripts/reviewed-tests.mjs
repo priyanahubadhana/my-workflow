@@ -20,6 +20,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { lf } from './lib.mjs'
 
 export const REGISTER = '.claude/reviewed-tests.json'
 
@@ -196,8 +197,11 @@ function standsPlain(src, call) {
 // Every test in a source text: its name, its body and, for a test that takes its cases from
 // outside its own body (`fed`), the rest of the file. The rest of the file is the whole text
 // without the plain tests, so a new plain test beside it changes nothing.
-export function testsOf(src0) {
-  const src = String(src0)
+// Lines end the same way on Windows and on GitHub here (`lf`): JavaScript itself reads a line
+// end in a template literal as \n, so a line end never changes a test.
+export const testsOf = (src) => readTests(lf(src))
+
+function readTests(src) {
   const found = []
   for (const call of callsIn(src)) {
     let open = call.open
@@ -279,6 +283,10 @@ export function readRegister(root) {
 export function problems(entries, afterSrc) {
   const tests = testsOf(afterSrc)
   const byName = new Map(tests.map((t) => [t.name, t]))
+  // An entry approved on Windows before 21 Dec 2026 holds the fingerprint of the CRLF text.
+  const onWindows = new Map(
+    readTests(lf(afterSrc).replace(/\n/g, '\r\n')).map((t) => [t.name, t]),
+  )
   const out = []
   for (const e of entries) {
     const t = byName.get(e.name)
@@ -286,7 +294,8 @@ export function problems(entries, afterSrc) {
       out.push(`removes or renames the reviewed test "${e.name}"`)
       continue
     }
-    if (printOf(e.body)(t.body, t.around) === e.body) continue
+    const same = (x) => x && printOf(e.body)(x.body, x.around) === e.body
+    if (same(t) || same(onWindows.get(e.name))) continue
     // Say which part changed: the body, or what the test takes from outside its body.
     const bodySame =
       String(e.body).startsWith('v3:') &&
