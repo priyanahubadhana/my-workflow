@@ -1,6 +1,6 @@
 # my-workflow
 
-The one universal rule book and skill set, packaged as a Claude Code plugin that every project installs: Learning Notes, the video editor, the Skill Lab and the Obsidian project.
+The one universal rule book and skill set, packaged as a Claude Code plugin that every new project installs.
 
 ## Start here
 
@@ -10,7 +10,7 @@ The one universal rule book and skill set, packaged as a Claude Code plugin that
 4. **Set up a project.** Create the repository on GitHub with the box "Add a README file" ticked, clone it, open Claude Code in that folder and type `/my-workflow:setup-project`. Claude makes the default files on a work branch, opens a pull request and tells you what to press.
 5. **Start.** After you merge that pull request, open a new chat in the folder and say in one sentence what you want to build. Claude names each next step and the command to type.
 
-**Status: version 0.1.0, a draft.** It is the newest skill set from Learning Notes (branch `claude/handoff-split-s05-s12-fquvve`, commit `21ac4c2`, with the `verify-app` fix), packaged as a plugin. It is not built from the video editor's 10 Dec copy, which fell behind (video editor `docs/WORKFLOW-LESSONS-SORTED.md`, lesson A). The video editor's own improvements are listed in `docs/VIDEO-EDITOR-LEARNINGS.md`; its stronger guards (items 1 to 5, owner's yes 14 Dec) are ported. The one rule book becomes version 1.0. Rule changes happen only in this repository.
+**Status: in use since 19 Dec 2026; two projects are built with it.** It began as the newest skill set from Learning Notes (branch `claude/handoff-split-s05-s12-fquvve`, commit `21ac4c2`, with the `verify-app` fix), packaged as a plugin. It is not built from the video editor's 10 Dec copy, which fell behind (video editor `docs/WORKFLOW-LESSONS-SORTED.md`, lesson A). The video editor's own improvements are listed in `docs/VIDEO-EDITOR-LEARNINGS.md`; its stronger guards (items 1 to 5, owner's yes 14 Dec) are ported. Rule changes happen only in this repository.
 
 ## What is inside
 
@@ -66,11 +66,9 @@ A plugin cannot carry permission rules (Anthropic's plugin docs), so the deny an
 - The template's allow and ask lists lost the two Learning Notes lines (Playwright and the `learning-notes` MCP server).
 - Prettier formatting with Learning Notes' own settings (`.prettierrc.json`); no wording changed.
 
-## Open before 1.0
+## The rule book
 
-- The owner's yes to the one rule book: [`RULEBOOK.md`](RULEBOOK.md), written from `docs/RULEBOOK-INVENTORY.md` (105 rules; `node scripts/check-rulebook.mjs` checks that each inventory ID is a rule exactly once). It holds the ported guards (rules G01, G07 to G10).
-- The small yeses (Learning Notes handoff, Pending item 3) and the D11 design (item 2).
-- The owner's "Lock main" ruleset on this repository.
+[`RULEBOOK.md`](RULEBOOK.md) holds the rules, and [`PRINCIPLES.md`](PRINCIPLES.md) holds the owner's principles. `node scripts/check-rulebook.mjs` checks that each ID of `docs/RULEBOOK-INVENTORY.md` is a rule exactly once.
 
 ## Licence and credits
 
