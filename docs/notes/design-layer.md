@@ -85,5 +85,19 @@ Between Explore and Spec, only when a screen is new or changes: load the app's l
 
 ## 6. Still open
 
-- The owner's reference apps, with what he likes in each.
 - Whether the "Make visuals look better." line is worth its cost: try it once on the first notebook screen, with and without.
+
+## 7. The owner's reference apps for note making
+
+Owner, 23 Dec 2026, 02:28 IST, by voice (some words may be misheard):
+
+- **Goodnotes:** "very simple to use, easy to use, and I love its UI"; "everything is one step away, like Apple minimalism".
+- **Notion:** "gives me ability to do everything I wish"; "at the same time, it is so simple [...] to start with".
+- **Obsidian:** "So many things can be done in a single app. It is like a complete database in one app"; "so complex, but at the same time, so simple to use".
+
+What Claude reads in it (not yet confirmed by the owner):
+
+- All three share one idea: easy at the first touch, with great depth behind it. That is draft principle 2 (Simple first), and it is the most important one for the notebook app.
+- Each app gives one thing: Goodnotes the calm screen with tools one step away, Notion the empty page that can become anything, Obsidian the many linked notes that act as one database.
+- The risk: joining all three on one screen gives the crowded look that he turned down before. So the depth has to stay hidden until it is called.
+- Use them as ideas only. Never copy another company's own design (section 1, line 9).
