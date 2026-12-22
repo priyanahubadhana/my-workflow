@@ -211,7 +211,7 @@ _In force: now (since 14 Dec). Source: VEL 8; AUD:160 (Point 5). Changed 19 Dec 
 
 **In plain words:** Claude does all the testing it can do by itself and shows you the proof. You only get what truly needs a human, like how the real Apple Pencil feels on the glass. Example: in the night test, Claude handed you timing checks and screen checks that a browser tool (Playwright) could run; that was the mistake this rule prevents.
 
-_In force: now. Source: AUD:172; CM:50; DEC 14 Dec; NT 1._
+_In force: now. Source: AUD:172; CM:50; DEC 14 Dec; NT 1. Changed 23 Dec 2026: the fact-checked changes of the four audits (D-0030)._
 
 ### [A06] No token gate on work the plan approved
 
@@ -377,7 +377,7 @@ _In force: now. Source: CM:36._
 
 **In plain words:** A plan that has been patched ten times is no longer the plan you approved. At that point the manager stops and asks you whether to plan again with the strongest model. Only you can open that window. Example: in Learning Notes, a feature that moves from one phase to another counts as one change; the tenth such change stops the adding.
 
-_In force: now. Source: CM:25._
+_In force: now. Source: CM:25. Changed 23 Dec 2026: the fact-checked changes of the four audits (D-0030)._
 
 ### [F22] Ideas go to the ideas list
 
@@ -747,7 +747,7 @@ _In force: the reviewer on every ticket, the five notes and `/thermos` at releas
 
 **In plain words:** The two deep inspectors think at medium depth, can read and run things but have no edit tools (the shell stays, so the lock is partial), and give their report to the lead, who saves one sorted page: what must be fixed, what waits for you, what can wait. Example: before a Learning Notes release, one inspector hunts bugs and security holes and the other judges code quality; neither has the edit tools.
 
-_In force: now (since 14 Dec). Source: AUD:163 (Point 8); the edits of the two agent files were made on 16 Dec 2026, on their own branch: `effort: medium` (`high` for a big or risky release), `disallowedTools: Edit, Write, NotebookEdit`, Bash and both rubrics kept, and the note "default base `main`" removed (moved out of the rule on 18 Dec 2026, final plan question 50). Changed 19 Dec 2026: final plan of 19 Dec, card 18 (D-0028)._
+_In force: now (since 14 Dec). Source: AUD:163 (Point 8); the edits of the two agent files were made on 16 Dec 2026, on their own branch: `effort: medium` (`high` for a big or risky release), `disallowedTools: Edit, Write, NotebookEdit`, Bash and both rubrics kept, and the note "default base `main`" removed (moved out of the rule on 18 Dec 2026, final plan question 50). Changed 19 Dec 2026: final plan of 19 Dec, card 18 (D-0028). Changed 23 Dec 2026: the fact-checked changes of the four audits (D-0030)._
 
 ### [P18] A storage change makes the next release a must-have update
 
@@ -881,7 +881,7 @@ _In force: now. Source: AUD:173._
 
 **Not for the build workflow** (19 skills; owner, 18 Dec 2026, D-0025): Claude does not suggest or use these in the build workflow, even when the menu above lists them; the files stay in the plugin, and the owner may still type one by name. `git-guardrails-claude-code` and `setup-pre-commit` (each carries a warning: the first blocks every push, the second takes over the git hooks folder that the push guard uses); `loop-me` (personal life and work loops); `migrate-to-shoehorn` (one TypeScript test library); `perfect-docs` (a library's documentation site); `scaffold-exercises` (Matt Pocock's course exercises); `setup-ts-deep-modules` (a TypeScript-only project scaffold); `software-factory` (a different build system next to `/my-workflow:build`); `wayfinder` (a second planning method, a map of decision tickets on an issue tracker, next to our steps: grill, spec, tickets); `writing-beats`, `writing-fragments` and `writing-shape` (article writing); and the seven Spec Kit skills that rule P01 turns off: `speckit-analyze`, `speckit-checklist`, `speckit-constitution`, `speckit-converge`, `speckit-implement`, `speckit-plan` and `speckit-tasks`. The two kept Spec Kit skills, `speckit-specify` and `speckit-clarify`, run by name only, with no scripts, and list findings only (rule P01). No lock is added (D-0021 (answer 34)).
 
-_In force: now (since 14 Dec); the mechanism for the other work skills is chosen: none, the written menu rule (D-0021 (answer 34)). Source: AUD:126 (R3); AUD:182 (5); AUD:151 (2c); AUD:181 (NT finding 2); HO:122 item 3; VEL 9; D-0021 (answer 34); the "Not for the build workflow" note: D-0025. Changed 19 Dec 2026: final plan of 19 Dec, card 25 (D-0028)._
+_In force: now (since 14 Dec); the mechanism for the other work skills is chosen: none, the written menu rule (D-0021 (answer 34)). Source: AUD:126 (R3); AUD:182 (5); AUD:151 (2c); AUD:181 (NT finding 2); HO:122 item 3; VEL 9; D-0021 (answer 34); the "Not for the build workflow" note: D-0025. Changed 19 Dec 2026: final plan of 19 Dec, card 25 (D-0028). Changed 23 Dec 2026: the fact-checked changes of the four audits (D-0030)._
 
 ### [K02] Our own /explain and verify-app
 

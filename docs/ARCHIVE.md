@@ -185,3 +185,9 @@ Search words: setup-project, auto setup, missing files, never overwrite, created
 By: owner, 17 Dec 2026, about 10:45 IST, by voice: "We don't need to lock it."
 Search words: work skills, lock, disable-model-invocation, work-skills menu, flow skills
 Claude suggests a work skill from the step map's Skill: line or the work-skills menu, and runs it after the owner's yes; no extra mechanism. Only the flow skills are locked: 7 since pull request 36 (rule K01). Was answer 34.
+
+## OLD: D-0013 The two extra lines in the role briefs stay (2026-12-16)
+
+By: owner, 16 Dec 2026, 19:11 UTC, by voice: keep both lines.
+Search words: role-brief extras, tests first, reviewer's check
+"Tests first" in `agents/builder.md` and "The reviewer's check (rules P15 and M01) still runs" in `agents/area-manager.md` stay, because they come from rules already decided. Was answer 17.
