@@ -1,5 +1,11 @@
 # Changelog
 
+## The top of each message names the step; set-up ends with "Your next step", 23 Dec 2026
+
+- What: rule F10's status line has a fourth item, `Step:`: the step of the map and what the owner does next (for example "Step: 5 of 14 (Grill), you next: type /my-workflow:grill-with-docs or say yes"). Work that is no step of the map has no such item. The start note carries it to every chat in one project's repository, because it shows the first sentence of F10; a chat that holds more than one project gets no such note. `/my-workflow:setup-project` ends its reply with the heading "Your next step:" and three fixed lines: merge, open a new chat and say in one sentence what to build, and that Claude then leads through the 15 steps (the main question page at step 5).
+- Why: owner, 23 Dec 2026, "Build lesson 1&2" (D-0034). In the photo-cleaner test the owner finished the set-up and did not know what to do next: the step map reached only Claude.
+- Files: `RULEBOOK.md` (F10), `docs/RULEBOOK-INVENTORY.md`, `scripts/setup-project.mjs`, `scripts/docs.test.mjs`, `skills/setup-project/SKILL.md`, `docs/tests/setup-project-pass-list.md`, `docs/DECISIONS.md`, `docs/STATE.md`, `CHANGELOG.md`.
+
 ## A test can go when the owner approved its removal, 23 Dec 2026
 
 - What: rules G01 and G02 let a test go on the owner's yes, and now the guards have the way for it. In one edit the test goes and its own line comes into the same file: `// test-guard-reason: removed test "<its title>": <who agreed, and why>`. The line excuses this one test and nothing else; every test that stays keeps its number of checks, counted test by test, and the file itself stays. When a removal has no such line, the message holds the exact line to write. An approved test (rule G12) goes the same way in an edit that does nothing else, and the merge waits until the reviewer has approved the file again. The replay shows each removal as a NOTE, and the reviewer looks for the owner's yes to each such line. A command that deletes a whole test file of main is blocked at once, also with a reason; before, only the replay said so.

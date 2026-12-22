@@ -1,6 +1,6 @@
 # Decisions
 
-Next number: D-0034
+Next number: D-0035
 
 The project's decision home: only the decisions that are true today. Before Claude asks the owner a question, it searches here first, and only here (rule F05).
 
@@ -208,6 +208,12 @@ By: owner, 23 Dec 2026, 02:39 IST, on the decision card "Let a test go when you 
 Search words: test guard, remove a test, delete a test, removed test, removed-tests list, test-guard-reason, approved removal, word test, reviewed test, register, reviewer's new look, replay, NOTE, G01, G02, G12
 Rules G01 and G02 already let a test go on the owner's yes; now the guards have the way for it (`scripts/removed-tests.mjs`). In one edit the test goes and its own new line comes into the same file: `// test-guard-reason: removed test "<its title>": <who agreed, and why>`, with a reason of at least 5 words. That line excuses this one test and nothing else: every test that stays keeps its number of checks, counted test by test, and so does the code around the tests. The file itself stays: a test file that main already has never goes whole, also not by a command with a reason. An approved test (rule G12) goes the same way, in an edit that does nothing else, and the merge waits until the reviewer has approved the file again. The replay shows each removal as a NOTE, and `git grep 'removed test "'` shows the whole list of rule G02. No rule changes. Reason: a removal that the owner had approved could not be merged, for example of tests that only search a text for words. Case against: a helper can write the line without the owner's yes; the line, the NOTE and the reviewer make that visible, but no program can prove a yes.
 
+## D-0034 The top of each message names the step and what the owner does next; set-up ends with "Your next step" (2026-12-23)
+
+By: owner, 23 Dec 2026, 04:29 IST, in the thread "Explain the steps after project setup": "Build lesson 1&2" (lessons 1 and 2 of the report `/mnt/project-files/next-steps/AFTER-SETUP.md`, 19 Dec 2026).
+Search words: status line, Step:, you next, next step, what do I do now, after set-up, setup-project, Your next step, owner lost, step map for the owner, keep moving, continue
+Rule F10 now has four items: `Status:`, `Step:` (the step of the map and what the owner does next, for example `Step: 5 of 14 (Grill), you next: type /my-workflow:grill-with-docs or say yes`), `Time left:` and `Needs you:`. Work that is no step of the map (a photo to judge, a change of the rule book) has no `Step:` item. `/my-workflow:setup-project` now ends its reply with the heading "Your next step:" and three fixed lines from `scripts/setup-project.mjs`: merge the pull request, open a new chat and say in one sentence what to build (with an example), and that Claude then leads through the 15 steps, with the main question page at step 5 (in both projects so far a first page came at step 0). Reason: in the first real test project (photo-cleaner, 19 Dec 2026) the owner finished the set-up and did not know what came next: the step map reached only Claude, and the set-up's closing line came after the pull request text with nothing about the road after it. The other three lessons of the report (a starter for step 0, a step for the set-up question cards, a "you say" table in the README) are not built.
+
 ## Decisions to review
 
 Doubts and everyday build decisions, one "Doubt:" line each, for a look back that the owner starts. The open lines come first. A closed line keeps its old words and ends with its reason: "Kept" means that the choice stays, "Done" that the work is finished, "Replaced" that a later text or change took its place.
@@ -249,6 +255,11 @@ The way for an approved removal (D-0033), 23 Dec 2026, four picks of Claude:
 - Doubt: an approved test (rule G12) can leave a file before the reviewer's new look, in an edit that does nothing else, because the reviewer can only approve a file as it is. The replay keeps the pull request closed until then, and the next edit of that file waits for the reviewer. (D-0033)
 - Doubt: a test is read by its brackets, and its lines must also be indented in the usual way. Where the two do not agree, its removal stays blocked: code that is not indented in the usual way, more code behind the end of the test in the same line, a test that holds another test, or a text in backticks inside which the test could already end. Tried with one test in each of 1,448 test files of open projects and our own: 34 removals stayed blocked, all in the tests of a test tool (vitest), 28 of them tests that hold another test or the text of one. (D-0033)
 - Doubt: a test with no `expect` or `assert` of its own (its checks stand in a helper function) can still go without a line, as before: the guard counts checks, not tests. The register of the reviewer sees it, once the reviewer has approved the file. (D-0033)
+
+The step in the top line (D-0034), 23 Dec 2026:
+
+- Doubt: `Step:` and `Needs you:` can say the same thing (for example at step 5: "you next: type /my-workflow:grill-with-docs or say yes" and "Needs you: yes, start the grill"). Both stay: `Step:` is the road, `Needs you:` is what blocks the work now; one may be merged into the other at a look back if the top lines feel long. (D-0034)
+- Doubt: the example sentence in the set-up's closing lines is a photo app (the test project of 19 Dec), the same in every project; it shows the size of one sentence, not what to build. (D-0034)
 
 ### Closed
 

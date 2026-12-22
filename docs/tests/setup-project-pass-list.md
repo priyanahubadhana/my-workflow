@@ -34,7 +34,8 @@ The same path runs by itself in `scripts/setup-project.test.mjs` (the "door" tes
 - [ ] Step 5: the list shows "Created:" with six files (`CLAUDE.md`, `CHANGELOG.md`, `docs\DECISIONS.md`, `docs\IDEAS.md`, `docs\STATE.md`, `.claude\settings.json`) and "Skipped, because it already existed:" with `README.md`.
 - [ ] Step 5: the list names the work branch `setup-project` and a line "GitHub's lock on main: ...". For a private repository on a free plan the line says that GitHub cannot lock main here.
 - [ ] Step 5: Claude commits on the work branch, pushes only that branch and opens a pull request. `git log main` on the PC shows no new commit.
-- [ ] Step 5: Claude ends with 'Press "Merge pull request" on GitHub.' and "Then open a new chat in this folder and tell me in one sentence what you want to build."
+- [ ] Step 5: the reply ends with the heading "Your next step:" and three lines: 'Press "Merge pull request" on GitHub ...', "Then open a new chat in this folder and tell me in one sentence what you want to build, for example: ..." and "From there I take you through the 15 steps of the work (0 to 14) ...". Nothing comes after them.
+- [ ] Step 7: the first reply's top lines include "Step: 0 of 14 (Project heading), you next: ..." (rule F10).
 - [ ] Step 7: after `git switch main` and `git pull`, the chat opens with "Working in setup-test"; the second run lists all seven files as skipped and creates none.
 - [ ] `CLAUDE.md` shows the "Quality list" and "Tool picks" lines as blank.
 

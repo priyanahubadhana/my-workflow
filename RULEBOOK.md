@@ -165,13 +165,13 @@ _In force: now. Source: CM:33; AUD:212 (D24, clash 12); owner, 15 Dec 2026, page
 
 ### [F10] The status line
 
-**Rule (STE):** Start each message to the owner with three items: `Status:`, `Time left:` (for this phase and for the whole project, each marked measured, estimate or not known yet) and `Needs you: no` or `Needs you: yes, <what>`.
+**Rule (STE):** Start each message to the owner with four items: `Status:`, `Step:` (the step of the map and what the owner does next, for example `Step: 5 of 14 (Grill), you next: type /my-workflow:grill-with-docs or say yes`), `Time left:` (for this phase and for the whole project, each marked measured, estimate or not known yet) and `Needs you: no` or `Needs you: yes, <what>`. Take the step from the `Current step:` line of the live state file (rule P27), and take what the owner does next from the step's line in the map: the command the owner starts, the yes the step waits for, or what the owner shows or tells. When the work waits for that, `Needs you:` says yes. When the step needs nothing from the owner, write `you next: nothing, Claude works`. In a scratch session (rule P28), and for work that is no step of the map (a photo to judge, a change of this book), leave `Step:` out.
 
-**Reason:** the owner is busy and may read only the top of a message; these three lines tell the owner at once whether to act.
+**Reason:** the owner is busy and may read only the top of a message; these lines tell the owner at once whether to act. The `Step:` item was added because the step map reached only Claude: in the first real test project (photo-cleaner, 19 Dec 2026) the owner finished the set-up and did not know what came next or how to keep moving.
 
-**In plain words:** The top of every message tells you in three short lines where the work stands, how long is left, and whether Claude needs something from you. Example: "Status: ticket 3 of 5 built. Time left: phase 2 days (estimate), project not known yet. Needs you: no."
+**In plain words:** The top of every message tells you in four short lines where the work stands, which of the 15 steps you are on and what you do next, how long is left, and whether Claude needs something from you. So you always see the road, and you never have to remember a command. Example: "Status: the plan is talked through. Step: 5 of 14 (Grill), you next: type /my-workflow:grill-with-docs or say yes. Time left: not known yet. Needs you: yes, start the grill." Another: "Status: exploring your three example apps. Step: 2 of 14 (Explore), you next: nothing, Claude works. Time left: not known yet. Needs you: no."
 
-_In force: now. Source: CM:41._
+_In force: now. Source: CM:41. Changed 23 Dec 2026: the `Step:` item (owner, 23 Dec 2026, "Build lesson 1&2", D-0034)._
 
 ### [A01] The one always-ask list
 
