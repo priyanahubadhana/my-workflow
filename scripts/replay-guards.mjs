@@ -137,10 +137,11 @@ try {
         f === '.claude/reviewed-tests.json'
       )
         continue
-      // An archive that only grew at its end (rule F05): every old character is still there.
+      // An archive that only grew at its end (rule F05): every old line is still there, whole.
+      // The last one too, so an old file with no line end at its very end is read with one.
       if (name === 'guard-rules.mjs' && status === 'M' && isArchiveFile(f)) {
-        const old = lf(show(from, f))
-        if (old && lf(after).startsWith(old)) {
+        const old = lf(show(from, f)).replace(/\n?$/, '\n')
+        if (lf(after).startsWith(old)) {
           console.log(`NOTE   ${f} (entries added at the end: rule F05)`)
           continue
         }
