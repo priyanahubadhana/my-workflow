@@ -20,7 +20,6 @@ import { input, isMain, lf } from './lib.mjs'
 
 const PLUGIN = join(dirname(fileURLToPath(import.meta.url)), '..')
 const BOOK = join(PLUGIN, 'RULEBOOK.md')
-const PRINCIPLES = join(PLUGIN, 'PRINCIPLES.md')
 
 // Claude Code keeps 10,000 characters of hook output; the test keeps every step
 // under this limit.
@@ -155,8 +154,6 @@ export function findGitRoot(dir) {
  * `source` is the SessionStart source: after a compact the chat is not new, so
  * the "open your first reply with" line is left out (question 12). */
 export function build(cwd, text0, { source = 'startup', paths = {} } = {}) {
-  const bookPath = paths.book ?? BOOK
-  const principlesPath = paths.principles ?? PRINCIPLES
   const pluginPath = paths.plugin ?? PLUGIN
   const book = lf(text0)
   let root = findGitRoot(cwd)
@@ -194,11 +191,14 @@ export function build(cwd, text0, { source = 'startup', paths = {} } = {}) {
   const out = [
     head,
     '',
-    `The rule book: ${bookPath}. The principles: ${principlesPath}; read them at the start of the work. The my-workflow folder (written <my-workflow> in the skills): ${pluginPath}. Below, each rule is in short form. The short form of an every-step rule is enough to act on; read it in full in the rule book when it does not settle your case. When the step changes during the chat, read the new step's rules in full there (rule P27). The step below is the step of this folder as it is now: when the owner says "continue on <branch>", fetch that branch, switch to it and read its state file first (rule F12).`,
+    `The my-workflow folder (written <my-workflow> in the skills): ${pluginPath}. It holds the rule book (RULEBOOK.md) and the principles (PRINCIPLES.md); read the principles at the start of the work. Below, each rule is in short form. The short form of an every-step rule is enough to act on; read it in full in the rule book when it does not settle your case. When the step changes during the chat, read the new step's rules in full there (rule P27). The step below is the step of this folder as it is now: when the owner says "continue on <branch>", fetch that branch, switch to it and read its state file first (rule F12).`,
     '',
     'Step map (my-workflow rule book, rule P27):',
     '',
-    map.text,
+    map.text
+      .split('\n\n')
+      .filter((p) => !p.includes('Rules that hold in every step:'))
+      .join('\n\n'),
     '',
     'Rules for every step (short form):',
     ...every,

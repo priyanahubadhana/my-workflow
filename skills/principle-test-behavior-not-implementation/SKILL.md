@@ -4,7 +4,7 @@ description: "Apply when you write, change, or keep a test. Assert what the code
 user-invocable: false
 ---
 
-**In this project (local line):** never delete or weaken a test (rule G01 Never throw away or weaken a test, of the my-workflow rule book). Rewrite a test only into an equal or stronger check of the same behaviour.
+**In this project (local line):** rules G01 (Never throw away or weaken a test) and G02 (The removed-tests list) of the my-workflow rule book say when a test may go, and how.
 
 # Test Behavior, Not Implementation
 
@@ -16,5 +16,3 @@ Judge each test against two imagined edits:
 - **Change the internals** and keep every observable result. If the test fails, it is pinned to the implementation.
 
 Keep a test that catches the first edit and survives the second. Rewrite or delete the rest. Drive the code through its public interface with a concrete input, and derive the expected value from the requirement. What an external service receives is behavior. A call to an internal helper is not. Pair "this never happens" with a case where it does happen. Assert the error type that callers branch on, not the message. A constant pin is behavior when the value is a promise to users, such as a documented default, so name that promise.
-
-**Local line:** "Rewrite or delete the rest" never means delete here: rule G01 wins. A test pinned to the internals is rewritten into an equal or stronger check of the same behaviour; it is never deleted, skipped or loosened.

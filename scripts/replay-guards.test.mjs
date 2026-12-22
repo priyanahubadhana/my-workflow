@@ -284,3 +284,50 @@ test('a changed file with a space or a Hindi name is replayed, not skipped', () 
   r.commit('redraw')
   assert.equal(r.replay().status, 2)
 })
+
+// Rule F05 moves an old decision to the archive as an entry added at the end. The replay sees a
+// whole file, so an added entry looked like a rewrite and was blocked at the merge (19 Dec 2026).
+const ARCHIVE = '# Archive\n\n## Old decisions\n\nOLD: D-0001 first entry\n'
+const ADDED = ARCHIVE + '\nOLD: D-0002 second entry\n'
+// The same archive with no line end after its last line (found by the check of 23 Dec 2026).
+const OPEN_END = ARCHIVE.trimEnd()
+for (const [name, after, want, before = ARCHIVE] of [
+  ['an entry added at the end of the archive passes', ADDED, 0],
+  [
+    'an entry added with Windows line ends passes',
+    ADDED.replace(/\n/g, '\r\n'),
+    0,
+  ],
+  [
+    'an old line of the archive that changed is blocked',
+    ADDED.replace('first', 'another'),
+    2,
+  ],
+  ['an archive that got shorter is blocked', '# Archive\n', 2],
+  [
+    'an entry put in the middle of the archive is blocked',
+    ARCHIVE.replace('OLD: D-0001', 'OLD: D-0002 second entry\n\nOLD: D-0001'),
+    2,
+  ],
+  [
+    'words added to the last old line are blocked, also when no line end follows it',
+    OPEN_END + ', except on Fridays\n',
+    2,
+    OPEN_END,
+  ],
+  [
+    'an entry added to an archive with no line end after its last line passes',
+    ADDED,
+    0,
+    OPEN_END,
+  ],
+])
+  test(name, () => {
+    const r = repo({ 'docs/ARCHIVE.md': before })
+    r.put({ 'docs/ARCHIVE.md': after })
+    r.commit('change')
+    const out = r.replay()
+    assert.equal(out.status, want, out.stdout + out.stderr)
+    if (want === 0)
+      assert.match(out.stdout, /NOTE {3}docs\/ARCHIVE\.md \(entries added/)
+  })

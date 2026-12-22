@@ -40,7 +40,7 @@ Time guide: {the guide from the size and the importance; a guide, not a limit (r
 3 to 5 scenarios, and at least one where something goes wrong. Keep each scenario's name and the owner's words.
 
 - **{Scenario name}:** {saw} → {expected}. Proof: {what you see in the real app, and how it is proven: unit, live, perf}.
-- **Must never happen:** {the owner's line, in the owner's words; or "none given"}. Proof: {the test that guards it}.
+- **Must never happen:** {the owner's line, in the owner's words; or "none given"}. Proof: {what you would see if it broke, and the test (or, where no test can see it, the run) that shows it}.
 
 ### Design and quality check
 
