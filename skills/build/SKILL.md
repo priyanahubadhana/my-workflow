@@ -1,6 +1,6 @@
 ---
 name: build
-description: 'Build a feature from its tickets: the next ready tickets go to builders, an Opus reviewer checks every ticket, and the work ends as one reviewed pull request for the owner (rule P24 of the my-workflow rule book). Use at step 9 of the step map, after the tickets are saved; the owner types /my-workflow:build.'
+description: 'Build a feature from its tickets: the next ready tickets go to builders, an Opus reviewer checks every ticket, and the work ends as one reviewed pull request for the owner (rule P24 of the my-workflow rule book). Use at step 9 of the step map, after the tickets are saved; the owner starts it (rule K01).'
 disable-model-invocation: true
 ---
 
