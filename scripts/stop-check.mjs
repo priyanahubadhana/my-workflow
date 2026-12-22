@@ -108,13 +108,15 @@ if (cfg.test) {
 
 // P13: the report quotes real test output in a code block, with a pass line and no failure.
 const blocks = [...msg.matchAll(/```[^\n]*\n([\s\S]*?)```/g)].map((m) => m[1])
-// Node's own runner puts a sign in front of each count: "# pass 21" in Node 22, "ℹ pass 21"
-// since Node 23, and Windows can garble it. So any sign counts, for the green and the red
-// lines alike. "cancelled" is a test that ran out of time: the run is red with "fail 0".
+// Node's own runner puts a sign in front of each count: "#" in Node 22, "ℹ" since Node 23.
+// Windows can garble "ℹ", then its last piece is "╣" or "¹", or lose it ("?" or U+FFFD). Only
+// these signs count, for the green and the red lines alike: "-pass 1" (ffmpeg) is no result,
+// and "--fail 2>&1" (curl) is no failure. "pass 0" is a run that found no test. "cancelled" is
+// a test that ran out of time: the run is red with "fail 0".
 const passRe =
-  /\b\d+\s+(passed|passing|pass)\b|[^\s\w]\s*pass\s+\d+|\bTests?:\s+\d+\s+passed|\b\d+\/\d+\b.*\b(pass|behave)|\bok\b.*\d+|✓/i
+  /\b\d+\s+(passed|passing|pass)\b|(?:[#?╣¹\uFFFD]|ℹ\uFE0F?)\s*pass\s+[1-9]|\bTests?:\s+\d+\s+passed|\b\d+\/\d+\b.*\b(pass|behave)|\bok\b.*\d+|✓/i
 const failRe =
-  /\b([1-9]\d*)\s+(failed|failing)\b|[^\s\w]\s*(fail|cancelled)\s+[1-9]|\bFAIL\b/
+  /\b([1-9]\d*)\s+(failed|failing)\b|(?:[#?╣¹\uFFFD]|ℹ\uFE0F?)\s*(fail|cancelled)\s+[1-9]|\bFAIL\b/
 if (!blocks.some((b) => passRe.test(b) && !failRe.test(b)))
   problems.push(
     'your report does not quote green test output (rule P13). Run the tests and paste the real output, with its pass line, in a code block.',

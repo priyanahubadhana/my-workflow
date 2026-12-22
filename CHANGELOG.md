@@ -2,9 +2,9 @@
 
 ## The check on builder reports reads newer Node versions, 23 Dec 2026
 
-- What: the stop check (rule P13) reads the summary of Node's own test runner with any sign in front of it: "# pass 21" (Node 22), "ℹ pass 21" (Node 23 and newer), or that sign garbled by Windows. It learned the red lines together with the green one: "ℹ fail 1", and "cancelled 1", which is a test that ran out of time. A red report is still sent back, once.
-- Why: owner, 23 Dec 2026, 02:39 IST: "Yes, build and merge it" (D-0032). The owner's PC has a newer Node than 22, so each honest report of a helper there was sent back once for nothing.
-- Files: `scripts/stop-check.mjs`, `scripts/stop-check.test.mjs` (16 new tests), `docs/DECISIONS.md`, `docs/STATE.md`, `CHANGELOG.md`.
+- What: the stop check (rule P13) reads the summary of Node's own test runner with its sign in front of it: "# pass 21" (Node 22), "ℹ pass 21" (Node 23 and newer), or that sign garbled or lost by Windows. It learned the red lines together with the green one: "ℹ fail 1", and "cancelled 1", which is a test that ran out of time. A red report is still sent back, once, and so is "pass 0", a run that found no test.
+- Why: owner, 23 Dec 2026, 02:39 IST: "Yes, build and merge it" (D-0032). The owner's PC has a newer Node than 22, so the check would send an honest report of a helper there back once, on each ticket, for nothing.
+- Files: `scripts/stop-check.mjs`, `scripts/stop-check.test.mjs` (25 new tests), `docs/DECISIONS.md`, `docs/STATE.md`, `CHANGELOG.md`.
 
 ## The look back is done: 37 doubt lines closed, 23 Dec 2026
 

@@ -173,15 +173,17 @@ test('the real build error is shown, not only an exit code', () => {
 })
 
 // Node's own test runner ends with a summary, one line for each count, and a sign in front of
-// each line: "#" in Node 22, "ℹ" since Node 23 (the owner's PC, 20 Dec 2026: every honest report
-// was sent back once). An emoji of that sign has a second, unseen character, and Windows can
-// garble the sign. The sign differs; the words after it do not.
+// each line: "#" in Node 22, "ℹ" since Node 23, as on the owner's PC. An emoji of that sign has a
+// second, unseen character, and Windows can garble the sign or lose it. The sign differs; the
+// words after it do not.
 const SIGNS = [
   ['Node 22', '#'],
   ['Node 23 and newer', 'ℹ'],
   ['Node 23 and newer, written as an emoji', 'ℹ\uFE0F'],
   ['Node 23 and newer, garbled in one Windows way', 'Γä╣'],
   ['Node 23 and newer, garbled in another Windows way', 'â„¹'],
+  ['Node 23 and newer, the sign lost', '?'],
+  ['Node 23 and newer, the sign not readable', '\uFFFD'],
 ]
 const summary = (sign, { pass = 21, fail = 0, cancelled = 0 } = {}) =>
   [
@@ -217,4 +219,30 @@ for (const [name, sign] of SIGNS) {
 
 test('the word "pass" with a number but no sign in front is no test result', () => {
   assert.equal(held('The compiler finished pass 3 of 3.'), true)
+})
+
+test('a line that only looks like a count is no test result', () => {
+  for (const line of [
+    'ffmpeg -y -i in.mp4 -pass 1 -an -f null /dev/null',
+    'minify: pass 2 of 3',
+    '- pass 1: collect the names',
+    'tests 21, pass 21, fail 0', // typed again by hand, not the real output
+  ])
+    assert.equal(held(line), true, line)
+})
+
+test('the red words in a command or a title leave a green summary green', () => {
+  for (const sign of ['#', 'ℹ'])
+    for (const line of [
+      '$ curl -s localhost:3000 --fail 2>&1',
+      'ok 1 - login: fail 3 times locks the account',
+      '▶ fail 3 times',
+      '✔ cancelled 2 days before the start',
+    ])
+      assert.equal(held(`${line}\n${summary(sign).join('\n')}`), false, line)
+})
+
+test('a run that found no test is no proof', () => {
+  for (const sign of ['#', 'ℹ'])
+    assert.equal(held(summary(sign, { pass: 0 }).join('\n')), true, sign)
 })

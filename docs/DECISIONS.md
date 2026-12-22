@@ -200,7 +200,7 @@ The four audits of 22 Dec 2026 count as the look back of this repository (step 1
 
 By: owner, 23 Dec 2026, 02:39 IST, on the decision card "Teach the check on builder reports to read the test results of your PC?": "Yes, build and merge it"; and by voice: "I agreed both. Next."
 Search words: stop check, Stop hook, builder report, quoted test output, sent back once, Node 22, Node 23, Node 26, spec reporter, ℹ pass, ℹ fail, cancelled, ran out of time, green line, red line
-`scripts/stop-check.mjs` (rule P13) now reads the summary of Node's own test runner with any sign in front of it: "# pass 21" (Node 22), "ℹ pass 21" (Node 23 and newer, as on the owner's PC), or that sign garbled by Windows. It learned the green and the red lines together, so a red report is still sent back. No rule changes. Reason: on a computer with a newer Node, such as the owner's PC, the check did not know the green line, so it sent each honest report back once, on every ticket. Case against: one more pattern in a safety script, only to save one round for each ticket.
+`scripts/stop-check.mjs` (rule P13) now reads the summary of Node's own test runner with its sign in front of it: "# pass 21" (Node 22), "ℹ pass 21" (Node 23 and newer, as on the owner's PC), or that sign garbled or lost by Windows. It learned the green and the red lines together, so a red report is still sent back, and so is "pass 0", a run that found no test. No rule changes. Reason: on a computer with a newer Node, such as the owner's PC, the check did not know the green line, so it would send an honest report back once, on each ticket. Case against: one more pattern in a safety script, only to save one round for each ticket.
 
 ## Decisions to review
 
