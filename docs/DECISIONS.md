@@ -1,6 +1,6 @@
 # Decisions
 
-Next number: D-0032
+Next number: D-0033
 
 The project's decision home: only the decisions that are true today. Before Claude asks the owner a question, it searches here first, and only here (rule F05).
 
@@ -196,6 +196,12 @@ By: owner, 23 Dec 2026, 01:46 IST, on the page "Your final list: 22 questions", 
 Search words: look back, retro, step 14, four audits, Doubt lines, open lines, closed lines, kept, done, replaced
 The four audits of 22 Dec 2026 count as the look back of this repository (step 14 of the map). 37 of the 42 "Doubt:" lines of that day are closed below, each with its reason: 28 stay as they were decided, and 9 were overtaken by later changes. One more was settled by pull request 48 (the archive guard). Four stay open, each until its own event: the next build on the owner's PC (which folder the Stop hook tests; the copied five stops), the first triage of a real bug (the two headings in a bug ticket), and the `/explain` skill of rule K02 (the two small skills that would move into it). Only the owner starts a look back, as before (D-0008). Reason: the audits read the two projects built with this rule book, with their tests and results, so a look back of its own would read the same work once more; what we may lose is a lesson that stands only in a chat.
 
+## D-0032 The check on builder reports reads the test output of newer Node versions (2026-12-23)
+
+By: owner, 23 Dec 2026, 02:39 IST, on the decision card "Teach the check on builder reports to read the test results of your PC?": "Yes, build and merge it"; and by voice: "I agreed both. Next."
+Search words: stop check, Stop hook, builder report, quoted test output, sent back once, Node 22, Node 23, Node 26, spec reporter, ℹ pass, ℹ fail, cancelled, ran out of time, green line, red line
+`scripts/stop-check.mjs` (rule P13) now reads the summary of Node's own test runner with any sign in front of it: "# pass 21" (Node 22), "ℹ pass 21" (Node 23 and newer, as on the owner's PC), or that sign garbled by Windows. It learned the green and the red lines together, so a red report is still sent back. No rule changes. Reason: on a computer with a newer Node, such as the owner's PC, the check did not know the green line, so it sent each honest report back once, on every ticket. Case against: one more pattern in a safety script, only to save one round for each ticket.
+
 ## Decisions to review
 
 Doubts and everyday build decisions, one "Doubt:" line each, for a look back that the owner starts. The open lines come first. A closed line keeps its old words and ends with its reason: "Kept" means that the choice stays, "Done" that the work is finished, "Replaced" that a later text or change took its place.
@@ -220,7 +226,6 @@ The fact-checked changes of the four audits (D-0030), 23 Dec 2026:
 
 - Doubt: rule P07 and the plain words of rules P24 and P27 also said "type" for a flow skill, against the new words of rule K01; one word in each now says "start". Left as they are, because typing stays one of the ways: rule F12 ("each command to type"), the example of rule K01, `README.md`, `docs/tests/step-map-pass-list.md` and `docs/RULEBOOK-INVENTORY.md`. (D-0030)
 - Doubt: the owner's page said that `node --test` "does not see" the tests of another tool "and stays green"; the build skill says it more exactly. Tried on Node 22.24 with vitest 5.1.2: it misses `c.spec.ts` and `d.test.tsx` and stays green, and it fails on `a.test.ts` and `b.test.js`, which are good tests. (D-0030)
-- Doubt (waits for the owner): the stop check does not know the output of newer Node versions. Tried with Node 24.24: `node --test` ends with "ℹ pass 1", and `scripts/stop-check.mjs` says that the report "does not quote green test output", so on such a computer it holds a builder once for nothing. The owner's PC is one: the first build there quoted "ℹ pass 21" (photo-cleaner `.scratch/photo-coach/issues/03-coach-remembers-lessons.md:26`). Pick: teach it that line, and the line "ℹ fail" with it, so that a red report cannot pass, in a guard pull request of its own. (D-0030)
 - Doubt (waits for the owner): rules G01 and G02 let a test go on the owner's yes, with a `test-guard-reason:` line, but the test guard has no such way. Tried: a test taken out, with a reason of nine words in its place, is blocked ("removes assertions"). A whole test file deleted with the reason in the command passes the live guard, but the replay on the pull request blocks it ("empties a test file"). So a removal that the owner approved cannot be merged. Pick: let a test go only when a line with its title and a reason stands in its place, and every test that stays keeps all its checks; in a guard pull request of its own. (G02)
 - Doubt: the decision skill and the starter of the archive now say "the end of the file", as rule F05 and the guards do. The three headings of the archive stay, because rule F05 names them, so a new entry stands under the last heading. (D-0030)
 - Doubt: the question page behind D-0030 is not in `docs/questions/`, where rule P26 wants it, because it also asks about other projects, which do not belong in this repository. The owner's words on this repository stand in D-0030. (D-0030)
@@ -229,7 +234,15 @@ The look back (D-0031), 23 Dec 2026:
 
 - Doubt: this look back has no card (rule F21). The rule asks for the numbers that exist, and this repository has no tickets, review rounds or escalations to count; the numbers of the two projects belong to their own look backs. (D-0031)
 
+The stop check (D-0032), 23 Dec 2026:
+
+- Doubt: the red lines also hold the word "cancelled" (Claude's pick; the owner's card named only the green and the red line). Node counts a test that ran out of time there, with "fail 0" beside it, so without that word such a red run would pass as green. On Node 22 it did until now. (D-0032)
+
 ### Closed
+
+The questions on the guards that waited for the owner, 23 Dec 2026:
+
+- Done (23 Dec 2026, D-0032): the stop check does not know the output of newer Node versions. Tried with Node 24.24: `node --test` ends with "ℹ pass 1", and `scripts/stop-check.mjs` says that the report "does not quote green test output", so on such a computer it holds a builder once for nothing. The owner's PC is one: the first build there quoted "ℹ pass 21" (photo-cleaner `.scratch/photo-coach/issues/03-coach-remembers-lessons.md:26`). Pick: teach it that line, and the line "ℹ fail" with it, so that a red report cannot pass, in a guard pull request of its own. (D-0030) Reason: built as picked, in a guard pull request of its own (`scripts/stop-check.mjs`, `scripts/stop-check.test.mjs`).
 
 At the look back of 23 Dec 2026 (D-0031), 37 lines. "Both projects" are the two projects built with this rule book so far; photo-cleaner is one of them, and a path after its name is a path in that project. A line number is the one of that day (here commit 1e89cc6, photo-cleaner commit 181c49c).
 
