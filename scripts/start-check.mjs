@@ -1,6 +1,6 @@
 // SessionStart hook (rule P23): the start-of-work check. It looks at three things that a chat
 // cannot see by itself, and prints one line for each problem:
-// - git cannot read this folder, or a branch link in it is broken (a fetch then fails);
+// - git cannot read this folder, or a link in it (a branch, a tag, the stash) is broken (a fetch then fails);
 // - this folder is older than its copy on GitHub (or that copy cannot be reached);
 // - the tests on GitHub are red for the newest commit of a branch.
 // It prints nothing when it finds no problem. That is not the same as "green": a commit with no
@@ -85,9 +85,9 @@ function testLines(slug, heads, here, ask, now) {
   // A full page may leave out main or this branch: ask for their newest commit by itself.
   if (runs?.length >= PAGE)
     for (const sha of new Set([heads.get('main'), heads.get(here)])) {
-      if (!sha || runs?.some((r) => r.head_sha === sha)) continue
+      if (!sha) continue
       const more = read(sha)
-      runs = more && runs && [...runs, ...more]
+      runs = more && runs && [...more, ...runs]
     }
   if (!runs)
     return [

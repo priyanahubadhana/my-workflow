@@ -197,6 +197,21 @@ test('red tests on main are told when 100 newer runs hide them, and when they ar
   assert.deepEqual(asked, [undefined, red.head_sha])
 })
 
+test('red tests on this branch are told when a full page shows only its green run', () => {
+  const { mine } = copies({ workflows: true })
+  git(mine, 'switch', '-q', '-c', 'work')
+  commit(mine, 'mine.txt')
+  git(mine, 'push', '-q', '-u', 'origin', 'work')
+  const green = runOf(mine, { head_branch: 'work', name: 'Nightly' })
+  const red = { ...green, name: 'Tests', conclusion: 'failure' }
+  const ask = (_, sha) => {
+    const runs = sha === red.head_sha ? [green, red] : Array(100).fill(green)
+    return { status: 0, out: JSON.stringify(runs) }
+  }
+  const said = problems(mine, { originUrl: SLUG, now: NOW, ask })
+  assert.match(said.join('\n'), /"work": Tests\./)
+})
+
 // A broken folder (the example of rule P23: a broken link to main, so a fetch failed).
 const link = (dir, ref, text) => {
   const file = join(dir, '.git', ...ref.split('/'))

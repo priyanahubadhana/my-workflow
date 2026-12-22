@@ -168,7 +168,7 @@ export function check(root) {
       )
     if (failed >= RETHINK_AFTER)
       problems.push(
-        `${name}: ${failed} failed reviews in a row. Stop: do not start another fix or review on the same idea. Write down the one idea that all these tries share, test it, and add the line "Rethink: <what was wrong with the idea, and what changes now>" under the last round (rule M02).`,
+        `${name}: ${failed} failed reviews in a row. Stop: do not start another fix or review on the same idea. Write down the one idea that all these tries share, test it, and add the line "Rethink: <what was wrong with the idea, and what changes now>" under the last round, in at least four words (rule M02).`,
       )
     if (status.startsWith('claimed')) {
       const files = field(text, 'Files')
