@@ -20,7 +20,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { testPathRe } from './lib.mjs'
+import { lf, testPathRe } from './lib.mjs'
 
 const [base, head] = process.argv.slice(2)
 if (!base || !head) {
@@ -93,6 +93,7 @@ const listLines = (buf) =>
     .split('\n')
     .map((l) => l.trim())
     .filter((l) => l && !l.startsWith('#'))
+const isArchiveFile = (p) => /(^|\/)archive\.md$/i.test(p)
 let bad = 0
 try {
   for (const { status, f } of order) {
@@ -136,6 +137,15 @@ try {
         f === '.claude/reviewed-tests.json'
       )
         continue
+      // An archive that only grew at its end (rule F05): every old line is still there, whole.
+      // The last one too, so an old file with no line end at its very end is read with one.
+      if (name === 'guard-rules.mjs' && status === 'M' && isArchiveFile(f)) {
+        const old = lf(show(from, f)).replace(/\n?$/, '\n')
+        if (lf(after).startsWith(old)) {
+          console.log(`NOTE   ${f} (entries added at the end: rule F05)`)
+          continue
+        }
+      }
       const r = guard(name, input)
       if (r.status !== 2) continue
       const why = r.stderr.trim().split('\n')[0]
