@@ -371,13 +371,13 @@ _In force: now. Source: CM:36._
 
 ### [F20] The replan trigger
 
-**Rule (STE):** Opus counts the meaningful changes to the live plan since the last planning: the scope of a confirmed spec changed, a feature moved between stages or phases, a ticket was added or removed, an estimate slipped by more than three days. Trivial edits do not count. At 10, or at any stage move, Opus stops adding and asks the owner to open a Fable window to replan. Opus never goes to Fable by itself for this trigger (rule M03). Keep the count as one line in the live state file: `Plan changes since the last plan: N`.
+**Rule (STE):** Opus counts the meaningful changes to the live plan since the last planning: the scope of a confirmed spec changed, a feature moved between stages or phases, a ticket was added or removed, an estimate slipped by more than three days. Trivial edits do not count. At 10, or at any stage move, Opus stops adding and asks the owner to open a Fable window to replan. Opus never goes to Fable by itself for this trigger (rule M03).
 
 **Reason:** a plan that has been patched ten times is no longer the plan the owner approved, and only a new planning round with the owner shows the whole picture again.
 
-**In plain words:** A plan that has been patched ten times is no longer the plan you approved. At that point the manager stops and asks you whether to plan again with the strongest model. Only you can open that window. Example: in Learning Notes, a feature that moves from one phase to another counts as one change; the tenth such change stops the adding. The count stands in the state file, for example "Plan changes since the last plan: 3".
+**In plain words:** A plan that has been patched ten times is no longer the plan you approved. At that point the manager stops and asks you whether to plan again with the strongest model. Only you can open that window. Example: in Learning Notes, a feature that moves from one phase to another counts as one change; the tenth such change stops the adding.
 
-_In force: now; the count line in the live state file since 18 Dec 2026 (final plan question 34). Source: CM:25._
+_In force: now. Source: CM:25._
 
 ### [F22] Ideas go to the ideas list
 

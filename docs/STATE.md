@@ -4,8 +4,6 @@ The one live state file: where the work is now, and the handoff for the next cha
 
 Current step: 1 Goal
 
-Plan changes since the last plan: 0
-
 ## Next
 
 True once this pull request is merged.
