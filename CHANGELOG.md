@@ -2,7 +2,7 @@
 
 ## The top of each message names the step; set-up ends with "Your next step", 23 Dec 2026
 
-- What: rule F10's status line has a fourth item, `Step:`: the step of the map and what the owner does next (for example "Step: 5 Grill, you next: type /my-workflow:grill-with-docs or say yes"). The start note carries it to every chat by itself, because it shows the first sentence of F10. `/my-workflow:setup-project` ends its reply with the heading "Your next step:" and three fixed lines: merge, open a new chat and say in one sentence what to build, and that Claude then leads through the 15 steps (the first question page at step 5).
+- What: rule F10's status line has a fourth item, `Step:`: the step of the map and what the owner does next (for example "Step: 5 of 14 (Grill), you next: type /my-workflow:grill-with-docs or say yes"). Work that is no step of the map has no such item. The start note carries it to every chat in one project's repository, because it shows the first sentence of F10; a chat that holds more than one project gets no such note. `/my-workflow:setup-project` ends its reply with the heading "Your next step:" and three fixed lines: merge, open a new chat and say in one sentence what to build, and that Claude then leads through the 15 steps (the main question page at step 5).
 - Why: owner, 23 Dec 2026, "Build lesson 1&2" (D-0034). In the photo-cleaner test the owner finished the set-up and did not know what to do next: the step map reached only Claude.
 - Files: `RULEBOOK.md` (F10), `docs/RULEBOOK-INVENTORY.md`, `scripts/setup-project.mjs`, `scripts/docs.test.mjs`, `skills/setup-project/SKILL.md`, `docs/tests/setup-project-pass-list.md`, `docs/DECISIONS.md`, `docs/STATE.md`, `CHANGELOG.md`.
 

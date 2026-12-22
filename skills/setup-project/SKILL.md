@@ -36,7 +36,7 @@ The seven default files: `CLAUDE.md` (the `Project:` line and the map), `README.
 7. Say to the owner, in this order: that this folder is now set up as the project `<name>`, so the words "save nothing" at the top of this reply held only until now; the pull request's link; the line "GitHub's lock on main: ..." from the script, as it is; what is still blank in `CLAUDE.md` (the quality list, the tool picks and the checks before a pull request) and that the README gets the project's goal, stages and phases at the first step of the work; and last, the heading "Your next step:" with the three closing lines from the script under it, as they are, so that nothing comes after them:
    - Press "Merge pull request" on GitHub: open the link above, press that green button, then "Confirm merge".
    - Then open a new chat in this folder and tell me in one sentence what you want to build, for example: "An app that finds blurry and duplicate photos on my PC and lets me delete them safely."
-   - From there I take you through the 15 steps of the work, one at a time, and the top of each of my messages says the step and what you do next. The first question page comes at step 5.
+   - From there I take you through the 15 steps of the work (0 to 14), one at a time, and the top of each of my messages says the step and what you do next. Your questions come on a page, the big one at step 5.
 
    This chat began as a scratch session, so this reply has no `Step:` item at its top (rule F10); the next chat has one, from the `Current step: 0 Project heading` line that the pull request brings.
 

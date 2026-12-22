@@ -391,7 +391,7 @@ export function nextLines(pre) {
     'Say to the owner when the pull request is open: its link and the line "GitHub\'s lock on main: ..." above. Then end the reply with the heading "Your next step:" and these three lines as they are; nothing comes after them:',
     '- Press "Merge pull request" on GitHub: open the link above, press that green button, then "Confirm merge".',
     '- Then open a new chat in this folder and tell me in one sentence what you want to build, for example: "An app that finds blurry and duplicate photos on my PC and lets me delete them safely."',
-    '- From there I take you through the 15 steps of the work, one at a time, and the top of each of my messages says the step and what you do next. The first question page comes at step 5.',
+    '- From there I take you through the 15 steps of the work (0 to 14), one at a time, and the top of each of my messages says the step and what you do next. Your questions come on a page, the big one at step 5.',
   ]
 }
 
