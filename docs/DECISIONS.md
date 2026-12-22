@@ -1,6 +1,6 @@
 # Decisions
 
-Next number: D-0033
+Next number: D-0034
 
 The project's decision home: only the decisions that are true today. Before Claude asks the owner a question, it searches here first, and only here (rule F05).
 
@@ -202,6 +202,12 @@ By: owner, 23 Dec 2026, 02:39 IST, on the decision card "Teach the check on buil
 Search words: stop check, Stop hook, builder report, quoted test output, sent back once, Node 22, Node 23, Node 26, spec reporter, ℹ pass, ℹ fail, cancelled, ran out of time, green line, red line
 `scripts/stop-check.mjs` (rule P13) now reads the summary of Node's own test runner with its sign in front of it: "# pass 21" (Node 22), "ℹ pass 21" (Node 23 and newer, as on the owner's PC), or that sign garbled or lost by Windows. It learned the green and the red lines together, so a red report is still sent back, and so is "pass 0", a run that found no test. No rule changes. Reason: on a computer with a newer Node, such as the owner's PC, the check did not know the green line, so it would send an honest report back once, on each ticket. Case against: one more pattern in a safety script, only to save one round for each ticket.
 
+## D-0033 A test goes when the owner approved its removal, and leaves its own line (2026-12-23)
+
+By: owner, 23 Dec 2026, 02:39 IST, on the decision card "Let a test go when you have said yes to its removal?": "Yes, build and merge it"; and by voice: "I agreed both. Next."
+Search words: test guard, remove a test, delete a test, removed test, removed-tests list, test-guard-reason, approved removal, word test, reviewed test, register, reviewer's new look, replay, NOTE, G01, G02, G12
+Rules G01 and G02 already let a test go on the owner's yes; now the guards have the way for it (`scripts/removed-tests.mjs`). In one edit the test goes and its own new line comes into the same file: `// test-guard-reason: removed test "<its title>": <who agreed, and why>`, with a reason of at least 5 words. That line excuses this one test and nothing else: every test that stays keeps its number of checks, counted test by test, and so does the code around the tests. The file itself stays: a test file that main already has never goes whole, also not by a command with a reason. An approved test (rule G12) goes the same way, in an edit that does nothing else, and the merge waits until the reviewer has approved the file again. The replay shows each removal as a NOTE, and `git grep 'removed test "'` shows the whole list of rule G02. No rule changes. Reason: a removal that the owner had approved could not be merged, for example of tests that only search a text for words. Case against: a helper can write the line without the owner's yes; the line, the NOTE and the reviewer make that visible, but no program can prove a yes.
+
 ## Decisions to review
 
 Doubts and everyday build decisions, one "Doubt:" line each, for a look back that the owner starts. The open lines come first. A closed line keeps its old words and ends with its reason: "Kept" means that the choice stays, "Done" that the work is finished, "Replaced" that a later text or change took its place.
@@ -226,7 +232,6 @@ The fact-checked changes of the four audits (D-0030), 23 Dec 2026:
 
 - Doubt: rule P07 and the plain words of rules P24 and P27 also said "type" for a flow skill, against the new words of rule K01; one word in each now says "start". Left as they are, because typing stays one of the ways: rule F12 ("each command to type"), the example of rule K01, `README.md`, `docs/tests/step-map-pass-list.md` and `docs/RULEBOOK-INVENTORY.md`. (D-0030)
 - Doubt: the owner's page said that `node --test` "does not see" the tests of another tool "and stays green"; the build skill says it more exactly. Tried on Node 22.24 with vitest 5.1.2: it misses `c.spec.ts` and `d.test.tsx` and stays green, and it fails on `a.test.ts` and `b.test.js`, which are good tests. (D-0030)
-- Doubt (waits for the owner): rules G01 and G02 let a test go on the owner's yes, with a `test-guard-reason:` line, but the test guard has no such way. Tried: a test taken out, with a reason of nine words in its place, is blocked ("removes assertions"). A whole test file deleted with the reason in the command passes the live guard, but the replay on the pull request blocks it ("empties a test file"). So a removal that the owner approved cannot be merged. Pick: let a test go only when a line with its title and a reason stands in its place, and every test that stays keeps all its checks; in a guard pull request of its own. (G02)
 - Doubt: the decision skill and the starter of the archive now say "the end of the file", as rule F05 and the guards do. The three headings of the archive stay, because rule F05 names them, so a new entry stands under the last heading. (D-0030)
 - Doubt: the question page behind D-0030 is not in `docs/questions/`, where rule P26 wants it, because it also asks about other projects, which do not belong in this repository. The owner's words on this repository stand in D-0030. (D-0030)
 
@@ -238,11 +243,19 @@ The stop check (D-0032), 23 Dec 2026:
 
 - Doubt: the red lines also hold the word "cancelled" (Claude's pick; the owner's card named only the green and the red line). Node counts a test that ran out of time there, with "fail 0" beside it, so without that word such a red run would pass as green. On Node 22 it did until now. (D-0032)
 
+The way for an approved removal (D-0033), 23 Dec 2026, four picks of Claude:
+
+- Doubt: a command that deletes a whole test file of main is now blocked at once, also with a reason. Before, the live guard let it pass and the replay blocked it at the merge. A file whose tests all went keeps their lines; vitest and jest call a file with no test an error (tried with vitest and jest on 23 Dec 2026), so it takes one `test.todo`, and the guard says so. (D-0033)
+- Doubt: an approved test (rule G12) can leave a file before the reviewer's new look, in an edit that does nothing else, because the reviewer can only approve a file as it is. The replay keeps the pull request closed until then, and the next edit of that file waits for the reviewer. (D-0033)
+- Doubt: a test is read by its lines and their indentation. Where that is not sure, its removal stays blocked: code that is not indented in the usual way, two tests in one line, a test that holds the text of another test. Tried with one test in each of 1,448 test files of open projects and our own: 26 removals stayed blocked, all in the tests of a test tool (vitest), 24 of them of the last kind. (D-0033)
+- Doubt: a test with no `expect` or `assert` of its own (its checks stand in a helper function) can still go without a line, as before: the guard counts checks, not tests. The register of the reviewer sees it, once the reviewer has approved the file. (D-0033)
+
 ### Closed
 
 The questions on the guards that waited for the owner, 23 Dec 2026:
 
 - Done (23 Dec 2026, D-0032): the stop check does not know the output of newer Node versions. Tried with Node 24.24: `node --test` ends with "ℹ pass 1", and `scripts/stop-check.mjs` says that the report "does not quote green test output", so on such a computer it holds a builder once for nothing. The owner's PC is one: the first build there quoted "ℹ pass 21" (photo-cleaner `.scratch/photo-coach/issues/03-coach-remembers-lessons.md:26`). Pick: teach it that line, and the line "ℹ fail" with it, so that a red report cannot pass, in a guard pull request of its own. (D-0030) Reason: built as picked, in a guard pull request of its own (`scripts/stop-check.mjs`, `scripts/stop-check.test.mjs`).
+- Done (23 Dec 2026, D-0033): rules G01 and G02 let a test go on the owner's yes, with a `test-guard-reason:` line, but the test guard has no such way. Tried: a test taken out, with a reason of nine words in its place, is blocked ("removes assertions"). A whole test file deleted with the reason in the command passes the live guard, but the replay on the pull request blocks it ("empties a test file"). So a removal that the owner approved cannot be merged. Pick: let a test go only when a line with its title and a reason stands in its place, and every test that stays keeps all its checks; in a guard pull request of its own. (G02) Reason: built as picked, in a guard pull request of its own (`scripts/removed-tests.mjs`, used by `scripts/guard-tests.mjs`, `scripts/guard-reviewed-tests.mjs` and `scripts/replay-guards.mjs`).
 
 At the look back of 23 Dec 2026 (D-0031), 37 lines. "Both projects" are the two projects built with this rule book so far; photo-cleaner is one of them, and a path after its name is a path in that project. A line number is the one of that day (here commit 1e89cc6, photo-cleaner commit 181c49c).
 

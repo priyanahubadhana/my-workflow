@@ -625,7 +625,7 @@ _In force: now. Source: CM:42._
 
 **In plain words:** A test that checks what you can see ("search finds a note", "Undo works") stays forever. A test that only checks the hidden wiring may go when the wiring is rebuilt, but it must be written on a list that is read at every look-back. The owner chose this over Claude's pick.
 
-_In force: now (since 14 Dec). Source: AUD:133 (D10)._
+_In force: now (since 14 Dec); the way through the guard is built (23 Dec 2026, D-0033): in one edit the test goes and its own line comes into the same file, `// test-guard-reason: removed test "<its title>": <who agreed, and why>`. The file stays, and every other test keeps its checks (`scripts/removed-tests.mjs`). These lines are the "removed tests" list; `git grep 'removed test "'` shows it. Source: AUD:133 (D10)._
 
 ### [G12] The builder cannot change the reviewer's tests
 
@@ -635,7 +635,7 @@ _In force: now (since 14 Dec). Source: AUD:133 (D10)._
 
 **In plain words:** The one who is marked by the exam may not quietly rewrite the exam. Example: when the reviewer approves the test "filter by red shows only red-tagged pages", the builder cannot later change it to make its code pass.
 
-_In force: the rule, now (since 14 Dec); the hook is built (16 Dec 2026): `scripts/guard-reviewed-tests.mjs` with the register `.claude/reviewed-tests.json`, which only an agent with "review" in its name may change. Source: AUD:152 (Point 3); HO:122 item 3._
+_In force: the rule, now (since 14 Dec); the hook is built (16 Dec 2026): `scripts/guard-reviewed-tests.mjs` with the register `.claude/reviewed-tests.json`, which only an agent with "review" in its name may change. A test that goes with its own line (rule G02) may leave in an edit that does nothing else; the merge then waits for the reviewer's new look (23 Dec 2026, D-0033). Source: AUD:152 (Point 3); HO:122 item 3._
 
 ### [P09] Test seams are a two-way door
 
