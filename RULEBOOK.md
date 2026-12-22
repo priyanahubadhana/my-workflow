@@ -44,7 +44,6 @@ These parts of the book are written but not working yet. They are checked once t
 - [F01] Skills point to this book. Done when: each skill that repeats a book rule carries a pointer line instead of the copy. (The short core is built: the start note and the helper-start hook, 18 Dec.)
 - [G03] One test per feature. Done when: each row of a project's feature register has its test, so that rule G01 protects each feature.
 - [P11] Seams kept on purpose. Done when: each project's listed seam has its code comment (the four skills carry the pointer line since 16 Dec).
-- [P23] The start-of-work check. Done when: a SessionStart hook in the plugin catches a broken repo state. (The short core already loads in every new chat through the start note, 18 Dec.)
 - [N01] Repeated findings become checks. Parked: old projects are out of scope (17 Dec). Done when: the Learning Notes lint and count checks run and count down.
 - [K02] `/explain`. Done when: the skill is in the plugin and on the work-skills menu.
 - [I02] Project guards loaded by the plugin. Done when: the plugin runs a project's `.claude/guards/*.mjs` and a broken one fails loudly.
@@ -568,7 +567,7 @@ _In force: now (since 14 Dec). Source: AUD:136-138 (D20)._
 
 **In plain words:** Before work starts, a small automatic check looks whether the project folder is healthy. Example: your Learning Notes folder once had a broken link to main (fetch failed), and it was found only after the work had begun. The same check also gives each new chat the short core of this book.
 
-_In force: now (went ahead on 14 Dec under the two-way door rule; the owner can change it); the repo-state check is not built yet; the start note (`scripts/step-map.mjs`) loads the short core into every new chat since 18 Dec. Source: NT 8; owner, 15 Dec 2026, page "Rule book version 1 answers", card 3 (the short core loads by itself)._
+_In force: now (went ahead on 14 Dec under the two-way door rule; the owner can change it); the repo-state check is built (22 Dec 2026, D-0029): `scripts/start-check.mjs` says when the folder is older than its GitHub copy, when that copy cannot be reached, and when the tests on GitHub are red; the start note (`scripts/step-map.mjs`) loads the short core into every new chat since 18 Dec. Source: NT 8; owner, 15 Dec 2026, page "Rule book version 1 answers", card 3 (the short core loads by itself)._
 
 ### [P24] The merged build skill
 
@@ -790,7 +789,7 @@ _In force: now. The tiny-fix and helper lines: now (since 14 Dec). Source: CM:21
 
 **In plain words:** When a builder is stuck, it does not try the same thing forever. After three real tries the stronger model takes over, thinks harder, and only at the very end you are asked. Each try must be a new idea with new proof. Example: a Sonnet builder fails the same sync test three times; Opus takes the ticket over with the failing test output in hand.
 
-_In force: now (since 14 Dec). Source: AUD:205 (D2); CM:24, 51; HO:126._
+_In force: now (since 14 Dec); after three failed reviews in a row, `scripts/check-tickets.mjs` fails until the ticket has a "Rethink:" line (22 Dec 2026, D-0029). Source: AUD:205 (D2); CM:24, 51; HO:126._
 
 ### [M03] Fable only when the owner chooses it
 

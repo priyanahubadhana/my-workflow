@@ -1,6 +1,6 @@
 # Decisions
 
-Next number: D-0029
+Next number: D-0030
 
 The project's decision home: only the decisions that are true today. Before Claude asks the owner a question, it searches here first, and only here (rule F05).
 
@@ -178,6 +178,12 @@ By: owner, 19 Dec 2026, about 09:16 IST, by voice, on the page `docs/questions/f
 Search words: final plan, outside audit, 19 Dec, PLAN.md, RULE-EDITS, short core for helpers, README Goal heading, ideas list taken, research done not skipped, time guide, architect sketch, proposed done examples, deep review before merge, new wish ideas list, GitHub rulesets free plan, approved picture guard, not corrected by the owner yet, Doubt line, look-back-cards, read-back states, state file true after merge, continue on branch, outside auditors when the owner has them, release-review, must-fix, Size line, Time guide line, Shape line, Must never happen line, stage, phase, blank CLAUDE.md lines proposed, to-questionnaire lock
 The audit's patch goes in whole: the 40 rule-book edits of its RULE-EDITS.md (cards 1 to 18) and the four new lines of the spec form (Size, Time guide, Shape, Must never happen; cards 19 to 22). Card 23: a phase is one pass through steps 1 to 14 for one feature or change; a stage is a group of phases that ends with something the owner can use (the "Words" line of "How to read this book"). Card 24: Claude proposes the blank `CLAUDE.md` lines; they stay blank until the owner's yes (D-0015 (e), rule P29). Card 25: the question-page skill has no lock (D-0021, rule K01). Card 11 narrows D-0008 for marked planning proposals. Reason: the audit found 31 problems that stop a beginner, open safety holes or cost rounds, each now guarded by a check; Claude's pick on every card.
 
+## D-0029 The start-of-work check and the stop after three failed reviews (2026-12-22)
+
+By: owner, 22 Dec 2026, 15:45 UTC, by voice, on the two questions of the photo-cleaner look back (`docs/questions/look-back-22dec.html` in photo-cleaner): "Allow them."
+Search words: start check, old copy, stale copy, red tests, GitHub Actions, SessionStart, failed reviews, review rounds, rethink, premise, three tries
+(1) A script at the start of each chat says when the folder is older than its GitHub copy and when the tests on GitHub are red (rule P23). It only looks. (2) `check-tickets.mjs` fails after three failed reviews in a row until the ticket says what was wrong with the idea (rule M02). No new rule. Reason: the owner's PC held an old copy of photo-cleaner after a release, its tests were red on GitHub for almost two days, and ticket 10 failed six reviews on one idea.
+
 ## Decisions to review
 
 Doubts and everyday build decisions, one "Doubt:" line each, for a look back that the owner starts.
@@ -248,3 +254,9 @@ The ten answers built (D-0027), 18 Dec 2026:
 The final plan of 19 Dec (D-0028), 19 Dec 2026:
 
 - Doubt: the guard replay reads every changed file as one whole Write, so it blocks even a pure append to the archive that rule F05 asks for. The owner chose to approve only this one change (decision card, 19 Dec 2026, 10:00 UTC): the newest commit of pull request 45 carries the "guard-change-approved:" line of rule G14. The same block comes back at the next changed decision, until the replay learns an append. (D-0028)
+
+The two checks of the photo-cleaner look back (D-0029), 22 Dec 2026:
+
+- Doubt: the start check asks GitHub with `git ls-remote` and fetches nothing, so it says that a copy is old, not by how many commits. (D-0029)
+- Doubt: it reads the test results with the tool `gh`. A computer without a signed-in `gh` gets one line that says the results were not read, in every new chat of a project that has GitHub tests. Case against: that line can become noise. (D-0029)
+- Doubt: the stop after three failed reviews works when the link check runs; the build skill now runs it before each new try. Nothing forces a chat that skips the build skill. (D-0029)

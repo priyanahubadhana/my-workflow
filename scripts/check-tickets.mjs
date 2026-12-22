@@ -7,6 +7,9 @@
 // rule P24). It also fails when a ticket's spec is a Change in progress box with no "Size:" line
 // (rule P02), and when every ticket is resolved but the live state file still names step 8 or 9
 // (rule P27: a pull request carries the state file as it will be true after its merge).
+// It also fails when an open ticket has three failed reviews in a row and no "Rethink:" line after
+// them: the idea behind the work is then in doubt, not only its details (rule M02; look back of
+// photo-cleaner, 22 Dec 2026).
 // Exit 0 when all is well, 1 with one line per problem.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
@@ -83,6 +86,19 @@ function sourceFile(root, ticketDir, p) {
   )
 }
 
+// Failed reviews in a row, read from the ticket's "### Round <n>: pass|fail" headings. A passed
+// review or a filled "Rethink:" line starts the count again.
+export const RETHINK_AFTER = 3
+export function failedInARow(text) {
+  let n = 0
+  for (const line of lf(text).split('\n')) {
+    const round = line.match(/^#{2,4}\s+Round\s+\d+[^:]*:\W*(pass|fail)/i)
+    if (round) n = round[1].toLowerCase() === 'fail' ? n + 1 : 0
+    else if (field(line, 'Rethink')) n = 0
+  }
+  return n
+}
+
 export function check(root) {
   const problems = []
   const approved = approvedList(root)
@@ -131,6 +147,11 @@ export function check(root) {
           )
       }
     }
+    const failed = failedInARow(text)
+    if (failed >= RETHINK_AFTER)
+      problems.push(
+        `${name}: ${failed} failed reviews in a row. Stop: do not start another fix or review on the same idea. Write down the one idea that all these tries share, test it, and add the line "Rethink: <what was wrong with the idea, and what changes now>" under the last round (rule M02).`,
+      )
     if (status.startsWith('claimed')) {
       const files = field(text, 'Files')
       if (!files || PLACEHOLDER.test(files))

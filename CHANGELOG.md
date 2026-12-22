@@ -1,5 +1,11 @@
 # Changelog
 
+## The start-of-work check, and a stop after three failed reviews, 22 Dec 2026
+
+- What: (1) a new SessionStart hook, `scripts/start-check.mjs`, says in the first lines of a chat when the folder is older than its GitHub copy, when that copy cannot be reached, and when the tests on GitHub are red. It says nothing when all is well, changes nothing and never blocks a chat. (2) `scripts/check-tickets.mjs` fails when an open ticket has three failed reviews in a row and no "Rethink:" line after them; the build skill runs it before each new try.
+- Why: owner, 22 Dec 2026, by voice: "Allow them." (D-0029), after the look back of photo-cleaner. Proved on the real past mistakes: the old copy of the owner's PC, the red commit of 21 Dec, and ticket 10, which would have been stopped after round 3 of its 7.
+- Files: `scripts/start-check.mjs` and its test (new), `scripts/check-tickets.mjs`, `scripts/check-tickets.test.mjs`, `scripts/step-map.mjs` (two exports), `hooks/hooks.json`, `skills/build/SKILL.md`, `RULEBOOK.md` (P23, M02, "Work in progress"), `README.md`, `docs/DECISIONS.md`, `docs/STATE.md`, `CHANGELOG.md`.
+
 ## Approved tests match on Windows and on GitHub, 21 Dec 2026
 
 - What: the register of reviewed tests now reads every test with the same line ends, so a test that the reviewer approved on Windows (CRLF) is the same test on GitHub (LF), and the other way round. A register made on Windows before this fix is still read. A real change of a test is still caught, on both sides (3 new tests, red before the fix).

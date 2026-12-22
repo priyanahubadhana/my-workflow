@@ -12,6 +12,8 @@ True once this pull request is merged.
 
 The final plan of 19 Dec (a paid outside audit: 31 beginner problems, each now guarded by a check) is in force: the owner took Claude's pick on all 25 cards of `docs/questions/final-plan-19-dec.html` (D-0028). Nothing is in work. Next: build the first real feature of any project the normal way, from step 1, and watch what PLAN.md could not check: steps 7 to 14 with a fresh Claude, the fixed guards live in a chat, Windows, GitHub's "main is locked" answer, and the artifact copy of a question page. Sort each problem first (A: blocks a beginner, loses work or says something untrue; B: a safety net that does not hold: fix at once with a check; C: costs a round; D: unclear words: wait for the look back). Open no new audit round for C or D.
 
+Built after it, from the look back of photo-cleaner (22 Dec 2026, D-0029): the start-of-work check and the stop after three failed reviews. Watch in the next chats that the check's lines are true and not too many.
+
 Still open from before: the copied five-stops lines in `agents/builder.md` and `agents/area-manager.md` go once a real build shows the helper-start hook reaching a helper (`docs/tests/build-skill-pass-list.md`).
 
 ## The last handoff (16 Dec 2026)
@@ -45,7 +47,7 @@ Rewritten in place (rule F12). Last update: 16 Dec 2026, after the merge.
 
 1. If a run shows a failed pass-list line: find the root cause and fix it in a new pull request.
 2. A notes-only explore guard only if a test shows a code edit while exploring (answer 2).
-3. The rest of rule P23 (repo-state check, short core) is still not built.
+3. Rule P23 is built in full: the short core (18 Dec) and the repo-state check (22 Dec, D-0029).
 
 ### 5. What failed
 
