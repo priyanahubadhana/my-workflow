@@ -111,6 +111,8 @@ const gitSays = (dir, args) => {
     return ''
   }
 }
+const TEST_SCRIPT =
+  'this changes the "test" script in package.json. The Stop hook and the tests workflow read the test command from .claude/stop-check.json: put the right command there, and tell the owner.'
 const PUSH_FROM_MAIN =
   'Make a work branch first (git switch --no-track -c <branch>), push it with git push origin <branch>, and open a pull request.'
 
@@ -323,7 +325,7 @@ function checkBash(w) {
     /scripts\.(pre|post)?test\b/.test(rest.join(' ')) &&
     /^(set|delete)$/.test(rest[1] || '')
   )
-    fail('this changes the "test" script in package.json.')
+    fail(TEST_SCRIPT)
 }
 
 // Rule 8: the archive (docs/ARCHIVE.md, rule F05) is closed. Reading it needs the owner's yes:
@@ -366,7 +368,7 @@ function ownerOpened() {
 }
 const closed = () =>
   fail(
-    'docs/ARCHIVE.md is the closed archive of old decisions (rule F05). Read it only when the owner\'s latest message says "open the archive".',
+    'docs/ARCHIVE.md is the closed archive of old decisions (rule F05). Read it only when the owner\'s latest message says "open the archive". To search the other files, leave it out by name: grep -rn --exclude=ARCHIVE.md <words> .',
   )
 const archiveArgs = (w, prose = []) => {
   // Words that name the archive, minus append targets (">> file", ">>file", "tee -a file"),
@@ -541,8 +543,7 @@ function fileRules(root) {
         return 'unreadable'
       }
     }
-    if (before && scripts(before) !== scripts(after))
-      fail('this changes the "test" script in package.json.')
+    if (before && scripts(before) !== scripts(after)) fail(TEST_SCRIPT)
   }
 }
 const inside = (dir) => {

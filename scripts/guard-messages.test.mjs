@@ -241,3 +241,28 @@ test('with no branch at all (a detached folder), the guard leaves the push to gi
   gitIn(dir, 'switch', '-q', '--detach')
   assert.equal(guardPush(dir, 'git push origin HEAD').status, 0)
 })
+
+// 22 Dec 2026: the archive lock stopped searches that only wanted to leave the archive out.
+test('the archive message names a search that leaves the archive out, and that search passes', () => {
+  const out = run(
+    'guard-rules.mjs',
+    "git grep -n KB -- . ':(exclude)docs/ARCHIVE.md'",
+  )
+  assert.equal(out.status, 2, 'still blocked')
+  assert.match(out.stderr, /grep -rn --exclude=ARCHIVE\.md <words> \./)
+  const named = run('guard-rules.mjs', 'grep -rn --exclude=ARCHIVE.md KB .')
+  assert.equal(named.status, 0, named.stderr)
+})
+
+// 22 Dec 2026, photo coach: the guard stopped the repair of a wrong test command, and its
+// message named no other way.
+test('the package.json message names the file that the checks read, and that file is open', () => {
+  const out = run('guard-rules.mjs', 'npm pkg set scripts.test="node --test"')
+  assert.equal(out.status, 2, 'still blocked')
+  assert.match(out.stderr, /\.claude\/stop-check\.json/)
+  const named = run(
+    'guard-rules.mjs',
+    "sed -i 's/npm test/node --test/' .claude/stop-check.json",
+  )
+  assert.equal(named.status, 0, named.stderr)
+})
