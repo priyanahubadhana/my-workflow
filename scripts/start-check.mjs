@@ -1,52 +1,60 @@
-// SessionStart hook (rule P23): the start-of-work check. It looks at two things that a chat
+// SessionStart hook (rule P23): the start-of-work check. It looks at three things that a chat
 // cannot see by itself, and prints one line for each problem:
+// - git cannot read this folder, or a branch link in it is broken (a fetch then fails);
 // - this folder is older than its copy on GitHub (or that copy cannot be reached);
-// - the tests on GitHub are red for the newest commit of this branch.
-// It prints nothing when all is well. It only looks: it fetches nothing, changes no file and no
-// branch, and never blocks a chat. It is a hook of its own, next to step-map.mjs, so that a slow
-// GitHub cannot take the step map away.
-import { execFileSync } from 'node:child_process'
+// - the tests on GitHub are red for the newest commit of a branch.
+// It prints nothing when it finds no problem. That is not the same as "green": a commit with no
+// test run gives no line. It only looks: it fetches nothing, changes no file and no branch, and
+// never blocks a chat. It is a hook of its own, next to step-map.mjs, so that a slow GitHub
+// cannot take the step map away.
+import { spawnSync } from 'node:child_process'
 import { existsSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { input, isMain } from './lib.mjs'
 import { githubSlug } from './setup-project.mjs'
 import { childRepos, findGitRoot, projectOf } from './step-map.mjs'
 
-// The hook itself may take 30 seconds (hooks/hooks.json); each question to GitHub gets less.
-const ASK_MS = 6000
-const TOTAL_MS = 15000
+// The hook itself may take 30 seconds (hooks/hooks.json). One question to GitHub gets 6, a
+// project asks two of them, and no project starts after 10.
+export const ASK_MS = 6000
+export const TOTAL_MS = 10000
+// Red work on a branch that nobody touched for a week is not today's work.
+const RECENT_MS = 7 * 24 * 60 * 60 * 1000
 
-const RED = new Set([
-  'failure',
-  'timed_out',
-  'startup_failure',
-  'action_required',
-])
+const RED = new Set(['failure', 'timed_out', 'startup_failure'])
 
-function call(tool, args, cwd) {
-  try {
-    return {
-      out: execFileSync(tool, args, {
-        cwd,
-        encoding: 'utf8',
-        timeout: ASK_MS,
-        // Never wait for a password: a chat that starts has nobody to type it.
-        env: {
-          ...process.env,
-          GIT_TERMINAL_PROMPT: '0',
-          GCM_INTERACTIVE: 'never',
-        },
-        stdio: ['ignore', 'pipe', 'pipe'],
-      }).trim(),
-    }
-  } catch (e) {
-    return { failed: true, status: e.status }
+/** Runs one program and never throws: { out, err, status }, status null when it never ended. */
+export function call(tool, args, cwd, ms = ASK_MS) {
+  const r = spawnSync(tool, args, {
+    cwd,
+    encoding: 'utf8',
+    timeout: ms,
+    maxBuffer: 32 * 1024 * 1024,
+    // Never wait for a password: a chat that starts has nobody to type it. English messages,
+    // because the check reads them.
+    env: {
+      ...process.env,
+      GIT_TERMINAL_PROMPT: '0',
+      GCM_INTERACTIVE: 'never',
+      LC_ALL: 'C',
+    },
+    stdio: ['ignore', 'pipe', 'pipe'],
+  })
+  return {
+    out: String(r.stdout ?? '').trim(),
+    err: String(r.stderr ?? '').trim(),
+    status: r.error ? null : r.status,
   }
 }
 
-/** Asks GitHub for the test results of one commit, with the `gh` tool. */
-const askGithub = (slug, sha) =>
-  call('gh', ['api', `repos/${slug}/commits/${sha}/check-runs?per_page=100`])
+/** Asks GitHub for the newest test runs of a repository, with the `gh` tool. */
+export const askGithub = (slug, run = call) =>
+  run('gh', [
+    'api',
+    `repos/${slug}/actions/runs?per_page=100`,
+    '--jq',
+    '[.workflow_runs[] | {name, event, head_branch, head_sha, conclusion, created_at}]',
+  ])
 
 function hasWorkflows(root) {
   try {
@@ -58,70 +66,98 @@ function hasWorkflows(root) {
   }
 }
 
-/** The line about red tests for one commit on GitHub, or null. */
-function testLine(slug, sha, branch, ask) {
-  const got = ask(slug, sha)
+/** The lines about red tests. `heads` maps each branch on GitHub to its newest commit. */
+function testLines(slug, heads, here, ask, now) {
+  const got = ask(slug)
   let runs = null
   try {
-    if (!got.failed) runs = JSON.parse(got.out).check_runs
+    if (got.status === 0) runs = JSON.parse(got.out)
   } catch {
     // An answer that is not JSON is no answer.
   }
   if (!Array.isArray(runs))
-    return `I could not read the test results of "${branch}" on GitHub (the tool \`gh\` gave no answer). Look at them another way before you say that the tests are green.`
-  const bad = [
-    ...new Set(runs.filter((r) => RED.has(r.conclusion)).map((r) => r.name)),
-  ]
-  return bad.length
-    ? `The tests are red on GitHub for the newest commit of "${branch}": ${bad.join(', ')}. Find the cause and fix it before new work.`
-    : null
+    return [
+      'I could not read the test results on GitHub (the tool `gh` gave no answer). Look at them another way before you say that the tests are green.',
+    ]
+  // GitHub gives the newest run first: only the newest run of each workflow counts.
+  const seen = new Set()
+  const red = new Map()
+  for (const r of runs) {
+    if (heads.get(r.head_branch) !== r.head_sha) continue
+    const key = [r.head_branch, r.name, r.event].join('\n')
+    if (seen.has(key)) continue
+    seen.add(key)
+    if (!RED.has(r.conclusion)) continue
+    const near = r.head_branch === here || r.head_branch === 'main'
+    if (!near && now - Date.parse(r.created_at) > RECENT_MS) continue
+    const names = red.get(r.head_branch) ?? new Set()
+    red.set(r.head_branch, names.add(r.name))
+  }
+  return [...red].map(
+    ([branch, names]) =>
+      `The tests are red on GitHub for the newest commit of "${branch}": ${[...names].join(', ')}. Find the cause and fix it before new work on that branch.`,
+  )
 }
 
-/** One line for each problem of the folder `root`; an empty list when all is well. */
-export function problems(root, { originUrl, ask = askGithub } = {}) {
+/** One line for each problem of the folder `root`; an empty list when none is found. */
+export function problems(
+  root,
+  { originUrl, ask = askGithub, now = Date.now() } = {},
+) {
   const git = (...a) => call('git', a, root)
-  const url = git('remote', 'get-url', 'origin')
-  if (url.failed) return []
-  const heads = git('ls-remote', '--heads', 'origin')
-  if (heads.failed)
+  const remotes = git('remote')
+  if (remotes.status !== 0)
+    return [
+      `Git cannot read this folder (${remotes.err.split('\n')[0] || 'no answer'}). Repair that before work.`,
+    ]
+  // for-each-ref opens the commit of every branch link: it warns or stops at a broken one.
+  const links = git('for-each-ref', 'refs/heads', 'refs/remotes')
+  if (
+    links.status !== 0 ||
+    /broken ref|bad ref|missing object/i.test(links.err)
+  )
+    return [
+      `A branch link in this folder is broken, so a fetch or a pull can fail (${links.err.split('\n')[0] || 'no answer'}). Repair that before work.`,
+    ]
+  if (!remotes.out.split(/\s+/).includes('origin')) return []
+  const listed = git('ls-remote', '--heads', 'origin')
+  if (listed.status !== 0)
     return [
       'I could not reach the GitHub copy of this folder, so I do not know whether this copy is old. Check the connection or the sign-in before work.',
     ]
-  const onGithub = new Map(
-    heads.out
+  const heads = new Map(
+    listed.out
       .split('\n')
       .map((l) => l.trim().split('\t'))
       .filter((p) => p[1])
       .map(([sha, ref]) => [ref.replace(/^refs\/heads\//, ''), sha]),
   )
-  // Does the commit that is checked out here hold this commit of GitHub? A commit that this
-  // folder does not even have is newer work.
-  const holds = (sha) => !git('merge-base', '--is-ancestor', sha, 'HEAD').failed
-  const branch = git('symbolic-ref', '--short', '-q', 'HEAD').out || ''
+  // Is this commit of GitHub missing from what is checked out here? Git says 1 for "not in it"
+  // and 128 for a commit that this folder does not even have; no status is "not known".
+  const missing = (sha) =>
+    [1, 128].includes(git('merge-base', '--is-ancestor', sha, 'HEAD').status)
+  const here = git('symbolic-ref', '--short', '-q', 'HEAD').out
   const out = []
-  const sha = onGithub.get(branch)
-  if (sha && !holds(sha))
+  const sha = heads.get(here)
+  if (sha && missing(sha))
     out.push(
-      `This copy is old: GitHub has newer work on "${branch}" that this folder does not have. Pull it before work.`,
+      `This copy is old: GitHub has newer work on "${here}" that this folder does not have. Pull it before work.`,
     )
   // A shallow copy has only a piece of the history, so it cannot answer for main.
-  const main = onGithub.get('main')
+  const main = heads.get('main')
   const shallow = git('rev-parse', '--is-shallow-repository').out === 'true'
-  if (branch !== 'main' && main && !shallow && !holds(main))
+  if (here !== 'main' && main && !shallow && missing(main))
     out.push(
-      `${branch ? `The branch "${branch}"` : 'This folder (on no branch)'} does not hold the newest main of GitHub. If its pull request is merged, switch to main and pull; if not, bring main in when the work needs it.`,
+      `${here ? `The branch "${here}"` : 'This folder (on no branch)'} does not hold the newest main of GitHub. If its pull request is merged, switch to main and pull; if not, bring main in when the work needs it.`,
     )
-  const slug = githubSlug(originUrl ?? url.out)
-  const [tested, name] = sha ? [sha, branch] : [main, 'main']
-  if (slug && tested && hasWorkflows(root)) {
-    const line = testLine(slug, tested, name, ask)
-    if (line) out.push(line)
-  }
+  const slug = githubSlug(originUrl ?? git('remote', 'get-url', 'origin').out)
+  if (slug && hasWorkflows(root))
+    out.push(...testLines(slug, heads, here, ask, now))
   return out
 }
 
 /** The text the new chat sees, or '' when there is nothing to say. */
-export function build(cwd, now = Date.now) {
+export function build(cwd, { now = Date.now, look = problems } = {}) {
   const top = findGitRoot(cwd)
   const started = now()
   const out = []
@@ -132,7 +168,7 @@ export function build(cwd, now = Date.now) {
       out.push(`- ${name}: not checked, GitHub was too slow.`)
       continue
     }
-    for (const line of problems(root)) out.push(`- ${name}: ${line}`)
+    for (const line of look(root)) out.push(`- ${name}: ${line}`)
   }
   return out.length
     ? `Start-of-work check (rule P23). Tell the owner each line in your first reply, in plain words, and see to it before other work:\n${out.join('\n')}\n`

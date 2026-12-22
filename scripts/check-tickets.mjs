@@ -86,17 +86,24 @@ function sourceFile(root, ticketDir, p) {
   )
 }
 
-// Failed reviews in a row, read from the ticket's "### Round <n>: pass|fail" headings. A passed
-// review or a filled "Rethink:" line starts the count again.
+// The reviews of a ticket, read from its "### Round <n>: pass|fail" headings: how many failed in
+// a row, and the round headings with no result that can be read. A passed review or a filled
+// "Rethink:" line starts the count again; the bare placeholder <...> is not filled.
 export const RETHINK_AFTER = 3
-export function failedInARow(text) {
-  let n = 0
+export function reviews(text) {
+  let failed = 0
+  const unread = []
   for (const line of lf(text).split('\n')) {
-    const round = line.match(/^#{2,4}\s+Round\s+\d+[^:]*:\W*(pass|fail)/i)
-    if (round) n = round[1].toLowerCase() === 'fail' ? n + 1 : 0
-    else if (field(line, 'Rethink')) n = 0
+    if (/^#{2,4}\s+Round\s+\d+/i.test(line)) {
+      const result = line.match(/\b(pass|fail)(ed)?\b\W*$/i)
+      if (!result) unread.push(line.trim())
+      else failed = result[1].toLowerCase() === 'fail' ? failed + 1 : 0
+      continue
+    }
+    const rethink = field(line, 'Rethink')
+    if (rethink && !/^`?<.*>`?$/.test(rethink)) failed = 0
   }
-  return n
+  return { failed, unread }
 }
 
 export function check(root) {
@@ -147,7 +154,11 @@ export function check(root) {
           )
       }
     }
-    const failed = failedInARow(text)
+    const { failed, unread } = reviews(text)
+    for (const line of unread)
+      problems.push(
+        `${name}: "${line}" does not end with "pass" or "fail", so the failed reviews cannot be counted. Write it as "### Round <n>: pass" or "### Round <n>: fail".`,
+      )
     if (failed >= RETHINK_AFTER)
       problems.push(
         `${name}: ${failed} failed reviews in a row. Stop: do not start another fix or review on the same idea. Write down the one idea that all these tries share, test it, and add the line "Rethink: <what was wrong with the idea, and what changes now>" under the last round (rule M02).`,

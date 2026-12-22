@@ -279,6 +279,35 @@ test('an empty rethink line does not count', () => {
   assert.equal(r.status, 1)
 })
 
+test('the line of the error message, copied but not filled in, does not count', () => {
+  const asked = run(
+    project({ [T]: reviewed(GOOD, 'fail', 'fail', 'fail') }),
+  ).stderr.match(/"(Rethink: <[^"]*>)"/)
+  assert.ok(asked)
+  for (const line of [asked[1], `**Rethink:** ${asked[1].slice(9)}`]) {
+    const r = run(
+      project({ [T]: reviewed(GOOD, 'fail', 'fail', 'fail', line) }),
+    )
+    assert.equal(r.status, 1, line)
+  }
+})
+
+test('a round heading with extra words is counted, and one with no result is named', () => {
+  const dated = '(21 Dec, 10:30): fail'
+  const r = run(
+    project({
+      [T]: `${ticket(GOOD)}\n### Round 1 ${dated}\n\n### Round 2 - fail\n\n### Round 3: **fail**\n`,
+    }),
+  )
+  assert.equal(r.status, 1)
+  assert.match(r.stderr, /3 failed reviews/)
+  const open = run(
+    project({ [T]: `${ticket(GOOD)}\n### Round 1: see below\n` }),
+  )
+  assert.equal(open.status, 1)
+  assert.match(open.stderr, /"### Round 1: see below"/)
+})
+
 test('a rethink written before the third failed review does not count for it', () => {
   const r = run(
     project({ [T]: reviewed([...GOOD, RETHINK], 'fail', 'fail', 'fail') }),

@@ -8,7 +8,14 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { problems } from './start-check.mjs'
+import {
+  ASK_MS,
+  TOTAL_MS,
+  askGithub,
+  build,
+  call,
+  problems,
+} from './start-check.mjs'
 
 const script = fileURLToPath(new URL('./start-check.mjs', import.meta.url))
 const git = (cwd, ...a) =>
@@ -44,16 +51,25 @@ function copies({ workflows = false } = {}) {
 }
 
 const SLUG = 'https://github.com/demo/notes'
-const answer = (...runs) => ({ out: JSON.stringify({ check_runs: runs }) })
-const green = { name: 'tests', status: 'completed', conclusion: 'success' }
-const red = { name: 'tests', status: 'completed', conclusion: 'failure' }
+const NOW = Date.parse('2026-12-22T12:00:00Z')
+const runOf = (dir, more = {}) => ({
+  name: 'Tests',
+  event: 'pull_request',
+  head_branch: 'main',
+  head_sha: git(dir, 'rev-parse', 'HEAD'),
+  conclusion: 'success',
+  created_at: '2026-12-22T10:00:00Z',
+  ...more,
+})
+const withRuns = (...runs) => ({
+  originUrl: SLUG,
+  now: NOW,
+  ask: () => ({ status: 0, out: JSON.stringify(runs) }),
+})
 
 test('a current folder with green tests says nothing', () => {
   const { mine } = copies({ workflows: true })
-  assert.deepEqual(
-    problems(mine, { originUrl: SLUG, ask: () => answer(green) }),
-    [],
-  )
+  assert.deepEqual(problems(mine, withRuns(runOf(mine))), [])
 })
 
 test('newer work on GitHub for this branch: the copy is old', () => {
@@ -100,45 +116,106 @@ test('a work branch that holds the newest main says nothing', () => {
   assert.deepEqual(problems(mine), [])
 })
 
-test('red tests on GitHub are named, with the branch', () => {
-  const { mine } = copies({ workflows: true })
-  const said = problems(mine, {
-    originUrl: SLUG,
-    ask: () => answer(green, { ...red, name: 'Guard replay' }),
+for (const conclusion of ['failure', 'timed_out', 'startup_failure'])
+  test(`a test run that ended as ${conclusion} is red, with its branch and name`, () => {
+    const { mine } = copies({ workflows: true })
+    const said = problems(
+      mine,
+      withRuns(runOf(mine), runOf(mine, { name: 'Guard replay', conclusion })),
+    )
+    assert.equal(said.length, 1)
+    assert.match(said[0], /red on GitHub/)
+    assert.match(said[0], /"main": Guard replay\./)
   })
-  assert.equal(said.length, 1)
-  assert.match(said[0], /red on GitHub/)
-  assert.match(said[0], /"main"/)
-  assert.match(said[0], /Guard replay/)
+
+test('the tests of the commit on GitHub are read, also when work here is not pushed', () => {
+  const { mine } = copies({ workflows: true })
+  const red = runOf(mine, { conclusion: 'failure' })
+  commit(mine, 'mine.txt')
+  assert.match(problems(mine, withRuns(red)).join('\n'), /"main": Tests/)
 })
 
-test('the tests of the commit on GitHub are read, not of an unpushed commit', () => {
+test('red tests on a work branch are told to a chat on main', () => {
   const { mine } = copies({ workflows: true })
-  const pushed = git(mine, 'rev-parse', 'HEAD')
+  git(mine, 'switch', '-q', '-c', 'work')
   commit(mine, 'mine.txt')
-  const asked = []
-  problems(mine, {
-    originUrl: SLUG,
-    ask: (slug, sha) => {
-      asked.push([slug, sha])
-      return answer(green)
-    },
-  })
-  assert.deepEqual(asked, [['demo/notes', pushed]])
+  git(mine, 'push', '-q', '-u', 'origin', 'work')
+  const red = runOf(mine, { head_branch: 'work', conclusion: 'failure' })
+  git(mine, 'switch', '-q', 'main')
+  assert.match(problems(mine, withRuns(red)).join('\n'), /"work": Tests/)
+  // An old red branch that nobody touches is not today's work.
+  const old = { ...red, created_at: '2026-12-01T10:00:00Z' }
+  assert.deepEqual(problems(mine, withRuns(old)), [])
+})
+
+test('only the newest run of the newest commit counts', () => {
+  const { mine } = copies({ workflows: true })
+  const again = runOf(mine)
+  const first = runOf(mine, { conclusion: 'failure' })
+  assert.deepEqual(problems(mine, withRuns(again, first)), [])
+  const older = runOf(mine, { head_sha: 'a'.repeat(40), conclusion: 'failure' })
+  assert.deepEqual(problems(mine, withRuns(again, older)), [])
 })
 
 test('tests that still run are not red', () => {
   const { mine } = copies({ workflows: true })
-  const running = { name: 'tests', status: 'in_progress', conclusion: null }
   assert.deepEqual(
-    problems(mine, { originUrl: SLUG, ask: () => answer(running) }),
+    problems(mine, withRuns(runOf(mine, { conclusion: null }))),
     [],
   )
 })
 
+test('the question to GitHub names the repository and its test runs', () => {
+  const asked = []
+  askGithub('demo/notes', (tool, args) => asked.push([tool, ...args]))
+  assert.equal(asked.length, 1)
+  assert.deepEqual(asked[0].slice(0, 3), [
+    'gh',
+    'api',
+    'repos/demo/notes/actions/runs?per_page=100',
+  ])
+})
+
+// A broken folder (the example of rule P23: a broken link to main, so a fetch failed).
+const link = (dir, ref, text) => {
+  const file = join(dir, '.git', ...ref.split('/'))
+  mkdirSync(join(file, '..'), { recursive: true })
+  writeFileSync(file, `${text}\n`)
+}
+
+for (const [what, ref, text] of [
+  ['an unreadable link to main of GitHub', 'refs/remotes/origin/main', 'junk'],
+  [
+    'a link to main of GitHub with no commit behind it',
+    'refs/remotes/origin/main',
+    '1234567890123456789012345678901234567890',
+  ],
+  ['an unreadable link to the local main', 'refs/heads/main', 'junk'],
+])
+  test(`${what} is a problem of its own`, () => {
+    const { mine } = copies()
+    link(mine, ref, text)
+    const said = problems(mine)
+    assert.equal(said.length, 1)
+    assert.match(said[0], /branch link in this folder is broken/)
+    assert.match(said[0], new RegExp(ref))
+  })
+
+test('a folder that git cannot read is a problem, not a healthy folder', () => {
+  const { mine } = copies()
+  writeFileSync(join(mine, '.git', 'HEAD'), 'junk\n')
+  const said = problems(mine)
+  assert.equal(said.length, 1)
+  assert.match(said[0], /Git cannot read this folder/)
+})
+
 test('when GitHub gives no test result, the chat is told, not "green"', () => {
   const { mine } = copies({ workflows: true })
-  for (const got of [{ failed: 'no gh' }, { out: 'not json' }]) {
+  for (const got of [
+    { status: null, out: '' },
+    { status: 1, out: '[]' },
+    { status: 0, out: 'not json' },
+  ]) {
     const said = problems(mine, { originUrl: SLUG, ask: () => got })
     assert.equal(said.length, 1)
     assert.match(said[0], /could not read the test results/)
@@ -225,7 +302,33 @@ test('the hook is quiet in a healthy project, a scratch folder and after a compa
   assert.equal(r.stdout, '')
 })
 
-test('the plugin runs the check at the start of a chat, with time for GitHub', () => {
+// Time: a slow GitHub must not eat the time of the hook.
+test('a program that never answers is stopped at its limit', () => {
+  // A server that listens and never ends by itself: without the limit this test never ends.
+  const forever = "require('node:net').createServer().listen(0, '127.0.0.1')"
+  const r = call(process.execPath, ['-e', forever], process.cwd(), 1000)
+  assert.equal(r.status, null)
+})
+
+test('after ten seconds no further project is looked at, and the chat is told', () => {
+  const top = mkdtempSync(join(tmpdir(), 'start-check-slow-'))
+  for (const name of ['a', 'b']) {
+    mkdirSync(join(top, name, '.git'), { recursive: true })
+    writeFileSync(join(top, name, 'CLAUDE.md'), `Project: Demo ${name}\n`)
+  }
+  let clock = 0
+  const looked = []
+  const look = (root) => {
+    looked.push(root)
+    clock += TOTAL_MS + 1
+    return []
+  }
+  const text = build(top, { now: () => clock, look })
+  assert.equal(looked.length, 1)
+  assert.match(text, /Demo b: not checked, GitHub was too slow/)
+})
+
+test('the plugin runs the check once at the start of a chat, with time for GitHub', () => {
   const hooks = JSON.parse(
     readFileSync(new URL('../hooks/hooks.json', import.meta.url), 'utf8'),
   )
@@ -233,5 +336,6 @@ test('the plugin runs the check at the start of a chat, with time for GitHub', (
     h.command.includes('scripts/start-check.mjs'),
   )
   assert.equal(mine.length, 1)
-  assert.ok(mine[0].timeout >= 20)
+  // The last project may start at TOTAL_MS and asks GitHub two questions.
+  assert.ok(TOTAL_MS + 2 * ASK_MS < mine[0].timeout * 1000)
 })
