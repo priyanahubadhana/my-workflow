@@ -284,7 +284,12 @@ test('the line of the error message, copied but not filled in, does not count', 
     project({ [T]: reviewed(GOOD, 'fail', 'fail', 'fail') }),
   ).stderr.match(/"(Rethink: <[^"]*>)"/)
   assert.ok(asked)
-  for (const line of [asked[1], `**Rethink:** ${asked[1].slice(9)}`]) {
+  for (const line of [
+    asked[1],
+    `**Rethink:** ${asked[1].slice(9)}`,
+    `Rethink: "${asked[1].slice(9)}".`,
+    'Rethink: todo',
+  ]) {
     const r = run(
       project({ [T]: reviewed(GOOD, 'fail', 'fail', 'fail', line) }),
     )

@@ -4,7 +4,8 @@
 // - this folder is older than its copy on GitHub (or that copy cannot be reached);
 // - the tests on GitHub are red for the newest commit of a branch.
 // It prints nothing when it finds no problem. That is not the same as "green": a commit with no
-// test run gives no line. It only looks: it fetches nothing, changes no file and no branch, and
+// test run gives no line, and of branches other than main and this one only the red runs among
+// the newest 100 are seen. It only looks: it fetches nothing, changes no file and no branch, and
 // never blocks a chat. It is a hook of its own, next to step-map.mjs, so that a slow GitHub
 // cannot take the step map away.
 import { spawnSync } from 'node:child_process'
@@ -14,10 +15,13 @@ import { input, isMain } from './lib.mjs'
 import { githubSlug } from './setup-project.mjs'
 import { childRepos, findGitRoot, projectOf } from './step-map.mjs'
 
-// The hook itself may take 30 seconds (hooks/hooks.json). One question to GitHub gets 6, a
-// project asks two of them, and no project starts after 10.
-export const ASK_MS = 6000
-export const TOTAL_MS = 10000
+// The hook itself may take 30 seconds (hooks/hooks.json). One question to GitHub gets 5, a
+// project asks at most four of them, and no project starts after 6.
+export const ASK_MS = 5000
+export const QUESTIONS = 4
+export const TOTAL_MS = 6000
+// The most runs that GitHub gives in one answer.
+const PAGE = 100
 // Red work on a branch that nobody touched for a week is not today's work.
 const RECENT_MS = 7 * 24 * 60 * 60 * 1000
 
@@ -47,11 +51,11 @@ export function call(tool, args, cwd, ms = ASK_MS) {
   }
 }
 
-/** Asks GitHub for the newest test runs of a repository, with the `gh` tool. */
-export const askGithub = (slug, run = call) =>
+/** Asks GitHub with the `gh` tool for the newest test runs, of one commit when `sha` is given. */
+export const askGithub = (slug, sha, run = call) =>
   run('gh', [
     'api',
-    `repos/${slug}/actions/runs?per_page=100`,
+    `repos/${slug}/actions/runs?per_page=${PAGE}${sha ? `&head_sha=${sha}` : ''}`,
     '--jq',
     '[.workflow_runs[] | {name, event, head_branch, head_sha, conclusion, created_at}]',
   ])
@@ -68,14 +72,24 @@ function hasWorkflows(root) {
 
 /** The lines about red tests. `heads` maps each branch on GitHub to its newest commit. */
 function testLines(slug, heads, here, ask, now) {
-  const got = ask(slug)
-  let runs = null
-  try {
-    if (got.status === 0) runs = JSON.parse(got.out)
-  } catch {
-    // An answer that is not JSON is no answer.
+  const read = (sha) => {
+    const got = ask(slug, sha)
+    try {
+      const runs = got.status === 0 ? JSON.parse(got.out) : null
+      return Array.isArray(runs) ? runs : null
+    } catch {
+      return null // An answer that is not JSON is no answer.
+    }
   }
-  if (!Array.isArray(runs))
+  let runs = read()
+  // A full page may leave out main or this branch: ask for their newest commit by itself.
+  if (runs?.length >= PAGE)
+    for (const sha of new Set([heads.get('main'), heads.get(here)])) {
+      if (!sha || runs?.some((r) => r.head_sha === sha)) continue
+      const more = read(sha)
+      runs = more && runs && [...runs, ...more]
+    }
+  if (!runs)
     return [
       'I could not read the test results on GitHub (the tool `gh` gave no answer). Look at them another way before you say that the tests are green.',
     ]
@@ -110,14 +124,17 @@ export function problems(
     return [
       `Git cannot read this folder (${remotes.err.split('\n')[0] || 'no answer'}). Repair that before work.`,
     ]
-  // for-each-ref opens the commit of every branch link: it warns or stops at a broken one.
-  const links = git('for-each-ref', 'refs/heads', 'refs/remotes')
+  // for-each-ref opens what every link points at (branches, tags, the stash): it warns or stops
+  // at a broken one, also at a copy with a broken name that a folder sync can leave behind.
+  const links = git('for-each-ref')
+  if (links.status === null)
+    return ['Git did not answer in time, so this folder was not checked.']
   if (
     links.status !== 0 ||
-    /broken ref|bad ref|missing object/i.test(links.err)
+    /broken ref|broken name|bad ref|missing object/i.test(links.err)
   )
     return [
-      `A branch link in this folder is broken, so a fetch or a pull can fail (${links.err.split('\n')[0] || 'no answer'}). Repair that before work.`,
+      `A link in this folder is broken, so a fetch or a pull can fail (${links.err.split('\n')[0] || 'no answer'}). Repair that before work.`,
     ]
   if (!remotes.out.split(/\s+/).includes('origin')) return []
   const listed = git('ls-remote', '--heads', 'origin')

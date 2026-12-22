@@ -90,6 +90,14 @@ function sourceFile(root, ticketDir, p) {
 // a row, and the round headings with no result that can be read. A passed review or a filled
 // "Rethink:" line starts the count again; the bare placeholder <...> is not filled.
 export const RETHINK_AFTER = 3
+// Filled: at least four words, and not only the copied placeholder <...>.
+const filled = (value) => {
+  const text = (value ?? '').replace(/^\W*(?=<)|(?<=>)\W*$/g, '')
+  return (
+    !/^<[^<>]*>$/.test(text) &&
+    (text.match(/[\p{L}\p{N}]+/gu) ?? []).length >= 4
+  )
+}
 export function reviews(text) {
   let failed = 0
   const unread = []
@@ -100,8 +108,7 @@ export function reviews(text) {
       else failed = result[1].toLowerCase() === 'fail' ? failed + 1 : 0
       continue
     }
-    const rethink = field(line, 'Rethink')
-    if (rethink && !/^`?<.*>`?$/.test(rethink)) failed = 0
+    if (filled(field(line, 'Rethink'))) failed = 0
   }
   return { failed, unread }
 }

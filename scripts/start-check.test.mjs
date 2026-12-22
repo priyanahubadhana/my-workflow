@@ -10,6 +10,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
   ASK_MS,
+  QUESTIONS,
   TOTAL_MS,
   askGithub,
   build,
@@ -167,13 +168,33 @@ test('tests that still run are not red', () => {
 
 test('the question to GitHub names the repository and its test runs', () => {
   const asked = []
-  askGithub('demo/notes', (tool, args) => asked.push([tool, ...args]))
-  assert.equal(asked.length, 1)
-  assert.deepEqual(asked[0].slice(0, 3), [
-    'gh',
-    'api',
-    'repos/demo/notes/actions/runs?per_page=100',
-  ])
+  const run = (tool, args) => asked.push([tool, ...args])
+  askGithub('demo/notes', undefined, run)
+  askGithub('demo/notes', 'abc123', run)
+  const address = 'repos/demo/notes/actions/runs?per_page=100'
+  assert.deepEqual(asked[0].slice(0, 3), ['gh', 'api', address])
+  assert.equal(asked[1][2], `${address}&head_sha=abc123`)
+  // Every field that the check reads must be asked for.
+  for (const field of Object.keys(runOf(copies().mine)))
+    assert.match(asked[0].at(-1), new RegExp(`\\b${field}\\b`))
+})
+
+test('red tests on main are told when 100 newer runs hide them, and when they are old', () => {
+  const { mine } = copies({ workflows: true })
+  const red = runOf(mine, {
+    conclusion: 'failure',
+    created_at: '2026-12-01T10:00:00Z',
+  })
+  const other = runOf(mine, { head_branch: 'busy', head_sha: 'b'.repeat(40) })
+  const asked = []
+  const ask = (_, sha) => {
+    asked.push(sha)
+    const runs = sha === red.head_sha ? [red] : Array(100).fill(other)
+    return { status: 0, out: JSON.stringify(runs) }
+  }
+  const said = problems(mine, { originUrl: SLUG, now: NOW, ask })
+  assert.match(said.join('\n'), /"main": Tests/)
+  assert.deepEqual(asked, [undefined, red.head_sha])
 })
 
 // A broken folder (the example of rule P23: a broken link to main, so a fetch failed).
@@ -191,13 +212,15 @@ for (const [what, ref, text] of [
     '1234567890123456789012345678901234567890',
   ],
   ['an unreadable link to the local main', 'refs/heads/main', 'junk'],
+  ['a second copy of a link', 'refs/remotes/origin/main 2', 'junk'],
+  ['an unreadable tag', 'refs/tags/v1', 'junk'],
 ])
   test(`${what} is a problem of its own`, () => {
     const { mine } = copies()
     link(mine, ref, text)
     const said = problems(mine)
     assert.equal(said.length, 1)
-    assert.match(said[0], /branch link in this folder is broken/)
+    assert.match(said[0], /link in this folder is broken/)
     assert.match(said[0], new RegExp(ref))
   })
 
@@ -310,7 +333,7 @@ test('a program that never answers is stopped at its limit', () => {
   assert.equal(r.status, null)
 })
 
-test('after ten seconds no further project is looked at, and the chat is told', () => {
+test('when the time is used up no further project is looked at, and the chat is told', () => {
   const top = mkdtempSync(join(tmpdir(), 'start-check-slow-'))
   for (const name of ['a', 'b']) {
     mkdirSync(join(top, name, '.git'), { recursive: true })
@@ -336,6 +359,6 @@ test('the plugin runs the check once at the start of a chat, with time for GitHu
     h.command.includes('scripts/start-check.mjs'),
   )
   assert.equal(mine.length, 1)
-  // The last project may start at TOTAL_MS and asks GitHub two questions.
-  assert.ok(TOTAL_MS + 2 * ASK_MS < mine[0].timeout * 1000)
+  // The last project may start at TOTAL_MS and then asks its questions.
+  assert.ok(TOTAL_MS + QUESTIONS * ASK_MS < mine[0].timeout * 1000)
 })

@@ -567,7 +567,7 @@ _In force: now (since 14 Dec). Source: AUD:136-138 (D20)._
 
 **In plain words:** Before work starts, a small automatic check looks whether the project folder is healthy. Example: your Learning Notes folder once had a broken link to main (fetch failed), and it was found only after the work had begun. The same check also gives each new chat the short core of this book.
 
-_In force: now (went ahead on 14 Dec under the two-way door rule; the owner can change it); the repo-state check is built (22 Dec 2026, D-0029): `scripts/start-check.mjs` says when git cannot read the folder or a branch link in it is broken, when the folder is older than its GitHub copy, when that copy cannot be reached, and when the tests on GitHub are red; the start note (`scripts/step-map.mjs`) loads the short core into every new chat since 18 Dec. Source: NT 8; owner, 15 Dec 2026, page "Rule book version 1 answers", card 3 (the short core loads by itself)._
+_In force: now (went ahead on 14 Dec under the two-way door rule; the owner can change it); the repo-state check is built (22 Dec 2026, D-0029): `scripts/start-check.mjs` says when git cannot read the folder or a link in it (a branch, a tag) is broken, when the folder is older than its GitHub copy, when that copy cannot be reached, and when the tests on GitHub are red; the start note (`scripts/step-map.mjs`) loads the short core into every new chat since 18 Dec. Source: NT 8; owner, 15 Dec 2026, page "Rule book version 1 answers", card 3 (the short core loads by itself)._
 
 ### [P24] The merged build skill
 

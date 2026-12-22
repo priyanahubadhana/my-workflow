@@ -182,7 +182,7 @@ The audit's patch goes in whole: the 40 rule-book edits of its RULE-EDITS.md (ca
 
 By: owner, 22 Dec 2026, 15:45 UTC, by voice, on the two questions of the photo-cleaner look back (`docs/questions/look-back-22dec.html` in photo-cleaner): "Allow them."
 Search words: start check, old copy, stale copy, red tests, GitHub Actions, SessionStart, failed reviews, review rounds, rethink, premise, three tries
-(1) A script at the start of each chat says when git cannot read the folder or a branch link is broken, when the folder is older than its GitHub copy, and when the tests on GitHub are red (rule P23). It only looks. (2) `check-tickets.mjs` fails after three failed reviews in a row until the ticket says what was wrong with the idea (rule M02). No new rule. Reason: the owner's PC held an old copy of photo-cleaner after a release, its tests were red on GitHub for almost two days, and ticket 10 failed six reviews on one idea.
+(1) A script at the start of each chat says when git cannot read the folder or a link in it (a branch, a tag) is broken, when the folder is older than its GitHub copy, and when the tests on GitHub are red (rule P23). It only looks. (2) `check-tickets.mjs` fails after three failed reviews in a row until the ticket says what was wrong with the idea (rule M02). No new rule. Reason: the owner's PC held an old copy of photo-cleaner after a release, its tests were red on GitHub for almost two days, and ticket 10 failed six reviews on one idea.
 
 ## Decisions to review
 
@@ -259,5 +259,5 @@ The two checks of the photo-cleaner look back (D-0029), 22 Dec 2026:
 
 - Doubt: the start check asks GitHub with `git ls-remote` and fetches nothing, so it says that a copy is old, not by how many commits. (D-0029)
 - Doubt: it reads the test results with the tool `gh`. A computer without a signed-in `gh` gets one line that says the results were not read, in every new chat of a project that has GitHub tests. Case against: that line can become noise. (D-0029)
-- Doubt: a commit with no test run on GitHub gives no line, because a branch without a pull request has none. So silence does not mean green. Red runs of other branches older than a week are left out as old work. (D-0029)
+- Doubt: a commit with no test run on GitHub gives no line, because a branch without a pull request has none. So silence does not mean green. Main and this branch are always asked about; of other branches only red runs of the last week among the newest 100 runs are named. (D-0029)
 - Doubt: the stop after three failed reviews works when the link check runs; the build skill now runs it before each new try. Nothing forces a chat that skips the build skill. (D-0029)
