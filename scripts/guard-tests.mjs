@@ -41,7 +41,8 @@ const goneWay = (title) =>
   `\`// test-guard-reason: removed test "${title}": <who agreed, and why>\` (a reason of at least 5 words), and repeat the reason in the commit message. ` +
   'The file itself stays, and every other test keeps its checks.'
 const CHECK_WAY =
-  'No comment lets a single check go: a test that stays keeps every check, and so does the code that the tests share.'
+  'No comment lets a single check go: a test that stays keeps every check, and so does the code that the tests share. ' +
+  'A whole test goes only when the edit names it from its first line to its last, and when it stands on lines of its own, indented in the usual way.'
 const fail = (msg, way = WAY) => {
   console.error(
     `Blocked by the test guard: ${msg} Tests must never be weakened (my-workflow rule book: never weaken a test). ` +
