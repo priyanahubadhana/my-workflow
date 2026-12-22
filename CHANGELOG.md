@@ -1,5 +1,11 @@
 # Changelog
 
+## The check on builder reports reads newer Node versions, 23 Dec 2026
+
+- What: the stop check (rule P13) reads the summary of Node's own test runner with its sign in front of it: "# pass 21" (Node 22), "ℹ pass 21" (Node 23 and newer), or that sign garbled or lost by Windows. It learned the red lines together with the green one: "ℹ fail 1", and "cancelled 1", which is a test that ran out of time. A red report is still sent back, once, and so is "pass 0", a run that found no test.
+- Why: owner, 23 Dec 2026, 02:39 IST: "Yes, build and merge it" (D-0032). The owner's PC has a newer Node than 22, so the check would send an honest report of a helper there back once, on each ticket, for nothing.
+- Files: `scripts/stop-check.mjs`, `scripts/stop-check.test.mjs` (25 new tests), `docs/DECISIONS.md`, `docs/STATE.md`, `CHANGELOG.md`.
+
 ## The look back is done: 37 doubt lines closed, 23 Dec 2026
 
 - What: the four audits of 22 Dec count as the look back of this repository (D-0031). In `docs/DECISIONS.md`, "Decisions to review" now shows the open lines first. 37 lines are closed: each keeps its old words, with "Kept" (28), "Done" (4) or "Replaced" (5) in front and its reason at the end; the reason names the file, the line or the pull request that shows it. Four older lines stay open, each until its own event. The two open lines on the guards got one more fact each. No rule, skill, script or guard changes.

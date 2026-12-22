@@ -171,3 +171,78 @@ test('the real build error is shown, not only an exit code', () => {
   })
   assert.match(out.stderr, /src\/a\.ts:1:7 Type error/)
 })
+
+// Node's own test runner ends with a summary, one line for each count, and a sign in front of
+// each line: "#" in Node 22, "ℹ" since Node 23, as on the owner's PC. An emoji of that sign has a
+// second, unseen character, and Windows can garble the sign or lose it. The sign differs; the
+// words after it do not.
+const SIGNS = [
+  ['Node 22', '#'],
+  ['Node 23 and newer', 'ℹ'],
+  ['Node 23 and newer, written as an emoji', 'ℹ\uFE0F'],
+  ['Node 23 and newer, garbled in one Windows way', 'Γä╣'],
+  ['Node 23 and newer, garbled in another Windows way', 'â„¹'],
+  ['Node 23 and newer, the sign lost', '?'],
+  ['Node 23 and newer, the sign not readable', '\uFFFD'],
+]
+const summary = (sign, { pass = 21, fail = 0, cancelled = 0 } = {}) =>
+  [
+    `tests ${pass + fail + cancelled}`,
+    'suites 0',
+    `pass ${pass}`,
+    `fail ${fail}`,
+    `cancelled ${cancelled}`,
+    'skipped 0',
+    'todo 0',
+    'duration_ms 59.742888',
+  ].map((l) => `${sign} ${l}`)
+const report = (quoted) => ({
+  last_assistant_message: `Done.\n\n\`\`\`\n${quoted}\n\`\`\`\n`,
+})
+const held = (quoted) => run(project(CODE), report(quoted)).status === 2
+
+for (const [name, sign] of SIGNS) {
+  test(`${name}: a green summary passes`, () => {
+    assert.equal(held(summary(sign).join('\n')), false)
+    assert.equal(held(summary(sign).slice(0, 4).join(' / ')), false, 'one line')
+  })
+  test(`${name}: a summary with a failed test is held`, () => {
+    const red = summary(sign, { pass: 20, fail: 1 })
+    assert.equal(held(red.join('\n')), true)
+    assert.equal(held(red.slice(0, 4).join(' / ')), true, 'one line')
+  })
+  test(`${name}: a summary with a test that ran out of time is held`, () => {
+    // Node counts it as "cancelled", with "fail 0" beside it, and the run ends red.
+    assert.equal(held(summary(sign, { cancelled: 1 }).join('\n')), true)
+  })
+}
+
+test('the word "pass" with a number but no sign in front is no test result', () => {
+  assert.equal(held('The compiler finished pass 3 of 3.'), true)
+})
+
+test('a line that only looks like a count is no test result', () => {
+  for (const line of [
+    'ffmpeg -y -i in.mp4 -pass 1 -an -f null /dev/null',
+    'minify: pass 2 of 3',
+    '- pass 1: collect the names',
+    'tests 21, pass 21, fail 0', // typed again by hand, not the real output
+  ])
+    assert.equal(held(line), true, line)
+})
+
+test('the red words in a command or a title leave a green summary green', () => {
+  for (const sign of ['#', 'ℹ'])
+    for (const line of [
+      '$ curl -s localhost:3000 --fail 2>&1',
+      'ok 1 - login: fail 3 times locks the account',
+      '▶ fail 3 times',
+      '✔ cancelled 2 days before the start',
+    ])
+      assert.equal(held(`${line}\n${summary(sign).join('\n')}`), false, line)
+})
+
+test('a run that found no test is no proof', () => {
+  for (const sign of ['#', 'ℹ'])
+    assert.equal(held(summary(sign, { pass: 0 }).join('\n')), true, sign)
+})
