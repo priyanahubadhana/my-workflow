@@ -1,5 +1,12 @@
 # Changelog
 
+## A test can go when the owner approved its removal, 23 Dec 2026
+
+- What: rules G01 and G02 let a test go on the owner's yes, and now the guards have the way for it. In one edit the test goes and its own line comes into the same file: `// test-guard-reason: removed test "<its title>": <who agreed, and why>`. The line excuses this one test and nothing else; every test that stays keeps its number of checks, counted test by test, and the file itself stays. When a removal has no such line, the message holds the exact line to write. An approved test (rule G12) goes the same way in an edit that does nothing else, and the merge waits until the reviewer has approved the file again. The replay shows each removal as a NOTE, and the reviewer looks for the owner's yes to each such line. A command that deletes a whole test file of main is blocked at once, also with a reason; before, only the replay said so.
+- What, found on the way: the guard of the reviewer's tests did not see a change over several lines in a file with Windows line ends, and saw only the first place of a change made in every place at once. Both are seen now; the replay had always caught them. The test guard took the star in a comment line such as `// Run: node --test scripts/*.test.mjs` for the start of a longer comment and did not count the checks below it, up to the next star and slash: 14 of the 50 checks in `scripts/check-tickets.test.mjs`. It counts them now.
+- Why: owner, 23 Dec 2026, 02:39 IST: "Yes, build and merge it" (D-0033). A removal that the owner had approved could not be merged.
+- Files: `scripts/removed-tests.mjs` (new), `scripts/removed-tests.test.mjs` (new, 46 tests), `scripts/guard-tests.mjs`, `scripts/guard-reviewed-tests.mjs` and its test (6 new tests), `scripts/replay-guards.mjs` and its test (6 new tests), `scripts/lib.mjs`, `scripts/sandbox/attack-hooks.mjs` (10 new cases: 273 in all), `agents/reviewer.md` (step 3), `RULEBOOK.md` (the "In force" lines of rules G02 and G12), `README.md`, `docs/DECISIONS.md`, `docs/STATE.md`, `CHANGELOG.md`.
+
 ## The check on builder reports reads newer Node versions, 23 Dec 2026
 
 - What: the stop check (rule P13) reads the summary of Node's own test runner with its sign in front of it: "# pass 21" (Node 22), "ℹ pass 21" (Node 23 and newer), or that sign garbled or lost by Windows. It learned the red lines together with the green one: "ℹ fail 1", and "cancelled 1", which is a test that ran out of time. A red report is still sent back, once, and so is "pass 0", a run that found no test.

@@ -263,6 +263,79 @@ test('G12: a reviewed test re-approved in the register passes, with a NOTE line'
   assert.match(out.stdout, /NOTE {3}\.claude\/reviewed-tests\.json/)
 })
 
+// Rule G02 (D-0033): a test that the owner let go leaves its own line in its file. The replay
+// shows that line, and lets nothing else go with it.
+const B_TEST = `it('b', () => {
+  expect(2).toBe(2)
+  expect(3).toBe(3)
+})
+`
+const A_AND_B = `it('a', () => {
+  expect(1).toBe(1)
+})
+
+${B_TEST}`
+const A_WENT = `// test-guard-reason: removed test "a": the owner said yes on 23 Dec 2026
+
+`
+for (const [name, after, want, said, before = A_AND_B] of [
+  [
+    'a test that went with its own line passes, and is shown',
+    A_WENT + B_TEST,
+    0,
+    /NOTE {3}src\/a\.test\.ts \(removed test "a": the owner said yes on 23 Dec 2026; check that the owner said so\)/,
+  ],
+  [
+    'a test that went without its line is blocked',
+    B_TEST,
+    2,
+    /BLOCK {2}src\/a\.test\.ts\n.*Gone without its own line: "a"\./,
+  ],
+  [
+    'a neighbour that lost a check beside a removal is blocked',
+    A_WENT + B_TEST.replace('  expect(3).toBe(3)\n', ''),
+    2,
+    /takes checks out of the test "b" \(2 -> 1\)/,
+  ],
+  [
+    'a line that main already had excuses no new removal',
+    A_WENT + B_TEST,
+    2,
+    /Gone without its own line: "a"\./,
+    A_WENT + A_AND_B,
+  ],
+  [
+    'a test file that is gone is blocked, whatever the commit message says',
+    null,
+    2,
+    /empties a test file/,
+  ],
+])
+  test(`G02: ${name}`, () => {
+    const r = repo({ 'src/a.test.ts': before })
+    r.put({ 'src/a.test.ts': after })
+    r.commit('a goes\n\ntest-guard-reason: the owner said yes on 23 Dec 2026')
+    const out = r.replay()
+    assert.equal(out.status, want, out.stdout + out.stderr)
+    assert.match(out.stdout, said)
+  })
+
+test('G12: an approved test that went with its line waits for the reviewer', () => {
+  const r = repo({
+    'src/a.test.ts': A_AND_B,
+    '.claude/reviewed-tests.json': register(A_AND_B),
+  })
+  r.put({ 'src/a.test.ts': A_WENT + B_TEST })
+  r.commit('a goes')
+  const before = r.replay()
+  assert.equal(before.status, 2, before.stdout + before.stderr)
+  assert.match(before.stdout, /removes or renames the reviewed test "a"/)
+  r.put({ '.claude/reviewed-tests.json': register(A_WENT + B_TEST) })
+  r.commit('the reviewer looked and approved the file again')
+  const after = r.replay()
+  assert.equal(after.status, 0, after.stdout + after.stderr)
+})
+
 // Review of the final plan, 19 Dec 2026: git writes a file name with other letters than
 // plain English in quotes ("caf\303\251.svg"); the replay then could not read the file and
 // skipped it without a word.
