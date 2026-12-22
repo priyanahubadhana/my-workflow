@@ -23,6 +23,6 @@ You are an **`Agent` subagent**. The parent agent already collected git output a
 
 ## Parent orchestration
 
-Use `effort: high` only for a big or risky release, and log the reason. Hand your report back as your reply; do not write files. The lead saves the report to files in pstack's format. The inspection runs once per release; after the fixes, a single checker checks only the fixes.
+Use `effort: high` only for a big or risky release, and log the reason. Hand your report back as your reply; do not write files. The lead saves one sorted summary of both reports (rule P16). The inspection runs once per release; after the fixes, a single checker checks only the fixes.
 
 Typical flow: run `git diff <base>...HEAD` (the base is the line the task names) and read the full contents of the changed files, through the `Explore` agent when the set is large. Then invoke this agent with `subagent_type: "thermo-nuclear-code-quality-review-subagent"` and a user prompt containing `### Git / diff output` and `### Changed file contents`.
