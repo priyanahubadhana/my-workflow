@@ -4,8 +4,6 @@ The one live state file: where the work is now, and the handoff for the next cha
 
 Current step: 0 Project heading
 
-Plan changes since the last plan: 0
-
 ## Next
 
 True once the set-up pull request is merged: the project is set up, and nothing is in work.

@@ -9,7 +9,7 @@
     {
       "name": "my-workflow",
       "source": "./",
-      "description": "Draft of the one universal rule book: skills, helper agents and guard hooks."
+      "description": "The one universal rule book: skills, helper agents and guard hooks."
     }
   ]
 }

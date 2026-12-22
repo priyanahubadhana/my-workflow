@@ -26,7 +26,7 @@ Only include these when they add genuine value. Most ADRs won't need them.
 
 The code says _what_ the app does, and stays the source of truth for it. An ADR adds _why_. When a decision changes, do these steps in one commit:
 
-1. Copy the whole old entry, word for word, to the end of the "Old decisions" section of `docs/ARCHIVE.md`, with `OLD: ` in front of its heading. If `docs/ARCHIVE.md` does not exist, make it first from the plugin's starter `templates/project/docs/ARCHIVE.md`, and add its map line to `CLAUDE.md` (rule P29).
+1. Copy the whole old entry, word for word, to the end of `docs/ARCHIVE.md` with one `>>` append, with `OLD: ` in front of its heading. If `docs/ARCHIVE.md` does not exist, make it first from the plugin's starter `templates/project/docs/ARCHIVE.md`, and add its map line to `CLAUDE.md` (rule P29).
 2. Rewrite the entry in `docs/DECISIONS.md` in place. Keep its number. Write the new date, the new By: line and the new reason. If the old approach is worth remembering, name it in Considered Options ("we did this, and dropped it, because...").
 3. Add one line to `CHANGELOG.md`: "D-{NNNN} changed; the old version is in `docs/ARCHIVE.md`".
 

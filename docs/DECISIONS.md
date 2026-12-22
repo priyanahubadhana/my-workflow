@@ -1,6 +1,6 @@
 # Decisions
 
-Next number: D-0030
+Next number: D-0031
 
 The project's decision home: only the decisions that are true today. Before Claude asks the owner a question, it searches here first, and only here (rule F05).
 
@@ -86,7 +86,7 @@ Builders stay Sonnet; an Opus manager that delegates well to Sonnet builders is 
 
 By: owner, 16 Dec 2026, 19:11 UTC, by voice: keep both lines.
 Search words: role-brief extras, tests first, reviewer's check
-"Tests first" in `agents/builder.md` and "The reviewer's check (rules P15 and M01) still runs" in `agents/area-manager.md` stay, because they come from rules already decided. Was answer 17.
+"For code, tests first" in `agents/builder.md` ("for code" since 23 Dec 2026, D-0030) and "The reviewer's check (rules P15 and M01) still runs" in `agents/area-manager.md` stay, because they come from rules already decided. Was answer 17.
 
 ## D-0014 "After the freeze, a new rule comes only from a test that went wrong" is not the owner's (2026-12-16)
 
@@ -184,6 +184,12 @@ By: owner, 22 Dec 2026, 15:45 UTC, by voice, on the two questions of the photo-c
 Search words: start check, old copy, stale copy, red tests, GitHub Actions, SessionStart, failed reviews, review rounds, rethink, premise, three tries
 (1) A script at the start of each chat says when git cannot read the folder or a link in it (a branch, a tag) is broken, when the folder is older than its GitHub copy, and when the tests on GitHub are red (rule P23). It only looks. (2) `check-tickets.mjs` fails after three failed reviews in a row until the ticket says what was wrong with the idea (rule M02). No new rule. Reason: the owner's PC held an old copy of photo-cleaner after a release, its tests were red on GitHub for almost two days, and ticket 10 failed six reviews on one idea.
 
+## D-0030 The fact-checked changes of the four audits (2026-12-23)
+
+By: owner, 23 Dec 2026, 01:46 IST, on the page "Your final list: 22 questions", questions 1 to 10: (1) "Yes, my word starts it, typed or spoken." (2) "Yes: tests first for code, a real proof for texts." (3) "Yes, let an added entry pass." (4) "Yes, add the way out." (5) "Yes, mark it and go on." (6) "Yes, “node --test”." (7) "Yes, make it shorter." (8) "Yes, correct all three." (9) "Yes, the line goes and the rule stays." (10) "Yes, the sorted page is enough."
+Search words: four audits, final list, 22 questions, fact check, locked skill, type the name, spoken word, tests first for code, proof that can fail, must never happen, owner's proof open, test command, node --test, archive append, end of the archive, guard message, start note, Stop hook once, count line, plan changes, review summary, README
+The numbers are those of the questions. (1) The owner's word, typed or spoken, starts a locked flow skill: the owner names the step, or says yes to Claude's ask for that one skill. When the tool refuses that word, Claude reads its `SKILL.md` and follows it. The 18 menu skills that carry the same lock from upstream get the same way after the owner's yes; the page spoke only of the seven flow skills. The locks themselves stay (rule K01; D-0003 and D-0021 stand). (2) "Tests first" is for code (step 9 and `agents/builder.md`, D-0013); each "must never happen" line gets a proof that can fail (rule A04 and the spec form of D-0019). (3) The guard replay lets an entry added at the end of the archive pass. (4) Two guard messages name the way out. (5) A ticket whose last proof only the owner can give is marked `resolved (owner's proof open: <box>)` until the result is in the box; a proof that a tool could do still holds the ticket. (6) The starter's test command is `node --test`. (7) The start note leaves out the lines about the map itself. (8) The skill on testing behaviour points to rules G01 and G02, the build skill says that the Stop hook holds a builder once, and the README says what is true today. (9) The count line "Plan changes since the last plan" is gone; rule F20 stays (question 34 of the plan of 18 Dec). (10) After a deep review the lead keeps a sorted summary, not the word-for-word reports (rule P16; card 18 of D-0028). Reason: each change answers something that happened in the first two projects built with this rule book, or in this repository. The four audits and their fact check dropped or put off every other idea; no rule was added or removed.
+
 ## Decisions to review
 
 Doubts and everyday build decisions, one "Doubt:" line each, for a look back that the owner starts.
@@ -253,7 +259,7 @@ The ten answers built (D-0027), 18 Dec 2026:
 
 The final plan of 19 Dec (D-0028), 19 Dec 2026:
 
-- Doubt: the guard replay reads every changed file as one whole Write, so it blocks even a pure append to the archive that rule F05 asks for. The owner chose to approve only this one change (decision card, 19 Dec 2026, 10:00 UTC): the newest commit of pull request 45 carries the "guard-change-approved:" line of rule G14. The same block comes back at the next changed decision, until the replay learns an append. (D-0028)
+- Done (23 Dec 2026, D-0030): the guard replay reads every changed file as one whole Write, so it blocks even a pure append to the archive that rule F05 asks for. The owner chose to approve only this one change (decision card, 19 Dec 2026, 10:00 UTC): the newest commit of pull request 45 carries the "guard-change-approved:" line of rule G14. The same block comes back at the next changed decision, until the replay learns an append. (D-0028) Reason: the replay has learned it (pull request 48): an entry added at the end passes, and every other change of the archive stays blocked.
 
 The two checks of the photo-cleaner look back (D-0029), 22 Dec 2026:
 
@@ -261,3 +267,12 @@ The two checks of the photo-cleaner look back (D-0029), 22 Dec 2026:
 - Doubt: it reads the test results with the tool `gh`. A computer without a signed-in `gh` gets one line that says the results were not read, in every new chat of a project that has GitHub tests. Case against: that line can become noise. (D-0029)
 - Doubt: a commit with no test run on GitHub gives no line, because a branch without a pull request has none. So silence does not mean green. Main and this branch are always asked about; of other branches only red runs of the last week among the newest 100 runs are named. (D-0029)
 - Doubt: the stop after three failed reviews works when the link check runs; the build skill now runs it before each new try. Nothing forces a chat that skips the build skill. (D-0029)
+
+The fact-checked changes of the four audits (D-0030), 23 Dec 2026:
+
+- Doubt: rule P07 and the plain words of rules P24 and P27 also said "type" for a flow skill, against the new words of rule K01; one word in each now says "start". Left as they are, because typing stays one of the ways: rule F12 ("each command to type"), the example of rule K01, `README.md`, `docs/tests/step-map-pass-list.md` and `docs/RULEBOOK-INVENTORY.md`. (D-0030)
+- Doubt: the owner's page said that `node --test` "does not see" the tests of another tool "and stays green"; the build skill says it more exactly. Tried on Node 22.24 with vitest 5.1.2: it misses `c.spec.ts` and `d.test.tsx` and stays green, and it fails on `a.test.ts` and `b.test.js`, which are good tests. (D-0030)
+- Doubt (waits for the owner): the stop check does not know the output of newer Node versions. Tried with Node 24.24: `node --test` ends with "ℹ pass 1", and `scripts/stop-check.mjs` says that the report "does not quote green test output", so on such a computer it holds a builder once for nothing. Pick: teach it that line, in a guard pull request of its own. (D-0030)
+- Doubt (waits for the owner): rules G01 and G02 let a test go on the owner's yes, with a `test-guard-reason:` line, but the test guard has no such way. Tried: a test taken out, with a reason of nine words in its place, is blocked ("removes assertions"). So a removal that the owner approved cannot be merged. Pick: let a test go only when a line with its title and a reason stands in its place, and every test that stays keeps all its checks; in a guard pull request of its own. (G02)
+- Doubt: the decision skill and the starter of the archive now say "the end of the file", as rule F05 and the guards do. The three headings of the archive stay, because rule F05 names them, so a new entry stands under the last heading. (D-0030)
+- Doubt: the question page behind D-0030 is not in `docs/questions/`, where rule P26 wants it, because it also asks about other projects, which do not belong in this repository. The owner's words on this repository stand in D-0030. (D-0030)
