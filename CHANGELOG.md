@@ -1,5 +1,11 @@
 # Changelog
 
+## The archive takes an added entry, and two guard messages name the way out, 23 Dec 2026
+
+- What: (1) the guard replay lets a changed archive pass when every old character still stands at its start, so an old decision can be added at the end, as rule F05 asks. Windows and GitHub line ends count as equal. Every other change of the archive stays blocked. (2) Two messages of the rule guard name the way out: the archive message shows the search that leaves the archive out, and the `package.json` message names `.claude/stop-check.json`, where the test command belongs. What is blocked stays blocked.
+- Why: owner, 23 Dec 2026, 01:46 IST, on the page "Your final list: 22 questions": question 3, "Yes, let an added entry pass.", and question 4, "Yes, add the way out." On 19 Dec the replay blocked the very step that rule F05 asks for, and on 22 Dec the archive guard stopped searches that only wanted to leave the archive out. A guard change goes alone, so the other answers of the page follow in their own pull request.
+- Files: `scripts/replay-guards.mjs`, `scripts/replay-guards.test.mjs` (4 new tests), `scripts/guard-rules.mjs`, `scripts/guard-messages.test.mjs` (2 new tests), `CHANGELOG.md`.
+
 ## The start-of-work check, and a stop after three failed reviews, 22 Dec 2026
 
 - What: (1) a new SessionStart hook, `scripts/start-check.mjs`, says in the first lines of a chat when git cannot read the folder or a link in it (a branch, a tag) is broken, when the folder is older than its GitHub copy, when that copy cannot be reached, and when the tests on GitHub are red (for this branch, main, and other branches with a red run of the last week among the newest 100 runs). It says nothing when it finds no problem, changes nothing and never blocks a chat. (2) `scripts/check-tickets.mjs` fails when an open ticket has three failed reviews in a row and no filled "Rethink:" line after them, or a review round without a readable pass or fail; the build skill runs it before each new try.
