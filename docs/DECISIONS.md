@@ -202,6 +202,12 @@ By: owner, 23 Dec 2026, 02:39 IST, on the decision card "Teach the check on buil
 Search words: stop check, Stop hook, builder report, quoted test output, sent back once, Node 22, Node 23, Node 26, spec reporter, ℹ pass, ℹ fail, cancelled, ran out of time, green line, red line
 `scripts/stop-check.mjs` (rule P13) now reads the summary of Node's own test runner with its sign in front of it: "# pass 21" (Node 22), "ℹ pass 21" (Node 23 and newer, as on the owner's PC), or that sign garbled or lost by Windows. It learned the green and the red lines together, so a red report is still sent back, and so is "pass 0", a run that found no test. No rule changes. Reason: on a computer with a newer Node, such as the owner's PC, the check did not know the green line, so it would send an honest report back once, on each ticket. Case against: one more pattern in a safety script, only to save one round for each ticket.
 
+## D-0034 The top of each message names the step and what the owner does next; set-up ends with "Your next step" (2026-12-23)
+
+By: owner, 23 Dec 2026, 04:29 IST, in the thread "Explain the steps after project setup": "Build lesson 1&2" (lessons 1 and 2 of the report `/mnt/project-files/next-steps/AFTER-SETUP.md`, 19 Dec 2026).
+Search words: status line, Step:, you next, next step, what do I do now, after set-up, setup-project, Your next step, owner lost, step map for the owner, keep moving, continue
+Rule F10 now has four items: `Status:`, `Step:` (the step of the map and what the owner does next, for example `Step: 5 Grill, you next: type /my-workflow:grill-with-docs or say yes`), `Time left:` and `Needs you:`. `/my-workflow:setup-project` now ends its reply with the heading "Your next step:" and three fixed lines from `scripts/setup-project.mjs`: merge the pull request, open a new chat and say in one sentence what to build (with an example), and that Claude then leads through the 15 steps, with the first question page at step 5. Reason: in the first real test project (photo-cleaner, 19 Dec 2026) the owner finished the set-up and did not know what came next: the step map reached only Claude, and the set-up's closing line came after the pull request text with nothing about the road after it. The other three lessons of the report (a starter for step 0, a step for the set-up question cards, a "you say" table in the README) are not built.
+
 ## Decisions to review
 
 Doubts and everyday build decisions, one "Doubt:" line each, for a look back that the owner starts. The open lines come first. A closed line keeps its old words and ends with its reason: "Kept" means that the choice stays, "Done" that the work is finished, "Replaced" that a later text or change took its place.
@@ -237,6 +243,10 @@ The look back (D-0031), 23 Dec 2026:
 The stop check (D-0032), 23 Dec 2026:
 
 - Doubt: the red lines also hold the word "cancelled" (Claude's pick; the owner's card named only the green and the red line). Node counts a test that ran out of time there, with "fail 0" beside it, so without that word such a red run would pass as green. On Node 22 it did until now. (D-0032)
+
+- Doubt: `Step:` and `Needs you:` can say the same thing (for example at step 5: "you next: type /my-workflow:grill-with-docs or say yes" and "Needs you: yes, start the grill"). Both stay: `Step:` is the road, `Needs you:` is what blocks the work now; one may be merged into the other at a look back if the top lines feel long. (D-0034)
+- Doubt: the step numbers run 0 to 14, so the item says the number and the name ("Step: 5 Grill"), not "5 of 14". (D-0034)
+- Doubt: the example sentence in the set-up's closing lines is a photo app (the test project of 19 Dec), the same in every project; it shows the size of one sentence, not what to build. (D-0034)
 
 ### Closed
 

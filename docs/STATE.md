@@ -8,7 +8,7 @@ Current step: 1 Goal
 
 True once this pull request is merged.
 
-The rule book is ready for the next project. In force: the final plan of 19 Dec (a paid outside audit: 31 beginner problems, each now guarded by a check; D-0028), the start-of-work check and the stop after three failed reviews (22 Dec, D-0029), the fact-checked changes of the four audits (23 Dec, D-0030), and the check on builder reports that reads the test output of newer Node versions (23 Dec, D-0032). The look back is done: the owner counts the four audits as it (D-0031).
+The rule book is ready for the next project. In force: the final plan of 19 Dec (a paid outside audit: 31 beginner problems, each now guarded by a check; D-0028), the start-of-work check and the stop after three failed reviews (22 Dec, D-0029), the fact-checked changes of the four audits (23 Dec, D-0030), and the check on builder reports that reads the test output of newer Node versions (23 Dec, D-0032), and the `Step:` item at the top of each message with the set-up's "Your next step" lines (23 Dec, D-0034). The look back is done: the owner counts the four audits as it (D-0031).
 
 Next, in this order:
 

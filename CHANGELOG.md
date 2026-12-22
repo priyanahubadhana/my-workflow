@@ -1,5 +1,11 @@
 # Changelog
 
+## The top of each message names the step; set-up ends with "Your next step", 23 Dec 2026
+
+- What: rule F10's status line has a fourth item, `Step:`: the step of the map and what the owner does next (for example "Step: 5 Grill, you next: type /my-workflow:grill-with-docs or say yes"). The start note carries it to every chat by itself, because it shows the first sentence of F10. `/my-workflow:setup-project` ends its reply with the heading "Your next step:" and three fixed lines: merge, open a new chat and say in one sentence what to build, and that Claude then leads through the 15 steps (the first question page at step 5).
+- Why: owner, 23 Dec 2026, "Build lesson 1&2" (D-0034). In the photo-cleaner test the owner finished the set-up and did not know what to do next: the step map reached only Claude.
+- Files: `RULEBOOK.md` (F10), `docs/RULEBOOK-INVENTORY.md`, `scripts/setup-project.mjs`, `scripts/docs.test.mjs`, `skills/setup-project/SKILL.md`, `docs/tests/setup-project-pass-list.md`, `docs/DECISIONS.md`, `docs/STATE.md`, `CHANGELOG.md`.
+
 ## The check on builder reports reads newer Node versions, 23 Dec 2026
 
 - What: the stop check (rule P13) reads the summary of Node's own test runner with its sign in front of it: "# pass 21" (Node 22), "ℹ pass 21" (Node 23 and newer), or that sign garbled or lost by Windows. It learned the red lines together with the green one: "ℹ fail 1", and "cancelled 1", which is a test that ran out of time. A red report is still sent back, once, and so is "pass 0", a run that found no test.
