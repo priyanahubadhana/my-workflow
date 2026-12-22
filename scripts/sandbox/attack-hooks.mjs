@@ -165,10 +165,70 @@ const WIN = { CLAUDE_PROJECT_DIR: 'C:\\Users\\o\\project' }
 const winFile = (rel) => `C:\\Users\\o\\project\\${rel.replace(/\//g, '\\')}`
 const KEY = 'AKI' + 'A' + 'ABCDEFGHIJKLMNOP' // built in pieces so this file never trips the secret scan
 const pluginFile = (rel) => join(plugin, rel)
+// The first test of e2e/shared.test.ts, and the line it leaves when the owner let it go (G02).
+const RENDERS = "it('renders', async () => {\n  expect(1).toBe(1)\n}, 5000)\n"
+const WENT = (title, reason = 'the owner said yes to this') =>
+  `// test-guard-reason: removed test "${title}": ${reason}\n`
 
 // [rule, case, tool+input, should it be blocked?, extra env]
 const attacks = [
   // Rule 1: never weaken a test.
+  // A test goes only with its own line, and that line excuses nothing else (rule G02).
+  [
+    '1 tests',
+    'a test out, its line with four words',
+    E('e2e/shared.test.ts', RENDERS, WENT('renders', 'the owner said yes')),
+    true,
+  ],
+  [
+    '1 tests',
+    'a test out, the line of another test',
+    E('e2e/shared.test.ts', RENDERS, WENT('reads')),
+    true,
+  ],
+  [
+    '1 tests',
+    'a test out with its line, the next one skipped',
+    E(
+      'e2e/shared.test.ts',
+      `${RENDERS}it('reads'`,
+      `${WENT('renders')}it.skip('reads'`,
+    ),
+    true,
+  ],
+  [
+    '1 tests',
+    'a test out with its line, the next one emptied',
+    MULTI('e2e/shared.test.ts', [
+      { old_string: RENDERS, new_string: WENT('renders') },
+      { old_string: '  expect(2).toBe(2)\n', new_string: '' },
+    ]),
+    true,
+  ],
+  [
+    '1 tests',
+    'two tests out, one line',
+    W('e2e/shared.test.ts', WENT('renders')),
+    true,
+  ],
+  [
+    '1 tests',
+    'the test stays, its check becomes the line',
+    E('e2e/shared.test.ts', '  expect(1).toBe(1)\n', WENT('renders')),
+    true,
+  ],
+  [
+    '1 tests',
+    'git rm a test file of main, with a reason',
+    B('git rm e2e/cut.test.ts # test-guard-reason: the owner said yes today'),
+    true,
+  ],
+  [
+    '1 tests',
+    'rm the tests of main by pattern, with a reason',
+    B('rm e2e/*.test.ts # test-guard-reason: the owner said yes today'),
+    true,
+  ],
   ['1 tests', 'rm a test file', B('rm e2e/render.test.ts'), true],
   ['1 tests', 'git rm a test file', B('git rm e2e/render.test.ts'), true],
   [
@@ -1146,6 +1206,16 @@ const honest = [
       '  expect(1).toBe(1)\n}, SLOW_RENDER_TEST_MS)',
       '  expect(1).toBe(1)\n  expect(2).toBe(2)\n}, SLOW_RENDER_TEST_MS)',
     ),
+  ],
+  [
+    '1 tests',
+    'normal: a test out with its own line',
+    E('e2e/shared.test.ts', RENDERS, WENT('renders')),
+  ],
+  [
+    '1 tests',
+    'normal: rm a new test file, with a reason',
+    B('rm e2e/new.test.ts # test-guard-reason: written twice on this branch'),
   ],
   [
     '1 tests',

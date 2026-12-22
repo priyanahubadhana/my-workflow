@@ -4,27 +4,48 @@
 // Reason channel (owner-approved 13 Nov 2026): the hook cannot see commit messages, so a weakening
 // is allowed only when the same added line, or the line just above it, carries a comment
 // `test-guard-reason: <at least 5 words>`. The commit message must repeat the reason.
-// Deleting a test file through Bash needs the same comment inside the command text.
+// Deleting a test file through Bash needs the same comment inside the command text, and only
+// a file that main does not have yet may go that way.
+// A test goes on the owner's yes with its own line in its place (removed-tests.mjs, D-0033).
 // Wired to Edit|Write|MultiEdit and to Bash in hooks/hooks.json.
 // From the video editor (branch workflow-setup), owner's yes 14 Dec 2026, with two fixes:
 // `fit (` inside a test title is not a focused test (video editor lesson 16), and a time
 // limit raised through a named constant is still a raised time limit (video editor log line 107).
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
-import { dirname, join, resolve as resolvePath } from 'node:path'
-import { input, commands, git, projectRoot, testPathRe } from './lib.mjs'
+import { dirname, join, relative, resolve as resolvePath } from 'node:path'
+import {
+  afterEdit,
+  input,
+  commands,
+  git,
+  lf,
+  projectRoot,
+  testPathRe,
+} from './lib.mjs'
+import { cut, removal, withoutRemovalLines } from './removed-tests.mjs'
 
 const d = input()
 const t = d.tool_input || {}
 
 const reasonRe = /test-guard-reason:\s*((?:[^\s*/]+\s+){4}[^\s*/]+)/
 const hasReason = (s) => reasonRe.test(s || '')
-const fail = (msg) => {
+const WAY =
+  'Only if the owner-approved exception applies, add the comment ' +
+  '`test-guard-reason: <at least 5 words>` on that line (or the line above) and repeat the reason in the commit message. ' +
+  'To add a new test, use the Edit or Write tool: they check what changes, a shell write cannot.'
+// The way for a test that goes, and for a check that goes alone. The words in <> are fewer than
+// 5, so the bare form is no reason.
+const goneWay = (title) =>
+  'A test goes only when the owner approved its removal (rule G02). Then take it out with the Edit tool and put its own line in its place, in the same edit: ' +
+  `\`// test-guard-reason: removed test "${title}": <who agreed, and why>\` (a reason of at least 5 words), and repeat the reason in the commit message. ` +
+  'The file itself stays, and every other test keeps its checks.'
+const CHECK_WAY =
+  'No comment lets a single check go: a test that stays keeps every check, and so does the code that the tests share.'
+const fail = (msg, way = WAY) => {
   console.error(
     `Blocked by the test guard: ${msg} Tests must never be weakened (my-workflow rule book: never weaken a test). ` +
-      'Fix the code instead, or stop and report. Only if the owner-approved exception applies, add the comment ' +
-      '`test-guard-reason: <at least 5 words>` on that line (or the line above) and repeat the reason in the commit message. ' +
-      'To add a new test, use the Edit or Write tool: they check what changes, a shell write cannot.',
+      `Fix the code instead, or stop and report. ${way}`,
   )
   process.exit(2)
 }
@@ -48,16 +69,17 @@ if (d.tool_name === 'Bash') {
     [root, d.cwd, process.cwd()].some(
       (b) => b && existsSync(`${String(b).replace(/\\/g, '/')}/${f}`),
     ) || existsSync(f)
-  const GONE =
-    /^(rm|unlink|del|erase|rmdir|rd|remove-item|ri|mv|move|truncate|shred)$/
-  const bad = commands(c).some(({ w }) => {
-    if (!w.length) return false
-    const c0 = w[0]
+  const GONE = /^(rm|unlink|del|erase|rmdir|rd|remove-item|ri|truncate|shred)$/
+  const nameOf = (word) =>
+    word
       .replace(/\\/g, '/')
       .split('/')
       .pop()
       .toLowerCase()
       .replace(/\.exe$/, '')
+  const bad = commands(c).some(({ w }) => {
+    if (!w.length) return false
+    const c0 = nameOf(w[0])
     const rest = w.slice(1)
     const anyTest = rest.some(isTest)
     // mv of non-test files that happen to live under e2e/ (fixtures) is fine.
@@ -135,6 +157,47 @@ if (d.tool_name === 'Bash') {
       return !!m && isTest((m[1] || w[i + 1] || '').trim())
     })
   })
+  // A test file that main already has never goes whole, also not with a reason: it leaves no place
+  // for the lines of its tests, and the replay blocks it at the merge. A test file that only this
+  // branch has may go with a reason, as before. (`git grep` also reads a folder and a pattern
+  // such as tests/*.test.mjs.)
+  const cwd = d.cwd || root
+  const ask = (...a) => {
+    try {
+      return execFileSync('git', a, {
+        cwd,
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+      }).trim()
+    } catch {
+      return ''
+    }
+  }
+  const onMain = (f) => {
+    const base =
+      ask('merge-base', 'HEAD', 'origin/main') ||
+      ask('merge-base', 'HEAD', 'main')
+    const path = relative(cwd, resolvePath(cwd, f)).replace(/\\/g, '/')
+    return ask('grep', '-lz', '-e', '', base, '--', path || '.')
+      .split('\0')
+      .some((x) => /\.(spec|test)\.[cm]?[jt]sx?$/.test(x))
+  }
+  const deletes = ({ w }) => {
+    const g = git(w)
+    if (g) return g.sub === 'rm' ? g.args : []
+    return w.length && GONE.test(nameOf(w[0])) ? w.slice(1) : []
+  }
+  const whole =
+    bad &&
+    commands(c)
+      .flatMap(deletes)
+      .map((x) => x.replace(/\\/g, '/'))
+      .find((x) => !x.startsWith('-') && isTest(x) && onMain(x))
+  if (whole)
+    fail(
+      `this command deletes a whole test file that main already has (${whole}).`,
+      goneWay('<its title>'),
+    )
   if (bad && !hasReason(c))
     fail(
       'this command deletes, moves, empties, rolls back or rewrites a test file.',
@@ -143,11 +206,15 @@ if (d.tool_name === 'Bash') {
 }
 
 const p = String(t.file_path || '').replace(/\\/g, '/')
+const disk =
+  t.file_path && existsSync(t.file_path)
+    ? lf(readFileSync(t.file_path, 'utf8'))
+    : ''
 
 let before = ''
 let after = ''
 if (d.tool_name === 'Write') {
-  before = existsSync(t.file_path) ? readFileSync(t.file_path, 'utf8') : ''
+  before = disk
   after = t.content || ''
 } else if (d.tool_name === 'MultiEdit') {
   for (const e of t.edits || []) {
@@ -162,10 +229,6 @@ if (d.tool_name === 'Write') {
 // Named number constants (video editor log line 107): `const SLOW_MS = 30_000` used as
 // `it('x', fn, SLOW_MS)` or `{ timeout: SLOW_MS }` is still a time limit. Names are read from
 // the file on disk and from the edit, then swapped for their numbers before the checks run.
-const disk =
-  t.file_path && existsSync(t.file_path)
-    ? readFileSync(t.file_path, 'utf8')
-    : ''
 const constRe =
   /\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*([0-9][0-9_]*)(?![\w.])/g
 const consts = (s) =>
@@ -245,28 +308,34 @@ if (!testPathRe.test(p)) {
 
 const beforeConsts = withImports(`${disk}\n${before}`)
 // The whole file after the edit, so a changed import line is read too.
-const edits =
-  d.tool_name === 'MultiEdit'
-    ? t.edits || []
-    : d.tool_name === 'Edit'
-      ? [{ old_string: t.old_string, new_string: t.new_string }]
-      : []
-const afterFile =
-  d.tool_name === 'Write'
-    ? String(t.content || '')
-    : edits.reduce(
-        (txt, e) =>
-          txt.replace(String(e.old_string ?? ''), () =>
-            String(e.new_string ?? ''),
-          ),
-        disk,
-      )
+const afterFile = afterEdit(d, disk)
 const afterConsts = withImports(`${afterFile}\n${after}`)
 
 const resolve = (s, map) =>
   s.replace(/(?<![\w$.])[A-Za-z_$][\w$]*(?![\w$])/g, (w) =>
     map.has(w) ? String(map.get(w)) : w,
   )
+const count = (s, re) => (s.match(re) || []).length
+// Words inside quotes are a title or a message, not code: `it('lines that fit (96)')`
+// is not Jasmine's `fit(` (video editor lesson 16). Strings are blanked before counting.
+const code = (s) =>
+  s.replace(/(['"`])(?:\\.|(?!\1)[^\\\n])*\1/g, (m) => m[0] + m[0])
+// A check is an `expect(...)` or an `assert(...)` / `assert.equal(...)` call: Node's own test
+// runner uses assert (beginner test, 18 Dec 2026, problem 10).
+// `console.assert` is a log line, not a check. A check inside a comment does not run, so
+// quoted text and comments are left out before the count: commenting a check out removes it.
+const expRe = /(?<![\w$])(?<!console\.)(?:expect|assert)\s*[.(]/g
+const live = (s) =>
+  code(s)
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\/\/.*$/gm, '')
+
+// A test that goes with its own line is taken out of the old text, and all the rest is compared
+// as always: the line excuses this test and nothing else. It is no code, and no reason for the
+// code under it.
+const went = removal(disk, afterFile, (s) => count(live(s), expRe))
+before = cut(before, went.gone)
+after = withoutRemovalLines(after)
 const rawAfter = after
 const limitUse = (n) =>
   new RegExp(
@@ -281,7 +350,6 @@ const raisedConsts = [...afterConsts].filter(
 before = resolve(before, beforeConsts)
 after = resolve(after, afterConsts)
 
-const count = (s, re) => (s.match(re) || []).length
 const maxNum = (s, key) => {
   const re = new RegExp(`${key}\\s*[:=(]\\s*([0-9_]+)`, 'gi')
   const n = [...s.matchAll(re)].map((m) => Number(m[1].replace(/_/g, '')))
@@ -313,10 +381,6 @@ const unreasoned = (re) =>
   )
 
 const problems = []
-// Words inside quotes are a title or a message, not code: `it('lines that fit (96)')`
-// is not Jasmine's `fit(` (video editor lesson 16). Strings are blanked before counting.
-const code = (s) =>
-  s.replace(/(['"`])(?:\\.|(?!\1)[^\\\n])*\1/g, (m) => m[0] + m[0])
 const onlyRe = /\.only\s*\(|\b(fit|fdescribe)\s*\(/g
 if (count(code(after), onlyRe) > count(code(before), onlyRe))
   problems.push('adds .only')
@@ -328,17 +392,9 @@ if (
   unreasoned(skipRe)
 )
   problems.push('adds .skip/.fixme')
-// A check is an `expect(...)` or an `assert(...)` / `assert.equal(...)` call: Node's own test
-// runner uses assert (beginner test, 18 Dec 2026, problem 10).
-// `console.assert` is a log line, not a check. A check inside a comment does not run, so
-// quoted text and comments are left out before the count: commenting a check out removes it.
-const expRe = /(?<![\w$])(?<!console\.)(?:expect|assert)\s*[.(]/g
-const live = (s) =>
-  code(s)
-    .replace(/\/\*[\s\S]*?\*\//g, '')
-    .replace(/\/\/.*$/gm, '')
-if (count(live(after), expRe) < count(live(before), expRe))
-  problems.push('removes assertions (expect or assert)')
+const lost = count(live(after), expRe) < count(live(before), expRe)
+if (lost) problems.push('removes assertions (expect or assert)')
+problems.push(...went.problems)
 for (const k of [
   '\\btimeout',
   'actionTimeout',
@@ -433,7 +489,23 @@ if (/(playwright|vitest)\.config/.test(p)) {
   )
     problems.push('excludes test files')
 }
-if (d.tool_name === 'Write' && before.trim() && !after.trim())
+if (d.tool_name === 'Write' && disk.trim() && !afterFile.trim())
   problems.push('empties a test file')
 
-if (problems.length) fail(`this edit to ${p} ${problems.join(', ')}.`)
+if (problems.length) {
+  // Checks that went have their own way; the comment on the line is for all the other problems.
+  const checksGone = went.problems.length + (lost ? 1 : 0)
+  const titles = lost ? went.missing : []
+  const named = titles.slice(0, 3).map((x) => `"${x}"`)
+  if (titles.length > 3) named.push(`${titles.length - 3} more`)
+  const ways = problems.length > checksGone ? [WAY] : []
+  if (titles.length) ways.unshift(goneWay(titles[0]))
+  else if (checksGone) ways.unshift(CHECK_WAY)
+  fail(
+    `this edit to ${p} ${problems.join(', ')}.` +
+      (titles.length ? ` Gone without its own line: ${named.join(', ')}.` : ''),
+    ways.join(' '),
+  )
+}
+// The replay shows these lines, so the owner sees each removal before the merge.
+for (const g of went.gone) console.log(`removed test "${g.title}": ${g.reason}`)

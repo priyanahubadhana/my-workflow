@@ -14,6 +14,19 @@ import { fileURLToPath } from 'node:url'
 // editor). Parse every text as LF so a line test never sees a stray \r.
 export const lf = (text) => String(text ?? '').replace(/\r\n?/g, '\n')
 
+// The text of a file after an Edit, MultiEdit or Write call. `disk` is the file as it is now,
+// read through `lf`: an edit names its text with plain line ends, also for a Windows file.
+export function afterEdit({ tool_name, tool_input: t = {} }, disk) {
+  if (tool_name === 'Write') return lf(t.content)
+  const edits = tool_name === 'MultiEdit' ? t.edits || [] : [t]
+  return edits.reduce((text, e) => {
+    const [from, to] = [lf(e.old_string), lf(e.new_string)]
+    return e.replace_all && from
+      ? text.replaceAll(from, () => to)
+      : text.replace(from, () => to)
+  }, disk)
+}
+
 export function isMain(
   metaUrl,
   argv1 = process.argv[1],
