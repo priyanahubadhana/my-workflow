@@ -4,10 +4,23 @@
 // name or change its body, and the register itself may not be changed, unless the hook fires
 // inside a reviewer agent (an `agent_type` with "review" in its name). There is no reason
 // comment: the way through is the reviewer's new look, that is, the reviewer re-approves.
+// One edit passes before that look, so that the reviewer has something to look at: it takes
+// tests out, each with its own line (rule G02, removed-tests.mjs), and does nothing else. The
+// replay of the pull request still blocks it until the reviewer has approved the file again.
 import { existsSync, readFileSync } from 'node:fs'
 import { join, posix, relative, resolve } from 'node:path'
-import { input, projectRoot, commands, git, rootOf, rootsOf } from './lib.mjs'
-import { REGISTER, readRegister, problems } from './reviewed-tests.mjs'
+import {
+  afterEdit,
+  input,
+  projectRoot,
+  commands,
+  git,
+  lf,
+  rootOf,
+  rootsOf,
+} from './lib.mjs'
+import { cut, removal } from './removed-tests.mjs'
+import { REGISTER, readRegister, problems, squeeze } from './reviewed-tests.mjs'
 import { fileURLToPath } from 'node:url'
 
 // The real path of the approve tool, so the command in the message runs as written.
@@ -82,24 +95,19 @@ for (const root of roots) {
   if (!entries.length) continue
 
   const onDisk = [abs, join(root, entries[0].file)].find((f) => existsSync(f))
-  const disk = onDisk ? readFileSync(onDisk, 'utf8') : ''
-  const edits =
-    d.tool_name === 'MultiEdit'
-      ? t.edits || []
-      : d.tool_name === 'Edit'
-        ? [{ old_string: t.old_string, new_string: t.new_string }]
-        : []
-  const after =
-    d.tool_name === 'Write'
-      ? String(t.content || '')
-      : edits.reduce(
-          (txt, e) =>
-            txt.replace(String(e.old_string ?? ''), () =>
-              String(e.new_string ?? ''),
-            ),
-          disk,
-        )
-
+  const disk = onDisk ? lf(readFileSync(onDisk, 'utf8')) : ''
+  const after = afterEdit(d, disk)
   const found = problems(entries, after)
-  if (found.length) fail(`this edit to ${rel} ${found.join(', ')}.`)
+  if (!found.length) continue
+  const { gone } = removal(disk, after)
+  // A comment that stands on lines of its own may go with its test.
+  const code = (s) => squeeze(lf(s).replace(/^\s*\/\/.*$/gm, ''))
+  if (gone.length && !d.replay && code(after) === code(cut(disk, gone)))
+    continue
+  fail(
+    `this edit to ${rel} ${found.join(', ')}.` +
+      (gone.length && !d.replay
+        ? ' A removal with its own line passes here when the edit does nothing else.'
+        : ''),
+  )
 }

@@ -659,3 +659,125 @@ test('a register written with the body-only fingerprint (v2) is still read', asy
   )
   assert.equal(same.status, 0, same.stderr)
 })
+
+// Rule G02 (D-0033): an approved test may go on the owner's yes. The reviewer can only look at
+// a removal that is there, so the edit that takes the test out, and nothing else, passes here.
+// The replay of the pull request waits for the reviewer (replay-guards.test.mjs).
+const SEARCH = `  test('search finds a note', () => {
+    expect(search('x')).toHaveLength(1)
+  })
+`
+const WENT = `  // test-guard-reason: removed test "search finds a note": the owner said yes on 23 Dec 2026
+`
+const approve = (dir) =>
+  spawnSync('node', [cli, 'approve', 'src/tags.test.ts'], {
+    cwd: dir,
+    encoding: 'utf8',
+  })
+
+test('G02: an edit that only takes an approved test out, with its line, passes', () => {
+  assert.equal(run(project(), edit(SEARCH, WENT)).status, 0)
+  const whole = run(project(), {
+    tool_name: 'Write',
+    tool_input: {
+      file_path: 'src/tags.test.ts',
+      content: SRC.replace(SEARCH, WENT),
+    },
+  })
+  assert.equal(whole.status, 0, whole.stderr)
+  // A comment above the test may go with it, also in a file with Windows line ends.
+  const noted = SRC.replace(SEARCH, `  // Lesson 7\n${SEARCH}`)
+  const { dir } = tableProject(noted.replace(/\n/g, '\r\n'))
+  const out = run(dir, edit(`  // Lesson 7\n${SEARCH}`, WENT))
+  assert.equal(out.status, 0, out.stderr)
+})
+
+test('G02: without its line, or with any other change, an approved test stays', () => {
+  const bare = run(project(), edit(SEARCH, ''))
+  assert.equal(bare.status, 2)
+  assert.match(bare.stderr, /removes or renames the reviewed test "search/)
+  assert.doesNotMatch(bare.stderr, /does nothing else/)
+
+  for (const [name, more] of [
+    ['a changed neighbour', SRC.replace("['a']", "['b']")],
+    ['a space in a quoted text', SRC.replace("'red')", "' red')")],
+    ['code beside the tests', `const x = 1\n${SRC}`],
+  ]) {
+    const out = run(project(), {
+      tool_name: 'Write',
+      tool_input: {
+        file_path: 'src/tags.test.ts',
+        content: more.replace(SEARCH, WENT),
+      },
+    })
+    assert.equal(out.status, 2, name)
+    assert.match(out.stderr, /passes here when the edit does nothing else/)
+  }
+})
+
+test('G02: a table test beside it does not stop the removal', () => {
+  const plain = `test('one pays all', () => {\n  assert.equal(split(7, 1), 7)\n})\n`
+  const line = `// test-guard-reason: removed test "one pays all": the owner said yes on 23 Dec 2026\n`
+  const out = run(tableProject(LOOP + plain).dir, edit(plain, line))
+  assert.equal(out.status, 0, out.stderr)
+  // The table test itself may go too, and a cut row beside a removal is still a change.
+  const table = LOOP.slice(LOOP.indexOf('  test('), LOOP.lastIndexOf('}\n'))
+  const gone = `  // test-guard-reason: removed test "split \${total} by \${people}": the owner said yes to it\n`
+  assert.equal(run(tableProject(LOOP).dir, edit(table, gone)).status, 0)
+  const cut = run(tableProject(LOOP + plain).dir, {
+    tool_name: 'Write',
+    tool_input: {
+      file_path: 'src/tags.test.ts',
+      content: LOOP.replace('  [9, 3, 3],\n', '') + line,
+    },
+  })
+  assert.equal(cut.status, 2)
+})
+
+test('G02: after the removal, the next change waits for the new look of the reviewer', () => {
+  const dir = project()
+  writeFileSync(join(dir, 'src/tags.test.ts'), SRC.replace(SEARCH, WENT))
+  const more = edit(
+    WENT,
+    `${WENT}  test('new', () => {\n    expect(1).toBe(1)\n  })\n`,
+  )
+  const before = run(dir, more)
+  assert.equal(before.status, 2)
+  assert.match(before.stderr, /ask the reviewer for a new look/)
+  assert.equal(approve(dir).status, 0)
+  const after = run(dir, more)
+  assert.equal(after.status, 0, after.stderr)
+})
+
+test('G11: a change over two lines is seen in a file with Windows line ends', () => {
+  const { dir } = tableProject(SRC.replace(/\n/g, '\r\n'))
+  const out = run(
+    dir,
+    edit(
+      "note', () => {\n    expect(search('x')).toHaveLength(1)",
+      "note', () => {\n    search('x')",
+    ),
+  )
+  assert.equal(out.status, 2)
+})
+
+test('G11: a change made in every place at once is seen in the second place too', () => {
+  const twice = SRC.replace(
+    "describe('tags'",
+    "const one = [1]\ndescribe('tags'",
+  ).replace('toHaveLength(1)', 'toEqual([1])')
+  const { dir } = tableProject(twice)
+  const out = run(
+    dir,
+    edit('[1]', '[]', {
+      tool_input: {
+        file_path: 'src/tags.test.ts',
+        old_string: '[1]',
+        new_string: '[]',
+        replace_all: true,
+      },
+    }),
+  )
+  assert.equal(out.status, 2)
+  assert.match(out.stderr, /body of the reviewed test "search finds a note"/)
+})

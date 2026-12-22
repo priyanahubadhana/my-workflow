@@ -8,14 +8,12 @@ Current step: 1 Goal
 
 True once this pull request is merged.
 
-The rule book is ready for the next project. In force: the final plan of 19 Dec (a paid outside audit: 31 beginner problems, each now guarded by a check; D-0028), the start-of-work check and the stop after three failed reviews (22 Dec, D-0029), the fact-checked changes of the four audits (23 Dec, D-0030), and the check on builder reports that reads the test output of newer Node versions (23 Dec, D-0032), and the `Step:` item at the top of each message with the set-up's "Your next step" lines (23 Dec, D-0034). The look back is done: the owner counts the four audits as it (D-0031).
+The rule book is ready for the next project. In force: the final plan of 19 Dec (a paid outside audit: 31 beginner problems, each now guarded by a check; D-0028), the start-of-work check and the stop after three failed reviews (22 Dec, D-0029), the fact-checked changes of the four audits (23 Dec, D-0030), the check on builder reports that reads the test output of newer Node versions (23 Dec, D-0032), the way for a test to go when the owner approved its removal (23 Dec, D-0033), and the step at the top of each message with the set-up's "Your next step" lines (23 Dec, D-0034). The look back is done: the owner counts the four audits as it (D-0031).
 
 Next, in this order:
 
 1. The owner updates the plugin on the PC once, then runs `/doctor prompt-audit .` once in the my-workflow folder (Claude Code 2.1.283 or newer).
 2. Build the next real project the normal way, from step 0, and watch what no audit could check: the fixed guards live in a chat, Windows, GitHub's "main is locked" answer, the artifact copy of a question page, and whether the lines of the start-of-work check are true and not too many. Sort each problem first (A: blocks a beginner, loses work or says something untrue; B: a safety net that does not hold: fix at once with a check; C: costs a round; D: unclear words: wait for the look back). Open no new audit round for C or D.
-
-Built next, in a guard pull request of its own: a way for the test guard to let a test go when the owner approved its removal. The owner said yes to it on 23 Dec 2026 (the "Doubt (waits for the owner):" line in `docs/DECISIONS.md` closes with that pull request).
 
 Still open from before: the four lines that the look back left open (the first lines of "Decisions to review" in `docs/DECISIONS.md`). One of them: the copied five-stops lines in `agents/builder.md` and `agents/area-manager.md` go once a real build shows the helper-start hook reaching a helper (`docs/tests/build-skill-pass-list.md`).
 
