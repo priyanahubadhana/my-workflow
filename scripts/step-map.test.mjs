@@ -68,13 +68,16 @@ test("a new chat sees the map, the step and only that step's rules", () => {
 
 // Fix A (look back of 17 Dec): Claude Code keeps 10,000 characters of a hook's
 // output, so every step's note must fit, with room to spare.
+// The path is as long as a real installed plugin path (114 characters on 22 Dec 2026), so
+// the test measures the note that a chat really gets.
 test('every step fits in what a chat keeps', () => {
+  const paths = { plugin: `/${'p'.repeat(119)}` }
   const { steps } = readMap(book)
   for (const step of [...steps, null]) {
     const state = step
       ? `Current step: ${step.number} ${step.name}\n`
       : '# State\n'
-    const out = build(project(state), book)
+    const out = build(project(state), book, { paths })
     assert.ok(
       out.length <= OUTPUT_LIMIT,
       `step ${step?.number ?? 'not set'}: ${out.length} characters`,
@@ -130,10 +133,16 @@ test('the short forms of M02 and F07 carry the rule', () => {
 
 test('the note names the rule book, the principles and the status line', () => {
   const out = build(project('Current step: 9 Build\n'), book, {
-    paths: { book: '/p/RULEBOOK.md', principles: '/p/PRINCIPLES.md' },
+    paths: { plugin: '/p' },
   })
-  assert.match(out, /The rule book: \/p\/RULEBOOK\.md/)
-  assert.match(out, /The principles: \/p\/PRINCIPLES\.md/)
+  assert.match(
+    out,
+    /The my-workflow folder \(written <my-workflow>[^)]*\): \/p\./,
+  )
+  assert.match(
+    out,
+    /the rule book \(RULEBOOK\.md\) and the principles \(PRINCIPLES\.md\)/,
+  )
   assert.match(out, /When the step changes during the chat/)
   assert.match(out, /- \[F10\] The status line: Start each message/)
   assert.match(out, /Time left: not known yet/)
