@@ -120,7 +120,7 @@ export function projectOf(dir) {
 }
 
 /** Git folders one level down (a cloud chat can start above its repos). */
-function childRepos(dir) {
+export function childRepos(dir) {
   try {
     return readdirSync(dir, { withFileTypes: true })
       .filter((d) => d.isDirectory() && existsSync(join(dir, d.name, '.git')))
@@ -141,7 +141,7 @@ function scratch(why) {
   ].join('\n')
 }
 
-function findGitRoot(dir) {
+export function findGitRoot(dir) {
   let at = dir
   for (;;) {
     if (existsSync(join(at, '.git'))) return at

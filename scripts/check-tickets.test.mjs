@@ -218,6 +218,123 @@ test('every ticket resolved and the state file moved on: passes', () => {
   assert.equal(r.status, 0, r.stderr)
 })
 
+// Look back of 22 Dec 2026: in photo-cleaner, ticket 10 failed six reviews in a row on one idea.
+// After three failed reviews the ticket needs a "Rethink:" line before the next try.
+const reviewed = (lines, ...rounds) =>
+  `${ticket(lines)}\n## Review rounds\n\n${rounds
+    .map((r, i) =>
+      r.startsWith('Rethink') || r.startsWith('**Rethink')
+        ? `${r}\n`
+        : `### Round ${i + 1}: ${r}\n\n1. ${r}: scripts/a.mjs:3 one line.\n`,
+    )
+    .join('\n')}`
+const RETHINK =
+  '**Rethink:** a list of banned words can never be complete; allow a short list instead.'
+
+test('three failed reviews with no rethink: fails, names the ticket and what to write', () => {
+  const r = run(project({ [T]: reviewed(GOOD, 'fail', 'fail', 'fail') }))
+  assert.equal(r.status, 1)
+  assert.match(r.stderr, /01-tag-field\.md/)
+  assert.match(r.stderr, /3 failed reviews/)
+  assert.match(r.stderr, /"Rethink: /)
+})
+
+test('two failed reviews need no rethink', () => {
+  const r = run(project({ [T]: reviewed(GOOD, 'fail', 'fail') }))
+  assert.equal(r.status, 0, r.stderr)
+})
+
+test('a rethink after the third failed review opens the way, in bold or plain', () => {
+  for (const line of [RETHINK, RETHINK.replace(/\*\*/g, '')]) {
+    const r = run(
+      project({ [T]: reviewed(GOOD, 'fail', 'fail', 'fail', line, 'fail') }),
+    )
+    assert.equal(r.status, 0, r.stderr)
+  }
+})
+
+test('three more failed reviews after a rethink need a new one', () => {
+  const r = run(
+    project({
+      [T]: reviewed(
+        GOOD,
+        'fail',
+        'fail',
+        'fail',
+        RETHINK,
+        'fail',
+        'fail',
+        'fail',
+      ),
+    }),
+  )
+  assert.equal(r.status, 1)
+  assert.match(r.stderr, /3 failed reviews/)
+})
+
+test('an empty rethink line does not count', () => {
+  const r = run(
+    project({ [T]: reviewed(GOOD, 'fail', 'fail', 'fail', '**Rethink:**') }),
+  )
+  assert.equal(r.status, 1)
+})
+
+test('the line of the error message, copied but not filled in, does not count', () => {
+  const asked = run(
+    project({ [T]: reviewed(GOOD, 'fail', 'fail', 'fail') }),
+  ).stderr.match(/"(Rethink: <[^"]*>)"/)
+  assert.ok(asked)
+  for (const line of [
+    asked[1],
+    `**Rethink:** ${asked[1].slice(9)}`,
+    `Rethink: "${asked[1].slice(9)}".`,
+    'Rethink: todo',
+  ]) {
+    const r = run(
+      project({ [T]: reviewed(GOOD, 'fail', 'fail', 'fail', line) }),
+    )
+    assert.equal(r.status, 1, line)
+  }
+})
+
+test('a round heading with extra words is counted, and one with no result is named', () => {
+  const dated = '(21 Dec, 10:30): fail'
+  const r = run(
+    project({
+      [T]: `${ticket(GOOD)}\n### Round 1 ${dated}\n\n### Round 2 - fail\n\n### Round 3: **fail**\n`,
+    }),
+  )
+  assert.equal(r.status, 1)
+  assert.match(r.stderr, /3 failed reviews/)
+  const open = run(
+    project({ [T]: `${ticket(GOOD)}\n### Round 1: see below\n` }),
+  )
+  assert.equal(open.status, 1)
+  assert.match(open.stderr, /"### Round 1: see below"/)
+})
+
+test('a rethink written before the third failed review does not count for it', () => {
+  const r = run(
+    project({ [T]: reviewed([...GOOD, RETHINK], 'fail', 'fail', 'fail') }),
+  )
+  assert.equal(r.status, 1)
+})
+
+test('a passed review starts the count again', () => {
+  const r = run(
+    project({ [T]: reviewed(GOOD, 'fail', 'fail', 'pass', 'fail') }),
+  )
+  assert.equal(r.status, 0, r.stderr)
+})
+
+test('a resolved ticket with many failed reviews is history', () => {
+  const lines = GOOD.map((l) =>
+    l.startsWith('**Status:**') ? '**Status:** resolved' : l,
+  )
+  const r = run(project({ [T]: reviewed(lines, 'fail', 'fail', 'fail') }))
+  assert.equal(r.status, 0, r.stderr)
+})
+
 test('an open ticket and the state file at Build: passes', () => {
   const r = run(
     project({

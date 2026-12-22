@@ -104,6 +104,15 @@
             "timeout": 5
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/start-check.mjs\"",
+            "timeout": 30
+          }
+        ]
       }
     ],
     "SubagentStart": [

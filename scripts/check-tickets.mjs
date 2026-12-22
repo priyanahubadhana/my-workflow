@@ -7,6 +7,9 @@
 // rule P24). It also fails when a ticket's spec is a Change in progress box with no "Size:" line
 // (rule P02), and when every ticket is resolved but the live state file still names step 8 or 9
 // (rule P27: a pull request carries the state file as it will be true after its merge).
+// It also fails when an open ticket has three failed reviews in a row and no "Rethink:" line after
+// them: the idea behind the work is then in doubt, not only its details (rule M02; look back of
+// photo-cleaner, 22 Dec 2026).
 // Exit 0 when all is well, 1 with one line per problem.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
@@ -83,6 +86,33 @@ function sourceFile(root, ticketDir, p) {
   )
 }
 
+// The reviews of a ticket, read from its "### Round <n>: pass|fail" headings: how many failed in
+// a row, and the round headings with no result that can be read. A passed review or a filled
+// "Rethink:" line starts the count again; the bare placeholder <...> is not filled.
+export const RETHINK_AFTER = 3
+// Filled: at least four words, and not only the copied placeholder <...>.
+const filled = (value) => {
+  const text = (value ?? '').replace(/^\W*(?=<)|(?<=>)\W*$/g, '')
+  return (
+    !/^<[^<>]*>$/.test(text) &&
+    (text.match(/[\p{L}\p{N}]+/gu) ?? []).length >= 4
+  )
+}
+export function reviews(text) {
+  let failed = 0
+  const unread = []
+  for (const line of lf(text).split('\n')) {
+    if (/^#{2,4}\s+Round\s+\d+/i.test(line)) {
+      const result = line.match(/\b(pass|fail)(ed)?\b\W*$/i)
+      if (!result) unread.push(line.trim())
+      else failed = result[1].toLowerCase() === 'fail' ? failed + 1 : 0
+      continue
+    }
+    if (filled(field(line, 'Rethink'))) failed = 0
+  }
+  return { failed, unread }
+}
+
 export function check(root) {
   const problems = []
   const approved = approvedList(root)
@@ -131,6 +161,15 @@ export function check(root) {
           )
       }
     }
+    const { failed, unread } = reviews(text)
+    for (const line of unread)
+      problems.push(
+        `${name}: "${line}" does not end with "pass" or "fail", so the failed reviews cannot be counted. Write it as "### Round <n>: pass" or "### Round <n>: fail".`,
+      )
+    if (failed >= RETHINK_AFTER)
+      problems.push(
+        `${name}: ${failed} failed reviews in a row. Stop: do not start another fix or review on the same idea. Write down the one idea that all these tries share, test it, and add the line "Rethink: <what was wrong with the idea, and what changes now>" under the last round, in at least four words (rule M02).`,
+      )
     if (status.startsWith('claimed')) {
       const files = field(text, 'Files')
       if (!files || PLACEHOLDER.test(files))
