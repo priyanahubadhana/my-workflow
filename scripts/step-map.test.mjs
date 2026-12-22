@@ -60,6 +60,10 @@ test('the current step is found by number or by name', () => {
 test("a new chat sees the map, the step and only that step's rules", () => {
   const out = run(project('# State\n\nCurrent step: 2 Explore\n'))
   assert.match(out, /## The steps in order/)
+  // The map opens with two paragraphs: who starts a skill (shown) and the lines about the map
+  // itself (left out). Joined into one, the whole opening would drop out of every note.
+  assert.match(out, /Claude suggests a work skill in one line/)
+  assert.doesNotMatch(out, /Rules that hold in every step:/)
   assert.match(out, /Current step: 2 Explore \(from docs\/STATE\.md\)/)
   assert.match(out, /- \[P27\] The step map/)
   assert.match(out, /- \[F18\] Builds on and reuse/)
