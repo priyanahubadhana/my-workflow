@@ -30,7 +30,7 @@ Claude reads the map first, finds the current step in the project's live state f
 6. **Read-back.** Read the settled change back once, in three layers; the owner's yes is the go. Skill: `/my-workflow:in-your-own-words` (its read-back mode). Rules: P07, N07, A04, P18, P08.
 7. **Spec.** The owner starts `/my-workflow:to-spec`; it writes the Change in progress box with its plan. Skill: `/my-workflow:to-spec` (the owner starts it). Rules: P05, P06, P02, P09, N07, P01.
 8. **Tickets.** The owner starts `/my-workflow:to-tickets`; it cuts the spec into small slices. Skill: `/my-workflow:to-tickets` (the owner starts it). Rules: P03, P04, A06.
-9. **Build.** The owner starts the build skill; builders make each ticket, tests first. Skill: `/my-workflow:build` (the owner starts it). Rules: P24, M01, M02, F17, F07, F11, F22, A01, P12, P13.
+9. **Build.** The owner starts the build skill; builders make each ticket, tests first for code. Skill: `/my-workflow:build` (the owner starts it). Rules: P24, M01, M02, F17, F07, F11, F22, A01, P12, P13.
 10. **Review.** Check each ticket against its spec before it goes in; inside `/my-workflow:build` this happens on every ticket (its step 4c), so start it by hand only for a change made outside the build. Skill: `/my-workflow:mp-code-review`. Rules: P15, P21, P12, P17, P03.
 11. **Owner's merge.** Run the merge checks and add the dated `CHANGELOG.md` entry, then the owner merges. Skill: `/my-workflow:pr`. Rules: A08, F13, G10, F19.
 12. **Release.** One deep review of the whole release; the owner switches it on. When the merge itself is the release (nothing is switched on after it), the deep review runs on the pull request, before the owner's merge. Skill: `/my-workflow:thermos`. Rules: P15, P16, P18, A01.
