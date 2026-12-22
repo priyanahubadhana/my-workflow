@@ -1,0 +1,1662 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The design book: four questions</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@700&family=Nunito:wght@700&display=swap"
+    />
+    <style>
+      :root {
+        /* Sketchbook theme, Day only by the owner's choice (rule A02). Copied from the approved sample card. */
+        --paper: #fbf8f1;
+        --card: #fffaf3;
+        --line: #d0d6dc;
+        --edge: #7c818a;
+        --ink: #141c2b;
+        --detail: #2b3445;
+        --muted: #525e70;
+        --accent: #1d65a0;
+        --onaccent: #ffffff;
+        --soft: #dae7f3;
+        --paint: #c8963e;
+        --danger: #8b2a4c;
+        --due: #f08a3c;
+        --done: #2e7d4f;
+        --dtext: #3a3566;
+        --dglow: #fbf8ef;
+        --dink: #141c2b;
+        --p1: #cceafc;
+        --p2: #f5ecc6;
+        --p3: #eadcfc;
+        --p4: #d8e9cf;
+        --read: 'Atkinson Hyperlegible', system-ui, sans-serif;
+        --hand: 'Caveat', 'Patrick Hand', cursive;
+        --num: 'Nunito', system-ui, sans-serif;
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font: 16px/1.55 var(--read);
+        overflow-x: clip;
+      }
+      h1,
+      h2 {
+        font-family: var(--read);
+        font-weight: 700;
+        line-height: 1.15;
+        margin: 0;
+        text-wrap: balance;
+      }
+      .w {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 0 16px;
+      }
+      .ic {
+        width: 20px;
+        height: 20px;
+        flex: none;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.75;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      @media (min-width: 600px) {
+        .w {
+          padding: 0 24px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      .top {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 0 4px;
+      }
+      .tagline {
+        margin: 0;
+        font: 700 22px/1.1 var(--hand);
+        color: var(--dtext);
+      }
+      .status {
+        margin: 0;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        font-weight: 700;
+        font-size: 15px;
+      }
+      .status .ic {
+        color: var(--due);
+      }
+      .title {
+        font-size: clamp(26px, 6vw, 34px);
+        margin: 12px 0 0;
+      }
+      .card {
+        margin: 40px 0 0;
+        padding-top: 8px;
+        border-top: 1px solid var(--line);
+      }
+      .card:first-of-type {
+        border-top: 0;
+      }
+      .step {
+        margin: 24px 0 8px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        font: 700 24px/1 var(--hand);
+        color: var(--dtext);
+      }
+      .dot {
+        display: grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        background: var(--paint);
+        color: #141c2b;
+        border-radius: 52% 48% 55% 45%/48% 56% 44% 52%;
+        font: 700 22px/1 var(--hand);
+      }
+      .pic {
+        margin: 0;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+      }
+      .pic svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+      .pic svg text {
+        font-family: var(--hand);
+        font-weight: 700;
+        fill: var(--dtext);
+        paint-order: stroke;
+        stroke: var(--dglow);
+        stroke-width: 4px;
+        stroke-linejoin: round;
+      }
+      .ttl {
+        font-size: 32px;
+      }
+      .hd {
+        font-size: 30px;
+        text-anchor: middle;
+      }
+      .bt {
+        font-size: 27px;
+        text-anchor: middle;
+      }
+      .nt {
+        font-size: 24px;
+        text-anchor: middle;
+      }
+      .pic svg text.nb {
+        font-size: 22px;
+        text-anchor: middle;
+        fill: var(--danger);
+      }
+      .bx {
+        stroke: var(--dink);
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .p1 {
+        fill: var(--p1);
+      }
+      .p2 {
+        fill: var(--p2);
+      }
+      .p3 {
+        fill: var(--p3);
+      }
+      .p4 {
+        fill: var(--p4);
+      }
+      .ar {
+        fill: none;
+        stroke: var(--dink);
+        stroke-width: 1.8;
+        stroke-linecap: round;
+      }
+      .ah {
+        fill: var(--dink);
+        stroke: var(--dink);
+        stroke-width: 1;
+        stroke-linejoin: round;
+      }
+      .bad {
+        fill: none;
+        stroke: var(--danger);
+        stroke-width: 2.6;
+        stroke-linecap: round;
+      }
+      .badl {
+        fill: none;
+        stroke: var(--danger);
+        stroke-width: 1.8;
+        stroke-linecap: round;
+      }
+      .badh {
+        fill: var(--danger);
+        stroke: var(--danger);
+        stroke-width: 1;
+        stroke-linejoin: round;
+      }
+      .sw {
+        fill: none;
+        stroke: var(--paint);
+        stroke-width: 3.5;
+        stroke-linecap: round;
+      }
+      figcaption {
+        margin-top: 12px;
+        font-weight: 700;
+      }
+      .legend {
+        margin: 4px 0 0;
+        font-size: 15px;
+        color: var(--muted);
+      }
+      .legend span {
+        display: inline-block;
+        margin-right: 16px;
+      }
+      .qrow {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        margin: 0 0 16px;
+      }
+      .blob {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 52px;
+        height: 52px;
+        background: var(--paint);
+        color: #141c2b;
+        border-radius: 56% 44% 52% 48%/46% 54% 46% 54%;
+      }
+      .blob .ic {
+        width: 26px;
+        height: 26px;
+      }
+      .qrow h2 {
+        font-size: clamp(24px, 5.6vw, 30px);
+      }
+      .before {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--due);
+        border-radius: 14px;
+        padding: 12px 16px;
+        margin: 0 0 16px;
+      }
+      .before p {
+        margin: 0 0 4px;
+      }
+      .opts {
+        border: 0;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .vh {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      .opt {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        cursor: pointer;
+        min-height: 56px;
+      }
+      .opt.big {
+        grid-column: 1/-1;
+        font-size: 18px;
+      }
+      .opt:has(input:checked) {
+        background: var(--soft);
+        outline: 1.5px solid var(--accent);
+        border-color: transparent;
+        animation: pop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      @keyframes pop {
+        from {
+          transform: scale(0.93);
+        }
+        to {
+          transform: scale(1);
+        }
+      }
+      .opt input {
+        flex: none;
+        width: 22px;
+        height: 22px;
+        margin: 2px 0 0;
+        accent-color: var(--accent);
+      }
+      .opt b {
+        display: block;
+      }
+      .mine {
+        display: inline-block;
+        margin-top: 4px;
+        font: 700 20px/1 var(--hand);
+        color: var(--dtext);
+        background: var(--p2);
+        border-radius: 999px;
+        padding: 4px 12px;
+      }
+      .down {
+        margin: 16px 0;
+      }
+      .lab {
+        display: block;
+        font-weight: 700;
+        margin: 0 0 4px;
+      }
+      textarea {
+        display: block;
+        width: 100%;
+        min-height: 96px;
+        font: 16px/1.5 var(--read);
+        padding: 12px;
+        border: 1px solid var(--edge);
+        border-radius: 8px;
+        background: var(--card);
+        color: var(--ink);
+      }
+      .hint {
+        margin: 4px 0 16px;
+        font-size: 15px;
+        color: var(--muted);
+      }
+      .folds {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin: 16px 0 0;
+      }
+      details {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 0 16px;
+        font-size: 15px;
+        color: var(--detail);
+      }
+      summary {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        min-height: 44px;
+        cursor: pointer;
+        font-weight: 700;
+        color: var(--ink);
+        list-style: none;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      details[open] summary .ic {
+        transform: rotate(180deg);
+      }
+      details p,
+      details ul {
+        margin: 0 0 12px;
+      }
+      details ul {
+        padding-left: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .sendbox {
+        margin: 48px 0;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+      }
+      .send {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+      }
+      .main {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        font: 700 16px var(--read);
+        background: var(--accent);
+        color: var(--onaccent);
+        border: 0;
+        border-radius: 999px;
+        padding: 12px 24px;
+        min-height: 44px;
+        cursor: pointer;
+        transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .main:active {
+        transform: scale(0.93);
+        transition-duration: 0.06s;
+      }
+      #ok {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        font-weight: 700;
+      }
+      #ok .ic {
+        color: var(--done);
+      }
+      #out {
+        display: none;
+        white-space: pre-wrap;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 12px;
+        margin: 12px 0 0;
+        font: 15px/1.45 var(--read);
+      }
+      .help {
+        margin: 16px 0 0;
+        font-weight: 700;
+      }
+      .ta {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 12px 16px;
+        margin: 16px 0;
+      }
+      .ta p {
+        margin: 0 0 6px;
+      }
+      .ta p:last-child {
+        margin: 0;
+      }
+      .ta ul {
+        margin: 4px 0 0;
+        padding-left: 20px;
+      }
+      .card > h2 {
+        margin: 0 0 16px;
+      }
+      .ctitle {
+        margin: 0;
+        font-weight: 700;
+      }
+      .blob.num {
+        font: 700 30px/1 var(--hand);
+      }
+      .who {
+        color: var(--danger);
+      }
+      .lose {
+        display: block;
+        margin-top: 6px;
+        font-size: 15px;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="w" data-question-page>
+      <div class="top">
+        <p class="tagline">Design first, then the notebook app</p>
+        <p class="status">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" /></svg
+          >Waiting on you
+        </p>
+      </div>
+      <h1 class="title">The design book: four questions</h1>
+      <div class="before" style="margin-top: 24px">
+        <p data-format>
+          <b>The format of this page.</b> The approved question card: the card
+          rule in the rule book and the approved sample card of the my-workflow
+          plugin (its file docs/approved/question-card-sample.html), with the
+          card order of 18 Dec 2026. One addition: where you say yes to exact
+          words, they stand in their own box above the question.
+        </p>
+        <p>
+          <b>How to read a card.</b> A card with a &quot;decided before&quot;
+          box only asks for your go; it never asks the decision again. Every
+          other card is a real choice: my pick is first and ticked, and each
+          choice says what we would lose. &quot;Explain this&quot; and
+          &quot;Compare the ways&quot; are closed; open them when you want.
+        </p>
+      </div>
+
+      <section class="card" data-card data-kind="go" data-ask id="q1">
+        <div class="qrow">
+          <span class="blob num" aria-hidden="true">1</span>
+          <p class="ctitle">
+            Question 1: two plugins, new words for the first rule
+          </p>
+        </div>
+        <p class="step"><span class="dot">1</span>Question 1: look</p>
+        <figure class="pic">
+          <svg viewBox="0 0 600 372" role="img" aria-labelledby="q1t q1d">
+            <title id="q1t">One plugin or two</title>
+            <desc id="q1d">
+              Yes: a blue plugin my-workflow serves every project, and a yellow
+              plugin my-design joins it only in an app with screens. Not now:
+              my-workflow stays the only plugin and the design words wait.
+            </desc>
+            <text class="hd" x="170" y="34">Yes, do it</text>
+            <text class="hd" x="470" y="34">Not now</text>
+            <path
+              class="bx p1"
+              d="M34,55.4 C71.8,55.4 118.3,56.4 153.3,56.4 Q165.8,55.5 164.8,67.6 C165.6,85.1 164.8,105.4 165.6,119.9 Q164.7,132.7 153,131.4 C112.2,131.2 65.1,132.5 31.8,132 Q19.7,131.9 19.7,120.8 C19.4,103.1 19.6,82.1 19.2,68.8 Q20.1,56.4 33.9,56.3 Z"
+            />
+            <text class="bt" x="92" y="88">my-workflow</text>
+            <text class="nt" x="92" y="116">how we work</text>
+            <path
+              class="bx p2"
+              d="M199,56 C236.6,55.9 283.8,55.4 318,55.6 Q330.5,56 330.6,68 C330.7,84.9 330.7,104.6 329.2,119.4 Q330.7,132.6 318.4,131.7 C278.4,131.2 231.4,132.7 196.5,131.5 Q184.6,132.9 185.8,120.3 C185.3,102.9 185.7,82.2 185.6,67.1 Q184.2,55.5 199.2,56.7 Z"
+            />
+            <text class="bt" x="257" y="88">my-design</text>
+            <text class="nt" x="257" y="116">how it looks</text>
+            <path class="ar" d="M92,136 C90.7,161.3 90.6,181.3 92,197" />
+            <path class="ah" d="M86.5,197 L97.5,197 L92,206 Z" />
+            <path
+              class="ar"
+              d="M130,136 C163.3,160.9 190.7,184.5 208.1,200.3"
+            />
+            <path class="ah" d="M204.6,204.5 L211.5,196 L215,206 Z" />
+            <path class="ar" d="M257,136 C257.4,161.6 256.9,183.2 257,197" />
+            <path class="ah" d="M251.5,197 L262.5,197 L257,206 Z" />
+            <path
+              class="bx p4"
+              d="M34,211.7 C71.2,212.3 119.5,211.8 152.6,212.1 Q164.6,211.3 164.2,223.8 C164.8,244.6 164.7,268.1 165,286.5 Q165.3,298.3 153,298.6 C113.4,297.5 65.8,297.5 32.3,298 Q20.6,298.8 20.8,285.5 C19.8,265.8 20.1,242.2 19.6,223.8 Q20.4,212.5 34,211.7 Z"
+            />
+            <text class="nt" x="92" y="248">a project</text>
+            <text class="nt" x="92" y="276">without screens</text>
+            <path
+              class="bx p4"
+              d="M199,211.1 C236.6,211.9 284.6,211.4 317.3,212.3 Q330.5,212.5 330.7,224.3 C330.9,245.1 329.8,268.5 330.7,286.4 Q330.6,297.2 317.5,298 C278.9,298.3 231.5,297.9 196.8,297.5 Q184.8,297.8 185,285.4 C185.2,266.3 184.3,242 185.1,224.5 Q184.2,212.7 199.3,211.6 Z"
+            />
+            <text class="nt" x="257" y="248">an app</text>
+            <text class="nt" x="257" y="276">with screens</text>
+            <path
+              class="bx p1"
+              d="M412,56.4 C449.6,55.3 497.2,56.8 530.9,55.2 Q543.2,56.7 543.3,67.8 C542.2,85.5 543.8,105.3 543.3,119.7 Q543,132.5 530.4,132.4 C490.5,132.6 444.7,131.3 410.8,132.3 Q398.2,131.3 398.5,120.1 C397.2,102.1 398.4,82.6 397.4,67.5 Q398,55.5 411.5,55.3 Z"
+            />
+            <text class="bt" x="470" y="88">my-workflow</text>
+            <text class="nt" x="470" y="116">how we work</text>
+            <path class="ar" d="M470,136 C468.1,159.4 468.1,182.6 470,197" />
+            <path class="ah" d="M464.5,197 L475.5,197 L470,206 Z" />
+            <path
+              class="bx p4"
+              d="M412,212.5 C450,211.2 496.5,211.3 531.8,212.9 Q542.3,211.8 543.8,224.2 C542.7,244.1 542.7,269.2 543.6,285.7 Q543.1,297.7 530.5,298.1 C490.4,298.4 443.7,297.9 410.7,297.3 Q398.6,297.2 398.6,285.3 C398.4,266 397.6,242 398.1,223.8 Q397.7,211.5 412.1,212.3 Z"
+            />
+            <text class="nt" x="470" y="262">every project</text>
+            <text class="nt" x="175" y="340">
+              design only where there are screens
+            </text>
+            <text class="nt" x="470" y="340">design words wait</text>
+            <path class="sw" d="M364,40 C361,130 367,240 363,350" />
+          </svg>
+          <figcaption>
+            my-design joins my-workflow only where there are screens.
+          </figcaption>
+          <p class="legend">
+            <span data-colour="p1">Blue: how work is done (my-workflow)</span
+            ><span data-colour="p2">Yellow: design (my-design)</span
+            ><span data-colour="p4">Green: an app or its screen</span>
+          </p>
+        </figure>
+        <div class="ta" data-words>
+          <p><b>Question 1: the words first.</b></p>
+          <ul>
+            <li>
+              <b>my-workflow</b>: your plugin of today. It holds the rule book,
+              the skills, the helper agents and the guards.
+            </li>
+            <li>
+              <b>my-design</b>: the second plugin (new word, proposed today). It
+              holds the design book and the skill that draws screens.
+            </li>
+            <li>
+              <b>design book</b>: one file (new word, proposed today). It holds
+              the nine design principles and the drawing step.
+            </li>
+            <li>
+              <b>One rule book</b>: the first rule of the rule book. It says
+              that only one book may hold rules, so that Claude never has to
+              guess which book is right.
+            </li>
+          </ul>
+        </div>
+        <p class="lab">Question 1: decided before</p>
+        <div class="before" data-decided-open>
+          <p>
+            <b>Already decided:</b>
+            <span data-was
+              >two plugins work together from now on: my-workflow and one for
+              design.</span
+            >
+          </p>
+          <p>
+            <b>When and where:</b>
+            <span data-where
+              >by you, by voice in this project, 23 Dec 2026, 02:22.</span
+            >
+          </p>
+          <p>
+            <b>Why it comes up now:</b> the first rule must allow it, and I
+            checked your reason. You are right that two are simpler. But the
+            saving in loaded text is small: about 230 characters of roughly
+            24,000. The real gain is that design stays out of projects without
+            screens and can be tested alone.
+          </p>
+          <p><b>Only your go is open.</b></p>
+        </div>
+        <p class="lab">Question 1: the problem, today and after</p>
+        <div class="ta">
+          <p data-problem-now>
+            <b>The problem:</b> the first rule says &ldquo;Only one rule book
+            exists.&rdquo; Two plugins break that sentence as it stands.
+          </p>
+          <p data-today>
+            <b>Today:</b> one plugin holds everything. Design rules have no
+            home.
+          </p>
+          <p data-after>
+            <b>After:</b> the rule gets the new words below. Installing
+            my-design also brings my-workflow, so you type one line. Both live
+            in the same repository.
+          </p>
+        </div>
+        <p class="lab">Question 1: the new words of the first rule</p>
+        <div class="ta">
+          <p>
+            Two books exist, and each has its own subject. This rule book says
+            how work is done, in every project. The design book
+            (<code>design/DESIGN.md</code>, in the plugin
+            <code>my-design</code>) says how a screen is drawn and judged, only
+            in a project with screens. Write each rule in one book only. The
+            design book does not repeat, change or weaken a rule of this book;
+            it points to it. If the two disagree, this book wins, and Claude
+            tells the owner.
+          </p>
+          <p>The rest of the rule stays as it is.</p>
+        </div>
+        <p class="step"><span class="dot">1</span>Question 1: pick</p>
+        <h2 id="q1h">
+          Question 1: may I change the first rule to these words, so that two
+          plugins are allowed?
+        </h2>
+        <fieldset class="opts" aria-labelledby="q1h">
+          <legend class="vh">Question 1: your choice</legend>
+          <label class="opt big" for="q1c1"
+            ><input
+              type="radio"
+              name="q1"
+              id="q1c1"
+              value="Yes, do it."
+              checked
+            /><span
+              ><b>Yes, do it.</b> Two books, each with its own subject, and
+              my-workflow wins if they ever disagree.<br /><span class="mine"
+                >My pick</span
+              ><span class="lose" data-lose
+                >What we would lose: one single place to look. Each change of
+                the design book must be compared with the rule book.</span
+              ></span
+            ></label
+          ><label class="opt big" for="q1c2"
+            ><input type="radio" name="q1" id="q1c2" value="Not now." /><span
+              ><b>Not now.</b> Keep it for later; the decision stays as it
+              is.<span class="lose" data-lose
+                >What we would lose: the design book has no home yet, so the
+                notebook app waits or starts without it.</span
+              ></span
+            ></label
+          >
+        </fieldset>
+        <label class="lab" for="q1a" style="margin-top: 16px"
+          >Anything to add to question 1?</label
+        >
+        <textarea id="q1a"></textarea>
+        <p class="hint">
+          Type, or use your keyboard&rsquo;s microphone. &ldquo;I don&rsquo;t
+          know&rdquo; is a fine answer.
+        </p>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 1
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> A house has house rules for everyone. The kitchen
+              has its own sheet on the wall, about cooking. The kitchen sheet
+              never says &ldquo;you may leave the front door open&rdquo;. Here
+              my-workflow is the house and my-design is the sheet in the
+              kitchen.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> Two books exist, and each has its own subject.
+              This rule book says how work is done, in every project. The design
+              book (<code>design/DESIGN.md</code>, in the plugin
+              <code>my-design</code>) says how a screen is drawn and judged,
+              only in a project with screens. Write each rule in one book only.
+              The design book does not repeat, change or weaken a rule of this
+              book; it points to it. If the two disagree, this book wins, and
+              Claude tells the owner.
+            </p>
+          </details>
+          <details class="ways" data-ways>
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Compare the ways: question 1
+            </summary>
+            <ul>
+              <li data-way="ours">
+                <b>Our way today.</b> read RULEBOOK.md, the rule &ldquo;One rule
+                book&rdquo;: &ldquo;Only one rule book exists.&rdquo; Its
+                reason: &ldquo;when two books disagree, Claude must guess which
+                one wins&rdquo;.
+              </li>
+              <li data-way="matt">
+                <b>Matt.</b> not read, because the question is about our own
+                rule book, not about one of his skills.
+              </li>
+              <li data-way="pstack">
+                <b>pstack.</b> not read, because the question is about our own
+                rule book. pstack itself arrived here as a set of skills inside
+                my-workflow.
+              </li>
+              <li data-way="anthropic">
+                <b>Anthropic.</b> read code.claude.com, the pages on plugin
+                loading and plugin dependencies: a project can switch each
+                plugin on or off, and one plugin can require another. No advice
+                was found on one plugin against two.
+              </li>
+              <li data-way="best">
+                <b>Best for Claude.</b> two plugins in one repository. The names
+                and short descriptions of all skills load in every chat; the
+                full text of a skill loads only when it is used.
+              </li>
+            </ul>
+          </details>
+          <details class="more">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Question 1: details for Claude (you can skip this)
+            </summary>
+            <p data-purpose>
+              <b>Why I ask.</b> Your decision needs new words in the first rule,
+              and a rule changes only on your yes.
+            </p>
+            <p data-decided>
+              Already decided: two plugins (owner, by voice, 23 Dec 2026, 02:22
+              IST). docs/DECISIONS.md: nothing on two plugins (searched).
+              RULEBOOK.md, rule F01, says the opposite today; rules F02 and F03
+              keep both in my-workflow.
+            </p>
+            <p>
+              <b>In your own words.</b> You want the design side to stand on its
+              own, so that each part stays light and easy to use.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section class="card" data-card data-kind="choice" data-ask id="q2">
+        <div class="qrow">
+          <span class="blob num" aria-hidden="true">2</span>
+          <p class="ctitle">Question 2: the nine design principles</p>
+        </div>
+        <p class="step"><span class="dot">2</span>Question 2: look</p>
+        <figure class="pic">
+          <svg viewBox="0 0 600 400" role="img" aria-labelledby="q2t q2d">
+            <title id="q2t">A crowded screen and a calm one</title>
+            <desc id="q2d">
+              Left: a screen with many boxes, a bar over the text and no undo.
+              Right: the same screen with large content, one quiet row of
+              controls, More, and Undo. Below: yes keeps all nine lines, or you
+              change some.
+            </desc>
+            <text class="hd" x="150" y="34">Without them</text>
+            <text class="hd" x="450" y="34">With them</text>
+            <path
+              class="bx p4"
+              d="M44,50.7 C113.3,50.1 198.2,50.3 257.6,50.8 Q270.7,50 269.3,62.6 C269.6,132.7 270.6,216.7 269.9,278 Q270.3,290.6 257.4,290.3 C187.5,289.7 102,290.7 42.3,289.7 Q30.1,289.4 29.6,277.3 C30.3,206.5 30.8,121.9 30.3,62.7 Q29.4,49.6 43.5,50.5 Z"
+            />
+            <path
+              class="bx p4"
+              d="M344,50.6 C413.6,50 497.5,49.7 558.8,50.5 Q570.2,50.8 569.1,61.8 C569.1,133.9 570.3,216.7 569.2,278.3 Q569.8,289.5 558.6,289.8 C487.3,290.5 401.8,290.3 341.4,289.5 Q330,289.4 330.5,277.9 C330.1,206.6 329.7,123.2 329.6,62.8 Q330.6,50 344.7,50.3 Z"
+            />
+            <path class="ar" d="M46,66 h52 v26 h-52 Z" />
+            <path class="ar" d="M46,100 h52 v26 h-52 Z" />
+            <path class="ar" d="M46,240 h52 v26 h-52 Z" />
+            <path class="ar" d="M122,66 h52 v26 h-52 Z" />
+            <path class="ar" d="M122,100 h52 v26 h-52 Z" />
+            <path class="ar" d="M122,240 h52 v26 h-52 Z" />
+            <path class="ar" d="M198,66 h52 v26 h-52 Z" />
+            <path class="ar" d="M198,100 h52 v26 h-52 Z" />
+            <path class="ar" d="M198,240 h52 v26 h-52 Z" />
+            <path class="ar" d="M46,146 H250" />
+            <path class="ar" d="M46,164 H250" />
+            <path class="ar" d="M46,182 H250" />
+            <path class="ar" d="M46,200 H250" />
+            <path class="ar" d="M46,218 H250" />
+            <path class="bad" d="M70,150 L226,224 M226,150 L70,224" />
+            <text class="ttl" x="450" y="112" text-anchor="middle">
+              My notes
+            </text>
+            <path class="ar" d="M356,140 H544" />
+            <path class="ar" d="M356,164 H530" />
+            <path class="ar" d="M356,188 H544" />
+            <path class="ar" d="M356,212 H480" />
+            <text class="nt" x="372" y="268">Undo</text>
+            <text class="nt" x="530" y="268">More</text>
+            <text class="nt" x="150" y="318">a bar covers the text</text>
+            <text class="nt" x="450" y="318">
+              content first, the rest one tap away
+            </text>
+            <path
+              class="bx p3"
+              d="M43.5,339.4 C112.2,340.7 198.4,340.4 259.1,340.7 Q269.9,339.6 269.3,351.3 C269.7,358.3 269.8,367.4 269.6,374.2 Q269.1,386.3 258.6,386 C187.6,386.6 102.5,386.4 41.3,385.6 Q30,385.5 29.7,374.8 C29.2,366.2 29.3,358.5 29.5,352 Q29.9,339.8 43.7,339.2 Z"
+            />
+            <text class="nt" x="150" y="370">Yes: all nine lines</text>
+            <path
+              class="bx p3"
+              d="M343.5,340.5 C413.4,340.6 497.5,339.5 559.1,340.4 Q570,339.3 570.6,351.7 C569.9,358.2 569.7,368.2 570.3,375.3 Q569.2,386.7 559,386.5 C486.7,385.6 402.8,385.6 341.6,386 Q329.2,385.3 329.7,375.1 C330.4,366.3 330.7,357.6 329.4,351 Q329.4,339.9 342.9,340.6 Z"
+            />
+            <text class="nt" x="450" y="370">Change some lines</text>
+          </svg>
+          <figcaption>
+            The same screen without and with the principles.
+          </figcaption>
+          <p class="legend">
+            <span data-colour="p4">Green: an app or its screen</span
+            ><span data-colour="p3">Lilac: your choice</span>
+          </p>
+        </figure>
+        <div class="ta" data-words>
+          <p><b>Question 2: the words first.</b></p>
+          <ul>
+            <li>
+              <b>design book</b>: one file (new word, proposed today). It holds
+              the nine design principles and the drawing step.
+            </li>
+            <li>
+              <b>&ldquo;never&rdquo; list</b>: each app&rsquo;s own list of
+              exact patterns that it never uses (new word, proposed today). For
+              example: no purple gradients, no small pictures as decoration.
+            </li>
+          </ul>
+        </div>
+
+        <p class="lab">Question 2: the problem, today and after</p>
+        <div class="ta">
+          <p data-problem-now>
+            <b>The problem:</b> you turned down eight sample notebooks. They
+            looked computerized and had too many elements, and nothing in the
+            workflow covers that.
+          </p>
+          <p data-today>
+            <b>Today:</b> no design principle holds for all your apps. The old
+            app had its own list.
+          </p>
+          <p data-after>
+            <b>After:</b> the nine lines below stand in the design book and hold
+            for every app with screens. Each app still has its own look on top.
+          </p>
+        </div>
+        <p class="lab">Question 2: the nine lines</p>
+        <div class="ta">
+          <ol style="margin: 0; padding-left: 24px">
+            <li style="margin-bottom: 6px">
+              <b>Your content comes first.</b> Your notes are the largest and
+              clearest thing; buttons and bars stay quiet.
+            </li>
+            <li style="margin-bottom: 6px">
+              <b>Simple first.</b> One look tells what the screen is for. The
+              rest is one tap away, and no feature is dropped.
+            </li>
+            <li style="margin-bottom: 6px">
+              <b>One job, one place, one name.</b> The same job sits in the same
+              place, with the same word, on every screen.
+            </li>
+            <li style="margin-bottom: 6px">
+              <b>Every change shows at once</b> and has one Undo.
+            </li>
+            <li style="margin-bottom: 6px">
+              <b>Nothing covers the content.</b> A floating bar can be moved or
+              put away.
+            </li>
+            <li style="margin-bottom: 6px">
+              <b>Fast.</b> What happens on the device never waits behind a
+              spinner.
+            </li>
+            <li style="margin-bottom: 6px">
+              <b>Calm motion.</b> It only shows where a thing came from or went.
+            </li>
+            <li style="margin-bottom: 6px">
+              <b>Plain words.</b> Each setting says in one line what it does.
+            </li>
+            <li style="margin-bottom: 6px">
+              <b>No generic look.</b> Each app keeps its own &ldquo;never&rdquo;
+              list of patterns that look made by a machine.
+            </li>
+          </ol>
+        </div>
+        <p class="step"><span class="dot">2</span>Question 2: pick</p>
+        <h2 id="q2h">
+          Question 2: do these nine lines become the design principles for all
+          your apps?
+        </h2>
+        <fieldset class="opts" aria-labelledby="q2h">
+          <legend class="vh">Question 2: your choice</legend>
+          <label class="opt big" for="q2c1"
+            ><input
+              type="radio"
+              name="q2"
+              id="q2c1"
+              value="Yes, all nine."
+              checked
+            /><span
+              ><b>Yes, all nine.</b> We start with them and correct them after
+              the notebook test.<br /><span class="mine">My pick</span
+              ><span class="lose" data-lose
+                >What we would lose: some freedom. An app that wants to be loud,
+                such as a game, would need its own exception.</span
+              ></span
+            ></label
+          ><label class="opt big" for="q2c2"
+            ><input
+              type="radio"
+              name="q2"
+              id="q2c2"
+              value="Change some."
+            /><span
+              ><b>Change some.</b> You say in the box which line goes, changes
+              or is missing.<span class="lose" data-lose
+                >What we would lose: a little time, because I write those lines
+                again before the notebook app starts.</span
+              ></span
+            ></label
+          >
+        </fieldset>
+        <label class="lab" for="q2a" style="margin-top: 16px"
+          >Anything to add to question 2?</label
+        >
+        <textarea id="q2a"></textarea>
+        <p class="hint">
+          Type, or use your keyboard&rsquo;s microphone. &ldquo;I don&rsquo;t
+          know&rdquo; is a fine answer.
+        </p>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 2
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> Think of a good hotel room. You see the bed first,
+              the switches are where you expect them, and nothing stands in your
+              way. Nobody explains it to you. These lines ask the same of a
+              screen: your notes are the bed.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> Apply the nine principles to each new or
+              changed screen. The approved look of the app wins over a
+              principle, and a principle wins over Claude&rsquo;s own design
+              rules. Three limits always hold: text contrast of at least 4.5 to
+              1, touch targets of at least 44 px, and the setting for reduced
+              motion.
+            </p>
+          </details>
+          <details class="ways" data-ways>
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Compare the ways: question 2
+            </summary>
+            <ul>
+              <li data-way="ours">
+                <b>Our way today.</b> read PRINCIPLES.md: it holds how Claude
+                talks, plans and draws pictures for you, and nothing on app
+                screens. Most of the nine lines come from the quality standard
+                that you approved on 11 Nov 2026 for Learning Notes.
+              </li>
+              <li data-way="matt">
+                <b>Matt.</b> read the prototype skill (skills/prototype/UI.md):
+                it says how to compare looks, not what a good look is.
+              </li>
+              <li data-way="pstack">
+                <b>pstack.</b> read skills/principle-experience-first/SKILL.md:
+                choose the user&rsquo;s delight over what is easy to build, and
+                prefer fewer polished features. We keep the first half and never
+                drop a feature.
+              </li>
+              <li data-way="anthropic">
+                <b>Anthropic.</b> read the craft guide of the Design artifact
+                type: no filler (&ldquo;One thousand no&rsquo;s for every
+                yes&rdquo;) and avoid the typical AI look.
+              </li>
+              <li data-way="best">
+                <b>Best for Claude.</b> nine short lines that a reviewer can
+                check, plus exact patterns to avoid. Anthropic says that naming
+                exact patterns works better than &ldquo;avoid a generic
+                look&rdquo;.
+              </li>
+            </ul>
+          </details>
+          <details class="more">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Question 2: details for Claude (you can skip this)
+            </summary>
+            <p data-purpose>
+              <b>Why I ask.</b> Your yes makes these lines the measure for every
+              screen of the notebook app.
+            </p>
+            <p data-decided>
+              Already decided: no (searched docs/DECISIONS.md and RULEBOOK.md).
+              The quality standard of 11 Nov covers Learning Notes only.
+            </p>
+            <p>
+              <b>In your own words.</b> You want an app that feels smooth and
+              human and that is understood in a glimpse, for any subject.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section class="card" data-card data-kind="choice" data-ask id="q3">
+        <div class="qrow">
+          <span class="blob num" aria-hidden="true">3</span>
+          <p class="ctitle">Question 3: sketches before a new screen</p>
+        </div>
+        <p class="step"><span class="dot">3</span>Question 3: look</p>
+        <figure class="pic">
+          <svg viewBox="0 0 600 356" role="img" aria-labelledby="q3t q3d">
+            <title id="q3t">Three ways to get a picture of a screen</title>
+            <desc id="q3d">
+              First way: three sketches, you pick, then the full picture. Second
+              way: two sketches, you pick, then the full picture. Third way:
+              words only, then the screen is built, unless you ask for a
+              drawing.
+            </desc>
+            <text class="nt" x="20" y="34" style="text-anchor: start">
+              Three sketches
+            </text>
+            <path
+              class="bx p2"
+              d="M34,44.9 C48.6,44 66.3,44 80,43.2 Q91.6,43.9 92.2,55.6 C92.7,68.7 92.3,81.6 92.6,91.7 Q91.2,103.6 80.4,103.4 C64,103.7 45.5,103.4 31.2,103.7 Q19.5,104.1 19.4,91.4 C20.4,79.9 20.1,66.2 19.3,55.9 Q20.3,44.7 33.8,43.2 Z"
+            />
+            <text class="bt" x="56" y="83">A</text>
+            <path
+              class="bx p2"
+              d="M118,43.9 C132.6,43.1 151.1,44.1 164.4,43.7 Q175.9,43.8 175.2,55.4 C175.8,68.5 176.7,82.7 175.9,91.8 Q175.2,104.3 164.6,103.6 C147.4,104.7 128.7,103.8 116.3,104.8 Q104.8,103.1 104,92.2 C104.2,79.7 104.8,66.9 103.4,55.8 Q104.8,43.6 118.4,44.2 Z"
+            />
+            <text class="bt" x="140" y="83">B</text>
+            <path
+              class="bx p2"
+              d="M202,44.3 C215,44.1 235.4,43.9 247.7,43.8 Q260.5,43.2 260,56.6 C260.7,68.5 259.9,82.6 260,92.4 Q260.6,104.4 248.5,103.6 C231.8,104.1 212.7,104.6 200.2,104.4 Q188.8,104.6 188.3,92.9 C187.3,80 187.4,65.5 187.4,55.8 Q188.9,44.2 202.3,44.3 Z"
+            />
+            <text class="bt" x="224" y="83">C</text>
+            <path class="ar" d="M266,74 C267.9,74 271.9,75.8 273,74" />
+            <path class="ah" d="M273,79.5 L273,68.5 L282,74 Z" />
+            <path
+              class="bx p3"
+              d="M304,43.4 C329.5,43.8 364.2,43.7 388.7,44.7 Q399.3,43.4 399.7,55.5 C399.9,67.8 399.2,82.5 399.4,91.6 Q400,103.7 387.6,103.3 C359.4,104 326.5,103.5 301.8,104.8 Q289.2,103.2 290.6,92.8 C290.4,79.9 290.2,66.4 290.7,56.5 Q290.7,43.4 303.8,44.7 Z"
+            />
+            <text class="nt" x="345" y="82">you pick</text>
+            <path class="ar" d="M404,74 C421.6,74.9 434,76.1 443,74" />
+            <path class="ah" d="M443,79.5 L443,68.5 L452,74 Z" />
+            <path
+              class="bx p4"
+              d="M474,44.2 C504.6,43.8 542,43.2 567.2,44.1 Q580.8,43.2 579.4,55.9 C580.4,68.1 580,82.5 579.9,91.4 Q580.2,103.5 568.8,104.1 C536.1,103.9 499.2,104.3 472.2,104.3 Q460.7,104.4 460.2,92.8 C459.7,79.9 459.1,65.4 460,55.8 Q460.2,44.3 474.7,43.3 Z"
+            />
+            <text class="nt" x="520" y="82">full picture</text>
+            <text class="nt" x="20" y="154" style="text-anchor: start">
+              Two sketches
+            </text>
+            <path
+              class="bx p2"
+              d="M34,164.1 C48.6,164.1 65.8,164.4 80.6,163.2 Q91.9,164.6 92.3,176.3 C91.9,187.4 92.4,202.8 92.7,212.4 Q92.7,223.7 80.3,223.2 C64.5,223.9 44.6,224.7 32.5,223.9 Q20.2,223.5 20.6,211.2 C19.3,200.7 19.5,185.2 19.9,175.4 Q20.2,164.6 34.8,163.3 Z"
+            />
+            <text class="bt" x="56" y="203">A</text>
+            <path
+              class="bx p2"
+              d="M118,163.3 C132.7,164.3 149.8,164.5 164.2,164 Q176.8,163.6 175.1,176.3 C176.4,187.3 176,201.2 175.8,212.9 Q175.9,224.6 164.8,223.3 C147.8,223.1 129.6,224.3 115.8,223.4 Q104.5,224.8 103.6,211.3 C103.6,200.5 104.4,186.1 104,176.1 Q104.6,164.7 117.1,164.1 Z"
+            />
+            <text class="bt" x="140" y="203">B</text>
+            <path class="ar" d="M182,194 C218.4,194 250,195.8 273,194" />
+            <path class="ah" d="M273,199.5 L273,188.5 L282,194 Z" />
+            <path
+              class="bx p3"
+              d="M304,164.3 C331.1,163.1 363.8,164.7 388.1,164.8 Q400.2,164.3 400.9,175.7 C400.8,188.7 400.3,202.4 399.9,212.7 Q399.6,224.8 388.2,224.9 C360.5,223.3 325.6,223.4 302.6,224 Q290.9,224.6 290.2,211.1 C290.7,199.4 289.6,186.7 290.6,175.8 Q289.5,163.5 303.4,164.8 Z"
+            />
+            <text class="nt" x="345" y="202">you pick</text>
+            <path class="ar" d="M404,194 C421.3,192.9 434,196 443,194" />
+            <path class="ah" d="M443,199.5 L443,188.5 L452,194 Z" />
+            <path
+              class="bx p4"
+              d="M474,164.9 C503.1,164.5 541.8,164.8 568.6,163.7 Q580.8,163.4 579.4,176.5 C579.6,187.6 579.8,201.6 580.6,211.6 Q580.3,224.2 568.6,224.6 C537.1,223.4 498.9,224 471.4,224.7 Q460.6,224 460.9,212.7 C459.6,200.1 460.2,186.3 460,176.6 Q459.1,163.8 473.7,164 Z"
+            />
+            <text class="nt" x="520" y="202">full picture</text>
+            <text class="nt" x="20" y="274" style="text-anchor: start">
+              Only when I ask
+            </text>
+            <text class="nt" x="150" y="322">words only</text>
+            <path class="ar" d="M230,314 C313,315 391,314.8 443,314" />
+            <path class="ah" d="M443,319.5 L443,308.5 L452,314 Z" />
+            <path
+              class="bx p4"
+              d="M474,284.9 C504.3,284.4 541.4,284.2 568.5,284.7 Q579.5,284.7 579.8,296.9 C580.2,307.5 580.5,321.6 580.6,331.2 Q579.2,344.5 568.4,344 C536.4,344.5 498.7,343.6 472.2,343.1 Q460.8,343.7 460.3,332.6 C459.9,321 460.8,306.8 459.6,295.8 Q459.4,283.4 473.7,283.9 Z"
+            />
+            <text class="nt" x="520" y="322">built screen</text>
+          </svg>
+          <figcaption>
+            You choose with your eyes before anything is built.
+          </figcaption>
+          <p class="legend">
+            <span data-colour="p2">Yellow: design (my-design)</span
+            ><span data-colour="p3">Lilac: your choice</span
+            ><span data-colour="p4">Green: an app or its screen</span>
+          </p>
+        </figure>
+        <div class="ta" data-words>
+          <p><b>Question 3: the words first.</b></p>
+          <ul>
+            <li>
+              <b>drawing step</b>: the moment in which Claude draws a new or
+              changed screen and you pick (new word, proposed today). It belongs
+              to the question round, before the spec.
+            </li>
+            <li>
+              <b>approved picture</b>: the drawing that you said yes to. It is
+              the promise of how the screen will look, and nobody may change it
+              without asking you.
+            </li>
+          </ul>
+        </div>
+
+        <p class="lab">Question 3: the problem, today and after</p>
+        <div class="ta">
+          <p data-problem-now>
+            <b>The problem:</b> our steps say that a screen needs an approved
+            picture. No step says how a good picture is made.
+          </p>
+          <p data-today>
+            <b>Today:</b> Claude goes from words to one drawing, or straight to
+            the screen. You see the look when changing it is expensive.
+          </p>
+          <p data-after>
+            <b>After:</b> for each new or changed screen you see three really
+            different sketches side by side, each with its reason and its weak
+            point. You pick or mix, and I draw that one in full. Fixing a word,
+            a colour or a size on an approved screen needs one picture only.
+          </p>
+        </div>
+
+        <p class="step"><span class="dot">3</span>Question 3: pick</p>
+        <h2 id="q3h">
+          Question 3: shall Claude always draw three different sketches before a
+          new screen is planned?
+        </h2>
+        <fieldset class="opts" aria-labelledby="q3h">
+          <legend class="vh">Question 3: your choice</legend>
+          <label class="opt big" for="q3c1"
+            ><input
+              type="radio"
+              name="q3"
+              id="q3c1"
+              value="Yes, three sketches."
+              checked
+            /><span
+              ><b>Yes, three sketches.</b> Really different ones, not three
+              colours of the same idea.<br /><span class="mine">My pick</span
+              ><span class="lose" data-lose
+                >What we would lose: some speed: each new screen waits for one
+                look from you.</span
+              ></span
+            ></label
+          ><label class="opt" for="q3c2"
+            ><input
+              type="radio"
+              name="q3"
+              id="q3c2"
+              value="Two sketches."
+            /><span
+              ><b>Two sketches.</b> Quicker to look at.<span
+                class="lose"
+                data-lose
+                >What we would lose: the surprising third idea, which is often
+                the one that opens your eyes.</span
+              ></span
+            ></label
+          ><label class="opt" for="q3c3"
+            ><input
+              type="radio"
+              name="q3"
+              id="q3c3"
+              value="Only when I ask."
+            /><span
+              ><b>Only when I ask.</b> Claude goes on from words.<span
+                class="lose"
+                data-lose
+                >What we would lose: your early eye. Your check of 20 minutes
+                once found 6 faults that every automatic test had passed.</span
+              ></span
+            ></label
+          >
+        </fieldset>
+        <label class="lab" for="q3a" style="margin-top: 16px"
+          >Anything to add to question 3?</label
+        >
+        <textarea id="q3a"></textarea>
+        <p class="hint">
+          Type, or use your keyboard&rsquo;s microphone. &ldquo;I don&rsquo;t
+          know&rdquo; is a fine answer.
+        </p>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 3
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> Before a tailor cuts the cloth, you look at three
+              drawings of the suit. A drawing costs minutes, and cut cloth
+              cannot be put back. Here the sketch is the drawing and the built
+              screen is the cloth.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> Before the spec of a new or changed screen,
+              draw three different rough directions on one canvas with real
+              content, a reason and the main downside for each. The owner picks
+              or mixes. Draw the pick in full with its empty, loading and error
+              states. After the Design and quality check, save it as the
+              approved picture. The reviewer compares the built screen with it.
+            </p>
+          </details>
+          <details class="ways" data-ways>
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Compare the ways: question 3
+            </summary>
+            <ul>
+              <li data-way="ours">
+                <b>Our way today.</b> read RULEBOOK.md: the prototype rule lets
+                Claude show several versions on the real app screen when a
+                design question comes up. It does not ask for it on every new
+                screen.
+              </li>
+              <li data-way="matt">
+                <b>Matt.</b> read skills/prototype/UI.md: &ldquo;Generate
+                several radically different UI variations&rdquo;, three by
+                default and five at most.
+              </li>
+              <li data-way="pstack">
+                <b>pstack.</b> read
+                skills/principle-exhaust-the-design-space/SKILL.md: build two or
+                three competing prototypes and compare them side by side before
+                you commit.
+              </li>
+              <li data-way="anthropic">
+                <b>Anthropic.</b> read the craft guide of the Design artifact
+                type: two to four really different rough directions first.
+                &ldquo;Five shades of one aesthetic is no choice at all.&rdquo;
+              </li>
+              <li data-way="best">
+                <b>Best for Claude.</b> three rough sketches on one Design
+                canvas. You can comment on the canvas and change words and
+                colours there yourself.
+              </li>
+            </ul>
+          </details>
+          <details class="more">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Question 3: details for Claude (you can skip this)
+            </summary>
+            <p data-purpose>
+              <b>Why I ask.</b> The answer fixes how much of your time each new
+              screen takes, and it writes the drawing step.
+            </p>
+            <p data-decided>
+              Already decided: no (searched docs/DECISIONS.md and RULEBOOK.md).
+              Rules P10, G06 and N07 cover the try-out, the lock on approved
+              pictures and the quality check, not this step.
+            </p>
+            <p>
+              <b>In your own words.</b> You want Claude&rsquo;s design tools
+              used to the fullest, and you want to judge with your eyes, early.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section class="card" data-card data-kind="choice" data-ask id="q4">
+        <div class="qrow">
+          <span class="blob num" aria-hidden="true">4</span>
+          <p class="ctitle">Question 4: what the notebook test must show</p>
+        </div>
+        <p class="step"><span class="dot">4</span>Question 4: look</p>
+        <figure class="pic">
+          <svg viewBox="0 0 600 372" role="img" aria-labelledby="q4t q4d">
+            <title id="q4t">What the test must show</title>
+            <desc id="q4d">
+              Three examples. A screen built from words becomes three sketches
+              first. A page with too many things becomes one that one look
+              explains. A screen that drifted from its picture is shown beside
+              its picture. Below: yes, test these, or correct them.
+            </desc>
+            <text class="hd" x="145" y="34">Saw</text>
+            <text class="hd" x="455" y="34">Expected</text>
+            <path
+              class="bx p4"
+              d="M34,50.3 C107.1,50.7 194.9,50.5 258.8,49.8 Q269.7,50 269.5,62.1 C270.2,73.8 270.5,88.7 269.5,99.7 Q270.2,112.2 257.8,112.6 C183.3,112.7 94.9,111.7 32.5,112 Q20.9,111.4 20.4,99.6 C20.7,88.1 20.7,71.9 20,61.5 Q19.6,50.5 33.5,50.1 Z"
+            />
+            <text class="nt" x="145" y="89">built from words</text>
+            <path class="ar" d="M276,81 C292.7,82.9 302.7,79.8 313,81" />
+            <path class="ah" d="M313,86.5 L313,75.5 L322,81 Z" />
+            <path
+              class="bx p2"
+              d="M344,49.3 C416.1,50.5 504.8,50.8 568.7,49.4 Q580.4,50.7 579.4,62 C580.8,73.9 579.6,90 579.3,99.9 Q580.7,112.4 568.2,112.8 C493.7,111.5 404.6,111.8 342.6,112.3 Q330.8,111.7 330.7,100.9 C329.7,86.7 329.7,72.6 329.5,62.1 Q329.3,50.4 343.7,49.3 Z"
+            />
+            <text class="nt" x="455" y="89">three sketches first</text>
+            <path
+              class="bx p4"
+              d="M34,130.8 C106,129.5 194.9,130.6 257.7,130.5 Q269.6,130.3 269.7,142.8 C270,153.8 269.3,169.4 269.5,179.1 Q270.7,191.4 257.6,192.5 C183.4,192 95,192 32.6,191.8 Q20.1,191.5 19.4,180.8 C20.9,168.1 19.8,152.5 20.2,142.4 Q19.8,130.7 33.4,130.8 Z"
+            />
+            <text class="nt" x="145" y="169">too many things</text>
+            <path class="ar" d="M276,161 C290.3,161.2 305.7,159.8 313,161" />
+            <path class="ah" d="M313,166.5 L313,155.5 L322,161 Z" />
+            <path
+              class="bx p2"
+              d="M344,130.8 C416.6,130.9 504.2,129.9 567.8,130.7 Q579.5,130.4 580.2,141.4 C580,154 580.2,168.6 579.2,179.8 Q580.6,192.5 567.6,191.3 C494,191.3 404.5,192.2 341.4,191.9 Q330.4,192.2 329.5,180.5 C329.2,167.9 330.9,152.9 329.6,142 Q329.8,130.3 343.9,130 Z"
+            />
+            <text class="nt" x="455" y="169">clear in one look</text>
+            <path
+              class="bx p4"
+              d="M34,209.5 C105.7,209.2 195,209.4 257.6,210 Q270.1,209.9 269.3,221.5 C270,235.1 269.8,249.5 270.1,259.7 Q270.6,272.5 257.7,272.4 C183.5,272.9 95.7,272.1 32.6,272.4 Q19.8,272.8 20.1,260.1 C20.4,246.7 19.9,232.2 19.2,222.7 Q19.8,210.2 33.7,210.6 Z"
+            />
+            <text class="nt" x="145" y="249">not like its picture</text>
+            <path class="ar" d="M276,241 C292.3,239.2 303.1,240.7 313,241" />
+            <path class="ah" d="M313,246.5 L313,235.5 L322,241 Z" />
+            <path
+              class="bx p2"
+              d="M344,210.2 C416.6,210 504.4,209.6 567.9,209.4 Q579.4,210.6 580.8,221.9 C579.2,234.4 580.3,249.8 579.2,260.6 Q580.8,272.3 567.3,271.5 C494,272.3 404.4,272.3 342.5,272.2 Q329.4,272.5 330.5,260.7 C330.7,246.7 329.7,232.4 329.8,222.8 Q330.9,209.7 343.3,210 Z"
+            />
+            <text class="nt" x="455" y="249">shown side by side</text>
+            <path
+              class="bx p3"
+              d="M33.5,308.6 C106.6,308.4 194.1,308.1 258.6,308.6 Q270.1,308.3 270.4,319 C269.2,327.4 270.8,336.8 270.1,343.4 Q270.5,353.3 259,354.8 C183.7,353.5 94.5,354.2 31.6,353.2 Q19.9,353.1 19.4,343.4 C20.3,334.5 20.8,326.2 19.4,320.4 Q19.6,307.5 34.2,307.4 Z"
+            />
+            <text class="nt" x="145" y="338">Yes, test these</text>
+            <path
+              class="bx p3"
+              d="M343.5,307.6 C417.3,307.4 505.1,308.4 569.2,308.7 Q579.8,307.7 580.2,319.4 C580.8,326.6 580.1,336.8 579.6,341.8 Q579.5,354.3 569.1,354.4 C493,354.9 404.5,353.6 341,354.4 Q330.7,354.3 330.4,341.9 C330.4,335.4 329.3,325.9 330.6,318.8 Q329.4,308.2 342.7,307.7 Z"
+            />
+            <text class="nt" x="455" y="338">Correct some lines</text>
+          </svg>
+          <figcaption>
+            Three things that went wrong before, and what you should see this
+            time.
+          </figcaption>
+          <p class="legend">
+            <span data-colour="p4">Green: an app or its screen</span
+            ><span data-colour="p2">Yellow: design (my-design)</span
+            ><span data-colour="p3">Lilac: your choice</span>
+          </p>
+        </figure>
+        <div class="ta" data-words>
+          <p><b>Question 4: the words first.</b></p>
+          <ul>
+            <li>
+              <b>&ldquo;Done&rdquo; examples</b>: short lines of what you saw
+              and what you expect instead. Each one gets a proof.
+            </li>
+            <li>
+              <b>&ldquo;Must never happen&rdquo; lines</b>: what may not happen
+              in any case. Each one gets a proof that can fail.
+            </li>
+          </ul>
+        </div>
+
+        <p class="lab">Question 4: the problem, today and after</p>
+        <div class="ta">
+          <p data-problem-now>
+            <b>The problem:</b> the notebook app is the first test of both
+            books. Without a list, &ldquo;it works&rdquo; is only a feeling.
+          </p>
+          <p data-today>
+            <b>Today:</b> no written measure exists for the design side.
+          </p>
+          <p data-after>
+            <b>After:</b> the test of the design book passes only when the lines
+            below are proven.
+          </p>
+        </div>
+        <p class="lab">Question 4: the lines</p>
+        <div class="ta">
+          <p><b>&ldquo;Done&rdquo; examples</b></p>
+          <ul>
+            <li>
+              <b>Saw:</b> a screen was built straight from words.
+              <b>Expected:</b> you saw three different sketches and picked
+              before any code.
+            </li>
+            <li>
+              <b>Saw:</b> notebooks that looked computerized, with too many
+              elements. <b>Expected:</b> one look tells what the page is for,
+              and nothing from the &ldquo;never&rdquo; list is on it.
+            </li>
+            <li>
+              <b>Saw:</b> the built screen drifted away from its picture.
+              <b>Expected:</b> the review shows both side by side and names each
+              difference.
+            </li>
+          </ul>
+          <p style="margin-top: 12px"><b>Must never happen</b></p>
+          <ul>
+            <li>A new screen is built without a picture that you picked.</li>
+            <li>A feature disappears because a screen was made simpler.</li>
+            <li>The design book says something against the rule book.</li>
+          </ul>
+        </div>
+        <p class="step"><span class="dot">4</span>Question 4: pick</p>
+        <h2 id="q4h">
+          Question 4: are these the right examples and limits for the first
+          test?
+        </h2>
+        <fieldset class="opts" aria-labelledby="q4h">
+          <legend class="vh">Question 4: your choice</legend>
+          <label class="opt big" for="q4c1"
+            ><input
+              type="radio"
+              name="q4"
+              id="q4c1"
+              value="Yes, test these."
+              checked
+            /><span
+              ><b>Yes, test these.</b> I turn each line into a check.<br /><span
+                class="mine"
+                >My pick</span
+              ><span class="lose" data-lose
+                >What we would lose: anything we have not thought of; you can
+                add a line at any time.</span
+              ></span
+            ></label
+          ><label class="opt big" for="q4c2"
+            ><input
+              type="radio"
+              name="q4"
+              id="q4c2"
+              value="Correct some."
+            /><span
+              ><b>Correct some.</b> You say in the box which line is wrong or
+              missing.<span class="lose" data-lose
+                >What we would lose: a little time, because I write the list
+                again before the test starts.</span
+              ></span
+            ></label
+          >
+        </fieldset>
+        <label class="lab" for="q4a" style="margin-top: 16px"
+          >Anything to add to question 4?</label
+        >
+        <textarea id="q4a"></textarea>
+        <p class="hint">
+          Type, or use your keyboard&rsquo;s microphone. &ldquo;I don&rsquo;t
+          know&rdquo; is a fine answer.
+        </p>
+        <div class="folds">
+          <details class="explain">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Explain this: question 4
+            </summary>
+            <p data-simple>
+              <b>Simply.</b> Before a driving test, both sides know what will be
+              checked: parking, mirrors, stopping. These lines are that list for
+              the design book.
+            </p>
+            <p data-exact>
+              <b>Exact line.</b> Each &ldquo;done&rdquo; example and each
+              &ldquo;must never happen&rdquo; line gets a proof that can fail
+              before the design book counts as tested.
+            </p>
+          </details>
+          <details class="ways" data-ways>
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Compare the ways: question 4
+            </summary>
+            <ul>
+              <li data-way="ours">
+                <b>Our way today.</b> read RULEBOOK.md, the rule &ldquo;Claude
+                tests, the owner judges&rdquo;: in planning the owner gives two
+                to four examples and the limits, and each gets a proof.
+              </li>
+              <li data-way="matt">
+                <b>Matt.</b> read skills/prototype/UI.md: it compares looks and
+                has no list of examples for a test.
+              </li>
+              <li data-way="pstack">
+                <b>pstack.</b> read
+                skills/principle-exhaust-the-design-space/SKILL.md: it asks for
+                a comparison side by side, not for a list of examples.
+              </li>
+              <li data-way="anthropic">
+                <b>Anthropic.</b> read the craft guide of the Design artifact
+                type: it asks Claude to look at its own drawing before showing
+                it. No list from the owner is asked for.
+              </li>
+              <li data-way="best">
+                <b>Best for Claude.</b> examples that come from real trouble.
+                They tell Claude more than a general wish for quality.
+              </li>
+            </ul>
+          </details>
+          <details class="more">
+            <summary>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" /></svg
+              >Question 4: details for Claude (you can skip this)
+            </summary>
+            <p data-purpose>
+              <b>Why I ask.</b> Your yes turns the lines into checks for the
+              reviewer.
+            </p>
+            <p data-decided>
+              Already decided: the form (rule A04: two to four examples and the
+              limits). These lines themselves: no (searched).
+            </p>
+            <p>
+              <b>In your own words.</b> You want one test for both books, and
+              you want to see that the design side really helps.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section class="sendbox" aria-labelledby="sendh">
+        <p class="step" id="sendh">
+          <span class="dot">&#10003;</span>Send all your answers
+        </p>
+        <div class="send">
+          <button class="main" id="cp" type="button">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="8" y="8" width="14" height="14" rx="2" />
+              <path
+                d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+              /></svg
+            >Copy my answers
+          </button>
+          <span id="ok" role="status"></span>
+        </div>
+        <pre id="out"></pre>
+        <p class="help" data-help>
+          How you can help: answer the four cards, and name three to five apps
+          or screens you love with one line on what you like in each. They shape
+          the look of the notebook app.
+        </p>
+      </section>
+    </main>
+
+    <script>
+      {
+        const key = 'question-page:' + location.pathname
+        const cards = [...document.querySelectorAll('[data-card][data-ask]')]
+        const boxes = cards.map((c) => c.querySelector('textarea'))
+        try {
+          const saved = JSON.parse(localStorage.getItem(key) || '{}')
+          boxes.forEach((b) => (b.value = saved[b.id] || ''))
+        } catch (e) {}
+        const save = () => {
+          try {
+            localStorage.setItem(
+              key,
+              JSON.stringify(
+                Object.fromEntries(boxes.map((b) => [b.id, b.value])),
+              ),
+            )
+          } catch (e) {}
+        }
+        boxes.forEach((b) => b.addEventListener('input', save))
+        const tick =
+          '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
+        document.getElementById('cp').addEventListener('click', async () => {
+          const lines = cards.map((c) => {
+            const q = c.querySelector('h2').textContent.trim()
+            const r = c.querySelector('input[type="radio"]:checked')
+            const t = c.querySelector('textarea').value.trim()
+            return `${q}: ${r ? r.value : '(none)'}${t ? ' | My words: ' + t : ''}`
+          })
+          const txt = document.title + '\n' + lines.join('\n')
+          const out = document.getElementById('out')
+          const ok = document.getElementById('ok')
+          out.textContent = txt
+          out.style.display = 'block'
+          try {
+            await navigator.clipboard.writeText(txt)
+            ok.innerHTML = tick + 'Copied. Paste it into the chat.'
+          } catch (e) {
+            ok.textContent = 'Select the text below and copy it.'
+          }
+        })
+      }
+    </script>
+  </body>
+</html>

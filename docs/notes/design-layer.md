@@ -51,6 +51,8 @@ Sources: [Projects](https://code.claude.com/docs/en/claude-projects), [Run agent
 
 ## 4. The proposal: three layers
 
+**Changed 23 Dec 2026, 02:22 IST:** the owner chose two plugins, so layer 2 becomes a design book in its own plugin, not a section of `PRINCIPLES.md`. The newest words are in `docs/notes/design-book-draft.md`; where the two notes differ, that one holds.
+
 1. **Claude's design rules** (section 1): used as they are and never copied into our book, because Anthropic keeps changing them.
 2. **Our design principles**: a short section in `PRINCIPLES.md`, for every app. Rule F01 allows only one rule book, so this is a section, not a second book.
 3. **Each app's own look**: its Design System, with the files in the app's repository as the true copy (rule P26).
