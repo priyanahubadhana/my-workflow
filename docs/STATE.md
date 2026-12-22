@@ -16,7 +16,7 @@ Next, in this order:
 2. The owner updates the plugin on the PC once, then runs `/doctor prompt-audit .` once in the my-workflow folder (Claude Code 2.1.283 or newer).
 3. Build the next real project the normal way, from step 0, and watch what no audit could check: the fixed guards live in a chat, Windows, GitHub's "main is locked" answer, the artifact copy of a question page, and whether the lines of the start-of-work check are true and not too many. Sort each problem first (A: blocks a beginner, loses work or says something untrue; B: a safety net that does not hold: fix at once with a check; C: costs a round; D: unclear words: wait for the look back). Open no new audit round for C or D.
 
-Waits for the owner's yes: the stop check does not know the test output of newer Node versions (the "Doubt (waits for the owner):" line of D-0030 in `docs/DECISIONS.md`).
+Waits for the owner's yes, each in a guard pull request of its own (the two "Doubt (waits for the owner):" lines in `docs/DECISIONS.md`): the stop check does not know the test output of newer Node versions, and the test guard has no way to let a test go when the owner approved its removal.
 
 Still open from before: the copied five-stops lines in `agents/builder.md` and `agents/area-manager.md` go once a real build shows the helper-start hook reaching a helper (`docs/tests/build-skill-pass-list.md`).
 
