@@ -1,5 +1,11 @@
 # Changelog
 
+## Three copied skill lines fixed after the prompt audit, 23 Dec 2026
+
+- What: `/how` starts Claude Code's Explore helper, which has no Edit or Write tool, and tells it not to edit files; before, it used a Cursor setting that Claude Code ignores. The line on old tests in `codebase-design` points to rules G01 and G02. `/wizard` takes the names of the values from the other files and never opens a real `.env` file. No rule changes.
+- Why: owner, 23 Dec 2026, 05:56 IST: "Yes, fix the three" (D-0035), after `/doctor prompt-audit .` and a check of its 16 findings.
+- Files: `skills/how/SKILL.md`, `skills/codebase-design/DEEPENING.md`, `skills/wizard/SKILL.md`, `docs/DECISIONS.md`, `docs/STATE.md`, `CHANGELOG.md`.
+
 ## The top of each message names the step; set-up ends with "Your next step", 23 Dec 2026
 
 - What: rule F10's status line has a fourth item, `Step:`: the step of the map and what the owner does next (for example "Step: 5 of 14 (Grill), you next: type /my-workflow:grill-with-docs or say yes"). Work that is no step of the map has no such item. The start note carries it to every chat in one project's repository, because it shows the first sentence of F10; a chat that holds more than one project gets no such note. `/my-workflow:setup-project` ends its reply with the heading "Your next step:" and three fixed lines: merge, open a new chat and say in one sentence what to build, and that Claude then leads through the 15 steps (the main question page at step 5).
