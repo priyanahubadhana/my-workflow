@@ -1,6 +1,6 @@
 # Decisions
 
-Next number: D-0035
+Next number: D-0036
 
 The project's decision home: only the decisions that are true today. Before Claude asks the owner a question, it searches here first, and only here (rule F05).
 
@@ -213,6 +213,12 @@ Rules G01 and G02 already let a test go on the owner's yes; now the guards have 
 By: owner, 23 Dec 2026, 04:29 IST, in the thread "Explain the steps after project setup": "Build lesson 1&2" (lessons 1 and 2 of the report `/mnt/project-files/next-steps/AFTER-SETUP.md`, 19 Dec 2026).
 Search words: status line, Step:, you next, next step, what do I do now, after set-up, setup-project, Your next step, owner lost, step map for the owner, keep moving, continue
 Rule F10 now has four items: `Status:`, `Step:` (the step of the map and what the owner does next, for example `Step: 5 of 14 (Grill), you next: type /my-workflow:grill-with-docs or say yes`), `Time left:` and `Needs you:`. Work that is no step of the map (a photo to judge, a change of the rule book) has no `Step:` item. `/my-workflow:setup-project` now ends its reply with the heading "Your next step:" and three fixed lines from `scripts/setup-project.mjs`: merge the pull request, open a new chat and say in one sentence what to build (with an example), and that Claude then leads through the 15 steps, with the main question page at step 5 (in both projects so far a first page came at step 0). Reason: in the first real test project (photo-cleaner, 19 Dec 2026) the owner finished the set-up and did not know what came next: the step map reached only Claude, and the set-up's closing line came after the pull request text with nothing about the road after it. The other three lessons of the report (a starter for step 0, a step for the set-up question cards, a "you say" table in the README) are not built.
+
+## D-0035 Three copied skill lines are fixed after the prompt audit; the rest of its findings stay (2026-12-23)
+
+By: owner, 23 Dec 2026, 05:56 IST, on the decision card "Fix the three checked skill lines now?": "Yes, fix the three".
+Search words: prompt audit, doctor prompt-audit, readonly, read-only helper, Explore, how skill, delete old tests, DEEPENING, codebase-design, wizard, .env, secrets file, grilling, sub-agent for a fact, boosters, be thorough
+`/doctor prompt-audit .` gave 16 findings; each was checked against the rules, the decisions and the place the line came from. Fixed: (1) `/how` starts the Explore helper and says "do not edit files"; the old setting `readonly: true` belongs to Cursor, and in a try in Claude Code the helper still had Edit and Write. (2) `skills/codebase-design/DEEPENING.md` keeps Matt Pocock's line on old tests and points to rules G01 and G02. (3) `/wizard` never opens a real `.env` file; its finished script looks there itself. Left as they are, among others: the helper that `grilling` starts for a fact (Matt's choice, so that a question round does not wait), Simplified Technical English everywhere (rule F09), the length numbers as guides (rule N10), and no lock on the unused Spec Kit skills (D-0021, D-0025). No rule changes. Case against: no harm from the three lines is on record, and the Explore helper starts without the project's `CLAUDE.md`.
 
 ## Decisions to review
 
