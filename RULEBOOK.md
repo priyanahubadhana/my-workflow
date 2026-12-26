@@ -34,7 +34,7 @@ Claude reads the map first, finds the current step in the project's live state f
 10. **Review.** Check each ticket against its spec before it goes in; inside `/my-workflow:build` this happens on every ticket (its step 4c), so start it by hand only for a change made outside the build. Skill: `/my-workflow:mp-code-review`. Rules: P15, P21, P12, P17, P03.
 11. **Owner's merge.** Run the merge checks and add the dated `CHANGELOG.md` entry, then the owner merges. Skill: `/my-workflow:pr`. Rules: A08, F13, G10, F19.
 12. **Release.** One deep review of the whole release; the owner switches it on. When the merge itself is the release (nothing is switched on after it), the deep review runs on the pull request, before the owner's merge. Skill: `/my-workflow:thermos`. Rules: P15, P16, P18, A01.
-13. **Owner's test and feedback.** The owner tests and sends the changes back as one batch; triage writes each finding as a local ticket file (rule P04), not as an online issue. A bug ticket goes to step 9 with its brief (rule P14); a changed behaviour goes back to step 2 as one batch; a new wish goes on the ideas list (rule F22). Skill: `/my-workflow:triage` (the owner starts it), then `/my-workflow:diagnosing-bugs` for a hard bug. Rules: A04, P14.
+13. **Owner's test and feedback.** The owner tests and sends the changes back as one batch; triage writes each finding as a local ticket file (rule P04), not as an online issue. A bug ticket goes to step 9 with its brief (rule P14); a changed behaviour goes back to step 2 as one batch; a new wish goes on the ideas list (rule F22). When the findings are fixed, the final rating closes the feature: the owner, Claude, Gemini and ChatGPT each give at least 9.5 out of 10 (rule P15). Skill: `/my-workflow:triage` (the owner starts it), then `/my-workflow:diagnosing-bugs` for a hard bug. Rules: A04, P14, P15.
 14. **Look back.** The owner starts `/my-workflow:retro`; lessons become checks and rule changes on the owner's yes. Skill: `/my-workflow:retro` (the owner starts it). Rules: P25, N01, G02, F21.
 
 ## Work in progress: tested once the book is live
@@ -733,11 +733,19 @@ _In force: now (since 14 Dec). Source: NT 9._
 
 **Rule (STE):** Our reviewer checks every ticket against its spec, skipping style, before the ticket is merged. Matt's smell list gives at most five non-failing notes. pstack's `/thermos` (two deep reviewers in parallel: bugs and security, code quality) runs once at release. The outside auditors (Codex, Cursor, Antigravity; read-only) audit once before each release, next to `/thermos`, and on any risky ticket, when the owner has them; with none, `/thermos` alone is the release audit. A risky ticket changes stored data, sync or a guard, or it is a one-way door (rules P08 and P18). They no longer audit every built ticket the same day.
 
-**Reason:** a quick check on each ticket finds a crack before more is built on it; the deep, costly review runs once, when the whole release can be seen.
+The final rating comes last, at the end of step 13, when the findings of the owner's test are fixed. Four raters each give the finished feature a score out of 10: the owner, a new Claude helper that did not write the change, Gemini and ChatGPT. The feature is done only when each of the four scores is 9.5 or higher; an average does not count. Work of bug tickets only, or smaller than a ticket, gets no final rating.
 
-**In plain words:** Every small ticket gets a quick check before it goes in, so a crack is found before more is built on it. The big, deep inspection happens once, before a release. Example: the Tags spec has three tickets; a crack in the tag field is caught before the chip and the search are built on it.
+- Claude writes one rating sheet, the same for every rater: the "done" examples and the "must never happen" lines, the change, and the proof. No secrets and no private data of a user go on it. The sheet asks for a score and, below 9.5, for each thing that is missing and where it is.
+- Claude starts its own rater. While Claude has no connection to Gemini and ChatGPT, the owner gives them the sheet and brings back their answers. No rater sees the score of another rater before it gives its own.
+- Check each named fault against the spec and the real app. A true fault becomes a bug ticket (rule P14); a new wish goes on the ideas list (rule F22); for a wrong one, give that rater the proof. Then each rater below 9.5 rates again. Never ask a rater for a higher score.
+- When a rater is still below 9.5 after its second new rating, show the owner what is left as one list with Claude's pick; the owner decides.
+- Save the sheet, the scores and the answers with the feature's proof. A score that did not come is "not reported" (rule P22), and the feature is not done.
 
-_In force: the reviewer on every ticket, the five notes and `/thermos` at release: now. The change for the outside auditors: now (since 14 Dec). Source: AUD:131 (D8); AUD:149, 150 (Point 2a, 2b). Changed 19 Dec 2026: final plan of 19 Dec, card 17 (D-0028)._
+**Reason:** a quick check on each ticket finds a crack before more is built on it; the deep, costly review runs once, when the whole release can be seen. The final rating is there because an AI that judges its own code work "always" fails to do so (owner, 27 Dec 2026), so the owner and AIs from other companies judge it too.
+
+**In plain words:** Every small ticket gets a quick check before it goes in, so a crack is found before more is built on it. The big, deep inspection happens once, before a release. Example: the Tags spec has three tickets; a crack in the tag field is caught before the chip and the search are built on it. At the very end, you, Claude, Gemini and ChatGPT each give the finished feature a score out of 10, and it is done only when all four say 9.5 or more. Example: you give Tags 9.6, Claude 9.7 and ChatGPT 9.5, but Gemini gives 9.1 because a very long tag name runs off the screen; that is fixed, Gemini rates again, and only then is Tags done.
+
+_In force: the reviewer on every ticket, the five notes and `/thermos` at release: now. The change for the outside auditors: now (since 14 Dec). Source: AUD:131 (D8); AUD:149, 150 (Point 2a, 2b). Changed 19 Dec 2026: final plan of 19 Dec, card 17 (D-0028). Changed 27 Dec 2026: the final rating (owner, D-0036)._
 
 ### [P16] The two inspector agent files
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## A finished feature needs 9.5 out of 10 from four raters, 27 Dec 2026
+
+- What: rule P15 gets a final rating, at the end of step 13. The owner, a new Claude helper that did not write the change, Gemini and ChatGPT each score the finished feature out of 10, and it is done only when each score is 9.5 or higher. A lower score names what is missing; that is fixed and rated again. Claude has no connection to Gemini and ChatGPT, so the owner carries the rating sheet there and back. Bug tickets and small fixes get no rating.
+- Why: owner, 27 Dec 2026 (D-0036): an AI that judges its own code work "always" fails to do so.
+- Files: `RULEBOOK.md` (step 13, P15), `docs/RULEBOOK-INVENTORY.md`, `docs/DECISIONS.md`, `docs/STATE.md`, `CHANGELOG.md`.
+
 ## Three copied skill lines fixed after the prompt audit, 23 Dec 2026
 
 - What: `/how` starts Claude Code's Explore helper, which has no Edit or Write tool, and tells it not to edit files; before, it used a Cursor setting that Claude Code ignores. The line on old tests in `codebase-design` points to rules G01 and G02. `/wizard` takes the names of the values from the other files and never opens a real `.env` file. No rule changes.

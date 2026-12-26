@@ -1,6 +1,6 @@
 # Decisions
 
-Next number: D-0036
+Next number: D-0037
 
 The project's decision home: only the decisions that are true today. Before Claude asks the owner a question, it searches here first, and only here (rule F05).
 
@@ -220,6 +220,12 @@ By: owner, 23 Dec 2026, 05:56 IST, on the decision card "Fix the three checked s
 Search words: prompt audit, doctor prompt-audit, readonly, read-only helper, Explore, how skill, delete old tests, DEEPENING, codebase-design, wizard, .env, secrets file, grilling, sub-agent for a fact, boosters, be thorough
 `/doctor prompt-audit .` gave 16 findings; each was checked against the rules, the decisions and the place the line came from. Fixed: (1) `/how` starts the Explore helper and says "do not edit files"; the old setting `readonly: true` belongs to Cursor, and in a try in Claude Code the helper still had Edit and Write. (2) `skills/codebase-design/DEEPENING.md` keeps Matt Pocock's line on old tests and points to rules G01 and G02. (3) `/wizard` never opens a real `.env` file; its finished script looks there itself. Left as they are, among others: the helper that `grilling` starts for a fact (Matt's choice, so that a question round does not wait), Simplified Technical English everywhere (rule F09), the length numbers as guides (rule N10), and no lock on the unused Spec Kit skills (D-0021, D-0025). No rule changes. Case against: no harm from the three lines is on record, and the Explore helper starts without the project's `CLAUDE.md`.
 
+## D-0036 A finished feature is done only at 9.5 out of 10 from the owner, Claude, Gemini and ChatGPT (2026-12-27)
+
+By: owner, 27 Dec 2026, 03:43 IST: "AI, when it judges its own code work, it always uh, fails to do so. So we will always have a rating system in the end that will test our performance. It will be done by two things: AIs and me. AIs include you, Gemini, and ChatGPT." and "from 10, at least 9.5 is what needed to consider it done." And 27 Dec 2026, 03:46 IST, on the decision card "Must all four raters give 9.5, or is the average enough?": "All four, and merge it".
+Search words: final rating, rating system, score, out of 10, 9.5, done, finished, Gemini, ChatGPT, second opinion, outside AI, own work, self-review, rating sheet, performance
+Rule P15 holds the final rating, and step 13 of the step map names it. The owner set the raters, the scale, the 9.5, that it comes at the end, and that each of the four scores must reach 9.5, not the average. The rest is Claude's pick and stands under "Decisions to review". Reason: with an average, three kind scores can hide one real fault. Case against: scores of AIs jump from one try to the next, so one strict rater can hold up a good feature; that is why each low score must name what is missing, and the owner decides after two new ratings.
+
 ## Decisions to review
 
 Doubts and everyday build decisions, one "Doubt:" line each, for a look back that the owner starts. The open lines come first. A closed line keeps its old words and ends with its reason: "Kept" means that the choice stays, "Done" that the work is finished, "Replaced" that a later text or change took its place.
@@ -266,6 +272,12 @@ The step in the top line (D-0034), 23 Dec 2026:
 
 - Doubt: `Step:` and `Needs you:` can say the same thing (for example at step 5: "you next: type /my-workflow:grill-with-docs or say yes" and "Needs you: yes, start the grill"). Both stay: `Step:` is the road, `Needs you:` is what blocks the work now; one may be merged into the other at a look back if the top lines feel long. (D-0034)
 - Doubt: the example sentence in the set-up's closing lines is a photo app (the test project of 19 Dec), the same in every project; it shows the size of one sentence, not what to build. (D-0034)
+
+The final rating (D-0036), 27 Dec 2026, picks of Claude:
+
+- Doubt: only a finished feature is rated, at the end of step 13; work of bug tickets only, or smaller than a ticket, is not, because the owner has to carry the sheet to Gemini and ChatGPT by hand each time. (D-0036)
+- Doubt: after two new ratings below 9.5 the owner decides, as rule P16 does for the deep review, so that a feature cannot go round for ever. (D-0036)
+- Doubt: no program checks the scores; the saved sheet is the proof. (D-0036)
 
 ### Closed
 
