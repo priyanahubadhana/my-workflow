@@ -222,9 +222,9 @@ Search words: prompt audit, doctor prompt-audit, readonly, read-only helper, Exp
 
 ## D-0036 A finished feature is done only at 9.5 out of 10 from the owner, Claude, Gemini and ChatGPT (2026-12-27)
 
-By: owner, 27 Dec 2026, 03:43 IST: "AI, when it judges its own code work, it always uh, fails to do so. So we will always have a rating system in the end that will test our performance. It will be done by two things: AIs and me. AIs include you, Gemini, and ChatGPT." and "from 10, at least 9.5 is what needed to consider it done."
+By: owner, 27 Dec 2026, 03:43 IST: "AI, when it judges its own code work, it always uh, fails to do so. So we will always have a rating system in the end that will test our performance. It will be done by two things: AIs and me. AIs include you, Gemini, and ChatGPT." and "from 10, at least 9.5 is what needed to consider it done." And 27 Dec 2026, 03:46 IST, on the decision card "Must all four raters give 9.5, or is the average enough?": "All four, and merge it".
 Search words: final rating, rating system, score, out of 10, 9.5, done, finished, Gemini, ChatGPT, second opinion, outside AI, own work, self-review, rating sheet, performance
-Rule P15 holds the final rating, and step 13 of the step map names it. The owner's words set the raters, the scale, the 9.5 and that it comes at the end. The rest is Claude's pick and stands under "Decisions to review": each of the four scores must reach 9.5, not the average. Reason: with an average, three kind scores can hide one real fault. Case against: scores of AIs jump from one try to the next, so one strict rater can hold up a good feature; that is why each low score must name what is missing, and the owner decides after two new ratings.
+Rule P15 holds the final rating, and step 13 of the step map names it. The owner set the raters, the scale, the 9.5, that it comes at the end, and that each of the four scores must reach 9.5, not the average. The rest is Claude's pick and stands under "Decisions to review". Reason: with an average, three kind scores can hide one real fault. Case against: scores of AIs jump from one try to the next, so one strict rater can hold up a good feature; that is why each low score must name what is missing, and the owner decides after two new ratings.
 
 ## Decisions to review
 
@@ -275,7 +275,6 @@ The step in the top line (D-0034), 23 Dec 2026:
 
 The final rating (D-0036), 27 Dec 2026, picks of Claude:
 
-- Doubt: each of the four scores must be 9.5 or higher, not the average; the owner's words do not say which. (D-0036)
 - Doubt: only a finished feature is rated, at the end of step 13; work of bug tickets only, or smaller than a ticket, is not, because the owner has to carry the sheet to Gemini and ChatGPT by hand each time. (D-0036)
 - Doubt: after two new ratings below 9.5 the owner decides, as rule P16 does for the deep review, so that a feature cannot go round for ever. (D-0036)
 - Doubt: no program checks the scores; the saved sheet is the proof. (D-0036)
