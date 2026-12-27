@@ -30,7 +30,7 @@ Where the rule book applies each habit:
 - Find the root cause: rule P14 (the six root-cause steps).
 - Small steady improvements: rules P25 and N01 (a repeated correction becomes a check, not more text) and F21 (rules change at a phase end, from the numbers).
 - Standard work for every builder: rules P24 (one merged build skill), P03, P04 and P05 (every ticket and every spec has the same shape).
-- Go and see: rule P14 step 1 (reproduce a bug on the real app first). Checks on the owner's real device are parked for now (rule A01).
+- Go and see: rule P14 step 1 (reproduce a bug on the real app first). Before a release, the owner tries a private preview on their own phone (step 12 of the step map). Other checks on the owner's real device are parked for now (rule A01).
 
 ## How Claude talks with the owner
 

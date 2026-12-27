@@ -1,6 +1,6 @@
 # Decisions
 
-Next number: D-0037
+Next number: D-0038
 
 The project's decision home: only the decisions that are true today. Before Claude asks the owner a question, it searches here first, and only here (rule F05).
 
@@ -28,11 +28,11 @@ By: owner, 16 Dec 2026, 16:17 UTC, by voice (retold in the old answer): one "Ski
 Search words: route map, step map, Skill word, skip a step, better path
 Each step line of "The steps in order" names its skill; a step that may not fit is asked about and skipped on a no, with the skip logged; a better path is suggested in one line (rule P27). Rule K01's lock stays on the flow skills only (7 since pull request 36). Was answer 4.
 
-## D-0004 One main Claude: the product manager, Opus managers, Sonnet builders (2026-12-16)
+## D-0004 One main Claude: the product manager, Opus managers, and builders (2026-12-27)
 
-By: owner, 16 Dec 2026, 16:23 to 18:39 UTC, by voice (retold in the old answer); correction, 18:38 UTC: "multiple Opus" meant sub-managers, not Opus builders.
+By: owner, 16 Dec 2026, 16:23 to 18:39 UTC, by voice (retold in the old answer); correction, 18:38 UTC: "multiple Opus" meant sub-managers, not Opus builders. Changed by the owner on 27 Dec 2026 for one kind of builder (D-0012).
 Search words: one main Claude, product manager, area manager, sub-managers, Sonnet builders, roles, helpers
-The main Opus chat is the product manager: it talks with the owner, plans and decides, and keeps its own context small; for a big job it hands whole parts to Opus managers, each with its own Sonnet builders, and each layer sends up only a short result. This is advice for the manager, with no set numbers or levels; speed and good results come before token cost (rules P24, M01). Was answer 5.
+The main Opus chat is the product manager: it talks with the owner, plans and decides, and keeps its own context small; for a big job it hands whole parts to Opus managers, each with its own builders (which model builds: D-0012), and each layer sends up only a short result. This is advice for the manager, with no set numbers or levels; speed and good results come before token cost (rules P24, M01). Was answer 5.
 
 ## D-0005 Three role briefs, as advice (2026-12-16)
 
@@ -76,11 +76,11 @@ By: owner, 16 Dec 2026, 18:54 UTC, by voice, after discussion: one safety list p
 Search words: default files, seven files, safety lock, settings file, settings.json, user settings, hidden list
 Every project starts with seven default files: `CLAUDE.md`, `README.md`, `CHANGELOG.md`, `docs/DECISIONS.md`, `docs/IDEAS.md`, `docs/STATE.md` and `.claude/settings.json`, "the safety lock (the settings file)", copied once from the plugin's starter; no second list in `~/.claude/settings.json`, because two lists can disagree and the owner cannot see a hidden one. Downside accepted: a better list later means updating each project (rules P29, I08). Was answers 10 and 15.
 
-## D-0012 The M01 cost test is dropped (2026-12-17)
+## D-0012 Opus at high effort builds the screens with an approved picture; Sonnet builds the rest (2026-12-27)
 
-By: owner, 17 Dec 2026, about 06:28 IST, by voice: his earlier tests showed no quality difference between Opus and Sonnet builders when the instructions are right.
-Search words: cost test, Opus builders, Sonnet builders, M01
-Builders stay Sonnet; an Opus manager that delegates well to Sonnet builders is more effective in total (rule M01, D-0004). Lesson: fact-check a pending item against the decided answers before proposing it. Was answer 30.
+By: owner, 27 Dec 2026, 15:07 IST: "Yes to all five", to a list that showed each change as "today" and "after" and said that this one replaces the choice of 17 Dec 2026 and uses more of the usage limit.
+Search words: cost test, Opus builders, Sonnet builders, screen, approved picture, design work, high effort, usage limit, M01
+A ticket whose `Picture:` line names an approved picture goes to an Opus builder at high effort; every other ticket goes to a Sonnet builder at medium effort (rules M01, M02, P24). Reason: the owner wants the stronger model for design work. Case against: it uses more of the owner's limit, and the owner's earlier tests showed no quality difference when the instructions are right. The M01 cost test stays dropped. Was answer 30.
 
 ## D-0013 The two extra lines in the role briefs stay (2026-12-16)
 
@@ -226,6 +226,12 @@ By: owner, 27 Dec 2026, 03:43 IST: "AI, when it judges its own code work, it alw
 Search words: final rating, rating system, score, out of 10, 9.5, done, finished, Gemini, ChatGPT, second opinion, outside AI, own work, self-review, rating sheet, performance
 Rule P15 holds the final rating, and step 13 of the step map names it. The owner set the raters, the scale, the 9.5, that it comes at the end, and that each of the four scores must reach 9.5, not the average. The rest is Claude's pick and stands under "Decisions to review". Reason: with an average, three kind scores can hide one real fault. Case against: scores of AIs jump from one try to the next, so one strict rater can hold up a good feature; that is why each low score must name what is missing, and the owner decides after two new ratings.
 
+## D-0037 Before a release: a phone try, a backup and a way back; wider guards; the Design book (2026-12-27)
+
+By: owner, 27 Dec 2026, 15:07 IST: "Yes to all five", to a list that showed each change as "today" and "after"; one of the five is not for this repository, and who builds a screen is D-0012.
+Search words: release, preview, phone, private preview, backup, back up, undo, way back, roll back, live site, delete guard, rmdir, rd, del, Remove-Item, PowerShell, Windows, archive lock, script reads the archive, Design book, design-engine, everything-we-learned, Version 3 doc
+(1) Step 12 of the step map: before visitors can see the site or app, the owner tries a private preview on their own phone; before every release Claude makes a backup and writes down how to undo it, and checks the live site right after. (2) The rule guard also stops `rmdir /s /q`, `rd /s /q`, `del /s /q` and `Remove-Item -Recurse -Force`, and every guard that reads shell commands reads Claude's PowerShell tool too (rule G04). (3) The archive lock reads the script that a command runs (rule F05). (4) Rule A02 names the Design book as the Design home. Reason: a fault is cheapest to find before visitors see it, a site with real customers needs a way back, and the owner works on Windows. Case against: a release takes a few minutes more, and a lock that reads scripts can stop a harmless one.
+
 ## Decisions to review
 
 Doubts and everyday build decisions, one "Doubt:" line each, for a look back that the owner starts. The open lines come first. A closed line keeps its old words and ends with its reason: "Kept" means that the choice stays, "Done" that the work is finished, "Replaced" that a later text or change took its place.
@@ -278,6 +284,13 @@ The final rating (D-0036), 27 Dec 2026, picks of Claude:
 - Doubt: only a finished feature is rated, at the end of step 13; work of bug tickets only, or smaller than a ticket, is not, because the owner has to carry the sheet to Gemini and ChatGPT by hand each time. (D-0036)
 - Doubt: after two new ratings below 9.5 the owner decides, as rule P16 does for the deep review, so that a feature cannot go round for ever. (D-0036)
 - Doubt: no program checks the scores; the saved sheet is the proof. (D-0036)
+
+The release steps, the guards and the builder of a screen (D-0037, D-0012), 27 Dec 2026, picks of Claude:
+
+- Doubt: a ticket that Opus builds from the start gets 3 tries at high effort, then the owner. The owner did not name the number; 3 is the number of tries after which the link check asks for a new idea (D-0029). (D-0012)
+- Doubt: the archive lock sees the archive when the script names it as a file. It does not see a name that the script puts together, a script that opens every file of a folder, a list in another file or an imported file. In a script that git already holds, only the lines that are new since the last commit count, so that a project's own check on the archive still runs. (D-0037)
+- Doubt: the starter's deny list gets no PowerShell line. Anthropic's tools page says that on Windows with Git Bash a scoped Bash deny rule turns the PowerShell tool off, and that a scoped PowerShell rule keeps it on; so such a line could switch on a tool that is off today. The guard covers the tool where it is on. (D-0037)
+- Doubt: rule A02 is in a public repository and names two private ones; a reader without access sees only their names. (D-0037)
 
 ### Closed
 

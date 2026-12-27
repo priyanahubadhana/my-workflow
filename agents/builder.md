@@ -1,6 +1,6 @@
 ---
 name: builder
-description: Draft. Sonnet builder for one job card (ticket). Builds it, proves it with the card's proof boxes, and reports what it did and anything unclear. Advice, not fixed rules (rule P24).
+description: Draft. Builder for one job card (ticket). Sonnet at medium effort; the manager starts it as Opus at high effort for a ticket with an approved picture (rule M01). Builds it, proves it with the card's proof boxes, and reports what it did and anything unclear. Advice, not fixed rules (rule P24).
 model: sonnet
 effort: medium
 ---

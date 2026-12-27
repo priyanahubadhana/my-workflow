@@ -1,10 +1,10 @@
-// PreToolUse (Bash, Edit, Write, MultiEdit): data-loss git commands, pushes to main and force
+// PreToolUse (Bash, PowerShell, Edit, Write, MultiEdit): data-loss commands, pushes to main and force
 // pushes, approved pictures, and switching the guards off. Exit 2 blocks with the reason on stderr.
 // An extra layer behind the GitHub "Lock main" ruleset and the deny rules in each project's
 // .claude/settings.json, which cannot be talked around.
 // From the video editor (branch workflow-setup), owner's yes 14 Dec 2026, without its inbox/
 // raw-footage rule (a video editor piece) and with the plugin's own hooks/ and scripts/ locked.
-import { readFileSync, readdirSync, existsSync } from 'node:fs'
+import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import { posix, resolve } from 'node:path'
 import {
@@ -15,6 +15,9 @@ import {
   norm,
   projectRoot,
   isPluginGuard,
+  stripHeredocs,
+  fromPowerShell,
+  testPathRe,
   dropRedirects,
   globRe,
   rootOf,
@@ -123,7 +126,7 @@ function checkBash(w) {
     .replace(/\.exe$/, '')
   const rest = w.slice(1)
   const has = (re) => rest.some((x) => re.test(x))
-  if (c0 === 'cd' || c0 === 'pushd') {
+  if (/^(cd|pushd|set-location|sl)$/.test(c0)) {
     const to = rest.find((x) => !x.startsWith('-'))
     if (to) shellDir = resolve(shellDir, to)
   }
@@ -131,11 +134,32 @@ function checkBash(w) {
   // Rule 3: never lose work or data.
   if (
     c0 === 'rm' &&
-    has(/^(-[a-z]*r[a-z]*|--recursive)$/i) &&
-    has(/^(-[a-z]*f[a-z]*|--force)$/i)
+    // -Force and -Filter are PowerShell words, not the letters f and r of rm.
+    has(/^(-(?!for|fil)[a-z]*r[a-z]*|--recursive)$/i) &&
+    has(/^(-(?!fil)[a-z]*f[a-z]*|--force)$/i)
   )
     fail(
       'rm with -r and -f deletes folders without asking. To clear your own temp folder, use rm -r <folder> without -f.',
+    )
+  // The Windows spellings: `rd /s /q` and `del /s /q` of cmd (Git Bash writes `//s`), and
+  // `Remove-Item -Recurse -Force` with its other names and its shortened options.
+  const cmdSwitch = (letter) =>
+    rest.some(
+      (x) =>
+        /^(\/{1,2}[a-z](:[^/]*)?)+$/i.test(x) &&
+        new RegExp(`/${letter}(?![a-z])`, 'i').test(x),
+    )
+  if (/^(rd|rmdir|del|erase)$/.test(c0) && cmdSwitch('s') && cmdSwitch('q'))
+    fail(
+      `${c0} with /s and /q deletes everything below a folder without asking. To clear your own temp folder, use rm -r <folder>, or in PowerShell Remove-Item -Recurse <folder> without -Force.`,
+    )
+  if (
+    /^(remove-item|ri|rm|rd|rmdir|del|erase)$/.test(c0) &&
+    has(/^-r(e(c(u(r(se?)?)?)?)?)?(:\$?true)?$/i) &&
+    has(/^-f(o(r(ce?)?)?)?(:\$?true)?$/i)
+  )
+    fail(
+      'Remove-Item with -Recurse and -Force deletes folders without asking. To clear your own temp folder, use Remove-Item -Recurse <folder> without -Force.',
     )
   const g = git(w)
   if (g) {
@@ -393,6 +417,101 @@ const archiveArgs = (w, prose = []) => {
     return true
   })
 }
+// A script can open the archive too, and then the command does not name it (27 Dec 2026,
+// D-0037). So the guard reads the code that a command runs: the script file, code after -c or
+// -e, and a here-document. It looks for the archive as a file name in that code. It cannot
+// see a name that the script puts together or finds by itself, or one in a file it imports.
+const RUNNER =
+  /^(python[\d.]*|py|node|nodejs|deno|bun|tsx|ts-node|ruby|perl|php|bash|sh|zsh|dash|ksh|source|\.|pwsh|powershell)$/
+const SHELL_CODE = /^(bash|sh|zsh|dash|ksh|source|\.|pwsh|powershell)$/
+const CODE_FILE = /\.([cm]?[jt]sx?|py|rb|pl|php|sh|bash|zsh|ps1)$/i
+const codeNamesArchive = (code, shell) => {
+  if (shell)
+    return commands(code).some(({ w, prose }) => {
+      const g = git(w)
+      if (g && ['add', 'commit', 'status'].includes(g.sub)) return false
+      return archiveArgs(w, prose).length > 0
+    })
+  return lf(code)
+    .split('\n')
+    .some((line) => {
+      // A note, a line that leaves the archive out, and an append at its end read nothing.
+      if (/^\s*(#|\/\/|\*)/.test(line)) return false
+      if (/exclude|skip|ignore|!=|\bnot in\b/i.test(line)) return false
+      if (/>>|append|,\s*(mode\s*=\s*)?(['"])ab?\2/i.test(line)) return false
+      // The name as a whole text ('docs/ARCHIVE.md'), or behind a command that reads. A
+      // sentence that only mentions the archive is no file name.
+      const names = [
+        ...line.matchAll(/(['"])([^'"`\s]*archive\.md)\1/gi),
+        // Backticks hold a file name in JavaScript, and only mark a word in a sentence.
+        ...line.matchAll(/(?:^|[([,=:+?])\s*(`)([^'"`\s]*archive\.md)`/gi),
+        ...line.matchAll(
+          /()\b(?:cat|head|tail|less|grep|sed|awk|show)\s(?:[^'"`]*[\s:])?([^'"`\s]*archive\.md)/gi,
+        ),
+      ]
+      return names.some((m) => isArchive(m[2]))
+    })
+}
+function scriptReadsArchive(w, dir, docs) {
+  const nameOf = (x) =>
+    posix
+      .basename(String(x).replace(/\\/g, '/'))
+      .toLowerCase()
+      .replace(/\.exe$/, '')
+  const at = /^(npx|bunx|pnpm|uv|uvx|poetry)$/.test(nameOf(w[0]))
+    ? w.findIndex((x, i) => i > 0 && i < 4 && RUNNER.test(nameOf(x)))
+    : 0
+  const runner = at < 0 ? '' : nameOf(w[at])
+  const direct = /[\\/]/.test(w[0]) && !RUNNER.test(runner)
+  if (!direct && !RUNNER.test(runner)) return false
+  const rest = direct ? [w[0]] : w.slice(at + 1)
+  const fileOf = (x) => {
+    try {
+      const f = resolve(dir, x)
+      return statSync(f).isFile() ? f : ''
+    } catch {
+      return ''
+    }
+  }
+  const evalAt = SHELL_CODE.test(runner)
+    ? -1
+    : rest.findIndex((x) => /^(-[a-z]*[cep]|--eval|--print)$/i.test(x))
+  if (evalAt >= 0 && codeNamesArchive(rest[evalAt + 1] || '', false))
+    return true
+  const script =
+    evalAt >= 0
+      ? ''
+      : rest.find((x) => !x.startsWith('-') && (fileOf(x) || CODE_FILE.test(x)))
+  const shell =
+    SHELL_CODE.test(runner) || /\.(sh|bash|zsh|ps1)$/i.test(script || '')
+  // Code that this same command writes or hands over in a here-document.
+  const names = script ? [nameOf(script)] : direct ? [] : [runner]
+  if (
+    docs.some(
+      ({ head, body }) =>
+        names.some((n) => head.toLowerCase().includes(n)) &&
+        codeNamesArchive(body, shell),
+    )
+  )
+    return true
+  const file = script ? fileOf(script) : ''
+  if (!file || testPathRe.test(slash(file)) || isPluginGuard(file, root, d.cwd))
+    return false
+  if (statSync(file).size > 2e6) return false
+  let code = readFileSync(file, 'utf8')
+  // Of a script that the project already holds, only the lines that are new since the last
+  // commit count: the rest came in through a pull request, for example a check that keeps
+  // the archive in order.
+  const folder = posix.dirname(slash(file))
+  if (gitSays(folder, ['ls-files', '--', file]))
+    code = gitSays(folder, ['diff', 'HEAD', '-U0', '--', file])
+      .split('\n')
+      .filter((l) => /^\+(?!\+\+ )/.test(l))
+      .map((l) => l.slice(1))
+      .join('\n')
+  if (/\.ps1$/i.test(file)) code = fromPowerShell(code)
+  return codeNamesArchive(code, shell)
+}
 if (['Read', 'Grep', 'Glob'].includes(d.tool_name)) {
   const named = [t.file_path, t.path, t.glob, t.pattern].filter(
     (x) => x && (d.tool_name !== 'Grep' || x !== t.pattern),
@@ -401,10 +520,22 @@ if (['Read', 'Grep', 'Glob'].includes(d.tool_name)) {
   process.exit(0)
 }
 if (d.tool_name === 'Bash') {
+  const docs = []
+  stripHeredocs(t.command || '', docs)
+  let dir = d.cwd || root
   for (const { w, prose } of commands(t.command || '')) {
     const g = git(w)
     if (g && ['add', 'commit', 'status'].includes(g.sub)) continue
     if (archiveArgs(w, prose).length && !ownerOpened()) closed()
+    if (!w.length) continue
+    if (/^(cd|pushd|set-location|sl)$/i.test(w[0])) {
+      const to = w.slice(1).find((x) => !x.startsWith('-'))
+      if (to) dir = resolve(dir, to)
+    }
+    if (scriptReadsArchive(w, dir, docs) && !ownerOpened())
+      fail(
+        'the code that this command runs names docs/ARCHIVE.md, the closed archive of old decisions (rule F05). Take the archive out of its list of files, or leave it out in one line that says so (for example if (file !== "docs/ARCHIVE.md")). Read it only when the owner\'s latest message says "open the archive".',
+      )
   }
 }
 if (['Edit', 'MultiEdit'].includes(d.tool_name) && isArchive(t.file_path))
