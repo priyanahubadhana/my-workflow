@@ -1,5 +1,12 @@
 # Changelog
 
+## Safer releases, wider guards, and Opus for the screens with an approved picture, 27 Dec 2026
+
+- What: before visitors can see a site or app, the owner tries a private preview on their own phone; before every release Claude makes a backup and writes down how to undo it, and checks the live site right after (step 12). Opus at high effort builds each ticket with an approved picture, and Sonnet builds the rest (rules M01, M02, P24). The rule guard also stops `rmdir /s /q`, `rd /s /q`, `del /s /q` and `Remove-Item -Recurse -Force`, and the shell guards read Claude's PowerShell tool too (rule G04). The archive lock also reads the script that a command runs (rule F05). Rule A02 names the Design book as the Design home.
+- Why: owner, 27 Dec 2026, 15:07 IST: "Yes to all five" (D-0037, D-0012).
+- D-0004 and D-0012 changed; the old versions are in `docs/ARCHIVE.md`.
+- Files: `RULEBOOK.md` (step 12, A02, F05, G04, M01, M02, P24), `PRINCIPLES.md`, `hooks/hooks.json`, `scripts/guard-rules.mjs`, `scripts/lib.mjs`, `scripts/sandbox/attack-hooks.mjs`, `skills/build/SKILL.md`, `agents/builder.md`, `agents/area-manager.md`, `docs/RULEBOOK-INVENTORY.md`, `docs/DECISIONS.md`, `docs/ARCHIVE.md`, `docs/STATE.md`, `README.md`, `CHANGELOG.md`.
+
 ## A finished feature needs 9.5 out of 10 from four raters, 27 Dec 2026
 
 - What: rule P15 gets a final rating, at the end of step 13. The owner, a new Claude helper that did not write the change, Gemini and ChatGPT each score the finished feature out of 10, and it is done only when each score is 9.5 or higher. A lower score names what is missing; that is fixed and rated again. Claude has no connection to Gemini and ChatGPT, so the owner carries the rating sheet there and back. Bug tickets and small fixes get no rating.

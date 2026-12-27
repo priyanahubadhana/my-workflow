@@ -47,12 +47,39 @@ export function isMain(
   }
 }
 
+// The hook input. A command of Claude's PowerShell tool comes out as a Bash call whose text the
+// word split can read, so each guard checks both shells in one place (27 Dec 2026, D-0037).
 export function input() {
+  let d
   try {
-    return JSON.parse(readFileSync(0, 'utf8') || '{}')
+    d = JSON.parse(readFileSync(0, 'utf8') || '{}')
   } catch {
     return {}
   }
+  if (d?.tool_name !== 'PowerShell') return d
+  const command = fromPowerShell(d.tool_input?.command)
+  return {
+    ...d,
+    tool_name: 'Bash',
+    tool_input: { ...d.tool_input, command },
+  }
+}
+
+// PowerShell text for the word split: a line that goes on after a backtick is one line, a
+// here-string is a text and no command, and a { block } outside quotes holds commands.
+export function fromPowerShell(cmd) {
+  const text = lf(cmd)
+    .replace(/@(['"])\n[\s\S]*?\n\1@/g, '""')
+    .replace(/`\n/g, ' ')
+  let out = ''
+  let q = ''
+  for (const ch of text) {
+    if (q) {
+      if (ch === q) q = ''
+    } else if (ch === '"' || ch === "'") q = ch
+    out += !q && /[{}]/.test(ch) ? ';' : ch
+  }
+  return out
 }
 
 // Quote-aware word split. Backslashes stay (Windows paths); quotes are dropped.
@@ -98,9 +125,10 @@ export function dropRedirects(args) {
 }
 
 // Here-document bodies (`cat > f <<'EOF' ... EOF`) are text, not commands, unless a shell
-// reads them (`bash <<EOF`), so they are taken out before the split into commands.
+// reads them (`bash <<EOF`), so they are taken out before the split into commands. `docs`
+// collects what was taken out: the line that opens it and its text.
 const SHELL_WORD = /^(bash|sh|zsh|dash|ksh|sudo|env|eval|xargs|source|\.)$/i
-export function stripHeredocs(cmd) {
+export function stripHeredocs(cmd, docs = []) {
   const lines = String(cmd).split('\n')
   const out = []
   for (let i = 0; i < lines.length; i++) {
@@ -114,6 +142,7 @@ export function stripHeredocs(cmd) {
     let j = i + 1
     while (j < lines.length && lines[j].replace(/^\t+/, '') !== m[2]) j++
     if (SHELL_WORD.test(first)) continue
+    docs.push({ head: line, body: lines.slice(i + 1, j).join('\n') })
     i = j
     if (j < lines.length) out.push(lines[j])
   }
@@ -195,6 +224,67 @@ export const testPathRe =
 const SHELLS = /^(bash|sh|zsh|dash|ksh|cmd|powershell|pwsh)(\.exe)?$/i
 const PREFIX = /^(sudo|command|exec|nohup|time|env|nice|xargs)$/i
 
+// The command text that a shell gets as an argument: `bash -c "..."`, `cmd /c ...` (Git Bash
+// writes it `//c`) and `powershell -Command ...`, where the word -Command may be left out.
+function innerCommand(base, w) {
+  const name = base.toLowerCase().replace(/\.exe$/, '')
+  if (name === 'cmd') {
+    const i = w.findIndex((x) => /^\/\/?[ck]$/i.test(x))
+    return i < 0 ? '' : w.slice(i + 1).join(' ')
+  }
+  if (/^(powershell|pwsh)$/.test(name)) {
+    let i = 1
+    while (i < w.length && /^-/.test(w[i])) {
+      if (/^-c(o(m(m(a(nd?)?)?)?)?)?$/i.test(w[i]))
+        return fromPowerShell(w.slice(i + 1).join(' '))
+      if (/^-(f|fi|fil|file|e|ec|enc\w*)$/i.test(w[i])) return ''
+      // These options take the next word as their value.
+      i += /^-(ex\w*|ep|v\w*|w\w*|in\w*|o\w*|config\w*)$/i.test(w[i]) ? 2 : 1
+    }
+    return fromPowerShell(w.slice(i).join(' '))
+  }
+  const i = w.findIndex((x) => /^-[a-z]*c$/i.test(x))
+  return i < 0 ? '' : w.slice(i + 1).join(' ')
+}
+
+// PowerShell's own names for a move, a copy and a write, as the names that the guards know.
+// `Set-Content <file> <text>` becomes `tee <file>`: the text is no file name.
+function plainNames(info) {
+  const c0 = String(info[0]?.v).toLowerCase()
+  const word = (v) => ({ v, prose: false })
+  const rest = info.slice(1)
+  const valueOf = (re) => {
+    const i = rest.findIndex((x) => re.test(x.v))
+    return i < 0 ? null : rest[i + 1] || null
+  }
+  if (/^(move|copy)-item$/.test(c0)) {
+    const dest = valueOf(/^-dest\w*$/i)
+    return [
+      word(c0 === 'move-item' ? 'mv' : 'cp'),
+      ...rest.filter((x) => x !== dest),
+      ...(dest ? [dest] : []),
+    ]
+  }
+  if (/^((set|add|clear)-content|out-file|tee-object)$/.test(c0)) {
+    const file =
+      valueOf(/^-(path|literalpath|filepath)$/i) ||
+      rest.find(
+        (x, i) =>
+          !x.v.startsWith('-') &&
+          !/^-(value|encoding|inputobject|width)$/i.test(rest[i - 1]?.v || ''),
+      )
+    const append =
+      c0 === 'add-content' || rest.some((x) => /^-append$/i.test(x.v))
+    return [
+      word('tee'),
+      ...(append ? [word('-a')] : []),
+      ...(file ? [file] : []),
+      ...rest.filter((x) => /^\d*>/.test(x.v)),
+    ]
+  }
+  return info
+}
+
 // Every simple command in a command line as an array of words, with leading VAR=value
 // assignments and sudo/env-style prefixes removed (kept in `env`). `bash -c "..."` and
 // `eval "..."` are opened up and their inner commands are included too. Here-document bodies
@@ -211,6 +301,7 @@ export function commands(cmd, depth = 0) {
       if (/=/.test(info[0].v)) env.push(info[0].v)
       info = info.slice(1)
     }
+    info = plainNames(info)
     const w = info.map((x) => x.v)
     if (!w.length) {
       if (env.length) out.push({ w: [], env, prose: [] })
@@ -220,10 +311,9 @@ export function commands(cmd, depth = 0) {
     if (depth < 4) {
       const base = posix.basename(w[0].replace(/\\/g, '/'))
       if (SHELLS.test(base)) {
-        const i = w.findIndex((x) => /^(-[a-z]*c|\/c|-command)$/i.test(x))
-        if (i >= 0 && w[i + 1])
-          out.push(...commands(w.slice(i + 1).join(' '), depth + 1))
-      } else if (base === 'eval')
+        const inner = innerCommand(base, w)
+        if (inner) out.push(...commands(inner, depth + 1))
+      } else if (/^(eval|iex|invoke-expression)$/i.test(base))
         out.push(...commands(w.slice(1).join(' '), depth + 1))
     }
   }

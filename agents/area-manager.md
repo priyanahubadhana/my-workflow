@@ -1,6 +1,6 @@
 ---
 name: area-manager
-description: Draft. Opus area manager for one area of a project (for example "offline saving" or "the action bar"). Turns its part of the plan into job cards, hands them to Sonnet builders, checks each result and sends the product manager one short report. Advice, not fixed rules (rule P24).
+description: Draft. Opus area manager for one area of a project (for example "offline saving" or "the action bar"). Turns its part of the plan into job cards, hands them to builders, checks each result and sends the product manager one short report. Advice, not fixed rules (rule P24).
 model: opus
 effort: medium
 ---

@@ -191,3 +191,15 @@ Claude suggests a work skill from the step map's Skill: line or the work-skills 
 By: owner, 16 Dec 2026, 19:11 UTC, by voice: keep both lines.
 Search words: role-brief extras, tests first, reviewer's check
 "Tests first" in `agents/builder.md` and "The reviewer's check (rules P15 and M01) still runs" in `agents/area-manager.md` stay, because they come from rules already decided. Was answer 17.
+
+## OLD: D-0004 One main Claude: the product manager, Opus managers, Sonnet builders (2026-12-16)
+
+By: owner, 16 Dec 2026, 16:23 to 18:39 UTC, by voice (retold in the old answer); correction, 18:38 UTC: "multiple Opus" meant sub-managers, not Opus builders.
+Search words: one main Claude, product manager, area manager, sub-managers, Sonnet builders, roles, helpers
+The main Opus chat is the product manager: it talks with the owner, plans and decides, and keeps its own context small; for a big job it hands whole parts to Opus managers, each with its own Sonnet builders, and each layer sends up only a short result. This is advice for the manager, with no set numbers or levels; speed and good results come before token cost (rules P24, M01). Was answer 5.
+
+## OLD: D-0012 The M01 cost test is dropped (2026-12-17)
+
+By: owner, 17 Dec 2026, about 06:28 IST, by voice: his earlier tests showed no quality difference between Opus and Sonnet builders when the instructions are right.
+Search words: cost test, Opus builders, Sonnet builders, M01
+Builders stay Sonnet; an Opus manager that delegates well to Sonnet builders is more effective in total (rule M01, D-0004). Lesson: fact-check a pending item against the decided answers before proposing it. Was answer 30.
